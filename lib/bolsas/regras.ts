@@ -30,23 +30,25 @@ export function agoraBolsas(): Date {
   return fixo ? new Date(fixo) : new Date();
 }
 
-export const PROBLEMA_MIN = 20;
-export const PROBLEMA_MAX = 600;
+/**
+ * O E-Proc da empresa de quem se inscreve (2026-11-30, pedido do Rodrigo:
+ * "pedir apenas o email e perguntar qual E-Proc a empresa da pessoa usa").
+ * A ordem é a do formulário; os nomes que a pessoa lê estão em
+ * `bolsas.formulario.eproc.opcoes` (content.ts), e o teste confere as chaves.
+ */
+export const EPROCS = ["nimbi", "mercado_eletronico", "ariba", "coupa", "outro", "excel_email"] as const;
+export type Eproc = (typeof EPROCS)[number];
+export const EPROC_OUTRO_MAX = 80;
 
 export type InscricaoValida = {
-  nome: string;
   email: string;
-  whatsapp: string;
-  empresa: string;
-  instagram: string | null;
-  linkedin: string | null;
-  problema: string;
+  eproc: Eproc;
+  /** O nome escrito em "Outro"; null nas outras opções. */
+  eprocOutro: string | null;
   contatoComercial: boolean;
-  grupoWhatsapp: boolean;
-  usoImagem: boolean;
 };
 
-export type Motivo = "nome" | "email" | "whatsapp" | "perfis" | "problema" | "regulamento" | "cienciaDados";
+export type Motivo = "email" | "eproc" | "eprocOutro" | "regulamento";
 
 const texto = (v: unknown, max = 160) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
 
@@ -86,44 +88,21 @@ export function normalizarLinkedin(v: unknown): string | null {
 export function validarInscricao(corpo: unknown): { ok: true; dados: InscricaoValida } | { ok: false; motivo: Motivo } {
   const c = (corpo && typeof corpo === "object" ? corpo : {}) as Record<string, unknown>;
 
-  /* Desde 2026-11-30 (pedido do Rodrigo: "deixe todos os campos opcionais,
-     para destravar o envio"; 102 visitas e 4 inscrições na primeira semana,
-     com envios barrados no problema e nos perfis) só o e-mail e as duas
-     caixas de aceite são exigidos: o e-mail é a inscrição (único no banco) e
-     é por ele que sai o resultado; o aceite do regulamento e a ciência dos
-     dados não podem ser opcionais. O resto vazio grava "" (ou null nos
-     perfis), e o que vier fora do formato é guardado como veio, para a
-     equipe ler na avaliação em vez de a pessoa ser barrada. */
-  const nome = texto(c.nome, 120);
+  /* Desde 2026-11-30 a campanha é por SORTEIO e a inscrição pede só o e-mail
+     e o E-Proc da empresa (pedido do Rodrigo: "vamos reduzir a fricção e
+     faremos o sorteio das bolsas"). O e-mail é a inscrição (único no banco) e
+     é por ele que sai o resultado; o aceite do regulamento (com os 18 anos)
+     continua exigido, porque é ele que diz as regras do sorteio. A ciência do
+     uso dos dados virou texto junto do botão. */
   const email = texto(c.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, motivo: "email" };
-  const whatsapp = texto(c.whatsapp, 40).replace(/\D/g, "");
-  const empresa = texto(c.empresa, 120);
-  const instagram = normalizarInstagram(c.instagram) ?? (texto(c.instagram, 200) || null);
-  const linkedin = normalizarLinkedin(c.linkedin) ?? (texto(c.linkedin, 300) || null);
-
-  /* O problema guarda as quebras de linha (são "5 linhas"), mas não brancos
-     sobrando. Acima do limite é cortado, não recusado. */
-  const problema = typeof c.problema === "string" ? c.problema.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").slice(0, PROBLEMA_MAX) : "";
-
+  const eproc = EPROCS.find((e) => e === c.eproc);
+  if (!eproc) return { ok: false, motivo: "eproc" };
+  const eprocOutro = eproc === "outro" ? texto(c.eprocOutro, EPROC_OUTRO_MAX) : "";
+  if (eproc === "outro" && !eprocOutro) return { ok: false, motivo: "eprocOutro" };
   if (c.regulamento !== true) return { ok: false, motivo: "regulamento" };
-  if (c.cienciaDados !== true) return { ok: false, motivo: "cienciaDados" };
 
-  return {
-    ok: true,
-    dados: {
-      nome,
-      email,
-      whatsapp,
-      empresa,
-      instagram,
-      linkedin,
-      problema,
-      contatoComercial: c.contatoComercial === true,
-      grupoWhatsapp: c.grupoWhatsapp === true,
-      usoImagem: c.usoImagem === true,
-    },
-  };
+  return { ok: true, dados: { email, eproc, eprocOutro: eprocOutro || null, contatoComercial: c.contatoComercial === true } };
 }
 
 /** Token da inscrição: 32 bytes aleatórios em base64url. A coluna é única e

@@ -54,35 +54,32 @@ describe("emailDiagnose", () => {
 });
 
 describe("emailInscricaoBolsa", () => {
-  it("leva os dois passos da seleção, as datas e o regulamento, com o nome escapado", () => {
-    const e = emailInscricaoBolsa("<b>Ana</b> Souza", { grupo: false });
+  it("confirma o sorteio, as datas, o voucher de quem não for sorteado e o regulamento", () => {
+    const e = emailInscricaoBolsa();
     expect(e.assunto).toBe("Inscrição confirmada: Desafio Prova Real");
-    expect(e.texto).toContain("@iagenticsacademy");
-    expect(e.texto).toContain("https://www.instagram.com/iagenticsacademy");
-    expect(e.texto).toContain("Eu estou participando do Desafio Prova Real");
+    expect(e.texto).toMatch(/^Olá\./);
+    expect(e.texto).toContain("sorteio das 50 bolsas");
     expect(e.texto).toContain("24 de dezembro");
+    expect(e.texto).toContain("10 de janeiro de 2027");
+    expect(e.texto).toContain("R$ 29,90");
+    expect(e.texto).toContain("https://www.instagram.com/iagenticsacademy");
     expect(e.texto).toContain("https://iagentics.com.br/bolsas/regulamento");
-    expect(e.texto).not.toContain("grupo exclusivo");
-    expect(e.html).not.toContain("<b>Ana</b>");
-    expect(e.html).toContain("&lt;b&gt;Ana&lt;/b&gt;");
-  });
-  it("só fala do grupo de WhatsApp para quem pediu", () => {
-    expect(emailInscricaoBolsa("Ana Souza", { grupo: true }).texto).toContain("grupo exclusivo do desafio no WhatsApp");
+    expect(e.texto).not.toMatch(/publicar o post|#publi|critérios/);
   });
 });
 
 describe("emailResultadoBolsa", () => {
-  it("o selecionado recebe as datas da bolsa e o voucher depois dela", () => {
+  it("o sorteado recebe as datas da bolsa e o voucher depois dela", () => {
     const e = emailResultadoBolsa("Ana Souza", true);
-    expect(e.assunto).toContain("selecionado");
+    expect(e.assunto).toContain("sorteado");
     expect(e.texto).toContain("2 de janeiro a 2 de fevereiro de 2027");
     expect(e.texto).toContain("R$ 29,90");
     expect(e.html).toContain("Olá, Ana.");
   });
 
-  it("o não selecionado recebe a promessa do voucher até 10 de janeiro, válido por 15 dias", () => {
+  it("o não sorteado recebe a promessa do voucher até 10 de janeiro, válido por 15 dias", () => {
     const e = emailResultadoBolsa("Ana Souza", false);
-    expect(e.assunto).not.toContain("selecionado");
+    expect(e.assunto).not.toContain("sorteado");
     expect(e.texto).toContain("até 10 de janeiro de 2027");
     expect(e.texto).toContain("15 dias");
     expect(e.texto).not.toContain("2 de janeiro a 2 de fevereiro");

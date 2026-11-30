@@ -8,20 +8,12 @@ import {
   normalizarInstagram,
   normalizarLinkedin,
   novoToken,
+  EPROCS,
+  EPROC_OUTRO_MAX,
   validarInscricao,
 } from "./regras";
 
-const base = {
-  nome: "Ana Souza",
-  email: "Ana@Empresa.com",
-  whatsapp: "(11) 98888-7777",
-  empresa: "Empresa X",
-  instagram: "@ana.compras",
-  linkedin: "",
-  problema: "Levo 3 horas por semana montando o comparativo de cotações do frete.",
-  regulamento: true,
-  cienciaDados: true,
-};
+const base = { email: "Ana@Empresa.com", eproc: "coupa", regulamento: true };
 
 describe("janela das inscrições", () => {
   it("abre em 23/11 e fecha às 23h59 de 05/12, horário de SP", () => {
@@ -39,44 +31,27 @@ describe("janela das inscrições", () => {
   });
 });
 
-describe("validarInscricao", () => {
-  it("aceita e normaliza", () => {
-    const r = validarInscricao(base);
-    expect(r.ok).toBe(true);
-    if (r.ok) {
-      expect(r.dados.email).toBe("ana@empresa.com");
-      expect(r.dados.whatsapp).toBe("11988887777");
-      expect(r.dados.instagram).toBe("https://www.instagram.com/ana.compras");
-      expect(r.dados.linkedin).toBeNull();
-      expect(r.dados.contatoComercial).toBe(false);
-      expect(r.dados.grupoWhatsapp).toBe(false);
-    }
+describe("validarInscricao (sorteio, desde 2026-11-30)", () => {
+  it("só o e-mail, o E-Proc e o aceite do regulamento", () => {
+    expect(validarInscricao(base)).toEqual({ ok: true, dados: { email: "ana@empresa.com", eproc: "coupa", eprocOutro: null, contatoComercial: false } });
+    expect(validarInscricao({ ...base, contatoComercial: true })).toMatchObject({ ok: true, dados: { contatoComercial: true } });
   });
-  it("guarda as duas autorizações opcionais quando marcadas", () => {
-    const r = validarInscricao({ ...base, contatoComercial: true, grupoWhatsapp: true, usoImagem: true });
-    expect(r.ok && r.dados.contatoComercial && r.dados.grupoWhatsapp && r.dados.usoImagem).toBe(true);
-  });
-  it("desde 2026-11-30 só o e-mail e as duas caixas são exigidos", () => {
-    const so = validarInscricao({ email: "a@b.com", regulamento: true, cienciaDados: true });
-    expect(so).toEqual({
-      ok: true,
-      dados: {
-        nome: "", email: "a@b.com", whatsapp: "", empresa: "", instagram: null, linkedin: null, problema: "",
-        contatoComercial: false, grupoWhatsapp: false, usoImagem: false,
-      },
-    });
+  it("recusa e-mail inválido, E-Proc fora da lista e regulamento sem aceite", () => {
     expect(validarInscricao({ ...base, email: "" })).toEqual({ ok: false, motivo: "email" });
     expect(validarInscricao({ ...base, email: "ana@" })).toEqual({ ok: false, motivo: "email" });
-    expect(validarInscricao({ ...base, regulamento: false })).toEqual({ ok: false, motivo: "regulamento" });
-    expect(validarInscricao({ ...base, cienciaDados: "on" })).toEqual({ ok: false, motivo: "cienciaDados" });
+    expect(validarInscricao({ ...base, eproc: undefined })).toEqual({ ok: false, motivo: "eproc" });
+    expect(validarInscricao({ ...base, eproc: "sap" })).toEqual({ ok: false, motivo: "eproc" });
+    expect(validarInscricao({ ...base, regulamento: "on" })).toEqual({ ok: false, motivo: "regulamento" });
   });
-  it("o que vem fora do formato é guardado como veio, sem barrar", () => {
-    const r = validarInscricao({ ...base, nome: "Ana", linkedin: "meu linkedin", problema: "curto" });
-    expect(r.ok && [r.dados.nome, r.dados.linkedin, r.dados.problema]).toEqual(["Ana", "meu linkedin", "curto"]);
-    const so = validarInscricao({ ...base, instagram: "", linkedin: "linkedin.com/in/ana-souza/" });
-    expect(so.ok && so.dados.linkedin).toBe("https://www.linkedin.com/in/ana-souza");
-    const longo = validarInscricao({ ...base, problema: "x".repeat(601) });
-    expect(longo.ok && longo.dados.problema.length).toBe(600);
+  it("em Outro, o nome é obrigatório e é guardado; nas outras opções, é ignorado", () => {
+    expect(validarInscricao({ ...base, eproc: "outro", eprocOutro: "  " })).toEqual({ ok: false, motivo: "eprocOutro" });
+    const outro = validarInscricao({ ...base, eproc: "outro", eprocOutro: " Paradigma " + "x".repeat(100) });
+    expect(outro.ok && outro.dados.eprocOutro).toBe(("Paradigma " + "x".repeat(100)).slice(0, EPROC_OUTRO_MAX));
+    const coupa = validarInscricao({ ...base, eprocOutro: "Paradigma" });
+    expect(coupa.ok && coupa.dados.eprocOutro).toBeNull();
+  });
+  it("as opções da página são as do servidor, na mesma ordem", () => {
+    expect(Object.keys(bolsas.formulario.eproc.opcoes)).toEqual([...EPROCS]);
   });
 });
 
@@ -114,8 +89,13 @@ describe("token e textos", () => {
     expect(JSON.stringify(bolsas)).not.toMatch(/[—–]/);
   });
   it("o perfil da Academy é o do mapa da campanha", () => {
-    expect(bolsas.criterios.instagram.handle).toBe("@iagenticsacademy");
-    expect(bolsas.criterios.instagram.url).toBe("https://www.instagram.com/iagenticsacademy");
+    expect(bolsas.sorteio.instagram.handle).toBe("@iagenticsacademy");
+    expect(bolsas.sorteio.instagram.url).toBe("https://www.instagram.com/iagenticsacademy");
+  });
+  it("a página e o regulamento falam de sorteio, não mais de critérios", () => {
+    const texto = JSON.stringify(bolsas);
+    expect(texto).not.toMatch(/sem sorteio|quatro critérios|publicar o post|#publi/);
+    expect(bolsas.regulamento.map((r) => r.titulo)).toContain("4. Sorteio");
   });
 });
 

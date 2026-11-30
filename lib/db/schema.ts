@@ -259,6 +259,11 @@ export const bolsasInscricoes = pgTable(
     voucherEnviadoEm: timestamp("voucher_enviado_em", { withTimezone: true }),
     voucherValidoAte: date("voucher_valido_ate"),
     voucherUsadoEm: timestamp("voucher_usado_em", { withTimezone: true }),
+    /* O E-Proc da empresa (migração 0024, 2026-11-30, quando a campanha
+       virou sorteio e a inscrição passou a pedir só o e-mail e isto). Nulo nas
+       inscrições de antes. Chaves em EPROCS (lib/bolsas/regras.ts). */
+    eproc: text("eproc"),
+    eprocOutro: text("eproc_outro"),
   },
   (t) => [
     uniqueIndex("bolsas_inscricoes_email_unico").on(sql`lower(${t.email})`),

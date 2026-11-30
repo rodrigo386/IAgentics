@@ -20,10 +20,19 @@ export const EVENTOS_CURSOS = [
   "formulario_ok", // foi levado para a fatura
 ] as const;
 
-/** Campos do formulário da /bolsas que o NAVEGADOR pode barrar (required, type=email…). */
-export const CAMPOS_BOLSAS = ["nome", "empresa", "email", "whatsapp", "instagram", "linkedin", "problema", "regulamento", "cienciaDados"] as const;
-/** Motivos com que o SERVIDOR recusa a inscrição (as chaves de bolsas.formulario.erros). */
-export const MOTIVOS_BOLSAS = ["nome", "email", "whatsapp", "perfis", "problema", "regulamento", "cienciaDados", "fechadas", "limite", "falha"] as const;
+/** Campos do formulário da /bolsas que o NAVEGADOR pode barrar (required, type=email…).
+ *  Desde 2026-11-30 (sorteio) o formulário tem só e-mail, E-Proc e o aceite; os
+ *  campos de antes continuam na lista para o painel mostrar o histórico. */
+export const CAMPOS_BOLSAS = [
+  "email", "eproc", "eprocOutro", "regulamento",
+  "nome", "empresa", "whatsapp", "instagram", "linkedin", "problema", "cienciaDados",
+] as const;
+/** Motivos com que o SERVIDOR recusa a inscrição (as chaves de bolsas.formulario.erros,
+ *  com as de antes de 2026-11-30 pelo mesmo motivo). */
+export const MOTIVOS_BOLSAS = [
+  "email", "eproc", "eprocOutro", "regulamento", "fechadas", "limite", "falha",
+  "nome", "whatsapp", "perfis", "problema", "cienciaDados",
+] as const;
 
 export const EVENTOS_BOLSAS = [
   "bolsas_rolagem_50",

@@ -1,69 +1,39 @@
 import { describe, expect, it } from "vitest";
-import { avaliada, decidir, elegivel, lerNota, lerSimNao, ordenarPainel, pontuacao } from "./selecao";
+import { aleatorioSeguro, sortear } from "./selecao";
 
-const l = (id: string, dia: number, c: number | null, s: number | null, seg: boolean | null, pub: boolean | null) => ({
-  id,
-  criadaEm: new Date(2026, 10, dia),
-  clareza: c,
-  solucao30Dias: s,
-  seguiuAcademy: seg,
-  publicouPost: pub,
-});
+const ids = Array.from({ length: 10 }, (_, i) => `i${i}`);
 
-describe("seleção do Prova Real", () => {
-  it("lê notas só de 0 a 10 inteiras", () => {
-    expect(lerNota("7")).toBe(7);
-    expect(lerNota("0")).toBe(0);
-    expect(lerNota("")).toBeNull();
-    expect(lerNota("11")).toBeNull();
-    expect(lerNota("-1")).toBeNull();
-    expect(lerNota("7.5")).toBeNull();
-    expect(lerNota("abc")).toBeNull();
-    expect(lerNota(null)).toBeNull();
+describe("sorteio das bolsas (2026-11-30)", () => {
+  it("separa exatamente as vagas, sem repetir nem perder ninguém", () => {
+    const { sorteados, demais } = sortear(ids, 4);
+    expect(sorteados).toHaveLength(4);
+    expect(demais).toHaveLength(6);
+    expect([...sorteados, ...demais].sort()).toEqual([...ids].sort());
   });
-
-  it("lê sim e não, o resto é não avaliado", () => {
-    expect(lerSimNao("sim")).toBe(true);
-    expect(lerSimNao("nao")).toBe(false);
-    expect(lerSimNao("")).toBeNull();
+  it("com menos inscritos que vagas, todos são sorteados", () => {
+    expect(sortear(ids.slice(0, 3), 50)).toEqual({ sorteados: expect.arrayContaining(ids.slice(0, 3)), demais: [] });
   });
-
-  it("só pontua com as duas notas e só concorre cumprindo os dois critérios de perfil", () => {
-    expect(pontuacao(l("a", 1, 8, null, true, true))).toBeNull();
-    expect(pontuacao(l("a", 1, 8, 7, true, true))).toBe(15);
-    expect(avaliada(l("a", 1, 8, 7, true, null))).toBe(false);
-    expect(elegivel(l("a", 1, 8, 7, true, false))).toBe(false);
-    expect(elegivel(l("a", 1, 8, 7, true, true))).toBe(true);
+  it("sem vagas, ninguém é sorteado", () => {
+    expect(sortear(ids, 0).sorteados).toEqual([]);
+    expect(sortear(ids, -3).sorteados).toEqual([]);
   });
-
-  it("ocupa as vagas pela pontuação, desempata pela inscrição mais antiga e rejeita quem não cumpriu", () => {
-    const r = decidir(
-      [
-        l("alta", 5, 9, 9, true, true),
-        l("empate-antigo", 2, 7, 7, true, true),
-        l("empate-novo", 3, 7, 7, true, true),
-        l("sem-post", 1, 10, 10, true, false),
-      ],
-      2,
-    );
-    expect(r.selecionar.sort()).toEqual(["alta", "empate-antigo"]);
-    expect(r.naoSelecionar.sort()).toEqual(["empate-novo", "sem-post"]);
+  it("o resultado depende só do acaso, não da ordem de inscrição", () => {
+    // Aleatório que sempre devolve 0: Fisher-Yates leva o último ao começo.
+    expect(sortear(["a", "b", "c"], 1, () => 0).sorteados).toEqual(["b"]);
   });
-
-  it("não decide quem ainda não foi avaliado por inteiro", () => {
-    const r = decidir([l("meia", 1, 9, null, true, true), l("ok", 2, 5, 5, true, true)], 5);
-    expect(r.selecionar).toEqual(["ok"]);
-    expect(r.naoSelecionar).toEqual([]);
+  it("o gerador fica no intervalo e cobre todos os valores", () => {
+    const vistos = new Set<number>();
+    for (let i = 0; i < 2000; i++) {
+      const n = aleatorioSeguro(7);
+      expect(n >= 0 && n < 7).toBe(true);
+      vistos.add(n);
+    }
+    expect(vistos.size).toBe(7);
   });
-
-  it("sem vaga restante, ninguém sobe", () => {
-    const r = decidir([l("a", 1, 9, 9, true, true)], 0);
-    expect(r.selecionar).toEqual([]);
-    expect(r.naoSelecionar).toEqual(["a"]);
-  });
-
-  it("o painel mostra o ranking primeiro e o resto por data", () => {
-    const ordem = ordenarPainel([l("novo", 9, null, null, null, null), l("top", 8, 9, 9, true, true), l("velho", 1, null, null, null, null)]);
-    expect(ordem.map((x) => x.id)).toEqual(["top", "velho", "novo"]);
+  it("cada inscrito tem a mesma chance (aproximada em 20 mil sorteios)", () => {
+    const vezes: Record<string, number> = {};
+    for (let i = 0; i < 20000; i++) for (const s of sortear(ids, 2).sorteados) vezes[s] = (vezes[s] ?? 0) + 1;
+    // Esperado: 20000 × 2 / 10 = 4000 por pessoa.
+    for (const id of ids) expect(Math.abs(vezes[id] - 4000)).toBeLessThan(300);
   });
 });

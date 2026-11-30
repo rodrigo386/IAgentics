@@ -169,6 +169,13 @@
       "when": 1795627200000,
       "tag": "0023_nexo_demo_nome",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796040000000,
+      "tag": "0024_bolsas_eproc",
+      "breakpoints": true
     }
   ]
 }

@@ -72,7 +72,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "Prova Real Challenge (Desafio Prova Real)",
           texto:
-            "Name, email, WhatsApp number, company, the Instagram and LinkedIn profiles you provide, the problem you describe and the date of each authorization. We use them to evaluate your application and talk to you about it, and they are stored in our database. Communications after the challenge, joining the exclusive WhatsApp group and the use of your name and image in promotion only happen if you check the optional authorizations. To check the selection criteria, we look at your public Instagram or LinkedIn profile.",
+            "Your email, the e-procurement system your company uses and the date of each acceptance. We use them to run the scholarship draw, to talk to you about it and to learn which procurement tools participants use, and they are stored in our database. Content and news after the challenge only reach you if you check the optional authorization. Applications made up to November 30, 2026 also keep what the form asked for at the time: name, WhatsApp number, company, Instagram and LinkedIn profiles, the problem described and the authorizations checked.",
         },
         {
           termo: "Case 2026 prize draw (Sorteio no Case 2026)",

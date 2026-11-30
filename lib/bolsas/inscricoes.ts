@@ -3,7 +3,7 @@ import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bolsasInscricoes, type StatusBolsa } from "@/lib/db/schema";
 import { novoToken, type InscricaoValida } from "./regras";
-import { decidir, VAGAS } from "./selecao";
+import { sortear, VAGAS } from "./selecao";
 import { CODIGO_VOUCHER, novoCodigoVoucher, type GrupoVoucher } from "./voucher";
 
 /**
@@ -14,22 +14,23 @@ import { CODIGO_VOUCHER, novoCodigoVoucher, type GrupoVoucher } from "./voucher"
  */
 export async function inscrever(d: InscricaoValida): Promise<{ novo: boolean }> {
   const agora = new Date();
+  /* Desde 2026-11-30 só o e-mail e o E-Proc chegam: as colunas obrigatórias
+     de antes (nome, WhatsApp, empresa, problema) gravam vazio. A ciência dos
+     dados é o texto junto do botão, lido no envio. */
   const [linha] = await db
     .insert(bolsasInscricoes)
     .values({
       token: novoToken(),
-      nome: d.nome,
+      nome: "",
       email: d.email,
-      whatsapp: d.whatsapp,
-      empresa: d.empresa,
-      instagram: d.instagram,
-      linkedin: d.linkedin,
-      problema: d.problema,
+      whatsapp: "",
+      empresa: "",
+      problema: "",
+      eproc: d.eproc,
+      eprocOutro: d.eprocOutro,
       regulamentoEm: agora,
       cienciaDadosEm: agora,
       contatoComercialEm: d.contatoComercial ? agora : null,
-      grupoWhatsappEm: d.grupoWhatsapp ? agora : null,
-      usoImagemEm: d.usoImagem ? agora : null,
     })
     .onConflictDoNothing()
     .returning({ id: bolsasInscricoes.id });
@@ -38,18 +39,23 @@ export async function inscrever(d: InscricaoValida): Promise<{ novo: boolean }> 
 
 /* ---------- painel ---------- */
 
-export type ResumoBolsas = { inscritos: number; contatoComercial: number; grupoWhatsapp: number; usoImagem: number };
+export type ResumoBolsas = { inscritos: number; contatoComercial: number };
 
 export async function resumoBolsas(): Promise<ResumoBolsas> {
   const [r] = await db
     .select({
       inscritos: sql<number>`count(*)::int`,
       contatoComercial: sql<number>`count(*) filter (where contato_comercial_em is not null)::int`,
-      grupoWhatsapp: sql<number>`count(*) filter (where grupo_whatsapp_em is not null)::int`,
-      usoImagem: sql<number>`count(*) filter (where uso_imagem_em is not null)::int`,
     })
     .from(bolsasInscricoes);
   return r;
+}
+
+/** Quantos por E-Proc (null = inscrição de antes da pergunta, 2026-11-30). */
+export async function bolsasPorEproc(): Promise<{ eproc: string | null; inscritos: number }[]> {
+  const r = await db.execute<{ eproc: string | null; inscritos: number }>(sql`
+    select eproc, count(*)::int as inscritos from bolsas_inscricoes group by 1 order by 2 desc`);
+  return r.rows;
 }
 
 /** Inscrições por dia, no dia de SP. */
@@ -68,50 +74,44 @@ export async function listarInscricoes() {
 
 export const STATUS_VALIDOS: StatusBolsa[] = ["inscrito", "selecionado", "espera", "nao_selecionado", "aceitou", "perdeu"];
 
-export type Avaliar = {
-  clareza: number | null;
-  solucao30Dias: number | null;
-  seguiuAcademy: boolean | null;
-  publicouPost: boolean | null;
-  observacao: string | null;
-  status: StatusBolsa;
-};
-
-/** Grava a avaliação de uma inscrição. Mudar o status de quem já recebeu o
- *  resultado não reenvia nada: o envio é por `resultado_enviado_em`. */
-export async function salvarAvaliacao(id: string, a: Avaliar): Promise<void> {
+/** Corrige o status ou anota uma inscrição. Mudar o status de quem já recebeu
+ *  o resultado não reenvia nada: o envio é por `resultado_enviado_em`. */
+export async function salvarStatus(id: string, a: { status: StatusBolsa; observacao: string | null }): Promise<void> {
   await db.update(bolsasInscricoes).set(a).where(eq(bolsasInscricoes.id, id));
 }
 
-/** Aplica o ranking às avaliadas ainda "inscrito". As vagas que sobram são as
- *  50 menos quem já está selecionado ou aceitou. Devolve quantos subiram e
- *  quantos ficaram de fora. */
-export async function aplicarRanking(): Promise<{ selecionados: number; naoSelecionados: number; vagasRestantes: number }> {
+/** O sorteio (2026-11-30): entre as inscrições ainda "inscrito", sorteia as
+ *  vagas que sobram (50 menos quem já está selecionado ou aceitou); as
+ *  sorteadas viram "selecionado" e as demais, "não selecionado". O acaso vem
+ *  do gerador criptográfico do sistema. */
+export async function sortearBolsas(): Promise<{ selecionados: number; naoSelecionados: number; vagasRestantes: number }> {
   return db.transaction(async (tx) => {
     const [ocupadas] = await tx
       .select({ n: sql<number>`count(*)::int` })
       .from(bolsasInscricoes)
       .where(inArray(bolsasInscricoes.status, ["selecionado", "aceitou"]));
     const vagasRestantes = Math.max(0, VAGAS - ocupadas.n);
-    const linhas = await tx.select().from(bolsasInscricoes).where(eq(bolsasInscricoes.status, "inscrito"));
-    const { selecionar, naoSelecionar } = decidir(linhas, vagasRestantes);
-    if (selecionar.length) await tx.update(bolsasInscricoes).set({ status: "selecionado" }).where(inArray(bolsasInscricoes.id, selecionar));
-    if (naoSelecionar.length) await tx.update(bolsasInscricoes).set({ status: "nao_selecionado" }).where(inArray(bolsasInscricoes.id, naoSelecionar));
-    return { selecionados: selecionar.length, naoSelecionados: naoSelecionar.length, vagasRestantes };
+    const linhas = await tx.select({ id: bolsasInscricoes.id }).from(bolsasInscricoes).where(eq(bolsasInscricoes.status, "inscrito"));
+    const { sorteados, demais } = sortear(
+      linhas.map((l) => l.id),
+      vagasRestantes,
+    );
+    if (sorteados.length) await tx.update(bolsasInscricoes).set({ status: "selecionado" }).where(inArray(bolsasInscricoes.id, sorteados));
+    if (demais.length) await tx.update(bolsasInscricoes).set({ status: "nao_selecionado" }).where(inArray(bolsasInscricoes.id, demais));
+    return { selecionados: sorteados.length, naoSelecionados: demais.length, vagasRestantes };
   });
 }
 
-export type ResumoSelecao = { porStatus: Record<string, number>; resultadoPendente: number; resultadoEnviado: number; naoAvaliadas: number };
+export type ResumoSelecao = { porStatus: Record<string, number>; resultadoPendente: number; resultadoEnviado: number };
 
 export async function resumoSelecao(): Promise<ResumoSelecao> {
-  const [r] = await db.execute<{ porStatus: Record<string, number>; pendente: number; enviado: number; nao_avaliadas: number }>(sql`
+  const [r] = await db.execute<{ porStatus: Record<string, number>; pendente: number; enviado: number }>(sql`
     select
       coalesce((select jsonb_object_agg(status, n) from (select status, count(*)::int n from bolsas_inscricoes group by status) s), '{}'::jsonb) as "porStatus",
       count(*) filter (where status in ('selecionado','nao_selecionado') and resultado_enviado_em is null)::int as pendente,
-      count(*) filter (where resultado_enviado_em is not null)::int as enviado,
-      count(*) filter (where status = 'inscrito' and (clareza is null or solucao_30_dias is null or seguiu_academy is null or publicou_post is null))::int as nao_avaliadas
+      count(*) filter (where resultado_enviado_em is not null)::int as enviado
     from bolsas_inscricoes`).then((x) => x.rows);
-  return { porStatus: r.porStatus, resultadoPendente: r.pendente, resultadoEnviado: r.enviado, naoAvaliadas: r.nao_avaliadas };
+  return { porStatus: r.porStatus, resultadoPendente: r.pendente, resultadoEnviado: r.enviado };
 }
 
 /** Reserva o envio (marca antes, como o e-mail de boas-vindas: clique duplo

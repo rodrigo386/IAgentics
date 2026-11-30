@@ -299,13 +299,13 @@ export function emailResultadoBolsa(nome: string, selecionado: boolean) {
   const preco = PRECO_FUNDADOR;
   const paragrafos = selecionado
     ? [
-        "Você foi selecionado(a) para o Desafio Prova Real da IAgentics Academy. Parabéns!",
-        "A sua bolsa vai de 2 de janeiro a 2 de fevereiro de 2027: 30 dias gratuitos na plataforma, para usar no problema que você descreveu.",
+        "Você foi sorteado(a) no Desafio Prova Real da IAgentics Academy. Parabéns!",
+        "A sua bolsa vai de 2 de janeiro a 2 de fevereiro de 2027: 30 dias gratuitos na plataforma, para usar num problema real do seu trabalho.",
         "No dia 2 de janeiro você recebe por e-mail a política e o período de uso e as instruções de cadastro na plataforma. Até lá, não precisa fazer nada.",
         `Terminada a bolsa, você recebe um voucher para assinar por ${preco} por mês durante 12 meses, se quiser continuar. A assinatura só começa se você usar o voucher.`,
       ]
     : [
-        "Obrigado por participar do Desafio Prova Real da IAgentics Academy. Desta vez, você não foi um dos 50 selecionados.",
+        "Obrigado por participar do Desafio Prova Real da IAgentics Academy. Desta vez, você não foi um dos 50 sorteados.",
         `Como agradecimento, você receberá por e-mail, até 10 de janeiro de 2027, um voucher exclusivo para se cadastrar na plataforma por ${preco} por mês durante 12 meses. O voucher vale por 15 dias.`,
         "A assinatura só começa se você usar o voucher.",
       ];
@@ -313,7 +313,7 @@ export function emailResultadoBolsa(nome: string, selecionado: boolean) {
   const paragrafo = (c: string) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3c4250">${c}</p>`;
 
   return {
-    assunto: selecionado ? "Você foi selecionado(a): Desafio Prova Real" : "Resultado do Desafio Prova Real",
+    assunto: selecionado ? "Você foi sorteado(a): Desafio Prova Real" : "Resultado do Desafio Prova Real",
     texto: [ola(primeiroNome), ...paragrafos, corrigir, "IAgentics Academy · iagentics.com.br"].join("\n\n"),
     html: moldura(
       `<p style="margin:0 0 16px;font-size:16px">${e(ola(primeiroNome))}</p>` +
@@ -324,17 +324,17 @@ export function emailResultadoBolsa(nome: string, selecionado: boolean) {
   };
 }
 
-export function emailInscricaoBolsa(nome: string, opcoes: { grupo: boolean }) {
-  const primeiroNome = nome.trim().split(/\s+/)[0];
+/** Confirmação da inscrição. Desde 2026-11-30 (sorteio) a inscrição só tem o
+ *  e-mail e o E-Proc: sem nome para saudar e sem passos a cumprir. */
+export function emailInscricaoBolsa() {
   const linkRegulamento = `${site.url}/bolsas/regulamento`;
-  const { instagram, postEditavel } = bolsas.criterios;
+  const { instagram } = bolsas.sorteio;
 
-  const recebida = "Sua inscrição no Desafio Prova Real da IAgentics Academy está confirmada.";
-  const proximo = `Faltam dois passos, que entram na seleção: seguir a ${instagram.handle} no Instagram e publicar o post “Eu estou participando do Desafio Prova Real”, no Instagram ou no LinkedIn, com a identificação de parceria paga da rede ou #publi no começo da legenda.`;
-  const linkPost = postEditavel ? `Post editável: ${postEditavel}` : "";
-  const resultado = "O resultado sai em 24 de dezembro, por e-mail e em post nas redes da IAgentics Academy. A bolsa vai de 2 de janeiro a 2 de fevereiro de 2027.";
-  const grupo = opcoes.grupo ? "Você pediu para entrar no grupo exclusivo do desafio no WhatsApp: o convite chega por aqui quando o grupo abrir." : "";
-  const corrigir = "Errou algum dado? Responda este e-mail contando o que corrigir.";
+  const recebida = "Sua inscrição no Desafio Prova Real da IAgentics Academy está confirmada: você está no sorteio das 50 bolsas.";
+  const sorteio = "O sorteio é eletrônico, entre todos os inscritos, depois do fim das inscrições em 5 de dezembro. O resultado sai em 24 de dezembro, por e-mail e em post nas redes da IAgentics Academy. A bolsa vai de 2 de janeiro a 2 de fevereiro de 2027.";
+  const naoSorteado = `Se não for sorteado, você recebe até 10 de janeiro de 2027 um voucher para assinar a plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses.`;
+  const seguir = `Enquanto isso, siga a ${instagram.handle} no Instagram para acompanhar o resultado.`;
+  const corrigir = "Dúvidas? É só responder este e-mail.";
 
   const e = escapeHtml;
   const paragrafo = (conteudo: string) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3c4250">${conteudo}</p>`;
@@ -343,27 +343,23 @@ export function emailInscricaoBolsa(nome: string, opcoes: { grupo: boolean }) {
   return {
     assunto: "Inscrição confirmada: Desafio Prova Real",
     texto: [
-      ola(primeiroNome),
+      ola(""),
       recebida,
-      proximo,
+      sorteio,
+      naoSorteado,
+      seguir,
       `Siga a ${instagram.handle}: ${instagram.url}`,
-      linkPost,
-      resultado,
-      grupo,
       `Regulamento: ${linkRegulamento}`,
       corrigir,
       "IAgentics Academy · iagentics.com.br",
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
+    ].join("\n\n"),
     html: moldura(
-      `<p style="margin:0 0 16px;font-size:16px">${e(ola(primeiroNome))}</p>` +
+      `<p style="margin:0 0 16px;font-size:16px">${e(ola(""))}</p>` +
         `<p style="margin:0 0 16px;font-size:17px;line-height:1.5;font-weight:bold;color:#131723">${e(recebida)}</p>` +
-        paragrafo(e(proximo)) +
+        paragrafo(e(sorteio)) +
+        paragrafo(e(naoSorteado)) +
+        paragrafo(e(seguir)) +
         botao +
-        (postEditavel ? paragrafo(`<a href="${postEditavel}" style="color:#7607e8;text-decoration:underline">Baixar o post editável</a>`) : "") +
-        paragrafo(e(resultado)) +
-        (grupo ? paragrafo(e(grupo)) : "") +
         paragrafo(`Leia também o <a href="${linkRegulamento}" style="color:#7607e8;text-decoration:underline">regulamento</a>.`) +
         paragrafo(e(corrigir)),
     ),

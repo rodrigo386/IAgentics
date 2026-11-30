@@ -7,16 +7,15 @@ import {
   Broadcast,
   CalendarCheck,
   CalendarDots,
-  ChartLineUp,
+  EnvelopeSimple,
   InstagramLogo,
-  Medal,
-  Megaphone,
   PencilSimpleLine,
-  Scales,
   SealPercent,
+  Shuffle,
   Star,
   Tag,
   Target,
+  Ticket,
   UsersThree,
   WhatsappLogo,
 } from "@phosphor-icons/react/dist/ssr";
@@ -61,15 +60,17 @@ export const dynamic = "force-dynamic";
  * frequentes e no regulamento. Um botão fixo acompanha a rolagem até o
  * formulário.
  *
- * Os critérios continuam na página por inteiro: é processo seletivo, e régua
- * escondida não é seleção.
+ * Desde 2026-11-30 as bolsas são sorteadas entre todos os inscritos e a
+ * inscrição pede só o e-mail e o E-Proc da empresa (pedido do Rodrigo: "vamos
+ * reduzir a fricção e faremos o sorteio das bolsas"). A seção dos quatro
+ * critérios virou a do sorteio.
  */
 const eyebrow = "font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted";
 const h2 = "mt-5 max-w-[20ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl lg:text-6xl";
 const ICONES_GANHA = [CalendarCheck, WhatsappLogo, Tag];
-const ICONES_EXCLUSIVO = [UsersThree, Medal, SealPercent, CalendarDots];
-const ICONES_ETAPA = [PencilSimpleLine, Scales, Broadcast, CalendarCheck];
-const ICONES_CRITERIO = [Target, ChartLineUp, InstagramLogo, Megaphone];
+const ICONES_EXCLUSIVO = [UsersThree, Shuffle, SealPercent, CalendarDots];
+const ICONES_ETAPA = [PencilSimpleLine, Shuffle, Broadcast, CalendarCheck];
+const ICONES_SORTEIO = [EnvelopeSimple, Ticket, Broadcast];
 const ICONES_PASSO = [CalendarCheck, Target, Star, Tag];
 
 /* A vitrine da /cursos, achatada: as capas da faixa e os números da seção
@@ -329,19 +330,19 @@ export default function PaginaBolsas() {
           </div>
         </section>
 
-        {/* OS CRITÉRIOS: quatro blocos, um ícone por critério, e o botão para
-            seguir a Academy logo abaixo. */}
-        <section aria-labelledby="criterios" className="border-t border-line py-24 sm:py-32">
+        {/* O SORTEIO (2026-11-30): substituiu os quatro critérios de seleção.
+            Três blocos e o convite para seguir a Academy, sem peso no sorteio. */}
+        <section aria-labelledby="sorteio" className="border-t border-line py-24 sm:py-32">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
             <Reveal>
-              <p className={eyebrow}>{t.criterios.eyebrow}</p>
-              <h2 id="criterios" className={h2}>
-                {t.criterios.titulo}
+              <p className={eyebrow}>{t.sorteio.eyebrow}</p>
+              <h2 id="sorteio" className={h2}>
+                {t.sorteio.titulo}
               </h2>
             </Reveal>
-            <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {t.criterios.itens.map((c, i) => {
-                const Icone = ICONES_CRITERIO[i] ?? Target;
+            <ul className="mt-16 grid gap-3 md:grid-cols-3">
+              {t.sorteio.itens.map((c, i) => {
+                const Icone = ICONES_SORTEIO[i] ?? Ticket;
                 return (
                   <li key={c.nome}>
                     <Reveal className="flex h-full flex-col gap-4 border border-line bg-surface p-6">
@@ -350,22 +351,21 @@ export default function PaginaBolsas() {
                       </span>
                       <h3 className="text-xl font-medium leading-snug text-fg">{c.nome}</h3>
                       <p className="text-fg-muted">{c.texto}</p>
-                      <p className="mt-auto border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">{c.como}</p>
                     </Reveal>
                   </li>
                 );
               })}
             </ul>
             <Reveal className="mt-10 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[60ch] leading-relaxed text-fg-muted">{t.criterios.nota}</p>
+              <p className="max-w-[60ch] leading-relaxed text-fg-muted">{t.sorteio.nota}</p>
               <a
-                href={t.criterios.instagram.url}
+                href={t.sorteio.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors hover:border-fg"
               >
                 <InstagramLogo size={20} aria-hidden="true" />
-                {t.criterios.instagram.rotulo}
+                {t.sorteio.instagram.rotulo}
                 <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </Reveal>

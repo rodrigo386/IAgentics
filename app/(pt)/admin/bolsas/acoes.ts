@@ -5,9 +5,8 @@ import { emailResultadoBolsa, emailVoucherBolsa, enviarEmail, RESPONDER_BOLSAS }
 import { site } from "@/lib/content";
 import { hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
 import { reajustarAssinatura } from "@/lib/assinatura/assinaturas";
-import { aplicarRanking, desfazerReservaResultado, desfazerVoucher, proximosVouchers, reservarVoucher, proximosResultados, reservarResultado, salvarAvaliacao, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
+import { desfazerReservaResultado, desfazerVoucher, proximosVouchers, reservarVoucher, proximosResultados, reservarResultado, salvarStatus, sortearBolsas, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
 import { agoraBolsas, faseDasInscricoes } from "@/lib/bolsas/regras";
-import { lerNota, lerSimNao } from "@/lib/bolsas/selecao";
 import { janelaDoVoucher, validadeDoVoucher, type GrupoVoucher } from "@/lib/bolsas/voucher";
 import type { StatusBolsa } from "@/lib/db/schema";
 
@@ -17,27 +16,23 @@ import type { StatusBolsa } from "@/lib/db/schema";
 const PAGINA = "/admin/bolsas";
 const LOTE = 30;
 
-export async function avaliarInscricao(formData: FormData) {
+export async function salvarInscricao(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "") as StatusBolsa;
   if (!id || !STATUS_VALIDOS.includes(status)) return;
   const observacao = String(formData.get("observacao") ?? "").trim().slice(0, 1000);
-  await salvarAvaliacao(id, {
-    clareza: lerNota(formData.get("clareza")),
-    solucao30Dias: lerNota(formData.get("solucao")),
-    seguiuAcademy: lerSimNao(formData.get("seguiu")),
-    publicouPost: lerSimNao(formData.get("publicou")),
-    observacao: observacao || null,
-    status,
-  });
+  await salvarStatus(id, { status, observacao: observacao || null });
   revalidatePath(PAGINA);
 }
 
-export async function aplicarRankingAdmin(formData: FormData) {
+/** O sorteio (2026-11-30). Só depois do fim das inscrições: sortear antes
+ *  deixaria de fora quem ainda vai se inscrever. */
+export async function sortearAdmin(formData: FormData) {
   if (formData.get("confirmar") !== "on") return;
-  const r = await aplicarRanking();
+  if (faseDasInscricoes(agoraBolsas()) !== "encerradas") redirect(`${PAGINA}?sorteio=cedo`);
+  const r = await sortearBolsas();
   revalidatePath(PAGINA);
-  redirect(`${PAGINA}?ranking=${r.selecionados}-${r.naoSelecionados}`);
+  redirect(`${PAGINA}?sorteio=${r.selecionados}-${r.naoSelecionados}`);
 }
 
 /** Envia o resultado em lotes. Reserva antes de enviar (clique duplo não manda
