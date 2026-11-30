@@ -92,9 +92,9 @@ test("as soluções trocam o filme do palco", async ({ page }) => {
   await expect(sec).not.toContainText("Spend Lab");
   await sec.scrollIntoViewIfNeeded();
   await sec.locator('a[href="/academy"]').hover();
-  await expect(sec.locator('video[src="/solucoes/solucao-academy-v2.mp4"]')).toHaveClass(/opacity-100/);
+  await expect(sec.locator('video[src="/solucoes/solucao-academy-v3.mp4"]')).toHaveClass(/opacity-100/);
   await expect(sec.locator('video[src="/solucoes/solucao-nexo-v2.mp4"]')).toHaveClass(/opacity-0/);
-  await expect.poll(() => sec.locator('video[src="/solucoes/solucao-academy-v2.mp4"]').evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+  await expect.poll(() => sec.locator('video[src="/solucoes/solucao-academy-v3.mp4"]').evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
 });
 
 /* Selo Claude Partner (2026-10-08): no rodapé de toda página e na faixa de

@@ -1,6 +1,6 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { solutions, solucoesArquivadas } from "@/lib/content";
-import { C, FONTE, MONO, entrada, prog } from "../nexo-kit/kit";
+import { C, FONTE, MONO, c01, entrada, prog } from "../nexo-kit/kit";
 
 /**
  * Os três loops do palco das soluções na home (2026-10-07, pedido do Rodrigo:
@@ -110,78 +110,146 @@ export function FilmeSolucaoNexo() {
 
 /** A empresa se capacitando: cada área da empresa (um cartão com ícone de
  *  pessoa e o nome da área) enche a barra de progresso em onda e ganha o
- *  "concluído"; os formatos acendem um por vez. A onda enche até 6 s e
- *  esvazia até 8 s. Eram iniciais de pessoas (AR, CP…) — o Rodrigo apontou
- *  que sigla solta não diz nada a quem vê, e área diz. */
+ *  "concluído". Eram iniciais de pessoas (AR, CP…) — o Rodrigo apontou que
+ *  sigla solta não diz nada a quem vê, e área diz.
+ *
+ *  Refeito em 2026-11-30 (pedido do Rodrigo, com o método do cinetic): nada
+ *  troca de estado num quadro só. A pílula do formato DESLIZA de um para o
+ *  outro, a barra enche numa curva que pousa devagar, o concluído chega com a
+ *  borda e o ícone virando violeta e o visto sendo DESENHADO, e o laço fecha
+ *  com a barra saindo pela direita (a próxima turma começa), em vez de
+ *  esvaziar de volta. Tudo é função de `t mod 8`: o quadro 480 é o quadro 0. */
 const AREAS = ["Compras", "Financeiro", "RH", "Jurídico", "Comercial", "Marketing", "Operações", "TI", "Diretoria"];
+
+/** Vai e volta suave (cúbica), para o que sai do repouso e volta a ele. */
+const vaiVolta = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+const PILULA = { altura: 68, gap: 22, padX: 34, fonte: 32 };
 
 export function FilmeSolucaoAcademy() {
   const t = useT();
   const formatos = sol("academy").scope;
   const colunas = 3;
-  const fmt = Math.floor((t / DURACAO_SOLUCAO) * formatos.length) % formatos.length;
   const largura = 380;
   const gap = 28;
 
+  // Largura de cada pílula pelo texto (Space Grotesk 500 a 32 px: ~0,56 em por letra).
+  const larguras = formatos.map((f) => Math.round(f.length * PILULA.fonte * 0.56) + PILULA.padX * 2);
+  const total = larguras.reduce((a, b) => a + b, 0) + PILULA.gap * (formatos.length - 1);
+  const x0 = (W - total) / 2;
+  const xs = larguras.map((_, i) => x0 + larguras.slice(0, i).reduce((a, b) => a + b, 0) + PILULA.gap * i);
+  // A pílula ativa fica 2 s em cada formato e desliza 0,55 s até o próximo;
+  // a última viagem termina exatamente em 8 s, de volta ao primeiro.
+  const n = formatos.length;
+  const passo = DURACAO_SOLUCAO / n;
+  const viagem = 0.55;
+  const k = Math.min(n - 1, Math.floor(t / passo));
+  const u = vaiVolta(prog(t, (k + 1) * passo - viagem, viagem));
+  const de = k;
+  const para = (k + 1) % n;
+  const ativoX = xs[de] + (xs[para] - xs[de]) * u;
+  const ativoW = larguras[de] + (larguras[para] - larguras[de]) * u;
+  // Enquanto viaja, a pílula estica um pouco na direção do movimento.
+  const estica = Math.sin(u * Math.PI) * 26;
+  const pilulaX = ativoX - (xs[para] < xs[de] ? estica : 0);
+
   return (
     <AbsoluteFill style={{ background: C.papel, fontFamily: FONTE }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 230, display: "flex", justifyContent: "center", gap: 22 }}>
-        {formatos.map((f, i) => (
+      <AbsoluteFill>
+        {/* os formatos, com a pílula violeta deslizando por baixo do texto */}
+        <div style={{ position: "absolute", left: 0, top: 226, width: W, height: PILULA.altura }}>
+          {formatos.map((f, i) => (
+            <div key={f} style={{ position: "absolute", left: xs[i], top: 0, width: larguras[i], height: PILULA.altura, borderRadius: 9999, border: `2px solid ${C.linhaForte}`, background: C.superficie, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontSize: PILULA.fonte, fontWeight: 500, color: C.apagado }}>
+              {f}
+            </div>
+          ))}
           <div
-            key={f}
             style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: ativoW + estica,
+              height: PILULA.altura,
               borderRadius: 9999,
-              padding: "14px 32px",
-              fontSize: 32,
-              border: `2px solid ${i === fmt ? C.violeta : C.linhaForte}`,
-              background: i === fmt ? C.violeta : C.superficie,
-              color: i === fmt ? C.papel : C.apagado,
+              background: C.violeta,
+              translate: `${pilulaX}px 0`,
+              boxShadow: "0 10px 26px rgba(118, 7, 232, 0.28)",
             }}
-          >
-            {f}
+          />
+          {/* O texto claro existe só DENTRO da pílula: o recorte acompanha a viagem. */}
+          <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${W - (pilulaX + ativoW + estica)}px 0 ${pilulaX}px round 9999px)` }}>
+            {formatos.map((f, i) => (
+              <div key={f} style={{ position: "absolute", left: xs[i], top: 0, width: larguras[i], height: PILULA.altura, display: "flex", alignItems: "center", justifyContent: "center", fontSize: PILULA.fonte, fontWeight: 500, color: C.papel }}>
+                {f}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div style={{ position: "absolute", left: (W - colunas * largura - (colunas - 1) * gap) / 2, top: 400, display: "grid", gridTemplateColumns: `repeat(${colunas}, ${largura}px)`, gap }}>
-        {AREAS.map((area, i) => {
-          const col = i % colunas;
-          const lin = Math.floor(i / colunas);
-          const atraso = (col + lin) * 0.6;
-          const enche = entrada(prog(t, 0.3 + atraso, 2.0));
-          const esvazia = prog(t, 6.6, 1.2);
-          const u = enche * (1 - esvazia);
-          const completo = u > 0.98;
-          return (
-            <div
-              key={area}
-              style={{
-                background: C.superficie,
-                border: `2px solid ${completo ? C.violeta : C.linha}`,
-                padding: "34px 30px",
-                display: "flex",
-                alignItems: "center",
-                gap: 22,
-              }}
-            >
-              {/* Ícone de pessoa: cabeça e ombros. */}
-              <svg width={64} height={64} viewBox="0 0 64 64" style={{ flex: "none" }}>
-                <circle cx={32} cy={32} r={31} fill={completo ? C.violeta : C.papel} stroke={completo ? C.violeta : C.linhaForte} strokeWidth={2} />
-                <circle cx={32} cy={25} r={9} fill={completo ? C.papel : C.apagado} />
-                <path d="M15 51c2.5-9 9-13 17-13s14.5 4 17 13" fill={completo ? C.papel : C.apagado} />
-              </svg>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                  <span style={{ fontSize: 34, fontWeight: 500, color: C.tinta }}>{area}</span>
-                  <span style={{ fontSize: 30, color: C.violeta, opacity: completo ? 1 : 0 }}>✓</span>
-                </div>
-                <div style={{ marginTop: 14, height: 10, background: C.linha }}>
-                  <div style={{ height: "100%", width: `${u * 100}%`, background: C.violeta }} />
+        </div>
+
+        <div style={{ position: "absolute", left: (W - colunas * largura - (colunas - 1) * gap) / 2, top: 400, display: "grid", gridTemplateColumns: `repeat(${colunas}, ${largura}px)`, gap }}>
+          {AREAS.map((area, i) => {
+            const col = i % colunas;
+            const lin = Math.floor(i / colunas);
+            const onda = col + lin; // 0..4, em diagonal
+            // Enche de 0,3 s em diante, uma diagonal a cada 0,5 s, pousando devagar.
+            const enche = entrada(prog(t, 0.3 + onda * 0.5, 2.2));
+            // Concluído: começa quando a barra está quase cheia e leva 0,35 s.
+            const feito = vaiVolta(prog(t, 0.3 + onda * 0.5 + 1.25, 0.35));
+            // Fim do laço: a barra sai pela direita e o concluído apaga, na mesma diagonal.
+            const sai = vaiVolta(prog(t, 6.55 + onda * 0.11, 0.7));
+            const apaga = vaiVolta(prog(t, 6.45 + onda * 0.11, 0.4));
+            const v = feito * (1 - apaga); // 0..1: quanto o cartão está "concluído"
+            const sobe = Math.sin(prog(t, 0.3 + onda * 0.5 + 1.25, 0.6) * Math.PI) * 5; // um respiro ao concluir
+            return (
+              <div
+                key={area}
+                style={{
+                  position: "relative",
+                  background: C.superficie,
+                  padding: "34px 30px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 22,
+                  translate: `0 ${-sobe}px`,
+                  boxShadow: `0 ${6 + v * 10}px ${18 + v * 16}px rgba(19, 23, 35, ${0.05 + v * 0.03})`,
+                }}
+              >
+                {/* a borda: a de repouso e, por cima, a violeta */}
+                <div style={{ position: "absolute", inset: 0, border: `2px solid ${C.linha}`, boxSizing: "border-box" }} />
+                <div style={{ position: "absolute", inset: 0, border: `2px solid ${C.violeta}`, boxSizing: "border-box", opacity: v }} />
+                {/* Ícone de pessoa: cabeça e ombros; o violeta entra por cima. */}
+                <svg width={64} height={64} viewBox="0 0 64 64" style={{ flex: "none" }}>
+                  <circle cx={32} cy={32} r={31} fill={C.papel} stroke={C.linhaForte} strokeWidth={2} />
+                  <circle cx={32} cy={25} r={9} fill={C.apagado} />
+                  <path d="M15 51c2.5-9 9-13 17-13s14.5 4 17 13" fill={C.apagado} />
+                  <g opacity={v}>
+                    <circle cx={32} cy={32} r={31} fill={C.violeta} stroke={C.violeta} strokeWidth={2} />
+                    <circle cx={32} cy={25} r={9} fill={C.papel} />
+                    <path d="M15 51c2.5-9 9-13 17-13s14.5 4 17 13" fill={C.papel} />
+                  </g>
+                </svg>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 34, fontWeight: 500, color: C.tinta }}>{area}</span>
+                    {/* o visto é desenhado, não aparece */}
+                    <svg width={30} height={30} viewBox="0 0 24 24" style={{ flex: "none" }}>
+                      <path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke={C.violeta} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={22} strokeDashoffset={22 * (1 - v)} opacity={v > 0.02 ? 1 : 0} />
+                    </svg>
+                  </div>
+                  {/* a barra: enche da esquerda e, no fim do laço, sai pela direita */}
+                  <div style={{ marginTop: 14, height: 10, background: C.linha, overflow: "hidden" }}>
+                    <div style={{ width: "100%", height: "100%", overflow: "hidden", translate: `${sai * 100}% 0` }}>
+                      <div style={{ width: "100%", height: "100%", translate: `${-sai * 100}% 0` }}>
+                        <div style={{ width: "100%", height: "100%", background: C.violeta, translate: `${-(1 - enche) * 100}% 0` }} />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }

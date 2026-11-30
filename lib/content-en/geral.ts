@@ -281,8 +281,8 @@ export const solutions: Traducao<typeof pt.solutions> = {
     },
     {
       id: "academy",
-      filme: "/solucoes/solucao-academy-v2.mp4",
-      capa: "/solucoes/solucao-academy-v2-poster.jpg",
+      filme: "/solucoes/solucao-academy-v3.mp4",
+      capa: "/solucoes/solucao-academy-v3-poster.jpg",
       name: "Academy",
       promise: "Training for you and your team",
       platform: "AI business school",
