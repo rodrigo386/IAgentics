@@ -256,6 +256,10 @@ export const solutions: Traducao<typeof pt.solutions> = {
     texto: `IAgentics Academy is also available online, by subscription: ${PRECO_MENSAL} per month.`,
     cta: "Explore the learning tracks (in Portuguese)",
   },
+  demoNexo: {
+    texto: "Want to see Nexo at work? Take a purchase from request to purchase order, with fictional data.",
+    cta: "Try the Nexo Demo (in Portuguese)",
+  },
   eyebrow: "Business models",
   headline: "IAgentics solutions",
   faq: {

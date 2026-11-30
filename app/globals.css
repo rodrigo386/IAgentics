@@ -1924,7 +1924,7 @@ dialog.gaveta.gaveta-centro[open] {
   }
 }
 
-/* Nexo Demo (/preview/nexo-demo, 2026-11-27): a demonstração tem a pele do
+/* Nexo Demo (/nexo/demo, 2026-11-27): a demonstração tem a pele do
    PRODUTO (claro, cartões arredondados, azul nos botões), igual nos dois
    temas do site. Em vez de classes próprias, o bloco redefine os tokens do
    site: `text-fg`, `bg-surface`, `border-line` e `bg-accent` passam a valer

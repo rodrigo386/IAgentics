@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 /* Nexo Demo (prévia, 2026-11-27). O e2e sobe com RESEND_API_KEY vazio e
    NEXO_DEMO_LIMITE alto (playwright.config.ts): nenhum e-mail sai. */
 
-const ROTA = "/preview/nexo-demo";
+const ROTA = "/nexo/demo";
 
 const cred = (() => {
   try {
@@ -31,10 +31,11 @@ async function entrar(page: Page, empresa: string) {
 
 const guia = (page: Page) => page.locator("[data-guia]");
 
-test("a entrada mostra o cadastro de cinco campos e fica fora do Google", async ({ page }) => {
+test("a entrada mostra o cadastro de cinco campos e é página pública, com canonical", async ({ page }) => {
   await page.goto(ROTA);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teste o Nexo com as suas mãos.");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://iagentics.com.br/nexo/demo");
   await expect(page.getByRole("textbox")).toHaveCount(5);
   await expect(page.getByRole("link", { name: "Política de Privacidade" }).first()).toHaveAttribute("href", "/privacidade");
 });
@@ -331,8 +332,12 @@ test("o servidor valida o cadastro, o link de acesso e protege o painel", async 
 
   expect((await request.get("/admin/nexo-demo")).status()).toBe(401);
   expect((await request.get("/admin/nexo-demo.csv")).status()).toBe(401);
-  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /preview/");
-  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("nexo-demo");
+  /* Promovido em 2026-11-30: página pública, no sitemap, e o endereço da
+     prévia (que está nos e-mails já enviados) leva à nova com o acesso. */
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("https://iagentics.com.br/nexo/demo");
+  const antigo = await request.get("/preview/nexo-demo?acesso=abc", { maxRedirects: 0 });
+  expect(antigo.status()).toBe(308);
+  expect(antigo.headers().location).toContain("/nexo/demo?acesso=abc");
 });
 
 test("o link do e-mail leva de volta para dentro da demo e some do endereço", async ({ page, request }) => {

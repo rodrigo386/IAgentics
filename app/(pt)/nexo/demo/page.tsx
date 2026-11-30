@@ -3,13 +3,15 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { NexoDemo } from "@/components/sections/nexo-demo/NexoDemo";
 import { nexoDemo } from "@/lib/content";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
+import { ogDaPagina } from "@/lib/seo";
 
 /**
- * PRÉVIA do Nexo Demo (2026-11-27, pedido do Rodrigo: uma versão do Nexo
- * dentro do site para demonstração de vendas). As travas de toda prévia:
- * noindex aqui, /preview/ no Disallow do robots.txt, fora do sitemap, sem
- * link no site e fora do contador de visitas. Sem canonical: a URL definitiva
- * (/nexo/demo) ainda não existe.
+ * Nexo Demo (prévia em 2026-11-27, promovido em 2026-11-30 a pedido do
+ * Rodrigo): uma versão do Nexo dentro do site para demonstração de vendas.
+ * Página pública, no sitemap: o que o buscador lê é a entrada (o que a
+ * demonstração é e o cadastro). O link do e-mail traz `?acesso=`, e o
+ * canonical aponta para o endereço limpo.
  *
  * O cadastro e a demonstração inteira ficam no componente de cliente; o menu
  * e o rodapé do site entram como filhos, para aparecerem só na entrada
@@ -18,9 +20,10 @@ import { nexoDemo } from "@/lib/content";
 export const metadata: Metadata = {
   title: { absolute: nexoDemo.meta.titulo },
   description: nexoDemo.meta.descricao,
-  robots: { index: false, follow: false },
+  alternates: { canonical: ROTA_NEXO_DEMO },
+  openGraph: ogDaPagina(ROTA_NEXO_DEMO, nexoDemo.meta.titulo, nexoDemo.meta.descricao),
 };
 
-export default function PreviaNexoDemo() {
+export default function PaginaNexoDemo() {
   return <NexoDemo nav={<Nav />} rodape={<Footer />} />;
 }

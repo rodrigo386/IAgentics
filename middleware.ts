@@ -114,6 +114,7 @@ export const config = {
     "/admin",
     "/",
     "/nexo",
+    "/nexo/demo",
     "/academy",
     "/cursos",
     "/diagnose-compras",

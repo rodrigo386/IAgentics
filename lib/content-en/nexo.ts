@@ -164,6 +164,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       "Six modules of AI agents, from Procurement to Budgeting, running inside your company's environment, with governance, security and data management.",
     platform: "Embedded delivery, integrated with the client's ERP. ISO/IEC 27001 certified.",
     ctaSecundario: "See it in action",
+    ctaDemo: "Try the Nexo Demo (in Portuguese)",
     grafoAlt: "Nexo, the orchestrator, connected to six modules: Procurement, Asset Management, Invoice-Based Spend, Budgeting, Contracts and Supplier Qualification.",
   },
 

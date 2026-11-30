@@ -3,6 +3,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { OrquestradorGraph } from "@/components/ui/OrquestradorGraph";
 import { PartnersRow } from "@/components/ui/PartnersRow";
 import { textos } from "@/lib/textos";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /**
  * Capa da /nexo com o orquestrador — o mesmo esqueleto da hero da home
@@ -86,6 +87,14 @@ export function NexoCoverOrquestrador() {
                 className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
               >
                 <span className="whitespace-nowrap">{t.ctaSecundario}</span>
+              </a>
+              {/* O Nexo Demo (2026-11-30). <a> comum: a demonstração só existe
+                  em português, e de /en/nexo a ida troca de layout raiz. */}
+              <a
+                href={ROTA_NEXO_DEMO}
+                className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+              >
+                <span className="whitespace-nowrap">{t.ctaDemo}</span>
               </a>
             </div>
 

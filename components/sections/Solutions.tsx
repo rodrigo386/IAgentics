@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { solutions as solutionsPt } from "@/lib/content";
 import { solutions as solutionsEn } from "@/lib/content-en/geral";
 import { useLingua } from "@/lib/lingua-cliente";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /**
  * As soluções (duas desde 2026-11-30, quando o Spend Lab foi arquivado; eram
@@ -196,12 +197,21 @@ export function Solutions() {
 
         {/* O caminho da home para a assinatura (2026-10-29): antes só o menu
             levava à /cursos. Fica embaixo da lista, na coluna dos nomes. */}
-        <p className="order-4 mt-8 text-fg-muted lg:order-none lg:col-span-5 lg:row-start-3">
-          {solutions.assinaturaAcademy.texto}{" "}
-          <Link href="/cursos" className="font-medium text-accent-text underline underline-offset-4">
-            {solutions.assinaturaAcademy.cta}
-          </Link>
-        </p>
+        <div className="order-4 mt-8 flex flex-col gap-3 text-fg-muted lg:order-none lg:col-span-5 lg:row-start-3">
+          {/* O caminho da home para o Nexo Demo (2026-11-30). */}
+          <p>
+            {solutions.demoNexo.texto}{" "}
+            <Link href={ROTA_NEXO_DEMO} className="font-medium text-accent-text underline underline-offset-4">
+              {solutions.demoNexo.cta}
+            </Link>
+          </p>
+          <p>
+            {solutions.assinaturaAcademy.texto}{" "}
+            <Link href="/cursos" className="font-medium text-accent-text underline underline-offset-4">
+              {solutions.assinaturaAcademy.cta}
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   );

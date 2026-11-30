@@ -7,6 +7,7 @@ A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAge
 ## Soluções
 
 - [Nexo](https://iagentics.com.br/nexo): orquestrador de seis módulos de agentes de IA para gestão de gastos — Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores. Construído em três camadas: os agentes, a orquestração com o Claude (Anthropic) e o ambiente do cliente. Roda embarcado, integra ao ERP em uso, e os dados sensíveis não saem do servidor do cliente. O módulo de Compras conduz o processo de ponta a ponta: requisição (RC), triagem e aprovação por alçada, RFQ com seleção de fornecedores, propostas via Portal do Fornecedor, negociação com suporte de IA, aprovação final e pedido no ERP.
+- [Nexo Demo](https://iagentics.com.br/nexo/demo): demonstração do módulo de Compras do Nexo no navegador, com dados fictícios. Depois de um cadastro curto (nome, e-mail, empresa, celular e LinkedIn), a pessoa leva uma requisição do pedido às ordens de compra: abertura com a MIA, aprovação do gestor, convite a fornecedores, propostas pelo Portal do Fornecedor, mapa comparativo, seleção e aprovação por alçada.
 - [IAgentics Academy](https://iagentics.com.br/academy): escola de negócios de IA — formações in company, mentorias e imersões. Trilhas práticas de Fundamentos, Assistentes e Agentes de IA.
 
 ## Formação online

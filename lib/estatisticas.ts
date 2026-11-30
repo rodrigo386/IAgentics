@@ -21,7 +21,7 @@ import { site } from "@/lib/content";
  * com "/artigos/qualquer-coisa" criaria uma linha nova por chute, e o endpoint
  * é público. Slug desconhecido cai em "/outras" como qualquer caminho estranho.
  */
-export const ROTAS_RASTREADAS = ["/", "/nexo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
+export const ROTAS_RASTREADAS = ["/", "/nexo", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
 
 export const ROTA_OUTRAS = "/outras";
 
@@ -52,6 +52,10 @@ export function normalizarRota(bruta: unknown, slugsDeArtigo: readonly string[] 
     const rota = partes[2] ? `/en/${partes[2]}` : "/en";
     return (Object.values(ROTAS_EN) as string[]).includes(rota) ? rota : ROTA_OUTRAS;
   }
+
+  /* O Nexo Demo (2026-11-30) é a única página de segundo nível contada à
+     parte: sem isto as visitas dele somariam nas da /nexo. */
+  if (primeiroSegmento === "/nexo" && partes[2] === "demo") return "/nexo/demo";
 
   if ((ROTAS_RASTREADAS as readonly string[]).includes(primeiroSegmento)) return primeiroSegmento;
   return ROTA_OUTRAS;

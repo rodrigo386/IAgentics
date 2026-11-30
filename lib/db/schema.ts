@@ -332,7 +332,7 @@ export const sorteioCadastros = pgTable(
 );
 
 /**
- * Cadastros do Nexo Demo (/preview/nexo-demo, migração 0022, 2026-11-27):
+ * Cadastros do Nexo Demo (/nexo/demo, migração 0022, 2026-11-27):
  * quem pediu acesso à demonstração do Nexo e até onde foi. `token` é o
  * acesso (vai no link do e-mail, para a pessoa voltar); `passo` é o índice do
  * passo mais distante alcançado (lib/nexo-demo/regras.ts, `PASSOS`) e nunca

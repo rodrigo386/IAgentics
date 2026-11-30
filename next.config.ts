@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/planos", destination: "/cursos", permanent: true },
+      /* Nexo Demo promovido em 2026-11-30: os e-mails de acesso enviados na
+         prévia levam este endereço (a query `?acesso=` segue junto). */
+      { source: "/preview/nexo-demo", destination: "/nexo/demo", permanent: true },
       /* Spend Lab arquivado em 2026-11-30 (pedido do Rodrigo). TEMPORÁRIO
          (307) de propósito: ele pediu a página guardada "caso eu queira
          voltar", e um 301 ficaria gravado no navegador e no Google. */

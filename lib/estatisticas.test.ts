@@ -5,6 +5,9 @@ describe("normalizarRota", () => {
   it("mantém as seções conhecidas pelo primeiro segmento", () => {
     expect(normalizarRota("/")).toBe("/");
     expect(normalizarRota("/nexo")).toBe("/nexo");
+    expect(normalizarRota("/nexo/demo")).toBe("/nexo/demo");
+    expect(normalizarRota("/nexo/demo?acesso=abc#rc")).toBe("/nexo/demo");
+    expect(normalizarRota("/nexo/outra")).toBe("/nexo");
     expect(normalizarRota("/academy")).toBe("/academy");
     expect(normalizarRota("/cursos")).toBe("/cursos");
     expect(normalizarRota("/academy")).toBe("/academy");

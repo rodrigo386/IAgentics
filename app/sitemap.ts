@@ -15,6 +15,7 @@ const pt = (caminho: string) => [`app/(pt)/${caminho}`, `app/${caminho}`];
 const ARQUIVOS_DA_ROTA: Record<string, string[]> = {
   "/": [...pt("page.tsx"), "components/paginas/Home.tsx", "components/sections/Hero.tsx", "components/sections/Problema.tsx", "components/sections/Solutions.tsx", "public/solucoes"],
   "/nexo": [...pt("nexo"), "components/paginas/Nexo.tsx", "components/sections/nexo", "public/nexo"],
+  "/nexo/demo": [...pt("nexo/demo"), "components/sections/nexo-demo", "lib/nexo-demo"],
   "/academy": [...pt("academy"), "components/paginas/Academy.tsx", "components/sections/academy"],
   "/cursos": [...pt("cursos"), "components/sections/cursos"],
   "/diagnose-compras": [...pt("diagnose-compras"), "components/sections/diagnose"],

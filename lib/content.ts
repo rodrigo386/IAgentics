@@ -403,6 +403,11 @@ export const solutions = {
     texto: `A IAgentics Academy também é online, por assinatura: ${PRECO_MENSAL} por mês.`,
     cta: "Conhecer as trilhas",
   },
+  /** O caminho da home para o Nexo Demo (/nexo/demo, 2026-11-30). */
+  demoNexo: {
+    texto: "Quer ver o Nexo funcionando? Leve uma compra do pedido à ordem de compra, com dados fictícios.",
+    cta: "Testar o Nexo Demo",
+  },
   eyebrow: "Modelos de negócio",
   headline: "As soluções da IAgentics",
   /** A FAQ da home (2026-11-24, auditoria de SEO: FAQPage só vale com a FAQ
@@ -1516,6 +1521,8 @@ export const nexoPage = {
       "Seis módulos de agentes de IA, de Compras a Orçamento, operando dentro do ambiente da sua empresa — com governança, segurança e gestão dos dados.",
     platform: "Entrega embarcada, integrada ao ERP do cliente. Certificação ISO/IEC 27001.",
     ctaSecundario: "Ver na prática",
+    /** Botão para o Nexo Demo (/nexo/demo, promovido em 2026-11-30). */
+    ctaDemo: "Testar o Nexo Demo",
     /* O que o leitor de tela recebe pelo grafo inteiro. */
     grafoAlt: "Nexo, o orquestrador, conectado a seis módulos: Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores.",
   },
