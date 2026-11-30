@@ -208,30 +208,21 @@ export const hero: Traducao<typeof pt.hero> = {
 
 export const problema: Traducao<typeof pt.problema> = {
   eyebrow: "The problem",
+  titulo: ["Procurement teams are stuck in operational work,", "and spend management is the biggest value lever."],
   paineis: [
     {
       numero: "57%",
+      valor: 57,
       legenda: "of work hours can already be automated with current technology",
       fonte: "McKinsey Global Institute, “Agents, robots, and us” (2025)",
-      titulo: ["Procurement teams are", "stuck in operational work"],
-      lead: "Hours spent every day on manual, repetitive tasks",
-      itens: [
-        { nome: "Internal requests", texto: "Internal customers constantly asking for status updates" },
-        { nome: "Managing in Excel", texto: "Requisitions, purchase orders, contracts, savings" },
-        { nome: "Manual outreach", texto: "Emails, RFQs, follow-ups" },
-      ],
+      itens: ["Internal requests", "Managing in Excel", "Manual outreach"],
     },
     {
       numero: "70%",
+      valor: 70,
       legenda: "of a company's total cost can sit in external spend with suppliers",
       fonte: "McKinsey & Company, Procurement insights (2017, 2019)",
-      titulo: ["Spend management is the", "biggest value lever"],
-      lead: "Managing spend well is the most underestimated opportunity in the organization",
-      itens: [
-        { nome: "Low visibility", texto: "Spend scattered across spreadsheets, with no view by category" },
-        { nome: "Direct impact on margin", texto: "Every 1% saved in procurement goes straight to the bottom line" },
-        { nome: "Uncaptured potential", texto: "Digital solutions unlock 3% to 10% in annual savings" },
-      ],
+      itens: ["Low visibility", "Direct impact on margin", "Uncaptured potential"],
     },
   ],
 };

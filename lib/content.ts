@@ -318,32 +318,28 @@ export const hero = {
  * dores. Tudo verbatim do deck; a fonte fica VISÍVEL, não em nota de rodapé —
  * número sem fonte na tela é o que a regra de copy proíbe.
  */
+/** "O problema" da home, num painel só desde 2026-11-30 (pedido do Rodrigo:
+ *  "está muito extensa esta parte, pensei em juntar os dois em um só com
+ *  animação"). A manchete junta os dois títulos do pitch (slides 3 e 4); a
+ *  frase de apoio e a descrição de cada item saíram, e os itens ficaram só com
+ *  o nome. `valor` é o número que a tela conta; `numero` é o texto. */
 export const problema = {
   eyebrow: "O problema",
+  titulo: ["As áreas de Compras estão presas no operacional,", "e a gestão de gastos é a maior alavanca de valor."],
   paineis: [
     {
       numero: "57%",
+      valor: 57,
       legenda: "das horas de trabalho já podem ser automatizadas com a tecnologia atual",
       fonte: "McKinsey Global Institute — “Agents, robots, and us” (2025)",
-      titulo: ["As áreas de Compras estão", "presas no operacional"],
-      lead: "Horas gastas todos os dias em tarefas manuais e repetitivas",
-      itens: [
-        { nome: "Atendimento", texto: "Cliente interno solicita atualizações constantes" },
-        { nome: "Gerenciamento no Excel", texto: "Requisições, pedidos, contratos, savings" },
-        { nome: "Disparo manual", texto: "E-mails, cotações, cobranças" },
-      ],
+      itens: ["Atendimento", "Gerenciamento no Excel", "Disparo manual"],
     },
     {
       numero: "70%",
+      valor: 70,
       legenda: "do custo total de uma empresa pode estar em gastos externos com fornecedores",
       fonte: "McKinsey & Company — Procurement insights (2017, 2019)",
-      titulo: ["Gestão de gastos é a", "maior alavanca de valor"],
-      lead: "Gerir bem os gastos é a oportunidade mais subestimada da organização",
-      itens: [
-        { nome: "Baixa visibilidade", texto: "Gastos fragmentados em planilhas, sem visão por categoria" },
-        { nome: "Impacto direto na margem", texto: "Cada 1% economizado em compras vai direto para o resultado" },
-        { nome: "Potencial não capturado", texto: "Soluções digitais destravam de 3% a 10% de economia anual" },
-      ],
+      itens: ["Baixa visibilidade", "Impacto direto na margem", "Potencial não capturado"],
     },
   ],
 } as const;

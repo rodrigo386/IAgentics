@@ -1,64 +1,54 @@
+import { NumeroQueConta } from "@/components/ui/NumeroQueConta";
 import { Reveal } from "@/components/ui/Reveal";
 import { textos } from "@/lib/textos";
 
 /**
- * "O problema" (pitch Hacktown, slides 3 e 4): dois painéis, um por slide.
+ * "O problema" (pitch Hacktown, slides 3 e 4) num painel só.
  *
- * O número é o protagonista, como no deck — mas em vez do laranja sobre foto
- * escura do slide, ele entra na tipografia de display da página, no acento
- * da marca via `text-accent-text` (nunca o violeta cru como texto: DESIGN.md
- * §1). A fonte fica logo abaixo do número, visível, em mono — número sem
- * fonte na tela é copy que a regra da casa proíbe.
+ * REFEITO EM 2026-11-30, pedido do Rodrigo: "está muito extensa esta parte,
+ * pensei em juntar os dois em um só com animação". Eram dois painéis
+ * empilhados (número, legenda, fonte, título, frase de apoio e três itens com
+ * descrição, cada um), duas telas e meia. Ele escolheu a opção 2 de três:
+ * UMA manchete que liga os dois dados, os dois números lado a lado contando
+ * até o valor, e os seis itens reduzidos ao nome, em etiquetas.
  *
- * Mesma família de layout das seções novas da /nexo: colunas assimétricas
- * (5/7), hairlines, sem cartão.
+ * O número segue protagonista, no acento da marca via `text-accent-text`
+ * (nunca o violeta cru como texto: DESIGN.md §1), e a fonte segue visível em
+ * mono: número sem fonte na tela é copy que a regra da casa proíbe.
  */
 export function Problema() {
   const { problema } = textos();
-  /* RESPIRO DE CIMA MENOR QUE O DE BAIXO, e esta é a única seção do site
-     assim. Ela vem logo depois de uma hero de tela cheia, que já termina com
-     a própria sobra: com `pt-32` os dois respiros somavam ~276px e o vão lia
-     como buraco. Cortado, a manchete desta seção espia acima da dobra numa
-     janela de 900px, que é o que convida a rolar. */
-  /* Fundo curto (2026-10-07): a lista termina num fio, e o ritmo da casa é
-     fio → 64px → eyebrow (o mesmo do topo desta seção). Com pb-32 aqui e o
-     topo das soluções, o vão entre as duas passava de 200px. */
+  /* RESPIRO DE CIMA MENOR QUE O DE BAIXO: a seção vem logo depois de uma hero
+     de tela cheia, que já termina com a própria sobra. Cortado, a manchete
+     espia acima da dobra numa janela de 900px, que é o que convida a rolar. */
   return (
-    <section id="problema" className="border-t border-line pb-12 pt-12 sm:pb-16 sm:pt-16">
+    <section id="problema" className="border-t border-line pb-16 pt-12 sm:pb-20 sm:pt-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{problema.eyebrow}</p>
+          <h2 className="mt-6 max-w-[26ch] text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
+            {problema.titulo[0]} <span className="text-fg-muted">{problema.titulo[1]}</span>
+          </h2>
         </Reveal>
 
-        <div className="mt-10 divide-y divide-line border-y border-line">
+        <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-14 border-t border-line pt-12 md:grid-cols-2 lg:mt-14 lg:pt-14">
           {problema.paineis.map((painel) => (
             <Reveal key={painel.numero}>
-              <div className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
-                <div className="lg:col-span-5">
-                  <p className="tnum text-7xl font-medium leading-none tracking-[-0.04em] text-accent-text sm:text-8xl lg:text-9xl">
-                    {painel.numero}
-                  </p>
-                  <p className="mt-5 max-w-[34ch] text-lg leading-snug text-fg">{painel.legenda}</p>
-                  <p className="mt-4 max-w-[46ch] font-mono text-[11px] leading-relaxed tracking-[0.04em] text-fg-muted">
-                    {painel.fonte}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-7">
-                  <h2 className="max-w-[20ch] text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
-                    {painel.titulo[0]} <span className="text-fg-muted">{painel.titulo[1]}</span>
-                  </h2>
-                  <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-fg-muted">{painel.lead}</p>
-                  <ul className="mt-8 divide-y divide-line border-t border-line-strong">
-                    {painel.itens.map((item) => (
-                      <li key={item.nome} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6">
-                        <p className="font-medium text-fg sm:col-span-4">{item.nome}</p>
-                        <p className="text-fg-muted sm:col-span-8">{item.texto}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <NumeroQueConta
+                valor={painel.valor}
+                className="tnum text-7xl font-medium leading-none tracking-[-0.04em] text-accent-text sm:text-8xl lg:text-9xl"
+              />
+              <p className="mt-6 max-w-[34ch] text-lg leading-snug text-fg">{painel.legenda}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {painel.itens.map((item) => (
+                  <li key={item} className="border border-line-strong px-3 py-1.5 text-sm text-fg-muted">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 max-w-[46ch] font-mono text-[11px] leading-relaxed tracking-[0.04em] text-fg-muted">
+                {painel.fonte}
+              </p>
             </Reveal>
           ))}
         </div>
