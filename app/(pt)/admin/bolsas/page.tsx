@@ -11,7 +11,7 @@ import { agoraBolsas, faseDasInscricoes } from "@/lib/bolsas/regras";
 import { funilInterno } from "@/lib/admin/cursos";
 import { CAMPOS_BOLSAS, EVENTOS_BOLSAS, MOTIVOS_BOLSAS } from "@/lib/eventos";
 import { bolsas as textosBolsas } from "@/lib/content";
-import { enviarResultados, enviarVouchers, reajustarAssinaturaAdmin, salvarInscricao, sortearAdmin } from "./acoes";
+import { enviarResultados, enviarVouchers, reajustarAssinaturaAdmin, aplicarOrdemAdmin, salvarInscricao } from "./acoes";
 
 const t = admin.bolsas;
 export const metadata: Metadata = { title: t.meta.titulo, robots: { index: false, follow: false } };
@@ -23,8 +23,8 @@ const porcento = (v: number, base: number) => (base > 0 ? ((v / base) * 100).toL
 /**
  * Painel do Desafio Prova Real (2026-11-03; refeito em 2026-11-18). Atrás do
  * Basic Auth do middleware, como todo /admin. Mostra os inscritos (meta 400,
- * do mapa da campanha), o E-Proc das empresas e, desde 2026-11-30, o sorteio
- * no lugar da avaliação por critérios.
+ * do mapa da campanha), o E-Proc das empresas e, desde 2026-11-30, a ordem de
+ * chegada no lugar da avaliação por critérios.
  */
 const dataHora = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" });
 const campo = "w-full rounded-control border border-line bg-bg px-3 py-2 text-sm text-fg";
@@ -33,7 +33,7 @@ const rotuloCampo = "font-mono text-[10px] uppercase tracking-[0.14em] text-fg-m
 export default async function PainelBolsas({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; sorteio?: string; resultado?: string; voucher?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; ordem?: string; resultado?: string; voucher?: string }>;
 }) {
   const sp = await searchParams;
   const [r, porDia, porEproc, sel, todas, vou, fundador, dentro] = await Promise.all([
@@ -56,10 +56,10 @@ export default async function PainelBolsas({
   const vagasRestantes = Math.max(0, VAGAS - (sel.porStatus.selecionado ?? 0) - (sel.porStatus.aceitou ?? 0));
   const encerradas = faseDasInscricoes(agoraBolsas()) === "encerradas";
   const aviso = (() => {
-    if (sp.sorteio === "cedo") return s.sorteio.cedo;
-    if (sp.sorteio) {
-      const [a, b] = sp.sorteio.split("-").map(Number);
-      return Number.isFinite(a) && Number.isFinite(b) ? s.sorteio.feito(a, b) : null;
+    if (sp.ordem === "cedo") return s.ordem.cedo;
+    if (sp.ordem) {
+      const [a, b] = sp.ordem.split("-").map(Number);
+      return Number.isFinite(a) && Number.isFinite(b) ? s.ordem.feito(a, b) : null;
     }
     if (sp.resultado === "cedo") return s.resultado.cedo;
     if (sp.voucher === "cedo") return v.bloqueado;
@@ -73,6 +73,8 @@ export default async function PainelBolsas({
     }
     return null;
   })();
+  /* `listarInscricoes` vem pela hora de chegada: o lugar na fila é o índice. */
+  const posicoes = new Map(todas.map((l, i) => [l.id, i + 1]));
   const linhas = todas.filter(
     (l) =>
       (!statusFiltro || l.status === statusFiltro) &&
@@ -202,19 +204,19 @@ export default async function PainelBolsas({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <form action={sortearAdmin} className="flex flex-col gap-3 border border-line bg-surface p-5">
-              <h3 className="text-base font-medium text-fg">{s.sorteio.titulo}</h3>
-              <p className="text-sm text-fg-muted">{s.sorteio.texto(vagasRestantes)}</p>
+            <form action={aplicarOrdemAdmin} className="flex flex-col gap-3 border border-line bg-surface p-5">
+              <h3 className="text-base font-medium text-fg">{s.ordem.titulo}</h3>
+              <p className="text-sm text-fg-muted">{s.ordem.texto(vagasRestantes)}</p>
               {!encerradas ? (
-                <p className="text-sm text-fg-muted">{s.sorteio.cedo}</p>
+                <p className="text-sm text-fg-muted">{s.ordem.cedo}</p>
               ) : (
                 <>
                   <label className="flex items-start gap-2 text-sm text-fg">
                     <input type="checkbox" name="confirmar" required className="mt-1 size-4 accent-[var(--accent)]" />
-                    <span>{s.sorteio.confirmar}</span>
+                    <span>{s.ordem.confirmar}</span>
                   </label>
                   <button type="submit" className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
-                    {s.sorteio.botao}
+                    {s.ordem.botao}
                   </button>
                 </>
               )}
@@ -355,9 +357,9 @@ export default async function PainelBolsas({
                           </>
                         ) : null}
                         {l.whatsapp ? `${l.whatsapp} · ` : ""}
-                        {dataHora.format(l.criadaEm)}
+                        {dataHora.format(l.criadaEm)} · {s.linha.posicao(posicoes.get(l.id) ?? 0)}
                       </p>
-                      {/* Inscrições de antes do sorteio (até 30/11/2026) trazem perfis e o problema. */}
+                      {/* Inscrições de antes de 30/11/2026 trazem perfis e o problema. */}
                       {l.instagram || l.linkedin ? (
                         <p className="flex flex-wrap gap-x-4 text-fg">
                           {[

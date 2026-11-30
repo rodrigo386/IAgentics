@@ -88,11 +88,12 @@ export function normalizarLinkedin(v: unknown): string | null {
 export function validarInscricao(corpo: unknown): { ok: true; dados: InscricaoValida } | { ok: false; motivo: Motivo } {
   const c = (corpo && typeof corpo === "object" ? corpo : {}) as Record<string, unknown>;
 
-  /* Desde 2026-11-30 a campanha é por SORTEIO e a inscrição pede só o e-mail
-     e o E-Proc da empresa (pedido do Rodrigo: "vamos reduzir a fricção e
-     faremos o sorteio das bolsas"). O e-mail é a inscrição (único no banco) e
-     é por ele que sai o resultado; o aceite do regulamento (com os 18 anos)
-     continua exigido, porque é ele que diz as regras do sorteio. A ciência do
+  /* Desde 2026-11-30 a inscrição pede só o e-mail e o E-Proc da empresa, e
+     as bolsas vão para as 50 primeiras inscrições (pedidos do Rodrigo: "vamos
+     reduzir a fricção" e "dar as bolsas a 50 primeiras inscricoes"). O e-mail
+     é a inscrição (único no banco) e é por ele que sai o resultado; o aceite
+     do regulamento (com os 18 anos) continua exigido, porque é ele que diz as
+     regras da ordem de chegada. A ciência do
      uso dos dados virou texto junto do botão. */
   const email = texto(c.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, motivo: "email" };

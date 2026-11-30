@@ -36,13 +36,14 @@ test("a capa destaca a oferta (30 dias grátis, R$ 29,90 contra R$ 49,90, -40%),
   // Relógio do e2e parado em 24/11 12h: faltam 11 dias, 11 horas e 59 min para o fim.
   await expect(page.getByLabel(/As inscrições terminam em 11 dias, 11 horas e 59 min/).filter({ visible: true }).first()).toBeVisible();
   await page.locator("#cta-bolsas").click();
-  await expect(page.getByRole("button", { name: "Quero concorrer" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Quero minha bolsa" })).toBeVisible();
   await expect(page.getByRole("link", { name: "regulamento", exact: true })).toHaveAttribute("href", "/bolsas/regulamento");
 });
 
-test("o sorteio está na página, os critérios saíram e o perfil da Academy é só convite", async ({ page }) => {
+test("a ordem de chegada está na página, os critérios saíram e o perfil da Academy é só convite", async ({ page }) => {
   await page.goto("/bolsas");
-  await expect(page.getByRole("heading", { name: "Sorteio entre todos os inscritos" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "As 50 primeiras inscrições levam a bolsa" })).toBeVisible();
+  await expect(page.getByText(/sortead|sorteio entre/i)).toHaveCount(0);
   for (const nome of ["Clareza do problema", "Publicar o post do desafio"]) {
     await expect(page.getByRole("heading", { name: nome })).toHaveCount(0);
   }
@@ -61,8 +62,9 @@ test("inscrição: só o e-mail, o E-Proc e o aceite, e confirma na tela", async
     await expect(page.getByRole("radio", { name: op })).toBeVisible();
   }
   await preencher(page, `bolsa-${Date.now()}@exemplo-teste.com`);
-  await page.getByRole("button", { name: "Quero concorrer" }).click();
-  await expect(page.getByRole("status")).toContainText("Inscrição recebida");
+  await page.getByRole("button", { name: "Quero minha bolsa" }).click();
+  // O banco do e2e acumula inscrições: dependendo de quantas já há, a tela diz uma das duas.
+  await expect(page.getByRole("status")).toContainText(/A bolsa é sua|As 50 primeiras vagas já foram preenchidas/);
 });
 
 test("em Outro, o navegador pede o nome do E-Proc", async ({ page }) => {
@@ -70,11 +72,11 @@ test("em Outro, o navegador pede o nome do E-Proc", async ({ page }) => {
   await page.getByLabel("Seu e-mail").fill(`outro-${Date.now()}@exemplo-teste.com`);
   await page.getByRole("radio", { name: "Outro" }).check();
   await page.getByRole("checkbox", { name: /li e aceito o/ }).check();
-  await page.getByRole("button", { name: "Quero concorrer" }).click();
+  await page.getByRole("button", { name: "Quero minha bolsa" }).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   await page.getByLabel("Qual?").fill("Paradigma");
-  await page.getByRole("button", { name: "Quero concorrer" }).click();
-  await expect(page.getByRole("status")).toContainText("Inscrição recebida");
+  await page.getByRole("button", { name: "Quero minha bolsa" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
 });
 
 test("a rota confere tudo de novo: caixa obrigatória, e-mail, isca, repetição e a rota do vídeo que saiu", async ({ request }) => {
@@ -90,8 +92,10 @@ test("a rota confere tudo de novo: caixa obrigatória, e-mail, isca, repetição
 
   expect((await request.post("/api/bolsas", { data: { site: "spam.example" } })).status()).toBe(200);
 
-  // Repetir o e-mail responde igual e não duplica (o índice único garante).
-  expect((await request.post("/api/bolsas", { data: base })).status()).toBe(200);
+  // A inscrição nova diz de que lado das 50 chegou; a repetida responde só ok e não duplica.
+  const nova = await request.post("/api/bolsas", { data: base });
+  expect((await nova.json()).vaga).toMatch(/^(dentro|fora)$/);
+  expect(await (await request.post("/api/bolsas", { data: base })).json()).toEqual({ ok: true });
   expect((await request.post("/api/bolsas", { data: { ...base, eproc: "coupa" } })).status()).toBe(200);
 
   expect((await request.post("/api/bolsas/video", { data: { token: "x".repeat(43), url: "https://youtu.be/a" } })).status()).toBe(404);
@@ -114,7 +118,7 @@ test("a página mede o começo do formulário e o campo em que o navegador barro
   });
   await page.goto("/bolsas");
   await page.getByLabel("Seu e-mail").fill("ana@exemplo-teste.com");
-  await page.getByRole("button", { name: "Quero concorrer" }).click();
+  await page.getByRole("button", { name: "Quero minha bolsa" }).click();
   const eventos = () => page.evaluate(() => (window as unknown as { eventos: string[] }).eventos);
   await expect.poll(async () => (await eventos()).includes("bolsas_formulario_inicio")).toBe(true);
   await expect.poll(async () => (await eventos()).filter((e) => e.startsWith("bolsas_bloqueio_")).length).toBe(1);
@@ -125,7 +129,7 @@ test("a página mede o começo do formulário e o campo em que o navegador barro
 test("o regulamento abre e volta para o desafio", async ({ page }) => {
   await page.goto("/bolsas/regulamento");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Regulamento do Desafio Prova Real");
-  await expect(page.getByRole("heading", { name: "4. Sorteio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "4. Ordem de inscrição" })).toBeVisible();
   await page.getByRole("link", { name: "Voltar para o desafio" }).click();
   await expect(page).toHaveURL(/\/bolsas$/);
 });
@@ -142,9 +146,9 @@ test("o painel e o CSV das bolsas ficam atrás da senha", async ({ request }) =>
   expect(painel.status()).toBe(200);
   const html = await painel.text();
   /* Com ao menos uma inscrição (o teste da inscrição vem antes), aparecem o
-     quadro do E-Proc, o sorteio e o resultado por e-mail. */
+     quadro do E-Proc, a ordem de chegada e o resultado por e-mail. */
   expect(html).toContain("E-Proc das empresas");
-  expect(html).toContain("Sortear as bolsas");
+  expect(html).toContain("Aplicar a ordem de chegada");
   expect(html).toContain("Resultado por e-mail");
   expect(html).not.toContain("Clareza (0 a 10)");
   const csv = await request.get("/admin/bolsas/inscricoes.csv", { headers: auth });

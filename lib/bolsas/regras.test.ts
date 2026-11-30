@@ -31,7 +31,7 @@ describe("janela das inscrições", () => {
   });
 });
 
-describe("validarInscricao (sorteio, desde 2026-11-30)", () => {
+describe("validarInscricao (desde 2026-11-30)", () => {
   it("só o e-mail, o E-Proc e o aceite do regulamento", () => {
     expect(validarInscricao(base)).toEqual({ ok: true, dados: { email: "ana@empresa.com", eproc: "coupa", eprocOutro: null, contatoComercial: false } });
     expect(validarInscricao({ ...base, contatoComercial: true })).toMatchObject({ ok: true, dados: { contatoComercial: true } });
@@ -89,13 +89,14 @@ describe("token e textos", () => {
     expect(JSON.stringify(bolsas)).not.toMatch(/[—–]/);
   });
   it("o perfil da Academy é o do mapa da campanha", () => {
-    expect(bolsas.sorteio.instagram.handle).toBe("@iagenticsacademy");
-    expect(bolsas.sorteio.instagram.url).toBe("https://www.instagram.com/iagenticsacademy");
+    expect(bolsas.ordem.instagram.handle).toBe("@iagenticsacademy");
+    expect(bolsas.ordem.instagram.url).toBe("https://www.instagram.com/iagenticsacademy");
   });
-  it("a página e o regulamento falam de sorteio, não mais de critérios", () => {
+  it("a página e o regulamento falam da ordem de chegada; sorteio só para dizer que não há", () => {
     const texto = JSON.stringify(bolsas);
-    expect(texto).not.toMatch(/sem sorteio|quatro critérios|publicar o post|#publi/);
-    expect(bolsas.regulamento.map((r) => r.titulo)).toContain("4. Sorteio");
+    expect(texto).not.toMatch(/sortead|sorteia|chances|quatro critérios|publicar o post|#publi/);
+    expect(texto.match(/sorteio/gi)).toEqual(["sorteio"]); // "Não há sorteio, compra nem pagamento"
+    expect(bolsas.regulamento.map((r) => r.titulo)).toContain("4. Ordem de inscrição");
   });
 });
 

@@ -1,9 +1,9 @@
 import "server-only";
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bolsasInscricoes, type StatusBolsa } from "@/lib/db/schema";
 import { novoToken, type InscricaoValida } from "./regras";
-import { sortear, VAGAS } from "./selecao";
+import { dentroDasVagas, porOrdem, VAGAS } from "./selecao";
 import { CODIGO_VOUCHER, novoCodigoVoucher, type GrupoVoucher } from "./voucher";
 
 /**
@@ -12,7 +12,7 @@ import { CODIGO_VOUCHER, novoCodigoVoucher, type GrupoVoucher } from "./voucher"
  * confirmação). A rota responde igual nos dois casos, para não revelar a quem
  * digitou um endereço alheio que ele já está inscrito.
  */
-export async function inscrever(d: InscricaoValida): Promise<{ novo: boolean }> {
+export async function inscrever(d: InscricaoValida): Promise<{ novo: false } | { novo: true; dentro: boolean }> {
   const agora = new Date();
   /* Desde 2026-11-30 só o e-mail e o E-Proc chegam: as colunas obrigatórias
      de antes (nome, WhatsApp, empresa, problema) gravam vazio. A ciência dos
@@ -33,8 +33,15 @@ export async function inscrever(d: InscricaoValida): Promise<{ novo: boolean }> 
       contatoComercialEm: d.contatoComercial ? agora : null,
     })
     .onConflictDoNothing()
-    .returning({ id: bolsasInscricoes.id });
-  return { novo: Boolean(linha) };
+    .returning({ id: bolsasInscricoes.id, criadaEm: bolsasInscricoes.criadaEm });
+  if (!linha) return { novo: false };
+  /* O lugar na ordem de chegada: quantas chegaram até esta, sem contar as
+     que o painel já tirou da lista (inscrição repetida etc.). */
+  const [{ posicao }] = await db
+    .select({ posicao: sql<number>`count(*)::int` })
+    .from(bolsasInscricoes)
+    .where(and(sql`${bolsasInscricoes.criadaEm} <= ${linha.criadaEm}`, notInArray(bolsasInscricoes.status, ["nao_selecionado", "perdeu"])));
+  return { novo: true, dentro: dentroDasVagas(posicao) };
 }
 
 /* ---------- painel ---------- */
@@ -80,25 +87,25 @@ export async function salvarStatus(id: string, a: { status: StatusBolsa; observa
   await db.update(bolsasInscricoes).set(a).where(eq(bolsasInscricoes.id, id));
 }
 
-/** O sorteio (2026-11-30): entre as inscrições ainda "inscrito", sorteia as
- *  vagas que sobram (50 menos quem já está selecionado ou aceitou); as
- *  sorteadas viram "selecionado" e as demais, "não selecionado". O acaso vem
- *  do gerador criptográfico do sistema. */
-export async function sortearBolsas(): Promise<{ selecionados: number; naoSelecionados: number; vagasRestantes: number }> {
+/** A ordem de chegada (2026-11-30): entre as inscrições ainda "inscrito",
+ *  as primeiras pela hora ocupam as vagas que sobram (50 menos quem já está
+ *  selecionado ou aceitou) e viram "selecionado"; as demais, "não
+ *  selecionado". */
+export async function aplicarOrdem(): Promise<{ selecionados: number; naoSelecionados: number; vagasRestantes: number }> {
   return db.transaction(async (tx) => {
     const [ocupadas] = await tx
       .select({ n: sql<number>`count(*)::int` })
       .from(bolsasInscricoes)
       .where(inArray(bolsasInscricoes.status, ["selecionado", "aceitou"]));
     const vagasRestantes = Math.max(0, VAGAS - ocupadas.n);
-    const linhas = await tx.select({ id: bolsasInscricoes.id }).from(bolsasInscricoes).where(eq(bolsasInscricoes.status, "inscrito"));
-    const { sorteados, demais } = sortear(
-      linhas.map((l) => l.id),
-      vagasRestantes,
-    );
-    if (sorteados.length) await tx.update(bolsasInscricoes).set({ status: "selecionado" }).where(inArray(bolsasInscricoes.id, sorteados));
+    const linhas = await tx
+      .select({ id: bolsasInscricoes.id, criadaEm: bolsasInscricoes.criadaEm })
+      .from(bolsasInscricoes)
+      .where(eq(bolsasInscricoes.status, "inscrito"));
+    const { selecionar, demais } = porOrdem(linhas, vagasRestantes);
+    if (selecionar.length) await tx.update(bolsasInscricoes).set({ status: "selecionado" }).where(inArray(bolsasInscricoes.id, selecionar));
     if (demais.length) await tx.update(bolsasInscricoes).set({ status: "nao_selecionado" }).where(inArray(bolsasInscricoes.id, demais));
-    return { selecionados: sorteados.length, naoSelecionados: demais.length, vagasRestantes };
+    return { selecionados: selecionar.length, naoSelecionados: demais.length, vagasRestantes };
   });
 }
 

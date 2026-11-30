@@ -3,11 +3,11 @@ import { listarInscricoes } from "@/lib/bolsas/inscricoes";
 
 /**
  * CSV das inscrições do Desafio Prova Real (2026-11-03; refeito em 2026-11-18
- * e em 2026-11-30, com o sorteio). Protegido pelo Basic Auth do middleware,
+ * e em 2026-11-30, com a ordem de chegada). Protegido pelo Basic Auth do middleware,
  * como todo /admin.
  *
  * Primeiro o que toda inscrição tem (e-mail, E-Proc, status); depois as
- * colunas do formulário de antes do sorteio, vazias nas inscrições novas. As
+ * colunas do formulário de antes de 30/11, vazias nas inscrições novas. As
  * notas da avaliação por critérios saíram com ela. Ponto e vírgula e BOM, como
  * os outros CSVs do painel.
  */

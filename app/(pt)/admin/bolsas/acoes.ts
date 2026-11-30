@@ -5,7 +5,7 @@ import { emailResultadoBolsa, emailVoucherBolsa, enviarEmail, RESPONDER_BOLSAS }
 import { site } from "@/lib/content";
 import { hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
 import { reajustarAssinatura } from "@/lib/assinatura/assinaturas";
-import { desfazerReservaResultado, desfazerVoucher, proximosVouchers, reservarVoucher, proximosResultados, reservarResultado, salvarStatus, sortearBolsas, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
+import { desfazerReservaResultado, desfazerVoucher, proximosVouchers, reservarVoucher, proximosResultados, reservarResultado, aplicarOrdem, salvarStatus, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
 import { agoraBolsas, faseDasInscricoes } from "@/lib/bolsas/regras";
 import { janelaDoVoucher, validadeDoVoucher, type GrupoVoucher } from "@/lib/bolsas/voucher";
 import type { StatusBolsa } from "@/lib/db/schema";
@@ -25,14 +25,14 @@ export async function salvarInscricao(formData: FormData) {
   revalidatePath(PAGINA);
 }
 
-/** O sorteio (2026-11-30). Só depois do fim das inscrições: sortear antes
- *  deixaria de fora quem ainda vai se inscrever. */
-export async function sortearAdmin(formData: FormData) {
+/** A ordem de chegada (2026-11-30). Só depois do fim das inscrições, com a
+ *  fila completa e as inválidas já marcadas no painel. */
+export async function aplicarOrdemAdmin(formData: FormData) {
   if (formData.get("confirmar") !== "on") return;
-  if (faseDasInscricoes(agoraBolsas()) !== "encerradas") redirect(`${PAGINA}?sorteio=cedo`);
-  const r = await sortearBolsas();
+  if (faseDasInscricoes(agoraBolsas()) !== "encerradas") redirect(`${PAGINA}?ordem=cedo`);
+  const r = await aplicarOrdem();
   revalidatePath(PAGINA);
-  redirect(`${PAGINA}?sorteio=${r.selecionados}-${r.naoSelecionados}`);
+  redirect(`${PAGINA}?ordem=${r.selecionados}-${r.naoSelecionados}`);
 }
 
 /** Envia o resultado em lotes. Reserva antes de enviar (clique duplo não manda

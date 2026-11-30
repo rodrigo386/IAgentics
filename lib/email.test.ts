@@ -54,32 +54,38 @@ describe("emailDiagnose", () => {
 });
 
 describe("emailInscricaoBolsa", () => {
-  it("confirma o sorteio, as datas, o voucher de quem não for sorteado e o regulamento", () => {
-    const e = emailInscricaoBolsa();
-    expect(e.assunto).toBe("Inscrição confirmada: Desafio Prova Real");
+  it("entre as 50 primeiras: a bolsa é sua, com a data da confirmação e da bolsa", () => {
+    const e = emailInscricaoBolsa(true);
+    expect(e.assunto).toBe("A bolsa é sua: Desafio Prova Real");
     expect(e.texto).toMatch(/^Olá\./);
-    expect(e.texto).toContain("sorteio das 50 bolsas");
+    expect(e.texto).toContain("entre as 50 primeiras");
     expect(e.texto).toContain("24 de dezembro");
+    expect(e.texto).toContain("2 de janeiro a 2 de fevereiro de 2027");
+    expect(e.texto).toContain("https://iagentics.com.br/bolsas/regulamento");
+    expect(e.texto).not.toMatch(/sorte|publicar o post|#publi|critérios/);
+  });
+  it("depois das 50: o voucher até 10 de janeiro e a fila", () => {
+    const e = emailInscricaoBolsa(false);
+    expect(e.assunto).toBe("Inscrição confirmada: Desafio Prova Real");
     expect(e.texto).toContain("10 de janeiro de 2027");
     expect(e.texto).toContain("R$ 29,90");
-    expect(e.texto).toContain("https://www.instagram.com/iagenticsacademy");
-    expect(e.texto).toContain("https://iagentics.com.br/bolsas/regulamento");
-    expect(e.texto).not.toMatch(/publicar o post|#publi|critérios/);
+    expect(e.texto).toContain("próxima inscrição da fila");
+    expect(e.texto).not.toContain("a bolsa é sua");
   });
 });
 
 describe("emailResultadoBolsa", () => {
-  it("o sorteado recebe as datas da bolsa e o voucher depois dela", () => {
+  it("o bolsista recebe as datas da bolsa e o voucher depois dela", () => {
     const e = emailResultadoBolsa("Ana Souza", true);
-    expect(e.assunto).toContain("sorteado");
+    expect(e.assunto).toContain("Bolsa confirmada");
     expect(e.texto).toContain("2 de janeiro a 2 de fevereiro de 2027");
     expect(e.texto).toContain("R$ 29,90");
     expect(e.html).toContain("Olá, Ana.");
   });
 
-  it("o não sorteado recebe a promessa do voucher até 10 de janeiro, válido por 15 dias", () => {
+  it("quem ficou de fora recebe a promessa do voucher até 10 de janeiro, válido por 15 dias", () => {
     const e = emailResultadoBolsa("Ana Souza", false);
-    expect(e.assunto).not.toContain("sorteado");
+    expect(e.assunto).not.toContain("confirmada");
     expect(e.texto).toContain("até 10 de janeiro de 2027");
     expect(e.texto).toContain("15 dias");
     expect(e.texto).not.toContain("2 de janeiro a 2 de fevereiro");

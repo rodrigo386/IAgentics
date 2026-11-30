@@ -72,7 +72,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "Prova Real Challenge (Desafio Prova Real)",
           texto:
-            "Your email, the e-procurement system your company uses and the date of each acceptance. We use them to run the scholarship draw, to talk to you about it and to learn which procurement tools participants use, and they are stored in our database. Content and news after the challenge only reach you if you check the optional authorization. Applications made up to November 30, 2026 also keep what the form asked for at the time: name, WhatsApp number, company, Instagram and LinkedIn profiles, the problem described and the authorizations checked.",
+            "Your email, the e-procurement system your company uses, the date and time of your application and the date of each acceptance. We use them to award the scholarships in order of arrival, to talk to you about it and to learn which procurement tools participants use, and they are stored in our database. Content and news after the challenge only reach you if you check the optional authorization. Applications made up to November 30, 2026 also keep what the form asked for at the time: name, WhatsApp number, company, Instagram and LinkedIn profiles, the problem described and the authorizations checked.",
         },
         {
           termo: "Case 2026 prize draw (Sorteio no Case 2026)",

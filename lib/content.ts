@@ -108,7 +108,7 @@ export const privacidade = {
         {
           termo: "Desafio Prova Real",
           texto:
-            "O seu e-mail, o E-Proc que a sua empresa usa e a data de cada aceite. Servem para o sorteio das bolsas, para falar com você sobre ele e para conhecermos as ferramentas de compras de quem participa, e ficam gravados no nosso banco de dados. Conteúdos e novidades depois do desafio só chegam se você marcar a autorização opcional. Inscrições feitas até 30 de novembro de 2026 também guardam o que o formulário de então pedia: nome, WhatsApp, empresa, perfis no Instagram e no LinkedIn, o problema descrito e as autorizações marcadas.",
+            "O seu e-mail, o E-Proc que a sua empresa usa, a data e a hora da inscrição e a data de cada aceite. Servem para a seleção das bolsas pela ordem de chegada, para falar com você sobre ela e para conhecermos as ferramentas de compras de quem participa, e ficam gravados no nosso banco de dados. Conteúdos e novidades depois do desafio só chegam se você marcar a autorização opcional. Inscrições feitas até 30 de novembro de 2026 também guardam o que o formulário de então pedia: nome, WhatsApp, empresa, perfis no Instagram e no LinkedIn, o problema descrito e as autorizações marcadas.",
         },
         {
           termo: "Sorteio no Case 2026",
@@ -2716,12 +2716,12 @@ export const bolsas = {
   meta: {
     titulo: "Desafio Prova Real | IAgentics Academy",
     descricao:
-      "Sorteio de 50 bolsas de 30 dias na IAgentics Academy, com chancela do Pecege. Inscrição gratuita em 30 segundos, de 23/11 a 05/12/2026.",
+      "50 bolsas de 30 dias na IAgentics Academy, com chancela do Pecege, para as 50 primeiras inscrições. Inscrição gratuita em 30 segundos, de 23/11 a 05/12/2026.",
   },
   capa: {
     kicker: "Desafio Prova Real · IAgentics Academy · Pecege",
     titulo: "50 bolsas para provar com IA um problema real do seu trabalho",
-    lead: "30 dias de acesso completo à IAgentics Academy, com chancela do Pecege. Inscreva-se com o seu e-mail e concorra no sorteio de 50 bolsas.",
+    lead: "30 dias de acesso completo à IAgentics Academy, com chancela do Pecege. Inscreva-se com o seu e-mail: as 50 primeiras inscrições ganham a bolsa.",
     fatos: [
       { valor: "50", rotulo: "bolsas" },
       { valor: "30", rotulo: "dias de acesso" },
@@ -2755,7 +2755,7 @@ export const bolsas = {
     nota: "Preço de fundador por 12 meses, só para quem participa do desafio. Chega como voucher por e-mail, e a assinatura só começa se você usar.",
     vagasNumero: "50",
     vagasRotulo: "vagas. Nenhuma a mais.",
-    exclusivos: ["Só 50 vagas", "Sorteio entre todos os inscritos", "Preço de fundador só para inscritos", "Inscrições até 05/12"],
+    exclusivos: ["Só 50 vagas", "As 50 primeiras inscrições levam", "Preço de fundador só para inscritos", "Inscrições até 05/12"],
     foto: {
       /* Pexels, foto 8297058 de Mikhail Nilov (licença Pexels: uso comercial
          livre, sem atribuição obrigatória). Trocou a foto? Nome novo (-v2),
@@ -2805,7 +2805,7 @@ export const bolsas = {
     entrega: {
       titulo: "O bolsista entrega",
     },
-    naoSelecionado: `Quem se inscreve e não é sorteado também recebe um voucher exclusivo: ${PRECO_FUNDADOR} por mês durante 12 meses, por e-mail até 10 de janeiro de 2027, válido por 15 dias.`,
+    naoSelecionado: `Quem se inscreve depois das 50 primeiras também recebe um voucher exclusivo: ${PRECO_FUNDADOR} por mês durante 12 meses, por e-mail até 10 de janeiro de 2027, válido por 15 dias.`,
   },
   quem: {
     eyebrow: "Quem pode",
@@ -2822,9 +2822,9 @@ export const bolsas = {
         texto: "30 segundos nesta página: o seu e-mail e o E-Proc da sua empresa.",
       },
       {
-        nome: "Sorteio",
+        nome: "Conferência",
         quando: "depois de 5 de dezembro",
-        texto: "Sorteamos as 50 bolsas entre todos os inscritos, por sorteio eletrônico.",
+        texto: "Conferimos as inscrições pela ordem de chegada: as 50 primeiras válidas ficam com as bolsas.",
       },
       {
         nome: "Resultado",
@@ -2839,28 +2839,29 @@ export const bolsas = {
     ],
   },
   /**
-   * O sorteio (2026-11-30, pedido do Rodrigo: "vamos reduzir a fricção e
-   * faremos o sorteio das bolsas"). Substituiu os quatro critérios de seleção
-   * (clareza do problema, solução em 30 dias, seguir a Academy e publicar o
-   * post). Seguir a Academy ficou como convite, sem peso no sorteio.
+   * A ordem de chegada (2026-11-30, pedido do Rodrigo: "vamos reduzir a
+   * fricção", e em seguida "dar as bolsas a 50 primeiras inscrições", no
+   * lugar do sorteio, que pediria autorização da SPA). Substituiu os quatro
+   * critérios de seleção (clareza do problema, solução em 30 dias, seguir a
+   * Academy e publicar o post). Seguir a Academy ficou como convite.
    */
-  sorteio: {
+  ordem: {
     eyebrow: "A seleção",
-    titulo: "Sorteio entre todos os inscritos",
+    titulo: "As 50 primeiras inscrições levam a bolsa",
     itens: [
-      { nome: "Uma inscrição por pessoa", texto: "Com um e-mail. Mais de um e-mail da mesma pessoa tira todas as inscrições dela do sorteio." },
-      { nome: "50 bolsas sorteadas", texto: "Sorteio eletrônico depois de 5 de dezembro, com chances iguais para todos os inscritos." },
+      { nome: "Uma inscrição por pessoa", texto: "Com um e-mail. Mais de um e-mail da mesma pessoa tira todas as inscrições dela da lista." },
+      { nome: "Ordem de chegada", texto: "Vale a hora em que a inscrição chega ao nosso servidor. Você vê na tela, na hora, se ficou entre as 50 primeiras." },
       { nome: "Resultado em 24 de dezembro", texto: "Por e-mail para todos os inscritos e em post nas redes da IAgentics Academy." },
     ],
     instagram: { rotulo: "Seguir @iagenticsacademy", handle: "@iagenticsacademy", url: "https://www.instagram.com/iagenticsacademy" },
-    nota: "Siga a IAgentics Academy para acompanhar o resultado e os conteúdos da plataforma. Seguir não muda as chances no sorteio.",
+    nota: "Siga a IAgentics Academy para acompanhar o resultado e os conteúdos da plataforma. Seguir não muda a ordem das inscrições.",
   },
   bolsa: {
     eyebrow: "A bolsa",
     titulo: "Os 30 dias: do cadastro ao depoimento",
     periodo: "De 2 de janeiro a 2 de fevereiro de 2027.",
     passos: [
-      { quando: "2 de janeiro", titulo: "Cadastro", texto: "Os sorteados recebem a política e o período de uso e se cadastram na plataforma." },
+      { quando: "2 de janeiro", titulo: "Cadastro", texto: "Os bolsistas recebem a política e o período de uso e se cadastram na plataforma." },
       { quando: "Durante o mês", titulo: "Uso", texto: "30 dias para usar a plataforma num problema real do seu trabalho. Mandamos e-mails de incentivo pelo caminho." },
       { quando: "Ao final", titulo: "Depoimento", texto: "Conte como foi. Depoimentos reais vão para as redes da IAgentics Academy e da IAgentics, com a sua autorização." },
       { quando: "2 de fevereiro", titulo: "Voucher", texto: `Terminada a bolsa, você recebe o voucher de assinatura: ${PRECO_FUNDADOR} por mês durante 12 meses.` },
@@ -2873,7 +2874,7 @@ export const bolsas = {
   formulario: {
     eyebrow: "Inscrição",
     titulo: "Faça sua inscrição",
-    lead: "Leva 30 segundos. Você concorre no sorteio das 50 bolsas e recebe a confirmação por e-mail.",
+    lead: "Leva 30 segundos. As 50 primeiras inscrições ganham a bolsa, e você vê na hora se ficou entre elas.",
     email: "Seu e-mail",
     eproc: {
       pergunta: "Qual E-Proc a sua empresa usa?",
@@ -2888,18 +2889,30 @@ export const bolsas = {
       } as Record<string, string>,
       outro: "Qual?",
       outroExemplo: "Nome do sistema",
-      nota: "A resposta não muda as chances no sorteio.",
+      nota: "A resposta não muda a sua vaga.",
     },
     regulamento: "Tenho 18 anos ou mais, li e aceito o",
     regulamentoLink: "regulamento",
-    cienciaDados: "Ao se inscrever, você fica ciente de que a IAgentics Academy usa o seu e-mail e a sua resposta para o sorteio e para falar com você sobre ele, conforme a",
+    cienciaDados: "Ao se inscrever, você fica ciente de que a IAgentics Academy usa o seu e-mail e a sua resposta para a seleção das bolsas e para falar com você sobre ela, conforme a",
     privacidade: "política de privacidade",
     contatoComercial: "Aceito receber conteúdos e novidades da IAgentics Academy por e-mail. (Opcional)",
-    botao: "Quero concorrer",
+    botao: "Quero minha bolsa",
     enviando: "Enviando…",
+    /* O que a tela diz depois do envio. `dentro`/`fora`: pela ordem de
+       chegada, a inscrição ficou ou não entre as 50 primeiras. `ok` é o
+       e-mail repetido: a rota responde igual e não diz nada sobre a vaga, para
+       não revelar a quem digitou um endereço alheio que ele já está inscrito. */
     ok: {
       titulo: "Inscrição recebida",
-      texto: "Você está no sorteio das 50 bolsas. O resultado sai em 24 de dezembro, por e-mail. Mandamos a confirmação agora; não chegou em alguns minutos? Olhe a caixa de spam.",
+      texto: "Mandamos a confirmação por e-mail. Não chegou em alguns minutos? Olhe a caixa de spam.",
+    },
+    dentro: {
+      titulo: "A bolsa é sua",
+      texto: "Pela ordem de chegada, a sua inscrição está entre as 50 primeiras. Conferimos as inscrições e confirmamos por e-mail em 24 de dezembro; a bolsa vai de 2 de janeiro a 2 de fevereiro de 2027. A confirmação da inscrição já está a caminho do seu e-mail.",
+    },
+    fora: {
+      titulo: "Inscrição recebida",
+      texto: `As 50 primeiras vagas já foram preenchidas, mas a sua inscrição garante o voucher de fundador: ${PRECO_FUNDADOR} por mês durante 12 meses, por e-mail até 10 de janeiro de 2027. Se uma vaga abrir, ela vai para a próxima inscrição da fila, e avisamos por e-mail.`,
     },
     erros: {
       email: "Confira o e-mail.",
@@ -2923,19 +2936,19 @@ export const bolsas = {
     itens: [
       { pergunta: "A inscrição é paga?", resposta: "Não. A inscrição é gratuita e não exige compra." },
       {
-        pergunta: "Como funciona o sorteio?",
-        resposta: "Depois do fim das inscrições, em 5 de dezembro às 23h59, sorteamos as 50 bolsas entre todos os inscritos, por sorteio eletrônico com chances iguais para todos. Cada pessoa concorre com uma inscrição.",
+        pergunta: "Como as bolsas são distribuídas?",
+        resposta: "Pela ordem de chegada: as 50 primeiras inscrições válidas ficam com as bolsas. Vale a hora em que a inscrição chega ao nosso servidor, e você vê na tela, ao se inscrever, se ficou entre elas. Cada pessoa tem uma inscrição.",
       },
       {
         pergunta: "Por que vocês perguntam o E-Proc da empresa?",
-        resposta: "Para entender como as empresas de quem participa compram hoje e preparar os conteúdos da IAgentics Academy. A resposta não muda as chances no sorteio.",
+        resposta: "Para entender como as empresas de quem participa compram hoje e preparar os conteúdos da IAgentics Academy. A resposta não muda a sua vaga.",
       },
       {
-        pergunta: "Vou pagar alguma coisa se for sorteado?",
+        pergunta: "Vou pagar alguma coisa se ficar com a bolsa?",
         resposta: `Não. A bolsa são 30 dias gratuitos. Depois, você recebe um voucher para assinar a plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses, se quiser continuar. A assinatura só começa se você usar o voucher.`,
       },
       {
-        pergunta: "E se eu não for sorteado?",
+        pergunta: "E se eu me inscrever depois das 50 primeiras?",
         resposta: `Você recebe por e-mail, até 10 de janeiro de 2027, um voucher exclusivo para se cadastrar na plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses. Ele vale por 15 dias.`,
       },
       {
@@ -2946,13 +2959,13 @@ export const bolsas = {
         pergunta: "Quando começa e termina a bolsa?",
         resposta: "A bolsa dura 30 dias, de 2 de janeiro a 2 de fevereiro de 2027. No começo, você recebe a política e o período de uso e se cadastra na plataforma.",
       },
-      { pergunta: "Errei o e-mail na inscrição. E agora?", resposta: "Escreva para contato@iagentics.com.br com o e-mail errado e o certo: trocamos na sua inscrição. Não faça outra, porque duas inscrições da mesma pessoa saem do sorteio." },
+      { pergunta: "Errei o e-mail na inscrição. E agora?", resposta: "Escreva para contato@iagentics.com.br com o e-mail errado e o certo: trocamos na sua inscrição. Não faça outra, porque duas inscrições da mesma pessoa saem da lista." },
     ],
   },
   regulamentoPagina: {
     meta: {
       titulo: "Regulamento do Desafio Prova Real | IAgentics Academy",
-      descricao: "As regras do Desafio Prova Real da IAgentics Academy: quem pode participar, inscrição, sorteio, resultado, a bolsa e o uso dos dados.",
+      descricao: "As regras do Desafio Prova Real da IAgentics Academy: quem pode participar, inscrição, ordem de inscrição, resultado, a bolsa e o uso dos dados.",
     },
     titulo: "Regulamento do Desafio Prova Real",
     versao: "Versão de 30 de novembro de 2026",
@@ -2985,54 +2998,56 @@ export const bolsas = {
     },
     conhecer: "Conhecer a assinatura",
   },
-  /* Regulamento refeito em 2026-11-30, quando a seleção virou sorteio. A
-     versão de 18/11 (quatro critérios, "sem sorteio") está no git. */
+  /* Regulamento refeito em 2026-11-30, quando a seleção por critérios deu
+     lugar à ordem de inscrição. A versão de 18/11 (quatro critérios) está no
+     git. Sem sorte nenhuma: sorteio de prêmio pediria autorização da SPA
+     (Lei 5.768/71). */
   regulamento: [
     {
       titulo: "1. O desafio",
       paragrafos: [
-        "O Desafio Prova Real é uma ação da IAgentics LTDA (CNPJ 56.920.339/0001-60), responsável pela IAgentics Academy, que sorteia bolsas de estudo entre os inscritos. Não há compra nem pagamento para participar.",
+        "O Desafio Prova Real é uma ação da IAgentics LTDA (CNPJ 56.920.339/0001-60), responsável pela IAgentics Academy, que concede bolsas de estudo às primeiras inscrições, pela ordem de chegada. Não há sorteio, compra nem pagamento para participar.",
         "São oferecidas 50 bolsas de 30 dias de acesso à plataforma da IAgentics Academy, de 2 de janeiro a 2 de fevereiro de 2027.",
       ],
     },
     {
       titulo: "2. Quem pode participar",
       paragrafos: [
-        "Pessoas com 18 anos ou mais. Cada pessoa pode se inscrever uma vez, com um e-mail. Se a mesma pessoa se inscrever com mais de um e-mail, todas as inscrições dela saem do sorteio.",
+        "Pessoas com 18 anos ou mais. Cada pessoa pode se inscrever uma vez, com um e-mail. Se a mesma pessoa se inscrever com mais de um e-mail, todas as inscrições dela saem da lista.",
       ],
     },
     {
       titulo: "3. Inscrição",
       paragrafos: [
-        "De 23 de novembro a 5 de dezembro de 2026, até 23h59 (horário de Brasília), pelo formulário em iagentics.com.br/bolsas. A inscrição pede o e-mail e a resposta à pergunta: qual E-Proc a sua empresa usa. A resposta não muda as chances no sorteio.",
-        "Quem se inscreveu antes de 30 de novembro de 2026, quando a seleção por critérios deu lugar ao sorteio, concorre no sorteio nas mesmas condições, sem precisar fazer nada.",
+        "De 23 de novembro a 5 de dezembro de 2026, até 23h59 (horário de Brasília), pelo formulário em iagentics.com.br/bolsas. A inscrição pede o e-mail e a resposta à pergunta: qual E-Proc a sua empresa usa. A resposta não muda a ordem das inscrições.",
+        "Quem se inscreveu antes de 30 de novembro de 2026, quando a seleção por critérios deu lugar à ordem de inscrição, mantém o lugar da sua inscrição na ordem de chegada, sem precisar fazer nada.",
         "O prazo de inscrição não é prorrogado.",
       ],
     },
     {
-      titulo: "4. Sorteio",
+      titulo: "4. Ordem de inscrição",
       paragrafos: [
-        "Depois do fim das inscrições e até 23 de dezembro de 2026, a IAgentics Academy sorteia as 50 bolsas entre todas as inscrições válidas, por sorteio eletrônico feito com o gerador de números aleatórios do sistema, com chances iguais para todos.",
-        "Se o sorteado não confirmar a bolsa até o início dela, a vaga pode ir para outro inscrito, também por sorteio.",
+        "As 50 bolsas vão para as 50 primeiras inscrições válidas, pela data e hora em que chegam ao servidor da IAgentics (horário de Brasília). Não são válidas a inscrição repetida da mesma pessoa e a inscrição com e-mail que não seja do próprio inscrito.",
+        "Se uma vaga abrir, porque uma inscrição não é válida ou porque o bolsista não confirma a bolsa até o início dela, ela vai para a próxima inscrição válida da ordem.",
       ],
     },
     {
       titulo: "5. Resultado",
       paragrafos: [
-        "O resultado sai em 24 de dezembro de 2026, por e-mail para todos os inscritos e em post nas redes da IAgentics Academy. O post não traz nome nem e-mail dos sorteados sem a autorização deles.",
+        "O resultado sai em 24 de dezembro de 2026, por e-mail para todos os inscritos e em post nas redes da IAgentics Academy. O post não traz nome nem e-mail dos bolsistas sem a autorização deles.",
       ],
     },
     {
       titulo: "6. A bolsa",
       paragrafos: [
-        "A bolsa vai de 2 de janeiro a 2 de fevereiro de 2027. Os sorteados recebem por e-mail a política e o período de uso, informam os dados necessários e se cadastram na plataforma. A IAgentics Academy acompanha o uso da plataforma e envia mensagens de incentivo durante o período.",
+        "A bolsa vai de 2 de janeiro a 2 de fevereiro de 2027. Os bolsistas recebem por e-mail a política e o período de uso, informam os dados necessários e se cadastram na plataforma. A IAgentics Academy acompanha o uso da plataforma e envia mensagens de incentivo durante o período.",
       ],
     },
     {
       titulo: "7. Preço de fundador",
       paragrafos: [
         `Terminada a bolsa, o bolsista recebe um voucher de assinatura da plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses; depois, vale o preço público da assinatura, com aviso por e-mail antes. A assinatura só começa se o bolsista usar o voucher.`,
-        `Os inscritos não sorteados recebem, por e-mail enviado até 10 de janeiro de 2027, um voucher exclusivo com o mesmo preço, ${PRECO_FUNDADOR} por mês durante 12 meses, para se cadastrar na plataforma. O voucher vale por 15 dias.`,
+        `Os inscritos que não ficarem com a bolsa recebem, por e-mail enviado até 10 de janeiro de 2027, um voucher exclusivo com o mesmo preço, ${PRECO_FUNDADOR} por mês durante 12 meses, para se cadastrar na plataforma. O voucher vale por 15 dias.`,
       ],
     },
     {
@@ -3044,7 +3059,7 @@ export const bolsas = {
     {
       titulo: "9. Dados pessoais",
       paragrafos: [
-        "O e-mail e a resposta da inscrição são usados para o sorteio, para falar com o inscrito sobre ele e para conhecer as ferramentas de compras do público da IAgentics Academy. Conteúdos e novidades da IAgentics Academy depois do desafio dependem de uma autorização separada, opcional. O tratamento segue a política de privacidade em iagentics.com.br/privacidade.",
+        "O e-mail, a resposta e a hora da inscrição são usados para a seleção das bolsas, para falar com o inscrito sobre ela e para conhecer as ferramentas de compras do público da IAgentics Academy. Conteúdos e novidades da IAgentics Academy depois do desafio dependem de uma autorização separada, opcional. O tratamento segue a política de privacidade em iagentics.com.br/privacidade.",
       ],
     },
     {

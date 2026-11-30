@@ -1,39 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { aleatorioSeguro, sortear } from "./selecao";
+import { dentroDasVagas, porOrdem, VAGAS } from "./selecao";
 
-const ids = Array.from({ length: 10 }, (_, i) => `i${i}`);
+const l = (id: string, minuto: number) => ({ id, criadaEm: new Date(Date.UTC(2026, 10, 30, 12, minuto)) });
 
-describe("sorteio das bolsas (2026-11-30)", () => {
-  it("separa exatamente as vagas, sem repetir nem perder ninguém", () => {
-    const { sorteados, demais } = sortear(ids, 4);
-    expect(sorteados).toHaveLength(4);
-    expect(demais).toHaveLength(6);
-    expect([...sorteados, ...demais].sort()).toEqual([...ids].sort());
+describe("ordem de chegada (2026-11-30)", () => {
+  it("as primeiras pela hora levam as vagas, qualquer que seja a ordem da lista", () => {
+    expect(porOrdem([l("c", 3), l("a", 1), l("d", 4), l("b", 2)], 2)).toEqual({ selecionar: ["a", "b"], demais: ["c", "d"] });
   });
-  it("com menos inscritos que vagas, todos são sorteados", () => {
-    expect(sortear(ids.slice(0, 3), 50)).toEqual({ sorteados: expect.arrayContaining(ids.slice(0, 3)), demais: [] });
+  it("com menos inscritos que vagas, todos levam; sem vagas, ninguém", () => {
+    expect(porOrdem([l("a", 1)], 50)).toEqual({ selecionar: ["a"], demais: [] });
+    expect(porOrdem([l("a", 1)], 0)).toEqual({ selecionar: [], demais: ["a"] });
+    expect(porOrdem([l("a", 1)], -2).selecionar).toEqual([]);
   });
-  it("sem vagas, ninguém é sorteado", () => {
-    expect(sortear(ids, 0).sorteados).toEqual([]);
-    expect(sortear(ids, -3).sorteados).toEqual([]);
+  it("empate na mesma hora se resolve pelo id, sempre igual", () => {
+    expect(porOrdem([l("z", 1), l("m", 1)], 1).selecionar).toEqual(["m"]);
   });
-  it("o resultado depende só do acaso, não da ordem de inscrição", () => {
-    // Aleatório que sempre devolve 0: Fisher-Yates leva o último ao começo.
-    expect(sortear(["a", "b", "c"], 1, () => 0).sorteados).toEqual(["b"]);
-  });
-  it("o gerador fica no intervalo e cobre todos os valores", () => {
-    const vistos = new Set<number>();
-    for (let i = 0; i < 2000; i++) {
-      const n = aleatorioSeguro(7);
-      expect(n >= 0 && n < 7).toBe(true);
-      vistos.add(n);
-    }
-    expect(vistos.size).toBe(7);
-  });
-  it("cada inscrito tem a mesma chance (aproximada em 20 mil sorteios)", () => {
-    const vezes: Record<string, number> = {};
-    for (let i = 0; i < 20000; i++) for (const s of sortear(ids, 2).sorteados) vezes[s] = (vezes[s] ?? 0) + 1;
-    // Esperado: 20000 × 2 / 10 = 4000 por pessoa.
-    for (const id of ids) expect(Math.abs(vezes[id] - 4000)).toBeLessThan(300);
+  it("a 50ª ainda leva, a 51ª não", () => {
+    expect(VAGAS).toBe(50);
+    expect([dentroDasVagas(1), dentroDasVagas(50), dentroDasVagas(51), dentroDasVagas(0)]).toEqual([true, true, false, false]);
   });
 });

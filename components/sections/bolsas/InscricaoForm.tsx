@@ -8,9 +8,11 @@ import { CAMPOS_BOLSAS, MOTIVOS_BOLSAS } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
 
 /**
- * Formulário do Desafio Prova Real. Desde 2026-11-30 a campanha é por sorteio
- * e o formulário pede só o e-mail e o E-Proc da empresa, mais o aceite do
- * regulamento (pedido do Rodrigo: "vamos reduzir a fricção"). O servidor
+ * Formulário do Desafio Prova Real. Desde 2026-11-30 as bolsas vão para as 50
+ * primeiras inscrições e o formulário pede só o e-mail e o E-Proc da empresa,
+ * mais o aceite do regulamento (pedido do Rodrigo: "vamos reduzir a
+ * fricção"). Depois do envio, a tela diz se a inscrição ficou entre as 50
+ * primeiras (`vaga` na resposta; ausente no e-mail repetido). O servidor
  * valida tudo de novo (lib/bolsas/regras.ts); o erro volta como um `motivo`
  * só e aparece junto do botão, num `role="alert"`.
  *
@@ -28,7 +30,7 @@ const check = "mt-1 size-4 shrink-0 accent-[var(--accent)]";
 export function InscricaoForm() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const [ok, setOk] = useState(false);
+  const [ok, setOk] = useState<null | "ok" | "dentro" | "fora">(null);
   const [eproc, setEproc] = useState("");
   const [isca, setIsca] = useState("");
   const comecou = useRef(false);
@@ -76,7 +78,7 @@ export function InscricaoForm() {
       const corpo = await r.json().catch(() => ({}));
       if (r.ok) {
         registrarEvento("bolsas_formulario_ok");
-        setOk(true);
+        setOk(corpo.vaga === "dentro" || corpo.vaga === "fora" ? corpo.vaga : "ok");
         return;
       }
       recusa(corpo.error);
@@ -89,10 +91,11 @@ export function InscricaoForm() {
   }
 
   if (ok) {
+    const m = t[ok];
     return (
       <div role="status" className="flex flex-col gap-3">
-        <h3 className="text-2xl font-medium tracking-[-0.02em] text-fg">{t.ok.titulo}</h3>
-        <p className="leading-relaxed text-fg-muted">{t.ok.texto}</p>
+        <h3 className={`font-medium tracking-[-0.02em] ${ok === "dentro" ? "text-4xl text-accent-text" : "text-2xl text-fg"}`}>{m.titulo}</h3>
+        <p className="leading-relaxed text-fg-muted">{m.texto}</p>
       </div>
     );
   }

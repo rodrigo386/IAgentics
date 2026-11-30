@@ -5,8 +5,8 @@ import { emailInscricaoBolsa, enviarEmail, RESPONDER_BOLSAS } from "@/lib/email"
 import { enderecoDe, permitir } from "@/lib/assinatura/limite";
 
 /**
- * Inscrição no Desafio Prova Real (/bolsas; refeita em 2026-11-18; sorteio,
- * com só o e-mail e o E-Proc, desde 2026-11-30).
+ * Inscrição no Desafio Prova Real (/bolsas; refeita em 2026-11-18; desde
+ * 2026-11-30, só o e-mail e o E-Proc, e as bolsas pela ordem de chegada).
  *
  * - Fora da janela (23/11 a 05/12, horário de SP), recusa com 409: a página
  *   esconde o formulário, mas a rota é pública e confere de novo.
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
   const v = validarInscricao(corpo);
   if (!v.ok) return NextResponse.json({ error: v.motivo }, { status: 422 });
 
-  let resultado: { novo: boolean };
+  let resultado: Awaited<ReturnType<typeof inscrever>>;
   try {
     resultado = await inscrever(v.dados);
   } catch (erro) {
@@ -48,11 +48,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "falha" }, { status: 502 });
   }
 
-  if (resultado.novo) {
-    const e = emailInscricaoBolsa();
-    const enviado = await enviarEmail({ para: v.dados.email, responderPara: RESPONDER_BOLSAS, ...e });
-    if (!enviado.ok) console.error("[bolsas] confirmação não enviada");
-  }
-
-  return NextResponse.json({ ok: true });
+  /* Inscrição nova diz se ficou entre as 50 primeiras; repetida responde só
+     ok, sem dizer nada da vaga nem reenviar o e-mail. */
+  if (!resultado.novo) return NextResponse.json({ ok: true });
+  const e = emailInscricaoBolsa(resultado.dentro);
+  const enviado = await enviarEmail({ para: v.dados.email, responderPara: RESPONDER_BOLSAS, ...e });
+  if (!enviado.ok) console.error("[bolsas] confirmação não enviada");
+  return NextResponse.json({ ok: true, vaga: resultado.dentro ? "dentro" : "fora" });
 }
