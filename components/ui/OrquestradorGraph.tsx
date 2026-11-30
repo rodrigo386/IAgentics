@@ -1,7 +1,13 @@
 import { textos } from "@/lib/textos";
 
 /**
- * ORQUESTRADOR GRAPH - o visual da capa da /nexo.
+ * ORQUESTRADOR GRAPH - o visual da capa da home e da /nexo.
+ *
+ * SEIS MÓDULOS DESDE 2026-11-30 (eram nove; saíram Spend Logístico, Contas a
+ * Pagar e Benchmark de Preços Varejo, a pedido do Rodrigo), com o nome "Nexo"
+ * escrito sob o ícone. Os comentários abaixo que falam em "nove" contam a
+ * história do desenho; a conta de posições e de tempo sai do número de
+ * módulos em content.ts, seja qual for.
  *
  * Descende do grafo dos cinco agentes que a home teve até 2026-09-04
  * (AgentGraph, hoje removido), com nove nós: o mesmo hub (o ícone
@@ -41,7 +47,7 @@ const RAIO = 30;
 /** O lap de 10,8s declarado em globals.css. Os keyframes são percentuais e
  *  a janela de cada módulo dura sempre 1,2s (11,1% do lap); o que muda com o
  *  número de módulos é o intervalo entre uma vez e a seguinte: lap ÷ módulos.
- *  Com nove, 1,2s (uma janela emenda na outra); com os seis da home, 1,8s. */
+ *  Com nove era 1,2s (uma janela emendava na outra); com seis, 1,8s. */
 const LAP = 10.8;
 /** Segura o loop até a entrada terminar: último nó pousa em 360 + 8·60 + 700ms,
  *  último rótulo em 430 + 8·60 + 800ms. */
@@ -49,10 +55,11 @@ const CYCLE_START = 1.8;
 /** O resultado chega ao hub a 10,6% do lap — ver @keyframes orq-pulse. */
 const RETURN_AT = LAP * 0.106;
 
-/** HOME (2026-11-30, pedido do Rodrigo: "na animação da home, incluir o logo
- *  e nome Nexo, remover Spend Logístico, Contas a pagar, Benchmark preços
- *  varejo"). A /nexo segue com os nove, que é onde cada módulo é contado. */
-const FORA_DA_HOME: readonly string[] = ["logistico", "contas", "varejo"];
+/** Meio passo de giro quando o número de módulos é par: sem ele, um nó cai
+ *  bem no pé do anel, que é onde o nome "Nexo" fica escrito sob o ícone. Com
+ *  seis, os nós ficam a 30°, 90°, 150°... e as duas linhas de baixo abrem o
+ *  vão em que o nome cabe sem cruzar linha nenhuma. */
+const giroDe = (total: number) => (total % 2 === 0 ? 180 / total : 0);
 
 const NEXO_SCALE = HUB_TILE / 64;
 
@@ -87,17 +94,14 @@ const POSICAO: Record<Quadrante, { transform: string; align: string }> = {
   esquerda: { transform: `translate(calc(-100% - ${FOLGA}), -50%)`, align: "text-right" },
 };
 
+/** `variante="home"`: os rótulos não são link, porque as âncoras
+ *  (#fluxo-compras, #na-pratica-nf...) são seções da /nexo. */
 export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "home" }) {
-  const { nexoPage, hero } = textos();
+  const { nexoPage } = textos();
   const naHome = variante === "home";
-  const modulos = naHome
-    ? nexoPage.orquestrador.modulos.filter((m) => !FORA_DA_HOME.includes(m.id))
-    : nexoPage.orquestrador.modulos;
+  const modulos = nexoPage.orquestrador.modulos;
   const total = modulos.length;
-  /* Meio passo de giro na home: com seis, os nós caem a 30°, 90°, 150°... e
-     nenhum fica no topo nem no pé. As duas linhas de baixo abrem um vão sob o
-     ícone, e é nele que o nome cabe sem cruzar linha nenhuma. */
-  const nos = modulos.map((_, i) => no(i, total, naHome ? 180 / total : 0));
+  const nos = modulos.map((_, i) => no(i, total, giroDe(total)));
   const TURN = LAP / total;
 
   /* px-8 abaixo de sm: no celular o quadrado ocupa a largura toda e os rótulos
@@ -111,7 +115,7 @@ export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "
           viewBox="0 0 100 100"
           className="absolute inset-0 h-full w-full text-accent-text"
           role="img"
-          aria-label={naHome ? hero.grafoAlt : nexoPage.hero.grafoAlt}
+          aria-label={nexoPage.hero.grafoAlt}
         >
           <defs>
             <linearGradient id="orq-hub" x1="0" y1="0" x2="1" y2="1">
@@ -199,12 +203,11 @@ export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "
             </g>
           </g>
 
-          {/* O nome do produto sob o ícone, só na home: lá o visitante ainda
-              não sabe que o quadrado roxo se chama Nexo. Caixa mista (em caps
+          {/* O nome do produto sob o ícone: quem chega ainda não sabe que o
+              quadrado roxo se chama Nexo. Caixa mista (em caps
               o leitor de tela soletra). O <svg> é role="img", então o nome já
               está no aria-label e este texto não é lido duas vezes. */}
-          {naHome ? (
-            <text
+          <text
               className="hero-fade"
               x={CENTER.x}
               y={CENTER.y + HUB_TILE / 2 + 6.8}
@@ -217,7 +220,6 @@ export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "
             >
               {nexoPage.orquestrador.centro.nome}
             </text>
-          ) : null}
 
           {/* O módulo disparando quando a tarefa chega — por baixo do nó. */}
           {nos.map((n, i) => (
@@ -234,7 +236,7 @@ export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "
             />
           ))}
 
-          {/* Os nove módulos. Preenchidos com o fundo da página para ocultar a
+          {/* Os módulos. Preenchidos com o fundo da página para ocultar a
               ponta da linha, como os anéis do lockup da IAgentics. */}
           {nos.map((n, i) => (
             <circle

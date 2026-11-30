@@ -44,7 +44,7 @@ test("assets não carregam Link header", async ({ request }) => {
 test("o llms.txt descreve o site atual, não o desligado", async ({ request }) => {
   const txt = await (await request.get("/llms.txt")).text();
   // O que o site é hoje.
-  expect(txt).toContain("orquestrador de nove módulos");
+  expect(txt).toContain("orquestrador de seis módulos");
   expect(txt).toContain("plataformasolution.com.br");
   expect(txt).toContain("/artigos");
   /* O que saiu com a plataforma em 2026-08-28 e não pode voltar a ser

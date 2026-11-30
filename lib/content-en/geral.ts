@@ -202,11 +202,9 @@ export const hero: Traducao<typeof pt.hero> = {
   subtext:
     "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP and running inside the Microsoft environment and Desk Manager's Space, with ISO/IEC 27001 certified security and data governance.",
   descricao:
-    "Nexo orchestrates nine modules of AI agents for Procurement and Spend Management, inside the platform your company already uses. Data stays on your company's servers.",
+    "Nexo orchestrates six modules of AI agents for Procurement and Spend Management, inside the platform your company already uses. Data stays on your company's servers.",
   imageAlt:
     "Corporate building lit up at night, with dozens of workstations visible through the windows",
-  grafoAlt:
-    "Nexo, the orchestrator, connected to six modules: Procurement, Asset Management, Invoice-Based Spend, Budgeting, Contracts and Supplier Qualification.",
 };
 
 export const problema: Traducao<typeof pt.problema> = {
@@ -283,7 +281,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
       name: "Nexo",
       promise: "Spend management orchestrator",
       platform: "Microsoft · Desk Manager",
-      scope: ["Procurement", "Assets", "Logistics", "Invoices", "Accounts Payable", "Retail", "Budget", "Contracts", "Supplier Qualification"],
+      scope: ["Procurement", "Assets", "Invoices", "Budget", "Contracts", "Supplier Qualification"],
       href: "/en/nexo",
       image: "/agent-contratos.jpg",
       imageAlt: "Hands reviewing and annotating a printed document",

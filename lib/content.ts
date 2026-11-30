@@ -305,14 +305,9 @@ export const hero = {
    *  cortada nos ~160 que o Google e o Bing exibem. O selo continua na página,
    *  onde a pessoa chega; aqui fica o que a faz clicar. */
   descricao:
-    "O Nexo orquestra nove módulos de agentes de IA em Compras e Gestão de Gastos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
+    "O Nexo orquestra seis módulos de agentes de IA em Compras e Gestão de Gastos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
   imageAlt:
     "Edifício corporativo iluminado à noite, com dezenas de estações de trabalho visíveis pelas janelas",
-  /** O que o leitor de tela recebe pelo grafo da home, que mostra seis dos
-   *  nove módulos (2026-11-30; a lista de quem fica de fora mora em
-   *  OrquestradorGraph). Mudou a lista? Mude aqui e no inglês. */
-  grafoAlt:
-    "Nexo, o orquestrador, conectado a seis módulos: Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores.",
   /* O "NEXO APP" sob o grafo SAIU em 2026-09-22, a pedido do Rodrigo. Com ele
      foi embora o único link da hero para /nexo — o caminho para o produto
      agora é o "Nexo" do menu e o cartão em "Ver as soluções". */
@@ -431,10 +426,11 @@ export const solutions = {
       capa: "/solucoes/solucao-nexo-poster.jpg",
       name: "Nexo",
       /* 2026-09-04: era "Agentes de IA para Compras" com os cinco agentes em
-         chips. O Nexo é o orquestrador; os nove módulos entram em nome curto. */
+         chips. O Nexo é o orquestrador; os módulos entram em nome curto (seis desde
+         2026-11-30: saíram Logístico, Contas a Pagar e Varejo). */
       promise: "Orquestrador de gestão de gastos",
       platform: "Microsoft · Desk Manager",
-      scope: ["Compras", "Ativos", "Logístico", "NF", "Contas a Pagar", "Varejo", "Orçamento", "Contratos", "Homologação"],
+      scope: ["Compras", "Ativos", "NF", "Orçamento", "Contratos", "Homologação"],
       href: "/nexo",
       image: "/agent-contratos.jpg",
       imageAlt: "Mãos revisando e anotando um documento impresso",
@@ -1515,14 +1511,20 @@ export const nexoPage = {
     /* 22 palavras. Teto da hero é 20; aqui a marca entra na frase e vale a
        exceção — sem "Nexo" no subtexto a headline seria a única menção. */
     subtext:
-      "Nove módulos de agentes de IA, de Compras a Orçamento, operando dentro do ambiente da sua empresa — com governança, segurança e gestão dos dados.",
+      "Seis módulos de agentes de IA, de Compras a Orçamento, operando dentro do ambiente da sua empresa — com governança, segurança e gestão dos dados.",
     platform: "Entrega embarcada, integrada ao ERP do cliente. Certificação ISO/IEC 27001.",
     ctaSecundario: "Ver na prática",
     /* O que o leitor de tela recebe pelo grafo inteiro. */
-    grafoAlt: "Nexo, o orquestrador, conectado aos nove módulos: Compras, Gestão de Ativos, Spend Logístico, Spend via NF, Contas a Pagar, Benchmark de Preços Varejo, Orçamento, Contratos e Homologação de Fornecedores.",
+    grafoAlt: "Nexo, o orquestrador, conectado a seis módulos: Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores.",
   },
 
-  /** Slide 5: Nexo no centro, NOVE módulos ao redor. `compras` aponta para o
+  /** SEIS MÓDULOS DESDE 2026-11-30 (pedido do Rodrigo: "remover Spend
+   *  Logístico, Contas a pagar, Benchmark preços varejo", primeiro do grafo da
+   *  home e em seguida "atualize a /nexo e qualquer outra menção aos
+   *  módulos"). Eram nove, como no slide 5 do pitch; saíram também as duas
+   *  seções de "Na prática" e os filmes desses módulos.
+   *
+   *  Slide 5: Nexo no centro, os módulos ao redor. `compras` aponta para o
    *  fluxo que a página já conta (#fluxo-compras) em vez de repeti-lo — foi o
    *  Rodrigo quem lembrou que "Compras" é o Nexo Compras atual. Os demais não
    *  têm descrição no pitch e entram só com nome, como no slide. */
@@ -1533,10 +1535,7 @@ export const nexoPage = {
     modulos: [
       { id: "compras", nome: "Compras", href: "#fluxo-compras" },
       { id: "ativos", nome: "Gestão de Ativos" },
-      { id: "logistico", nome: "Otimização Spend Logístico", href: "#na-pratica-logistico" },
       { id: "nf", nome: "Spend via dados da NF", href: "#na-pratica-nf" },
-      { id: "contas", nome: "Contas a Pagar" },
-      { id: "varejo", nome: "Benchmark de Preços Varejo", href: "#na-pratica-varejo" },
       { id: "orcamento", nome: "Orçamento", href: "#na-pratica-orcamento" },
       { id: "contratos", nome: "Contratos" },
       { id: "homologacao", nome: "Homologação Fornecedores" },
@@ -1554,21 +1553,18 @@ export const nexoPage = {
         /* Reescrito em 2026-09-04 a pedido do Rodrigo: a versão anterior
            listava os cinco agentes do Nexo Compras (RC, RFP, Contratos,
            Onboarding, Spend) como se fossem a camada inteira. A camada de
-           agentes é o conjunto dos NOVE módulos — Compras é um deles, e os
+           agentes é o conjunto dos módulos (seis desde 2026-11-30) — Compras é um deles, e os
            cinco agentes vivem dentro dele.
 
            O `papel` de cada módulo vem do pitch (slides 6 e 8–11). Gestão de
-           Ativos e Contas a Pagar não têm descrição em slide nenhum e entram
+           Ativos não tem descrição em slide nenhum e entra
            só com o nome: papel inventado aqui seria copy sem fonte. */
         texto:
-          "Nove módulos de agentes de IA, um para cada frente da gestão de gastos — de Compras a Orçamento. Em todos, a IA suporta o humano durante o processo: a decisão continua com uma pessoa.",
+          "Seis módulos de agentes de IA, um para cada frente da gestão de gastos — de Compras a Orçamento. Em todos, a IA suporta o humano durante o processo: a decisão continua com uma pessoa.",
         modulos: [
           { nome: "Compras", papel: "Requisição, cotação, contratos, homologação e análise de gastos" },
           { nome: "Gestão de Ativos" },
-          { nome: "Otimização Spend Logístico", papel: "Rotas, veículo e modal otimizados por carga" },
           { nome: "Spend via dados da NF", papel: "Cada nota fiscal vira inteligência de compras" },
-          { nome: "Contas a Pagar" },
-          { nome: "Benchmark de Preços Varejo", papel: "Referência real de mercado por produto" },
           { nome: "Orçamento", papel: "Fonte única, sem planilhas paralelas" },
           { nome: "Contratos", papel: "Ciclo contratual de ponta a ponta" },
           { nome: "Homologação Fornecedores", papel: "Onboarding e homologação de fornecedor" },
@@ -1601,58 +1597,6 @@ export const nexoPage = {
   naPratica: {
     eyebrow: "Na prática",
     itens: [
-      {
-        id: "logistico",
-        nome: ["Nexo", "Spend Logístico"],
-        passos: [
-          { nome: "Recebe os inputs das cargas", texto: "Pedidos, pesos, cidades e SLA de cada entrega" },
-          { nome: "Otimiza rotas, veículo e modal", texto: "Mais de 900 cenários de rota, ocupação e FTL vs. LTL calculados em minutos" },
-          { nome: "Entrega a carga mais lucrativa", texto: "Otimizando o custo de frete para sua empresa" },
-        ],
-        prova: {
-          rotulo: "Saving por otimização",
-          numero: "+900",
-          unidade: "cenários comparados por corte",
-          texto: "O motor escolhe o cenário de menor custo total e maior margem, respeitando SLA e restrições adicionadas pelo cliente.",
-        },
-        /** Filme do módulo (remotion/nexo-logistico, 2026-10-07): SUBSTITUI as
-         *  telas abaixo na página, que ficam como registro e fonte dos dados. */
-        video: {
-          src: "/nexo/nexo-logistico.mp4",
-          label: "Vídeo do Spend Logístico: os pedidos do corte chegam, o motor compara mais de 900 cenários e desenha a rota da Carga 22, e as cargas FTL aparecem com a ocupação de cada uma.",
-          legenda: "Spend Logístico em 22 segundos",
-        },
-        telas: [
-          { src: "/nexo/logistico-rota.jpg", alt: "Malha desenhada pelo motor: rota otimizada com 6 paradas e 3.107 km", w: 1800, h: 1154, legenda: "Rota otimizada · 6 paradas · 3.107 km" },
-          { src: "/nexo/logistico-ocupacao.jpg", alt: "Gráfico de ocupação das cargas FTL, com média de 86,6%", w: 1800, h: 1718, legenda: "Ocupação das cargas FTL" },
-        ],
-      },
-      {
-        id: "varejo",
-        nome: ["Nexo", "Benchmarking Preços Varejo"],
-        passos: [
-          { nome: "Recebe o preço de compra", texto: "SKUs, fabricantes e custo de aquisição do cliente" },
-          { nome: "Varre os grandes e-commerces", texto: "Coleta ofertas nas lojas consagradas e calcula menor preço, mediana e teto por produto" },
-          { nome: "Aponta onde está o ganho", texto: "Compara mercado x preço de compra e revela margem e oportunidades" },
-        ],
-        prova: {
-          rotulo: "Economia identificada",
-          numero: "28%",
-          unidade: "de dispersão de preço no mesmo produto",
-          texto: "O motor mostra a referência real de mercado e quanto o cliente pode economizar por SKU. Ideal para varejistas, distribuidores e e-commerces.",
-        },
-        /** Filme do módulo (remotion/nexo-varejo, 2026-10-07): SUBSTITUI as
-         *  telas abaixo na página, que ficam como registro e fonte dos dados. */
-        video: {
-          src: "/nexo/nexo-varejo.mp4",
-          label: "Vídeo do Benchmarking de Preços Varejo: o preço de compra chega, o motor varre as ofertas e mostra menor preço, mediana e maior preço, e aponta a economia possível e a dispersão de 28%.",
-          legenda: "Benchmarking de Preços Varejo em 22 segundos",
-        },
-        telas: [
-          { src: "/nexo/varejo-painel.jpg", alt: "Painel de benchmarking com menor preço, mediana e maior preço por produto", w: 1800, h: 925, legenda: "Painel de benchmarking · menor, mediana e maior preço" },
-          { src: "/nexo/varejo-faixa.jpg", alt: "Faixa de preço por produto, do menor ao maior encontrado", w: 1800, h: 754, legenda: "Faixa de preço por produto" },
-        ],
-      },
       {
         id: "nf",
         nome: ["Nexo", "Spend via NF"],

@@ -161,10 +161,10 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
   hero: {
     headline: ["Nexo orchestrates", "all of spend management"],
     subtext:
-      "Nine modules of AI agents, from Procurement to Budgeting, running inside your company's environment, with governance, security and data management.",
+      "Six modules of AI agents, from Procurement to Budgeting, running inside your company's environment, with governance, security and data management.",
     platform: "Embedded delivery, integrated with the client's ERP. ISO/IEC 27001 certified.",
     ctaSecundario: "See it in action",
-    grafoAlt: "Nexo, the orchestrator, connected to nine modules: Procurement, Asset Management, Logistics Spend, Invoice-Based Spend, Accounts Payable, Retail Price Benchmark, Budgeting, Contracts and Supplier Qualification.",
+    grafoAlt: "Nexo, the orchestrator, connected to six modules: Procurement, Asset Management, Invoice-Based Spend, Budgeting, Contracts and Supplier Qualification.",
   },
 
   orquestrador: {
@@ -174,10 +174,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
     modulos: [
       { id: "compras", nome: "Procurement", href: "#fluxo-compras" },
       { id: "ativos", nome: "Asset Management" },
-      { id: "logistico", nome: "Logistics Spend Optimization", href: "#na-pratica-logistico" },
       { id: "nf", nome: "Spend from Invoice Data", href: "#na-pratica-nf" },
-      { id: "contas", nome: "Accounts Payable" },
-      { id: "varejo", nome: "Retail Price Benchmark", href: "#na-pratica-varejo" },
       { id: "orcamento", nome: "Budgeting", href: "#na-pratica-orcamento" },
       { id: "contratos", nome: "Contracts" },
       { id: "homologacao", nome: "Supplier Qualification" },
@@ -192,14 +189,11 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
         numero: "Layer 1",
         nome: "Agents",
         texto:
-          "Nine modules of AI agents, one for each front of spend management, from Procurement to Budgeting. In every one, AI supports people throughout the process: the decision stays with a person.",
+          "Six modules of AI agents, one for each front of spend management, from Procurement to Budgeting. In every one, AI supports people throughout the process: the decision stays with a person.",
         modulos: [
           { nome: "Procurement", papel: "Requisitions, quotations, contracts, supplier qualification and spend analysis" },
           { nome: "Asset Management" },
-          { nome: "Logistics Spend Optimization", papel: "Routes, vehicle and transport mode optimized per load" },
           { nome: "Spend from Invoice Data", papel: "Every invoice becomes procurement intelligence" },
-          { nome: "Accounts Payable" },
-          { nome: "Retail Price Benchmark", papel: "Real market reference prices per product" },
           { nome: "Budgeting", papel: "A single source, with no parallel spreadsheets" },
           { nome: "Contracts", papel: "End-to-end contract lifecycle" },
           { nome: "Supplier Qualification", papel: "Supplier onboarding and qualification" },
@@ -227,54 +221,6 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
   naPratica: {
     eyebrow: "In practice",
     itens: [
-      {
-        id: "logistico",
-        nome: ["Nexo", "Logistics Spend"],
-        passos: [
-          { nome: "Takes in the load data", texto: "Orders, weights, cities and the SLA for each delivery" },
-          { nome: "Optimizes routes, vehicle and mode", texto: "More than 900 scenarios of route, load factor and FTL vs. LTL calculated in minutes" },
-          { nome: "Delivers the most profitable load", texto: "Optimizing freight cost for your company" },
-        ],
-        prova: {
-          rotulo: "Savings through optimization",
-          numero: "+900",
-          unidade: "scenarios compared per dispatch cutoff",
-          texto: "The engine picks the scenario with the lowest total cost and highest margin, within the SLA and any constraints the client adds.",
-        },
-        video: {
-          src: "/nexo/nexo-logistico.mp4",
-          label: "Logistics Spend video: the orders for the cutoff come in, the engine compares more than 900 scenarios and draws the route for Load 22, and the FTL loads appear with the load factor of each one.",
-          legenda: "Logistics Spend in 22 seconds",
-        },
-        telas: [
-          { src: "/nexo/logistico-rota.jpg", alt: "Network drawn by the engine: optimized route with 6 stops and 3,107 km", w: 1800, h: 1154, legenda: "Optimized route · 6 stops · 3,107 km" },
-          { src: "/nexo/logistico-ocupacao.jpg", alt: "Chart of FTL load factor, averaging 86.6%", w: 1800, h: 1718, legenda: "FTL load factor" },
-        ],
-      },
-      {
-        id: "varejo",
-        nome: ["Nexo", "Retail Price Benchmarking"],
-        passos: [
-          { nome: "Takes in the purchase price", texto: "SKUs, manufacturers and the client's acquisition cost" },
-          { nome: "Scans the major e-commerce sites", texto: "Collects offers from established stores and calculates the lowest, median and highest price per product" },
-          { nome: "Shows where the gain is", texto: "Compares market prices with the purchase price and reveals margin and opportunities" },
-        ],
-        prova: {
-          rotulo: "Savings identified",
-          numero: "28%",
-          unidade: "price dispersion for the same product",
-          texto: "The engine shows the real market reference and how much the client can save per SKU. Built for retailers, distributors and e-commerce businesses.",
-        },
-        video: {
-          src: "/nexo/nexo-varejo.mp4",
-          label: "Retail Price Benchmarking video: the purchase price comes in, the engine scans the offers and shows the lowest, median and highest price, then points out the possible savings and the 28% dispersion.",
-          legenda: "Retail Price Benchmarking in 22 seconds",
-        },
-        telas: [
-          { src: "/nexo/varejo-painel.jpg", alt: "Benchmarking dashboard with the lowest, median and highest price per product", w: 1800, h: 925, legenda: "Benchmarking dashboard · lowest, median and highest price" },
-          { src: "/nexo/varejo-faixa.jpg", alt: "Price range per product, from the lowest to the highest found", w: 1800, h: 754, legenda: "Price range per product" },
-        ],
-      },
       {
         id: "nf",
         nome: ["Nexo", "Invoice-Based Spend"],

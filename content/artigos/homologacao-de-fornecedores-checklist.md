@@ -223,7 +223,7 @@ porque o mercado não tem alternativa, pesar o histórico do relacionamento:
 isso é julgamento de Compras, e quem aprova responde pela aprovação.
 
 É assim que o [Nexo](/nexo), o orquestrador de agentes de IA da IAgentics,
-trata o tema. Entre os nove módulos dele está o **Homologação Fornecedores**,
+trata o tema. Entre os seis módulos dele está o **Homologação Fornecedores**,
 dedicado ao onboarding e à homologação de fornecedor. Como nos outros módulos,
 a IA suporta o humano durante o processo, e a entrega é embarcada, integrada
 ao ERP da empresa.

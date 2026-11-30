@@ -8,7 +8,7 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Compras e Gestão de Gastos");
   /* Seis módulos na home desde 2026-11-30 (pedido do Rodrigo): saíram Spend
      Logístico, Contas a Pagar e Benchmark de Preços Varejo, e o nome "Nexo"
-     passou a ficar escrito sob o ícone. A /nexo segue com os nove. */
+     passou a ficar escrito sob o ícone. Na /nexo também. */
   await expect(page.locator("#topo .orq-pulse")).toHaveCount(6);
   const grafo = page.locator("#topo .hero-graph");
   await expect(grafo.getByRole("img", { name: /conectado a seis módulos/ })).toBeAttached();
@@ -49,11 +49,14 @@ test("'O problema' traz os dois números do pitch com a fonte visível", async (
   await expect(sec.getByRole("listitem")).toHaveCount(6);
 });
 
-test("o cartão do Nexo é o orquestrador com os nove módulos em chips", async ({ page }) => {
+test("o cartão do Nexo é o orquestrador com os seis módulos em chips", async ({ page }) => {
   await page.goto("/");
   const card = page.locator('#solucoes a[href="/nexo"]');
   await expect(card.getByText("Orquestrador de gestão de gastos")).toBeVisible();
-  await expect(card.getByRole("listitem")).toHaveCount(9);
+  await expect(card.getByRole("listitem")).toHaveCount(6);
+  for (const fora of ["Logístico", "Contas a Pagar", "Varejo"]) {
+    await expect(card.getByText(fora, { exact: true })).toHaveCount(0);
+  }
   // Os chips antigos dos agentes (RC, RFP) não aparecem mais.
   await expect(card.getByText("RFP", { exact: true })).toHaveCount(0);
   // Os outros dois cartões não mudaram.

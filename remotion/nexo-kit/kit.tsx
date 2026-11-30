@@ -9,7 +9,7 @@ import { CENAS } from "./cues";
  * O que os filmes dos módulos do Nexo têm em comum (2026-10-07): fontes e
  * tokens do site, a gramática de movimento (surge embaçado, mola), as frases
  * palavra por palavra, as peças de interface e a cena final da prova. Cada
- * filme (remotion/nexo-nf, nexo-logistico, nexo-varejo) só escreve as três
+ * filme (remotion/nexo-nf, nexo-orcamento) só escreve as três
  * cenas do meio. A folha de tempo também é comum (cues.ts): os três filmes têm
  * o mesmo ritmo, então lado a lado na página respiram igual.
  */

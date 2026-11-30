@@ -35,7 +35,7 @@ export function NexoCamadas() {
                 <p className="max-w-[52ch] text-lg leading-relaxed text-fg-muted">{c.texto}</p>
 
                 {"modulos" in c ? (
-                  /* Nove em três colunas: o nome carrega, o papel explica. Módulo
+                  /* Seis em três colunas (eram nove até 2026-11-30): o nome carrega, o papel explica. Módulo
                      sem papel no pitch mostra só o nome — sem linha vazia
                      fingindo texto. */
                   <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">

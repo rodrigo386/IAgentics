@@ -34,6 +34,11 @@ Três sócios, 100% do tempo dedicado, 100% do capital, zero rodadas.
 
 ## A solução: Nexo, orquestrador de nove módulos
 
+> **Atualização de 2026-11-30:** o site passou a mostrar SEIS módulos, a pedido
+> do Rodrigo. Saíram Otimização Spend Logístico, Contas a Pagar e Benchmark de
+> Preços Varejo, com as seções e os números de prova deles. O que segue abaixo é
+> o registro do pitch como foi apresentado.
+
 Compras · Gestão de Ativos · Otimização Spend Logístico · Spend via dados da NF
 · Contas a Pagar · Benchmark de Preços Varejo · Orçamento · Contratos ·
 Homologação de Fornecedores.

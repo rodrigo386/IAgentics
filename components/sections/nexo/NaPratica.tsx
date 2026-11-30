@@ -3,8 +3,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import { textos } from "@/lib/textos";
 import posterSpendNf from "@/public/nexo/nexo-spend-nf-poster.jpg";
-import posterLogistico from "@/public/nexo/nexo-logistico-poster.jpg";
-import posterVarejo from "@/public/nexo/nexo-varejo-poster.jpg";
 import posterOrcamento from "@/public/nexo/nexo-orcamento-poster.jpg";
 
 /**
@@ -17,14 +15,14 @@ import posterOrcamento from "@/public/nexo/nexo-orcamento-poster.jpg";
  * existe e o número ocupa a linha — nada de caixa vazia fingindo imagem.
  *
  * MÓDULO COM FILME (`video` em content.ts, 2026-10-07): o filme SUBSTITUI as
- * telas, pedido do Rodrigo. Hoje os quatro módulos (remotion/nexo-nf,
- * nexo-logistico, nexo-varejo, nexo-orcamento — este sem telas, com números
- * ilustrativos). As telas
+ * telas, pedido do Rodrigo. Hoje os dois módulos (remotion/nexo-nf e
+ * nexo-orcamento — este sem telas, com números ilustrativos; Logístico e
+ * Varejo saíram do Nexo em 2026-11-30, com os filmes deles). As telas
  * continuam em content.ts como registro e fonte dos dados do filme. A capa de
  * cada filme é import estático (o placeholder desfocado sai dele), por isso o
  * mapa abaixo, por id.
  */
-const capas = { nf: posterSpendNf, logistico: posterLogistico, varejo: posterVarejo, orcamento: posterOrcamento } as const;
+const capas = { nf: posterSpendNf, orcamento: posterOrcamento } as const;
 type Item = ReturnType<typeof textos>["nexoPage"]["naPratica"]["itens"][number];
 
 function Prancha({ tela }: { tela: Item["telas"][number] }) {

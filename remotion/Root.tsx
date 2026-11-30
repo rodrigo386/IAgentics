@@ -3,8 +3,6 @@ import { cursos, site } from "@/lib/content";
 import { AberturaMarca, type PropsAbertura } from "./AberturaMarca";
 import { BannerBoasVindas } from "./BannerBoasVindas";
 import { FilmeSpendNf } from "./nexo-nf/FilmeSpendNf";
-import { FilmeLogistico } from "./nexo-logistico/FilmeLogistico";
-import { FilmeVarejo } from "./nexo-varejo/FilmeVarejo";
 import { FilmeOrcamento } from "./nexo-orcamento/FilmeOrcamento";
 import { CapaFundamentos } from "./capas/CapaFundamentos";
 import { CapaCurso, type PropsCapaCurso } from "./capas/CapaCurso";
@@ -92,8 +90,6 @@ export function RemotionRoot() {
 
       {/* Os irmãos do Spend via NF (2026-10-07): mesmo ritmo e mesmo kit
           (remotion/nexo-kit). */}
-      <Composition id="nexo-logistico" component={FilmeLogistico} durationInFrames={Math.round(DURACAO_NF * 60)} fps={60} width={1920} height={1080} />
-      <Composition id="nexo-varejo" component={FilmeVarejo} durationInFrames={Math.round(DURACAO_NF * 60)} fps={60} width={1920} height={1080} />
       <Composition id="nexo-orcamento" component={FilmeOrcamento} durationInFrames={Math.round(DURACAO_NF * 60)} fps={60} width={1920} height={1080} />
 
       {/* O palco das três soluções na home (2026-10-07): loops de 8 s, 4:3. */}
