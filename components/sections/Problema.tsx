@@ -26,7 +26,7 @@ export function Problema() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{problema.eyebrow}</p>
-          <h2 className="mt-6 max-w-[26ch] text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
+          <h2 className="mt-6 max-w-[32ch] text-balance text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
             {problema.titulo[0]} <span className="text-fg-muted">{problema.titulo[1]}</span>
           </h2>
         </Reveal>

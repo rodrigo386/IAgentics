@@ -208,7 +208,7 @@ export const hero: Traducao<typeof pt.hero> = {
 
 export const problema: Traducao<typeof pt.problema> = {
   eyebrow: "The problem",
-  titulo: ["Procurement teams are stuck in operational work,", "and spend management is the biggest value lever."],
+  titulo: ["Professionals are stuck in operational work,", "and spend management is the biggest value lever companies have."],
   paineis: [
     {
       numero: "57%",

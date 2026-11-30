@@ -44,8 +44,8 @@ test("'O problema' traz os dois números do pitch com a fonte visível", async (
      contando até o valor. O valor está no HTML como texto (o que o leitor de
      tela e o markdown dos agentes recebem); o que conta na tela é decoração. */
   await expect(sec.getByRole("heading", { level: 2 })).toHaveCount(1);
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("presas no operacional");
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("maior alavanca de valor");
+  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Os profissionais estão presos no operacional");
+  await expect(sec.getByRole("heading", { level: 2 })).toContainText("maior alavanca de valor das empresas");
   await sec.scrollIntoViewIfNeeded();
   const contagens = sec.locator("[data-contagem]");
   await expect(contagens).toHaveCount(2);

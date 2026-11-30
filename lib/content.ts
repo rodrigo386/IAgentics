@@ -320,12 +320,13 @@ export const hero = {
  */
 /** "O problema" da home, num painel só desde 2026-11-30 (pedido do Rodrigo:
  *  "está muito extensa esta parte, pensei em juntar os dois em um só com
- *  animação"). A manchete junta os dois títulos do pitch (slides 3 e 4); a
+ *  animação"). A manchete foi ditada pelo Rodrigo no mesmo dia (a primeira
+ *  versão juntava os dois títulos do pitch, slides 3 e 4); a
  *  frase de apoio e a descrição de cada item saíram, e os itens ficaram só com
  *  o nome. `valor` é o número que a tela conta; `numero` é o texto. */
 export const problema = {
   eyebrow: "O problema",
-  titulo: ["As áreas de Compras estão presas no operacional,", "e a gestão de gastos é a maior alavanca de valor."],
+  titulo: ["Os profissionais estão presos no operacional,", "e a gestão de gastos é a maior alavanca de valor das empresas."],
   paineis: [
     {
       numero: "57%",
