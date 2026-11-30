@@ -308,6 +308,11 @@ export const hero = {
     "O Nexo orquestra nove módulos de agentes de IA em Compras e Gestão de Gastos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
   imageAlt:
     "Edifício corporativo iluminado à noite, com dezenas de estações de trabalho visíveis pelas janelas",
+  /** O que o leitor de tela recebe pelo grafo da home, que mostra seis dos
+   *  nove módulos (2026-11-30; a lista de quem fica de fora mora em
+   *  OrquestradorGraph). Mudou a lista? Mude aqui e no inglês. */
+  grafoAlt:
+    "Nexo, o orquestrador, conectado a seis módulos: Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores.",
   /* O "NEXO APP" sob o grafo SAIU em 2026-09-22, a pedido do Rodrigo. Com ele
      foi embora o único link da hero para /nexo — o caminho para o produto
      agora é o "Nexo" do menu e o cartão em "Ver as soluções". */

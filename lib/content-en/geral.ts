@@ -205,6 +205,8 @@ export const hero: Traducao<typeof pt.hero> = {
     "Nexo orchestrates nine modules of AI agents for Procurement and Spend Management, inside the platform your company already uses. Data stays on your company's servers.",
   imageAlt:
     "Corporate building lit up at night, with dozens of workstations visible through the windows",
+  grafoAlt:
+    "Nexo, the orchestrator, connected to six modules: Procurement, Asset Management, Invoice-Based Spend, Budgeting, Contracts and Supplier Qualification.",
 };
 
 export const problema: Traducao<typeof pt.problema> = {

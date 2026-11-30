@@ -13,8 +13,11 @@ import { linguaAtual, textos } from "@/lib/textos";
  * visível — o H1 está no HTML estático e continua legível sem JS. Sob
  * prefers-reduced-motion nada anima.
  *
- * O grafo (OrquestradorGraph) é o Nexo com os nove módulos ao redor — desde
+ * O grafo (OrquestradorGraph) é o Nexo com os módulos ao redor — desde
  * 2026-09-04, quando substituiu o grafo dos cinco agentes do Nexo Compras.
+ * Desde 2026-11-30 a home mostra seis (saíram Spend Logístico, Contas a Pagar
+ * e Benchmark de Preços Varejo) e o nome "Nexo" sob o ícone; a /nexo segue
+ * com os nove.
  * Havia um link "NEXO APP" sob ele, removido em 2026-09-22 a pedido do time.
  *
  * A faixa de parceiros tem a própria banda, presa ao pé do quadro. Cada
@@ -112,7 +115,7 @@ export function Hero() {
                 pedido do Rodrigo. Era o único link da hero para /nexo; o
                 caminho para o produto é o menu e o cartão em "Ver as
                 soluções". O grafo continua sendo só ilustração. */}
-            <OrquestradorGraph />
+            <OrquestradorGraph variante="home" />
           </div>
         </div>
       </div>

@@ -712,6 +712,9 @@
    não dá para reaproveitar os da home só trocando a duração.
 
    TURN = 1,2s × 9 = lap de 10,8s (declarado aqui e em OrquestradorGraph.tsx).
+   A home mostra SEIS módulos desde 2026-11-30 com os mesmos keyframes: a
+   janela de cada um continua 1,2s e o componente espaça as vezes em 1,8s
+   (e dá ao anel do hub a mesma duração, inline).
    As proporções internas da janela são as mesmas da home, escaladas por
    0,556: sai (0→3,9%), espera (3,9→7,2%), volta (7,2→10,6%), some (11,1%).
 

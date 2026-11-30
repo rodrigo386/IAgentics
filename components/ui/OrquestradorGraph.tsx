@@ -38,13 +38,21 @@ const HUB_TILE = 24;
    cortavam na borda da viewport em 1440 e no celular. */
 const RAIO = 30;
 
-/** Ciclo de execução. TURN × 9 = o lap de 10,8s declarado em globals.css. */
-const TURN = 1.2;
+/** O lap de 10,8s declarado em globals.css. Os keyframes são percentuais e
+ *  a janela de cada módulo dura sempre 1,2s (11,1% do lap); o que muda com o
+ *  número de módulos é o intervalo entre uma vez e a seguinte: lap ÷ módulos.
+ *  Com nove, 1,2s (uma janela emenda na outra); com os seis da home, 1,8s. */
+const LAP = 10.8;
 /** Segura o loop até a entrada terminar: último nó pousa em 360 + 8·60 + 700ms,
  *  último rótulo em 430 + 8·60 + 800ms. */
 const CYCLE_START = 1.8;
 /** O resultado chega ao hub a 10,6% do lap — ver @keyframes orq-pulse. */
-const RETURN_AT = TURN * 9 * 0.106;
+const RETURN_AT = LAP * 0.106;
+
+/** HOME (2026-11-30, pedido do Rodrigo: "na animação da home, incluir o logo
+ *  e nome Nexo, remover Spend Logístico, Contas a pagar, Benchmark preços
+ *  varejo"). A /nexo segue com os nove, que é onde cada módulo é contado. */
+const FORA_DA_HOME: readonly string[] = ["logistico", "contas", "varejo"];
 
 const NEXO_SCALE = HUB_TILE / 64;
 
@@ -53,9 +61,11 @@ const NEXO_SCALE = HUB_TILE / 64;
    o lado oposto ao vizinho. No topo só há um nó, então "acima" fica centrado. */
 type Quadrante = "acima" | "direita" | "abaixo-dir" | "abaixo-esq" | "esquerda";
 
-/** Começa no topo (-90°) e anda no sentido horário, como no slide 5. */
-function no(indice: number, total: number) {
-  const angulo = (-90 + (360 / total) * indice) * (Math.PI / 180);
+/** Começa no topo (-90°) e anda no sentido horário, como no slide 5. O `giro`
+ *  desloca o anel inteiro: na home ele tira o nó do pé do anel, que é onde o
+ *  nome "Nexo" fica escrito sob o ícone. */
+function no(indice: number, total: number, giro: number) {
+  const angulo = (-90 + giro + (360 / total) * indice) * (Math.PI / 180);
   const cos = Math.cos(angulo);
   const sin = Math.sin(angulo);
   const quadrante: Quadrante =
@@ -77,11 +87,18 @@ const POSICAO: Record<Quadrante, { transform: string; align: string }> = {
   esquerda: { transform: `translate(calc(-100% - ${FOLGA}), -50%)`, align: "text-right" },
 };
 
-export function OrquestradorGraph() {
-  const { nexoPage } = textos();
-  const modulos = nexoPage.orquestrador.modulos;
+export function OrquestradorGraph({ variante = "nexo" }: { variante?: "nexo" | "home" }) {
+  const { nexoPage, hero } = textos();
+  const naHome = variante === "home";
+  const modulos = naHome
+    ? nexoPage.orquestrador.modulos.filter((m) => !FORA_DA_HOME.includes(m.id))
+    : nexoPage.orquestrador.modulos;
   const total = modulos.length;
-  const nos = modulos.map((_, i) => no(i, total));
+  /* Meio passo de giro na home: com seis, os nós caem a 30°, 90°, 150°... e
+     nenhum fica no topo nem no pé. As duas linhas de baixo abrem um vão sob o
+     ícone, e é nele que o nome cabe sem cruzar linha nenhuma. */
+  const nos = modulos.map((_, i) => no(i, total, naHome ? 180 / total : 0));
+  const TURN = LAP / total;
 
   /* px-8 abaixo de sm: no celular o quadrado ocupa a largura toda e os rótulos
      laterais, que ficam fora do anel, passariam da tela. O padding encolhe o
@@ -94,7 +111,7 @@ export function OrquestradorGraph() {
           viewBox="0 0 100 100"
           className="absolute inset-0 h-full w-full text-accent-text"
           role="img"
-          aria-label={nexoPage.hero.grafoAlt}
+          aria-label={naHome ? hero.grafoAlt : nexoPage.hero.grafoAlt}
         >
           <defs>
             <linearGradient id="orq-hub" x1="0" y1="0" x2="1" y2="1">
@@ -147,7 +164,7 @@ export function OrquestradorGraph() {
             fill="none"
             stroke="currentColor"
             strokeWidth={0.8}
-            style={{ animationDelay: `${CYCLE_START + RETURN_AT}s` }}
+            style={{ animationDelay: `${CYCLE_START + RETURN_AT}s`, animationDuration: `${TURN}s` }}
           />
 
           {/* O hub: o ícone real do app, verbatim do kit. Grupo externo posiciona,
@@ -181,6 +198,26 @@ export function OrquestradorGraph() {
               </g>
             </g>
           </g>
+
+          {/* O nome do produto sob o ícone, só na home: lá o visitante ainda
+              não sabe que o quadrado roxo se chama Nexo. Caixa mista (em caps
+              o leitor de tela soletra). O <svg> é role="img", então o nome já
+              está no aria-label e este texto não é lido duas vezes. */}
+          {naHome ? (
+            <text
+              className="hero-fade"
+              x={CENTER.x}
+              y={CENTER.y + HUB_TILE / 2 + 6.8}
+              textAnchor="middle"
+              fontSize={4.6}
+              fontWeight={600}
+              letterSpacing={-0.08}
+              fill="var(--fg)"
+              style={{ animationDelay: "260ms" }}
+            >
+              {nexoPage.orquestrador.centro.nome}
+            </text>
+          ) : null}
 
           {/* O módulo disparando quando a tarefa chega — por baixo do nó. */}
           {nos.map((n, i) => (
@@ -233,7 +270,9 @@ export function OrquestradorGraph() {
         {modulos.map((m, i) => {
           const n = nos[i];
           const pos = POSICAO[n.quadrante];
-          const href = "href" in m ? m.href : undefined;
+          /* Na home o grafo é só ilustração: as âncoras (#fluxo-compras...)
+             são seções da /nexo e lá não existem. */
+          const href = !naHome && "href" in m ? m.href : undefined;
           const texto = (
             <span className="block text-[11px] font-medium leading-snug sm:text-[12px] xl:text-[13px]">{m.nome}</span>
           );
