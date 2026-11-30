@@ -9,8 +9,9 @@ import { textos } from "@/lib/textos";
  * pensei em juntar os dois em um só com animação". Eram dois painéis
  * empilhados (número, legenda, fonte, título, frase de apoio e três itens com
  * descrição, cada um), duas telas e meia. Ele escolheu a opção 2 de três:
- * UMA manchete que liga os dois dados, os dois números lado a lado contando
- * até o valor, e os seis itens reduzidos ao nome, em etiquetas.
+ * os dois números lado a lado contando até o valor, e os seis itens reduzidos
+ * ao nome, em etiquetas. A manchete que ligava os dois dados saiu no mesmo
+ * dia, também a pedido dele.
  *
  * O número segue protagonista, no acento da marca via `text-accent-text`
  * (nunca o violeta cru como texto: DESIGN.md §1), e a fonte segue visível em
@@ -25,13 +26,15 @@ export function Problema() {
     <section id="problema" className="border-t border-line pb-16 pt-12 sm:pb-20 sm:pt-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{problema.eyebrow}</p>
-          <h2 className="mt-6 max-w-[32ch] text-balance text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-fg sm:text-4xl lg:text-5xl">
-            {problema.titulo[0]} <span className="text-fg-muted">{problema.titulo[1]}</span>
-          </h2>
+          {/* SEM MANCHETE (2026-11-30, pedido do Rodrigo no mesmo dia: "pode
+              remover toda a frase, está ocupando muito espaço sem
+              necessidade"). O rótulo vira o título da seção: continua com a
+              cara de eyebrow, mas é o <h2> que o leitor de tela e o buscador
+              usam para nomear o bloco. */}
+          <h2 className="font-mono text-[11px] font-normal uppercase tracking-[0.2em] text-accent-text">{problema.eyebrow}</h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-14 border-t border-line pt-12 md:grid-cols-2 lg:mt-14 lg:pt-14">
+        <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-14 md:grid-cols-2">
           {problema.paineis.map((painel) => (
             <Reveal key={painel.numero}>
               <NumeroQueConta

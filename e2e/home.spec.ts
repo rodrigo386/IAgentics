@@ -40,12 +40,13 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
 test("'O problema' traz os dois números do pitch com a fonte visível", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#problema");
-  /* Um painel só desde 2026-11-30: uma manchete, os dois números lado a lado
-     contando até o valor. O valor está no HTML como texto (o que o leitor de
+  /* Um painel só desde 2026-11-30: os dois números lado a lado contando até
+     o valor, sem manchete (o Rodrigo tirou a frase no mesmo dia: o título da
+     seção é o próprio rótulo "O problema"). O valor está no HTML como texto (o que o leitor de
      tela e o markdown dos agentes recebem); o que conta na tela é decoração. */
   await expect(sec.getByRole("heading", { level: 2 })).toHaveCount(1);
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Os profissionais estão presos no operacional");
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("maior alavanca de valor das empresas");
+  await expect(sec.getByRole("heading", { level: 2 })).toHaveText("O problema");
+  await expect(sec).not.toContainText("presos no operacional");
   await sec.scrollIntoViewIfNeeded();
   const contagens = sec.locator("[data-contagem]");
   await expect(contagens).toHaveCount(2);
