@@ -26,7 +26,6 @@ export type Traducao<T> = T extends string
 export const ROTAS_EN = {
   "/": "/en",
   "/nexo": "/en/nexo",
-  "/spend-lab": "/en/spend-lab",
   "/academy": "/en/academy",
   "/privacidade": "/en/privacy",
 } as const;

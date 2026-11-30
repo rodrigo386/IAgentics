@@ -17,7 +17,6 @@ const ARQUIVOS_DA_ROTA: Record<string, string[]> = {
   "/nexo": [...pt("nexo"), "components/paginas/Nexo.tsx", "components/sections/nexo", "public/nexo"],
   "/academy": [...pt("academy"), "components/paginas/Academy.tsx", "components/sections/academy"],
   "/cursos": [...pt("cursos"), "components/sections/cursos"],
-  "/spend-lab": [...pt("spend-lab"), "components/paginas/SpendLab.tsx", "components/sections/spend-lab"],
   "/diagnose-compras": [...pt("diagnose-compras"), "components/sections/diagnose"],
   "/reforma-tributaria-compras": [...pt("reforma-tributaria-compras"), "components/sections/reforma", "lib/reforma.ts"],
   "/consulta-ncm-cclasstrib": [...pt("consulta-ncm-cclasstrib"), "components/sections/reforma/PacoteReforma.tsx", "lib/consulta-ncm.ts", "lib/receita/tabela-ncm.json"],

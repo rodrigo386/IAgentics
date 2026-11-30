@@ -16,14 +16,29 @@ import { alternatesDe, ogDaPagina, faqJsonLd, trilhaDaPagina } from "@/lib/seo";
 import { definirLingua, textosEm } from "@/lib/textos";
 import { rotaEm, type Lingua } from "@/lib/i18n";
 
-/** /spend-lab e /en/spend-lab (2026-11-06). */
+/** Enquanto a página está arquivada, "/spend-lab" não está em ROTAS_EN e o
+ *  `rotaEm` não a aceita. Ao voltar, é `rotaEm(lingua, "/spend-lab")`. */
+const rotaArquivada = (lingua: Lingua) => (lingua === "en" ? "/en/spend-lab" : "/spend-lab");
+
+/** /spend-lab e /en/spend-lab (2026-11-06).
+ *
+ *  ARQUIVADA EM 2026-11-30 (pedido do Rodrigo: "remover o spend lab do site,
+ *  deixa a página arquivada caso eu queira voltar"). Nenhuma rota chama este
+ *  arquivo: as duas `page.tsx` estão em `_arquivo/` (pasta com sublinhado não
+ *  vira rota no Next) e /spend-lab redireciona para a home. O passo a passo
+ *  para voltar está no CLAUDE.md. */
 export function metadataSpendLab(lingua: Lingua): Metadata {
   const { paginas } = textosEm(lingua);
   return {
     title: paginas.spendLab.titulo,
     description: paginas.spendLab.descricao,
-    alternates: alternatesDe("/spend-lab", lingua),
-    openGraph: ogDaPagina(rotaEm(lingua, "/spend-lab"), paginas.spendLab.og, paginas.spendLab.descricao, lingua),
+    /* Escrito à mão enquanto a página está arquivada: "/spend-lab" saiu de
+       ROTAS_EN. Ao voltar, é `alternatesDe("/spend-lab", lingua)` de novo. */
+    alternates: {
+      canonical: lingua === "en" ? "/en/spend-lab" : "/spend-lab",
+      languages: { "pt-BR": "/spend-lab", en: "/en/spend-lab", "x-default": "/spend-lab" },
+    },
+    openGraph: ogDaPagina(rotaArquivada(lingua), paginas.spendLab.og, paginas.spendLab.descricao, lingua),
   };
 }
 
@@ -32,7 +47,7 @@ export function PaginaSpendLab({ lingua }: { lingua: Lingua }) {
   const { spendLab, nav } = textosEm(lingua);
   return (
     <>
-      <JsonLd dados={trilhaDaPagina(nav.links, rotaEm(lingua, "/spend-lab"), lingua)} />
+      <JsonLd dados={trilhaDaPagina(nav.links, rotaArquivada(lingua), lingua)} />
       <JsonLd dados={faqJsonLd(spendLab.faq.itens)} />
       <Nav contato="#contato" />
       <main id="conteudo" className="pt-16">

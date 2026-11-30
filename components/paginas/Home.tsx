@@ -33,13 +33,13 @@ export function metadataHome(lingua: Lingua): Metadata {
  * têm a mesma ordem). Mudou a ordem de uma FAQ? O e2e da home confere as
  * perguntas.
  */
-const PERGUNTAS_DA_HOME = { nexoPage: [0, 2, 7], spendLab: [0], academy: [0, 5] } as const;
+/* A pergunta do Spend Lab saiu com ele em 2026-11-30 (página arquivada). */
+const PERGUNTAS_DA_HOME = { nexoPage: [0, 2, 7], academy: [0, 5] } as const;
 
 export function faqDaHome(lingua: Lingua) {
   const t = textosEm(lingua);
   return [
     ...PERGUNTAS_DA_HOME.nexoPage.map((i) => t.nexoPage.faq.itens[i]),
-    ...PERGUNTAS_DA_HOME.spendLab.map((i) => t.spendLab.faq.itens[i]),
     ...PERGUNTAS_DA_HOME.academy.map((i) => t.academy.faq.itens[i]),
   ];
 }

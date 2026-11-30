@@ -7,7 +7,9 @@ describe("normalizarRota", () => {
     expect(normalizarRota("/nexo")).toBe("/nexo");
     expect(normalizarRota("/academy")).toBe("/academy");
     expect(normalizarRota("/cursos")).toBe("/cursos");
-    expect(normalizarRota("/spend-lab")).toBe("/spend-lab");
+    expect(normalizarRota("/academy")).toBe("/academy");
+    // Arquivada em 2026-11-30: deixou de ser rota contada.
+    expect(normalizarRota("/spend-lab")).toBe("/outras");
     expect(normalizarRota("/privacidade")).toBe("/privacidade");
     /* /certificados saiu da lista em 2026-08-31: a rota morreu com a
        plataforma, e manter uma seção rastreada que ninguém pode visitar só

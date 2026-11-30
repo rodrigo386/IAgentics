@@ -6,7 +6,7 @@ slug: "spend-analysis-em-30-dias"
 data: 2026-10-10
 autor: "Rodrigo Costa"
 categoria: "Spend e tail spend"
-produto: "spend-lab"
+produto: "nexo"
 status: "publicado"
 faq:
   - pergunta: "O que é spend analysis?"
@@ -197,12 +197,6 @@ A classificação assistida por IA da semana 3 costuma ser o primeiro contato de
 muitos times de Compras com IA aplicada a dados reais. Quando a empresa quer
 ir além do piloto, entra a pergunta de método: quais dados estão prontos, quais
 ferramentas estão em uso, quais casos de uso priorizar e com que governança.
-
-O [IA Spend Lab](/spend-lab) é a solução da IAgentics Academy que combina
-aprendizagem, consultoria, diagnóstico de maturidade e formação aplicada para
-usar IA com propriedade, governança e resultados. O programa trabalha, entre
-outros temas, o diagnóstico de maturidade, a priorização de casos de uso e a
-estruturação de dados e prompts para uso consistente da IA.
 
 <!-- faq -->
 

@@ -5,7 +5,7 @@ slug: "roi-de-ia-em-compras-o-que-responder-ao-cfo"
 data: 2026-08-20
 autor: "Rodrigo Costa"
 categoria: "ROI e business case"
-produto: "spend-lab"
+produto: "nexo"
 status: "publicado"
 ordem: 1
 titulo_linkedin: "O CFO pergunta o ROI da IA. E agora?"
@@ -169,5 +169,4 @@ escrevemos um material mais profundo a partir dos nossos casos reais:
 
 E se a conversa for sobre o seu projeto especificamente,
 [fale com a gente](/#contato) — a IAgentics trabalha com implantação de IA em
-Compras e com o [IA Spend Lab](/spend-lab), o programa de diagnóstico de
-maturidade e governança.
+Compras.

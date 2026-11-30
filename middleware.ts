@@ -116,7 +116,6 @@ export const config = {
     "/nexo",
     "/academy",
     "/cursos",
-    "/spend-lab",
     "/diagnose-compras",
     "/reforma-tributaria-compras",
     "/consulta-ncm-cclasstrib",

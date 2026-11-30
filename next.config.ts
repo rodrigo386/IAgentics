@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/planos", destination: "/cursos", permanent: true },
+      /* Spend Lab arquivado em 2026-11-30 (pedido do Rodrigo). TEMPORÁRIO
+         (307) de propósito: ele pediu a página guardada "caso eu queira
+         voltar", e um 301 ficaria gravado no navegador e no Google. */
+      { source: "/spend-lab", destination: "/", permanent: false },
+      { source: "/en/spend-lab", destination: "/en", permanent: false },
       /* www → apex (2026-10-09, Prompt 1 de SEO). O Cloudflare entrega o www
          na mesma origem, então o redirect pode morar aqui, sem regra no
          painel. 301 explícito, a pedido; o `permanent` do Next daria 308,

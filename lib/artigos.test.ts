@@ -214,7 +214,7 @@ describe("renderização de markdown", () => {
 describe("artigosRelacionados", () => {
   it("põe os da solução primeiro, completa com os outros e não repete", () => {
     const todos = todosOsArtigos();
-    for (const produto of ["nexo", "spend-lab", "academy", undefined]) {
+    for (const produto of ["nexo", "academy", undefined]) {
       const lista = artigosRelacionados(produto);
       expect(lista.length).toBe(Math.min(3, todos.length));
       expect(new Set(lista.map((a) => a.slug)).size).toBe(lista.length);
@@ -226,7 +226,7 @@ describe("artigosRelacionados", () => {
 
   it("os fixos vêm primeiro, sem repetir, e slug inexistente é ignorado", () => {
     const fixo = "saving-em-compras-para-o-cfo";
-    for (const produto of ["nexo", "spend-lab", undefined]) {
+    for (const produto of ["nexo", undefined]) {
       const lista = artigosRelacionados(produto, 3, [fixo, "nao-existe"]);
       expect(lista[0].slug).toBe(fixo);
       expect(lista.length).toBe(3);

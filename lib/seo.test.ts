@@ -15,7 +15,7 @@ describe("endereço canônico", () => {
 
 describe("rotas do sitemap", () => {
   it("lista as páginas públicas", () => {
-    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo", "/academy", "/cursos", "/spend-lab", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
+    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
   });
 
   it("não inclui área logada, admin nem certificados", () => {
@@ -103,7 +103,9 @@ describe("JSON-LD do FAQ", () => {
   const paginasComFaq = [
     { rota: "/nexo", faq: nexoPage.faq },
     { rota: "/academy", faq: academy.faq },
-    { rota: "/spend-lab", faq: spendLab.faq },
+    /* Arquivada em 2026-11-30, mas os textos seguem valendo a regra: a
+       página pode voltar ao ar como está. */
+    { rota: "/spend-lab (arquivada)", faq: spendLab.faq },
   ];
 
   for (const { rota, faq } of paginasComFaq) {

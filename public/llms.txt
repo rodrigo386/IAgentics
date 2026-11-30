@@ -2,13 +2,12 @@
 
 > Automações Inteligentes para Compras e Gestão de Gastos. A IAgentics coloca agentes de IA para rodar dentro da plataforma que sua empresa já usa; os dados permanecem no servidor da sua empresa. Site em português do Brasil (pt-BR).
 
-A IAgentics tem três soluções: Nexo (orquestrador de gestão de gastos), IAgentics Academy (escola de negócios de IA) e IA Spend Lab (consultoria de implementação de IA em Compras). Parcerias: Microsoft AI Cloud Partner, Oracle, SAP, Desk Manager, Anthropic (Claude Partner Network) e NVIDIA Inception Program. Certificação ISO/IEC 27001.
+A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAgentics Academy (escola de negócios de IA). Parcerias: Microsoft AI Cloud Partner, Oracle, SAP, Desk Manager, Anthropic (Claude Partner Network) e NVIDIA Inception Program. Certificação ISO/IEC 27001.
 
 ## Soluções
 
 - [Nexo](https://iagentics.com.br/nexo): orquestrador de seis módulos de agentes de IA para gestão de gastos — Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores. Construído em três camadas: os agentes, a orquestração com o Claude (Anthropic) e o ambiente do cliente. Roda embarcado, integra ao ERP em uso, e os dados sensíveis não saem do servidor do cliente. O módulo de Compras conduz o processo de ponta a ponta: requisição (RC), triagem e aprovação por alçada, RFQ com seleção de fornecedores, propostas via Portal do Fornecedor, negociação com suporte de IA, aprovação final e pedido no ERP.
 - [IAgentics Academy](https://iagentics.com.br/academy): escola de negócios de IA — formações in company, mentorias e imersões. Trilhas práticas de Fundamentos, Assistentes e Agentes de IA.
-- [IA Spend Lab](https://iagentics.com.br/spend-lab): consultoria de implementação de IA em Compras — diagnóstico de maturidade e governança, design e mapeamento de fluxos, transformação digital e formação aplicada em programa de 8 semanas.
 
 ## Formação online
 
@@ -44,9 +43,9 @@ A IAgentics tem três soluções: Nexo (orquestrador de gestão de gastos), IAge
 
 ## Institucional
 
-- [Página inicial](https://iagentics.com.br/): a proposta de valor, o problema (57% das horas de trabalho automatizáveis; 70% do custo em gastos externos com fornecedores), as três soluções e o formulário de contato.
+- [Página inicial](https://iagentics.com.br/): a proposta de valor, o problema (57% das horas de trabalho automatizáveis; 70% do custo em gastos externos com fornecedores), as duas soluções e o formulário de contato.
 - [Política de privacidade](https://iagentics.com.br/privacidade): quais dados o site coleta, com quem compartilha e como pedir remoção, conforme a LGPD.
 
 ## English
 
-- [IAgentics in English](https://iagentics.com.br/en): the home page, [Nexo](https://iagentics.com.br/en/nexo), [IAgentics Academy](https://iagentics.com.br/en/academy), [IA Spend Lab](https://iagentics.com.br/en/spend-lab) and the [Privacy Policy](https://iagentics.com.br/en/privacy) translated into English. Articles, the online course subscription and campaigns are in Portuguese only.
+- [IAgentics in English](https://iagentics.com.br/en): the home page, [Nexo](https://iagentics.com.br/en/nexo) and [IAgentics Academy](https://iagentics.com.br/en/academy), plus the [Privacy Policy](https://iagentics.com.br/en/privacy) translated into English. Articles, the online course subscription and campaigns are in Portuguese only.

@@ -15,7 +15,7 @@ slug: "tail-spend-guia-em-portugues"
 data: 2026-08-20
 autor: "Rodrigo Costa"
 categoria: "Spend e tail spend"
-produto: "spend-lab"
+produto: "nexo"
 status: "publicado"
 ordem: 4
 ---
@@ -188,12 +188,6 @@ pode ser medido, e o método está no guia de [como calcular saving](/artigos/sa
 
 
 <!-- faq -->
-
----
-
-*O [IA Spend Lab](/spend-lab) é o programa da IAgentics Academy para diagnóstico
-de maturidade e implantação de IA com método e governança — incluindo a análise
-de gastos que torna a cauda visível.*
 
 ## Fontes
 

@@ -276,7 +276,6 @@ export const nav = {
     { label: "Nexo", href: "/nexo" },
     { label: "Academy", href: "/academy" },
     { label: "Cursos", href: "/cursos" },
-    { label: "Spend Lab", href: "/spend-lab" },
     /* Entrou junto com a primeira publicação (2026-08-20). Fica por último de
        propósito: os quatro anteriores são produto, artigo é o que sustenta a
        visita — vem depois do que a pessoa veio procurar. Este array alimenta o
@@ -409,7 +408,7 @@ export const solutions = {
     cta: "Conhecer as trilhas",
   },
   eyebrow: "Modelos de negócio",
-  headline: "As 3 soluções da IAgentics",
+  headline: "As soluções da IAgentics",
   /** A FAQ da home (2026-11-24, auditoria de SEO: FAQPage só vale com a FAQ
    *  visível). As perguntas NÃO são novas: são as das páginas de solução,
    *  escolhidas em components/paginas/Home.tsx (PERGUNTAS_DA_HOME). Aqui só
@@ -422,8 +421,8 @@ export const solutions = {
     {
       id: "nexo",
       /** Loop do palco da home (remotion/home-solucoes, 2026-10-07). */
-      filme: "/solucoes/solucao-nexo.mp4",
-      capa: "/solucoes/solucao-nexo-poster.jpg",
+      filme: "/solucoes/solucao-nexo-v2.mp4",
+      capa: "/solucoes/solucao-nexo-v2-poster.jpg",
       name: "Nexo",
       /* 2026-09-04: era "Agentes de IA para Compras" com os cinco agentes em
          chips. O Nexo é o orquestrador; os módulos entram em nome curto (seis desde
@@ -448,6 +447,14 @@ export const solutions = {
       image: "/academy-formacao.jpg",
       imageAlt: "Quatro profissionais reunidos analisando a tela de um notebook",
     },
+  ],
+} as const;
+
+/** SPEND LAB ARQUIVADO (2026-11-30, pedido do Rodrigo: "remover o spend lab
+ *  do site, deixa a página arquivada caso eu queira voltar"). O cartão que a
+ *  home mostrava fica guardado aqui; os textos da página seguem em `spendLab`
+ *  e a rota, em app/(pt)/_arquivo/spend-lab. Como voltar: CLAUDE.md. */
+export const solucoesArquivadas = [
     {
       id: "spend-lab",
       /** Loop do palco da home (remotion/home-solucoes, 2026-10-07). */
@@ -461,8 +468,7 @@ export const solutions = {
       image: "/agent-spend.jpg",
       imageAlt: "Mãos examinando relatórios de gastos impressos com o apoio de uma lupa",
     },
-  ],
-} as const;
+] as const;
 
 export const nexo = {
   kicker: "IAgentics Nexo",

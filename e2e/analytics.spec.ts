@@ -88,7 +88,7 @@ test("o referrer sai como hostname, sem caminho nem querystring", async ({ page 
   const corpos = await lerCorpos(page);
   /* Uma página do próprio site com querystring, e dali um link para outra: o
      referrer do segundo documento é a URL inteira da primeira. */
-  await page.goto("/spend-lab?utm_source=teste&termo=segredo");
+  await page.goto("/academy?utm_source=teste&termo=segredo");
   await expect.poll(() => corpos.length, { timeout: 5000 }).toBeGreaterThan(0);
   corpos.length = 0;
 
@@ -98,6 +98,6 @@ test("o referrer sai como hostname, sem caminho nem querystring", async ({ page 
   const origem = corpos[0].origem as string;
   expect(origem).not.toContain("?");
   expect(origem).not.toContain("segredo");
-  expect(origem).not.toContain("/spend-lab");
+  expect(origem).not.toContain("/academy");
   expect(origem).toMatch(/^[a-z0-9.:-]*$/);
 });

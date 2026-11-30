@@ -1,5 +1,5 @@
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { solutions } from "@/lib/content";
+import { solutions, solucoesArquivadas } from "@/lib/content";
 import { C, FONTE, MONO, entrada, prog } from "../nexo-kit/kit";
 
 /**
@@ -24,7 +24,9 @@ function useT() {
   return (frame / fps) % DURACAO_SOLUCAO;
 }
 
-const sol = (id: string) => solutions.items.find((s) => s.id === id)!;
+/* O Spend Lab saiu da home em 2026-11-30; o cartão dele mora em
+   `solucoesArquivadas` e o filme segue renderizável. */
+const sol = (id: string) => [...solutions.items, ...solucoesArquivadas].find((s) => s.id === id)!;
 
 /* ------------------------------------------------------------ Nexo --- */
 

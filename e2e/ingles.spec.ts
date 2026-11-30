@@ -5,7 +5,6 @@ import { test, expect } from "@playwright/test";
 const PARES = [
   ["/", "/en"],
   ["/nexo", "/en/nexo"],
-  ["/spend-lab", "/en/spend-lab"],
   ["/academy", "/en/academy"],
   ["/privacidade", "/en/privacy"],
 ] as const;

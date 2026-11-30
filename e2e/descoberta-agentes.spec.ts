@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
    responde 200. Um Link header para recurso inexistente passa em verificador
    automático e quebra na cara do agente que seguir o link. */
 
-const ROTAS_HTML = ["/", "/nexo", "/academy", "/cursos", "/spend-lab", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade"];
+const ROTAS_HTML = ["/", "/nexo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade"];
 
 test("as páginas HTML trazem Link headers com describedby e privacy-policy", async ({ request }) => {
   for (const rota of ROTAS_HTML) {
@@ -54,7 +54,7 @@ test("o llms.txt descreve o site atual, não o desligado", async ({ request }) =
 });
 
 test("home e páginas de solução levam aos artigos e à /artigos", async ({ page }) => {
-  for (const rota of ["/", "/nexo", "/spend-lab", "/academy"]) {
+  for (const rota of ["/", "/nexo", "/academy"]) {
     await page.goto(rota);
     const bloco = page.locator("section", { has: page.locator("#artigos-relacionados") });
     await expect(bloco.getByRole("link", { name: "Ver todos os artigos" })).toHaveAttribute("href", "/artigos");

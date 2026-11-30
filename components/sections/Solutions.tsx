@@ -9,7 +9,8 @@ import { solutions as solutionsEn } from "@/lib/content-en/geral";
 import { useLingua } from "@/lib/lingua-cliente";
 
 /**
- * As 3 soluções em "palco fixo" (2026-10-07, pedido do Rodrigo, pensando em
+ * As soluções (duas desde 2026-11-30, quando o Spend Lab foi arquivado; eram
+ * três) em "palco fixo" (2026-10-07, pedido do Rodrigo, pensando em
  * motion). Os nomes correm à esquerda; à direita um palco preso na tela troca
  * o filme de cada solução (remotion/home-solucoes, loops mudos de 8 s) quando
  * a rolagem passa por ela — ou quando o mouse ou o foco do teclado chegam no
@@ -121,8 +122,8 @@ export function Solutions() {
               />
             ))}
           </div>
-          {/* Os três degraus do palco: qual solução está em cena. */}
-          <div aria-hidden="true" className="mt-3 grid grid-cols-3 gap-1">
+          {/* Os degraus do palco, um por solução: qual está em cena. */}
+          <div aria-hidden="true" className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${solutions.items.length}, minmax(0, 1fr))` }}>
             {solutions.items.map((item, i) => (
               <span
                 key={item.id}

@@ -76,11 +76,13 @@ test("as soluções trocam o filme do palco", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#solucoes");
   const filmes = sec.locator("video");
-  await expect(filmes).toHaveCount(3);
+  /* Dois desde 2026-11-30: o Spend Lab foi arquivado. */
+  await expect(filmes).toHaveCount(2);
+  await expect(sec).not.toContainText("Spend Lab");
   await sec.scrollIntoViewIfNeeded();
   await sec.locator('a[href="/academy"]').hover();
   await expect(sec.locator('video[src="/solucoes/solucao-academy-v2.mp4"]')).toHaveClass(/opacity-100/);
-  await expect(sec.locator('video[src="/solucoes/solucao-nexo.mp4"]')).toHaveClass(/opacity-0/);
+  await expect(sec.locator('video[src="/solucoes/solucao-nexo-v2.mp4"]')).toHaveClass(/opacity-0/);
   await expect.poll(() => sec.locator('video[src="/solucoes/solucao-academy-v2.mp4"]').evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
 });
 
@@ -105,7 +107,7 @@ test("o selo Claude Partner está no rodapé e na faixa de parcerias, sem script
 test("o Vamos conversar do menu leva a uma seção de contato em toda página", async ({ page }) => {
   await page.goto("/artigos");
   const artigo = await page.locator('main a[href^="/artigos/"]').first().getAttribute("href");
-  const rotas = ["/", "/nexo", "/academy", "/cursos", "/spend-lab", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade", artigo!];
+  const rotas = ["/", "/nexo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade", artigo!];
   for (const rota of rotas) {
     await page.goto(rota);
     const href = await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Vamos conversar" }).getAttribute("href");
@@ -137,7 +139,6 @@ test("a home mostra a FAQ e o FAQPage traz as mesmas perguntas, nos dois idiomas
       "O Nexo é mais um sistema para o time de Compras aprender?",
       "A IA aprova a compra sozinha?",
       "Qual IA está por trás do Nexo?",
-      "Por onde começa um projeto do IA Spend Lab?",
       "Para quem é a IAgentics Academy?",
       "Dá para estudar sem contratar uma trilha para a empresa?",
     ],
@@ -145,7 +146,6 @@ test("a home mostra a FAQ e o FAQPage traz as mesmas perguntas, nos dois idiomas
       "Is Nexo one more system for the Procurement team to learn?",
       "Does the AI approve purchases on its own?",
       "Which AI powers Nexo?",
-      "Where does an IA Spend Lab project start?",
       "Who is IAgentics Academy for?",
       "Can I study without hiring a learning path for my company?",
     ],
@@ -156,4 +156,22 @@ test("a home mostra a FAQ e o FAQPage traz as mesmas perguntas, nos dois idiomas
     const faq = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((j) => JSON.parse(j)).find((b) => b["@type"] === "FAQPage");
     expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(perguntas);
   }
+});
+
+/* Spend Lab arquivado (2026-11-30, pedido do Rodrigo: "remover o spend lab do
+   site, deixa a página arquivada caso eu queira voltar"): a página não está
+   mais no ar, o endereço antigo leva à home sem 404 e o site não a cita. */
+test("o Spend Lab saiu do site e o endereço antigo leva à home", async ({ page, request }) => {
+  for (const [antiga, destino] of [["/spend-lab", "/"], ["/en/spend-lab", "/en"]] as const) {
+    const r = await request.get(antiga, { maxRedirects: 0 });
+    expect(r.status(), antiga).toBe(307);
+    expect(r.headers()["location"], antiga).toBe(destino);
+  }
+  for (const rota of ["/", "/en", "/nexo", "/academy", "/cursos", "/artigos"]) {
+    await page.goto(rota);
+    await expect(page.locator('a[href$="/spend-lab"]'), rota).toHaveCount(0);
+    await expect(page.getByRole("navigation").first(), rota).not.toContainText("Spend Lab");
+  }
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("spend-lab");
+  expect(await (await request.get("/llms.txt")).text()).not.toContain("Spend Lab");
 });

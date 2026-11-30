@@ -6,7 +6,7 @@ slug: "saving-em-compras-para-o-cfo"
 data: 2026-10-14
 autor: "Rodrigo Costa"
 categoria: "ROI e business case"
-produto: "spend-lab"
+produto: "nexo"
 status: "publicado"
 faq:
   - pergunta: "O que é saving em compras?"
@@ -300,10 +300,8 @@ histórico confiável, e medir saving ali exige organizar o cadastro primeiro.
 categorizar o spend numa
 [análise de gastos (spend analysis)](/artigos/spend-analysis-em-30-dias) e
 encontrar compras do mesmo item em fornecedores diferentes. E é aqui que a pergunta do CFO volta, agora sobre o próprio projeto.
-O módulo de métricas, ROI e governança contínua do
-[IA Spend Lab](/spend-lab) trata exatamente de definir esses indicadores antes da
-implantação, para que o resultado seja medido com uma régua combinada desde o
-primeiro dia.
+Vale definir os indicadores do projeto antes da implantação, para que o resultado
+seja medido com uma régua combinada desde o primeiro dia.
 
 <!-- faq -->
 

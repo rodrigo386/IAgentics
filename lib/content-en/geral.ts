@@ -192,7 +192,6 @@ export const nav: Traducao<typeof pt.nav> = {
     { label: "Nexo", href: "/en/nexo" },
     { label: "Academy", href: "/en/academy" },
     { label: "Courses", href: "/cursos" },
-    { label: "Spend Lab", href: "/en/spend-lab" },
     { label: "Articles", href: "/artigos" },
   ],
 };
@@ -268,7 +267,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
     cta: "Explore the learning tracks (in Portuguese)",
   },
   eyebrow: "Business models",
-  headline: "The 3 IAgentics solutions",
+  headline: "IAgentics solutions",
   faq: {
     eyebrow: "Frequently asked questions",
     titulo: "What people ask before the first conversation",
@@ -276,8 +275,8 @@ export const solutions: Traducao<typeof pt.solutions> = {
   items: [
     {
       id: "nexo",
-      filme: "/solucoes/solucao-nexo.mp4",
-      capa: "/solucoes/solucao-nexo-poster.jpg",
+      filme: "/solucoes/solucao-nexo-v2.mp4",
+      capa: "/solucoes/solucao-nexo-v2-poster.jpg",
       name: "Nexo",
       promise: "Spend management orchestrator",
       platform: "Microsoft · Desk Manager",
@@ -297,18 +296,6 @@ export const solutions: Traducao<typeof pt.solutions> = {
       href: "/en/academy",
       image: "/academy-formacao.jpg",
       imageAlt: "Four professionals gathered around a laptop screen, analyzing it",
-    },
-    {
-      id: "spend-lab",
-      filme: "/solucoes/solucao-spend-lab.mp4",
-      capa: "/solucoes/solucao-spend-lab-poster.jpg",
-      name: "IA Spend Lab",
-      promise: "AI Implementation Consulting for Procurement",
-      platform: "From maturity to results",
-      scope: ["Assessment", "Consulting", "Training"],
-      href: "/en/spend-lab",
-      image: "/agent-spend.jpg",
-      imageAlt: "Hands examining printed spend reports with a magnifying glass",
     },
   ],
 };
@@ -346,3 +333,18 @@ export const contact: Traducao<typeof pt.contact> = {
 export const footer: Traducao<typeof pt.footer> = {
   note: "AI agents for Procurement and Spend Management.",
 };
+
+export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
+    {
+      id: "spend-lab",
+      filme: "/solucoes/solucao-spend-lab.mp4",
+      capa: "/solucoes/solucao-spend-lab-poster.jpg",
+      name: "IA Spend Lab",
+      promise: "AI Implementation Consulting for Procurement",
+      platform: "From maturity to results",
+      scope: ["Assessment", "Consulting", "Training"],
+      href: "/en/spend-lab",
+      image: "/agent-spend.jpg",
+      imageAlt: "Hands examining printed spend reports with a magnifying glass",
+    },
+];
