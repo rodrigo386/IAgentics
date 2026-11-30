@@ -1,6 +1,7 @@
 ---
 titulo: "ROI de IA em Compras: o que responder quando o CFO pergunta"
-descricao: "O saving direto justifica o piloto e não justifica o próximo investimento. Como medir capacidade liberada — a métrica que sustenta a fase 2 — e organizar a conversa com o CFO."
+tituloSeo: "ROI de IA em Compras: o que responder ao CFO | IAgentics"
+descricao: "O saving direto justifica o piloto, mas não o próximo investimento. Como medir a capacidade liberada, métrica da fase 2, e conduzir a conversa com o CFO."
 slug: "roi-de-ia-em-compras-o-que-responder-ao-cfo"
 data: 2026-08-20
 autor: "Rodrigo Costa"

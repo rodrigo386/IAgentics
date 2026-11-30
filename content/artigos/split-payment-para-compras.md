@@ -1,7 +1,7 @@
 ---
 titulo: "Split payment: o que muda para quem compra"
 tituloSeo: "Split payment na Reforma: o que muda em Compras | IAgentics"
-descricao: "No split payment, o IBS e a CBS são separados no pagamento ao fornecedor. Veja como funciona pela LC 214, quando começa, o que muda no crédito e no fluxo de Compras."
+descricao: "O IBS e a CBS são separados no pagamento ao fornecedor. Como funciona pela LC 214, quando começa e o que muda no crédito e no fluxo de Compras."
 slug: "split-payment-para-compras"
 data: 2026-11-19
 autor: "Rodrigo Costa"

@@ -1,5 +1,6 @@
 ---
 titulo: "Os 7 passos do processo de compras — e o que a IA faz em cada um"
+tituloSeo: "Processo de compras em 7 passos e o que a IA faz em cada um"
 descricao: "Da requisição ao pedido no ERP: onde cada etapa do processo de compras trava na prática, e o que dá para delegar a uma IA em cada uma delas."
 slug: "processo-de-compras-sete-passos-ia"
 data: 2026-08-20
