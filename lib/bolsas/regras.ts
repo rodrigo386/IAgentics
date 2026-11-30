@@ -86,28 +86,25 @@ export function normalizarLinkedin(v: unknown): string | null {
 export function validarInscricao(corpo: unknown): { ok: true; dados: InscricaoValida } | { ok: false; motivo: Motivo } {
   const c = (corpo && typeof corpo === "object" ? corpo : {}) as Record<string, unknown>;
 
+  /* Desde 2026-11-30 (pedido do Rodrigo: "deixe todos os campos opcionais,
+     para destravar o envio"; 102 visitas e 4 inscrições na primeira semana,
+     com envios barrados no problema e nos perfis) só o e-mail e as duas
+     caixas de aceite são exigidos: o e-mail é a inscrição (único no banco) e
+     é por ele que sai o resultado; o aceite do regulamento e a ciência dos
+     dados não podem ser opcionais. O resto vazio grava "" (ou null nos
+     perfis), e o que vier fora do formato é guardado como veio, para a
+     equipe ler na avaliação em vez de a pessoa ser barrada. */
   const nome = texto(c.nome, 120);
-  if (nome.length < 3 || !nome.includes(" ")) return { ok: false, motivo: "nome" };
   const email = texto(c.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, motivo: "email" };
   const whatsapp = texto(c.whatsapp, 40).replace(/\D/g, "");
-  if (whatsapp.length < 10 || whatsapp.length > 13) return { ok: false, motivo: "whatsapp" };
-  /* Opcional desde 2026-11-23: a primeira inscrição do lançamento travou no
-     campo de quem não está trabalhando. Vazio é gravado como "". */
   const empresa = texto(c.empresa, 120);
-
-  /* Os dois campos vazios, ou algum preenchido com algo que não é perfil:
-     melhor avisar agora do que a equipe achar um link quebrado. */
-  const instagram = normalizarInstagram(c.instagram);
-  const linkedin = normalizarLinkedin(c.linkedin);
-  const preencheuIg = texto(c.instagram) !== "";
-  const preencheuLi = texto(c.linkedin) !== "";
-  if ((!instagram && !linkedin) || (preencheuIg && !instagram) || (preencheuLi && !linkedin)) return { ok: false, motivo: "perfis" };
+  const instagram = normalizarInstagram(c.instagram) ?? (texto(c.instagram, 200) || null);
+  const linkedin = normalizarLinkedin(c.linkedin) ?? (texto(c.linkedin, 300) || null);
 
   /* O problema guarda as quebras de linha (são "5 linhas"), mas não brancos
-     sobrando. */
-  const problema = typeof c.problema === "string" ? c.problema.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n") : "";
-  if (problema.length < PROBLEMA_MIN || problema.length > PROBLEMA_MAX) return { ok: false, motivo: "problema" };
+     sobrando. Acima do limite é cortado, não recusado. */
+  const problema = typeof c.problema === "string" ? c.problema.trim().replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").slice(0, PROBLEMA_MAX) : "";
 
   if (c.regulamento !== true) return { ok: false, motivo: "regulamento" };
   if (c.cienciaDados !== true) return { ok: false, motivo: "cienciaDados" };

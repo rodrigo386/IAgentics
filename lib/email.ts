@@ -256,6 +256,12 @@ export const RESPONDER_BOLSAS = "contato@iagentics.com.br";
  * acaba; não selecionado, até 10/01/2027. O link leva à página do voucher,
  * que só existe para quem tem o código.
  */
+/** Saudação dos e-mails do Desafio Prova Real: o nome é opcional na inscrição
+ *  desde 2026-11-30, e "Olá, ." sairia sem ele. */
+function ola(primeiroNome: string): string {
+  return primeiroNome ? `Olá, ${primeiroNome}.` : "Olá.";
+}
+
 export function emailVoucherBolsa(nome: string, d: { url: string; validoAte: string; bolsista: boolean }) {
   const primeiroNome = nome.trim().split(/\s+/)[0];
   const e = escapeHtml;
@@ -270,9 +276,9 @@ export function emailVoucherBolsa(nome: string, d: { url: string; validoAte: str
 
   return {
     assunto: `Seu voucher: ${PRECO_FUNDADOR} por mês na IAgentics Academy`,
-    texto: [`Olá, ${primeiroNome}.`, abertura, oferta, `Use o voucher: ${d.url}`, validade, duvidas, "IAgentics Academy · iagentics.com.br"].join("\n\n"),
+    texto: [ola(primeiroNome), abertura, oferta, `Use o voucher: ${d.url}`, validade, duvidas, "IAgentics Academy · iagentics.com.br"].join("\n\n"),
     html: moldura(
-      `<p style="margin:0 0 16px;font-size:16px">Olá, ${e(primeiroNome)}.</p>` +
+      `<p style="margin:0 0 16px;font-size:16px">${e(ola(primeiroNome))}</p>` +
         `<p style="margin:0 0 16px;font-size:17px;line-height:1.5;font-weight:bold;color:#131723">${e(abertura)}</p>` +
         paragrafo(e(oferta)) +
         botao +
@@ -308,9 +314,9 @@ export function emailResultadoBolsa(nome: string, selecionado: boolean) {
 
   return {
     assunto: selecionado ? "Você foi selecionado(a): Desafio Prova Real" : "Resultado do Desafio Prova Real",
-    texto: [`Olá, ${primeiroNome}.`, ...paragrafos, corrigir, "IAgentics Academy · iagentics.com.br"].join("\n\n"),
+    texto: [ola(primeiroNome), ...paragrafos, corrigir, "IAgentics Academy · iagentics.com.br"].join("\n\n"),
     html: moldura(
-      `<p style="margin:0 0 16px;font-size:16px">Olá, ${e(primeiroNome)}.</p>` +
+      `<p style="margin:0 0 16px;font-size:16px">${e(ola(primeiroNome))}</p>` +
         `<p style="margin:0 0 16px;font-size:17px;line-height:1.5;font-weight:bold;color:#131723">${e(paragrafos[0])}</p>` +
         paragrafos.slice(1).map((p) => paragrafo(e(p))).join("") +
         paragrafo(e(corrigir)),
@@ -337,7 +343,7 @@ export function emailInscricaoBolsa(nome: string, opcoes: { grupo: boolean }) {
   return {
     assunto: "Inscrição confirmada: Desafio Prova Real",
     texto: [
-      `Olá, ${primeiroNome}.`,
+      ola(primeiroNome),
       recebida,
       proximo,
       `Siga a ${instagram.handle}: ${instagram.url}`,
@@ -351,7 +357,7 @@ export function emailInscricaoBolsa(nome: string, opcoes: { grupo: boolean }) {
       .filter(Boolean)
       .join("\n\n"),
     html: moldura(
-      `<p style="margin:0 0 16px;font-size:16px">Olá, ${e(primeiroNome)}.</p>` +
+      `<p style="margin:0 0 16px;font-size:16px">${e(ola(primeiroNome))}</p>` +
         `<p style="margin:0 0 16px;font-size:17px;line-height:1.5;font-weight:bold;color:#131723">${e(recebida)}</p>` +
         paragrafo(e(proximo)) +
         botao +

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { bolsas } from "@/lib/content";
 import { CAMPOS_BOLSAS, MOTIVOS_BOLSAS } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
-import { PROBLEMA_MIN, normalizarInstagram, normalizarLinkedin } from "@/lib/bolsas/regras";
 
 /**
  * Formulário do Desafio Prova Real (2026-11-03; refeito em 2026-11-18). O servidor valida tudo de
@@ -61,25 +60,6 @@ export function InscricaoForm() {
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    /* Instagram e LinkedIn vazios: avisa aqui, sem ir ao servidor (no
-       lançamento, a primeira inscrição só descobriu a regra pela recusa). */
-    if (!String(f.get("instagram") ?? "").trim() && !String(f.get("linkedin") ?? "").trim()) {
-      registrarEvento("bolsas_bloqueio_instagram");
-      setErro(t.erros.perfis);
-      (e.currentTarget.elements.namedItem("instagram") as HTMLInputElement | null)?.focus();
-      return;
-    }
-    /* Perfil preenchido que o servidor recusaria: diz QUAL campo, aqui mesmo
-       (2026-11-27: quatro recusas de "perfis" do servidor sem dizer o campo). */
-    for (const [nome, normalizar] of [["instagram", normalizarInstagram], ["linkedin", normalizarLinkedin]] as const) {
-      const valor = String(f.get(nome) ?? "").trim();
-      if (valor && !normalizar(valor)) {
-        registrarEvento(`bolsas_bloqueio_${nome}`);
-        setErro(t.perfilInvalido[nome]);
-        (e.currentTarget.elements.namedItem(nome) as HTMLInputElement | null)?.focus();
-        return;
-      }
-    }
     setEnviando(true);
     setErro(null);
     registrarEvento("bolsas_formulario_envio");
@@ -131,7 +111,7 @@ export function InscricaoForm() {
     <form onSubmit={enviar} onFocus={aoFocar} onInvalidCapture={aoBarrar} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5">
         <span className={rotulo}>{t.nome}</span>
-        <input name="nome" required autoComplete="name" className={campo} />
+        <input name="nome" autoComplete="name" className={campo} />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
@@ -140,7 +120,7 @@ export function InscricaoForm() {
         </label>
         <label className="flex flex-col gap-1.5">
           <span className={rotulo}>{t.whatsapp}</span>
-          <input name="whatsapp" type="tel" required autoComplete="tel" className={campo} />
+          <input name="whatsapp" type="tel" autoComplete="tel" className={campo} />
         </label>
       </div>
       <label className="flex flex-col gap-1.5">
@@ -168,9 +148,7 @@ export function InscricaoForm() {
         <span className="text-sm text-fg-muted">{t.problemaNota}</span>{" "}
         <textarea
           name="problema"
-          required
           rows={5}
-          minLength={PROBLEMA_MIN}
           maxLength={MAX}
           value={problema}
           onChange={(e) => setProblema(e.target.value)}
@@ -178,9 +156,7 @@ export function InscricaoForm() {
         />
       </label>
       <p className="-mt-2 text-right font-mono text-xs tabular-nums text-fg-muted" aria-live="polite">
-        {problema.trim().length > 0 && problema.trim().length < PROBLEMA_MIN
-          ? t.problemaFaltam(PROBLEMA_MIN - problema.trim().length)
-          : `${problema.length}/${MAX}`}
+        {`${problema.length}/${MAX}`}
       </p>
       {/* Isca para robôs: fora da tela e da ordem de tabulação. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

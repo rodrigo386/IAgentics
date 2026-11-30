@@ -56,20 +56,27 @@ describe("validarInscricao", () => {
     const r = validarInscricao({ ...base, contatoComercial: true, grupoWhatsapp: true, usoImagem: true });
     expect(r.ok && r.dados.contatoComercial && r.dados.grupoWhatsapp && r.dados.usoImagem).toBe(true);
   });
-  it("exige pelo menos um perfil, e válido", () => {
-    expect(validarInscricao({ ...base, instagram: "" })).toEqual({ ok: false, motivo: "perfis" });
-    expect(validarInscricao({ ...base, linkedin: "meu linkedin" })).toEqual({ ok: false, motivo: "perfis" });
-    const so = validarInscricao({ ...base, instagram: "", linkedin: "linkedin.com/in/ana-souza/" });
-    expect(so.ok && so.dados.linkedin).toBe("https://www.linkedin.com/in/ana-souza");
-  });
-  it("recusa as duas caixas obrigatórias desmarcadas e os campos inválidos", () => {
+  it("desde 2026-11-30 só o e-mail e as duas caixas são exigidos", () => {
+    const so = validarInscricao({ email: "a@b.com", regulamento: true, cienciaDados: true });
+    expect(so).toEqual({
+      ok: true,
+      dados: {
+        nome: "", email: "a@b.com", whatsapp: "", empresa: "", instagram: null, linkedin: null, problema: "",
+        contatoComercial: false, grupoWhatsapp: false, usoImagem: false,
+      },
+    });
+    expect(validarInscricao({ ...base, email: "" })).toEqual({ ok: false, motivo: "email" });
+    expect(validarInscricao({ ...base, email: "ana@" })).toEqual({ ok: false, motivo: "email" });
     expect(validarInscricao({ ...base, regulamento: false })).toEqual({ ok: false, motivo: "regulamento" });
     expect(validarInscricao({ ...base, cienciaDados: "on" })).toEqual({ ok: false, motivo: "cienciaDados" });
-    expect(validarInscricao({ ...base, nome: "Ana" })).toEqual({ ok: false, motivo: "nome" });
-    const semEmpresa = validarInscricao({ ...base, empresa: "" });
-    expect(semEmpresa.ok && semEmpresa.dados.empresa).toBe("");
-    expect(validarInscricao({ ...base, problema: "curto" })).toEqual({ ok: false, motivo: "problema" });
-    expect(validarInscricao({ ...base, problema: "x".repeat(601) })).toEqual({ ok: false, motivo: "problema" });
+  });
+  it("o que vem fora do formato é guardado como veio, sem barrar", () => {
+    const r = validarInscricao({ ...base, nome: "Ana", linkedin: "meu linkedin", problema: "curto" });
+    expect(r.ok && [r.dados.nome, r.dados.linkedin, r.dados.problema]).toEqual(["Ana", "meu linkedin", "curto"]);
+    const so = validarInscricao({ ...base, instagram: "", linkedin: "linkedin.com/in/ana-souza/" });
+    expect(so.ok && so.dados.linkedin).toBe("https://www.linkedin.com/in/ana-souza");
+    const longo = validarInscricao({ ...base, problema: "x".repeat(601) });
+    expect(longo.ok && longo.dados.problema.length).toBe(600);
   });
 });
 

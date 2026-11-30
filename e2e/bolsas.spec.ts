@@ -68,7 +68,7 @@ test("inscrição completa: o formulário pede só os campos do mapa e confirma 
   await expect(page.getByRole("status")).toContainText("Inscrição recebida");
 });
 
-test("a rota confere tudo de novo: caixa obrigatória, isca, repetição e a rota do vídeo que saiu", async ({ request }) => {
+test("a rota confere tudo de novo: caixa obrigatória, e-mail, isca, repetição e a rota do vídeo que saiu", async ({ request }) => {
   const base = {
     nome: "Ana Teste Souza", email: `rota-${Date.now()}@exemplo-teste.com`, whatsapp: "11988887777", empresa: "Empresa Teste",
     instagram: "@ana", linkedin: "", problema: "Levo 3 horas por semana montando o comparativo.", regulamento: true, cienciaDados: true,
@@ -76,6 +76,9 @@ test("a rota confere tudo de novo: caixa obrigatória, isca, repetição e a rot
   const semAceite = await request.post("/api/bolsas", { data: { ...base, regulamento: false } });
   expect(semAceite.status()).toBe(422);
   expect(await semAceite.json()).toEqual({ error: "regulamento" });
+  const semEmail = await request.post("/api/bolsas", { data: { ...base, email: "" } });
+  expect(semEmail.status()).toBe(422);
+  expect(await semEmail.json()).toEqual({ error: "email" });
 
   expect((await request.post("/api/bolsas", { data: { site: "spam.example" } })).status()).toBe(200);
 
@@ -111,39 +114,16 @@ test("a página mede o começo do formulário e o campo em que o navegador barro
   expect(await eventos()).not.toContain("bolsas_formulario_envio");
 });
 
-/* 2026-11-23: a primeira inscrição do lançamento travou na empresa (não
-   estava trabalhando) e só soube da regra dos perfis pela recusa. */
-test("empresa é opcional e a falta de Instagram e LinkedIn é avisada antes de enviar", async ({ page }) => {
+/* 2026-11-30: 102 visitas e 4 inscrições na primeira semana, com envios
+   barrados no problema e nos perfis. Só o e-mail e as duas caixas de aceite
+   continuam exigidos. */
+test("só o e-mail e os dois aceites são exigidos; o resto pode ficar vazio", async ({ page }) => {
   await page.goto("/bolsas");
-  await preencher(page, `perfis-${Date.now()}@exemplo-teste.com`);
-  await page.getByLabel("Empresa onde trabalha (opcional)").fill("");
-  await page.getByLabel("Perfil no Instagram").fill("");
-  await expect(page.getByText("Instagram ou LinkedIn: preencha pelo menos um")).toBeVisible();
-  let foi = false;
-  await page.route("**/api/bolsas", (r) => { foi = true; return r.abort(); });
+  await page.getByLabel("E-mail", { exact: true }).fill(`minimo-${Date.now()}@exemplo-teste.com`);
+  await page.getByRole("checkbox", { name: /li e aceito o/ }).check();
+  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
   await page.getByRole("button", { name: "Enviar inscrição" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "Informe o Instagram ou o LinkedIn" })).toBeVisible();
-  await expect(page.getByLabel("Perfil no Instagram")).toBeFocused();
-  expect(foi).toBe(false);
-});
-
-/* 2026-11-27: quatro recusas de "perfis" do servidor num dia, sem dizer qual
-   campo. Agora o navegador aponta o campo, e o LinkedIn aceita o nome de
-   usuário sozinho. */
-test("perfil inválido é apontado no campo, e o contador diz quanto falta no problema", async ({ page }) => {
-  await page.goto("/bolsas");
-  await preencher(page, `perfil-campo-${Date.now()}@exemplo-teste.com`);
-  let foi = false;
-  await page.route("**/api/bolsas", (r) => { foi = true; return r.abort(); });
-  await page.getByLabel("Perfil no LinkedIn").fill("Ana Souza");
-  await page.getByRole("button", { name: "Enviar inscrição" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "O LinkedIn não parece um perfil" })).toBeVisible();
-  await expect(page.getByLabel("Perfil no LinkedIn")).toBeFocused();
-  expect(foi).toBe(false);
-
-  const problema = page.getByRole("textbox", { name: /Qual problema/ });
-  await problema.fill("Cotação lenta");
-  await expect(page.getByText("Faltam 7 caracteres")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("Inscrição recebida");
 });
 
 test("o regulamento abre e volta para o desafio", async ({ page }) => {

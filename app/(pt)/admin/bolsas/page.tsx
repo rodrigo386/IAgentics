@@ -322,14 +322,24 @@ export default async function PainelBolsas({
                       </p>
                       <p className="flex flex-wrap gap-x-4 text-fg">
                         {l.instagram ? (
-                          <a href={l.instagram} target="_blank" rel="noopener noreferrer" className="underline">
-                            Instagram<span className="sr-only"> de {l.nome}. {s.linha.abrirPerfil}</span>
-                          </a>
+                          l.instagram.startsWith("https://") ? (
+                            <a href={l.instagram} target="_blank" rel="noopener noreferrer" className="underline">
+                              Instagram<span className="sr-only"> de {l.nome}. {s.linha.abrirPerfil}</span>
+                            </a>
+                          ) : (
+                            /* Desde 2026-11-30 o perfil fora do formato é guardado como veio: texto, nunca link. */
+                            <span className="text-fg-muted">Instagram: {l.instagram}</span>
+                          )
                         ) : null}
                         {l.linkedin ? (
-                          <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
-                            LinkedIn<span className="sr-only"> de {l.nome}. {s.linha.abrirPerfil}</span>
-                          </a>
+                          l.linkedin.startsWith("https://") ? (
+                            <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+                              LinkedIn<span className="sr-only"> de {l.nome}. {s.linha.abrirPerfil}</span>
+                            </a>
+                          ) : (
+                            /* Desde 2026-11-30 o perfil fora do formato é guardado como veio: texto, nunca link. */
+                            <span className="text-fg-muted">LinkedIn: {l.linkedin}</span>
+                          )
                         ) : null}
                       </p>
                       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">{s.linha.problema}</p>
