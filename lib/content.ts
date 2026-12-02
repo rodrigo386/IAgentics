@@ -295,8 +295,10 @@ export const hero = {
      Três correções de concordância sobre o ditado: "multi agêntica" →
      "multiagênticas", "integrado" → "integradas" (concordam com "soluções") e
      "ISO27001" → "ISO/IEC 27001", que é como o resto do site escreve. */
+  /* Encurtado em 2026-12-02, ditado pelo Rodrigo: saiu "dentro do ambiente
+     Microsoft e do Space da Desk Manager". */
   subtext:
-    "Primeira empresa brasileira de soluções multiagênticas de IA para gestão de gastos, integradas ao seu ERP e dentro do ambiente Microsoft e do Space da Desk Manager, oferecendo segurança certificada ISO/IEC 27001 e governança de dados.",
+    "Primeira empresa brasileira de soluções multiagênticas de IA para gestão de gastos, integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001 e governança de dados.",
   /** Description da home (title vem do layout: nome · tagline, que é o título do pitch).
    *
    *  CABE NO QUE O BUSCADOR MOSTRA. A versão anterior tinha 192 caracteres e
@@ -364,6 +366,24 @@ export const partners = {
   ],
   /** Anthropic ships a clean single-color mark via simple-icons, so it renders as SVG. */
   anthropic: { name: "Anthropic" },
+} as const;
+
+/**
+ * Clientes, na hero da home logo abaixo das parcerias (2026-12-02, pedido do
+ * Rodrigo, que ditou a frase e a lista). Logos oficiais, nunca recoloridos,
+ * sobre a mesma placa clara das parcerias. Envu se escreve assim (o pedido
+ * veio "Envue"); a Uchem assina o logo como "Universal Chemical".
+ * Logo trocado ganha nome novo (-v2): o Cloudflare guarda pelo endereço.
+ */
+export const clientes = {
+  label: "Empresas que utilizam soluções IAgentics",
+  logos: [
+    { name: "QuintoAndar", src: "/clientes/quintoandar-v1.png", w: 787, h: 104 },
+    { name: "CTC", src: "/academy/ctc.png", w: 600, h: 334 },
+    { name: "Envu", src: "/clientes/envu-v1.png", w: 900, h: 203 },
+    { name: "Grupo Petrópolis", src: "/clientes/grupo-petropolis-v1.png", w: 901, h: 266 },
+    { name: "Uchem (Universal Chemical)", src: "/clientes/uchem-v1.png", w: 377, h: 256 },
+  ],
 } as const;
 
 /**

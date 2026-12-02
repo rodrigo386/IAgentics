@@ -199,7 +199,7 @@ export const nav: Traducao<typeof pt.nav> = {
 export const hero: Traducao<typeof pt.hero> = {
   headline: ["Intelligent Automation for", "Procurement & Spend Management"],
   subtext:
-    "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP and running inside the Microsoft environment and Desk Manager's Space, with ISO/IEC 27001 certified security and data governance.",
+    "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP, with ISO/IEC 27001 certified security and data governance.",
   descricao:
     "Nexo orchestrates six modules of AI agents for Procurement and Spend Management, inside the platform your company already uses. Data stays on your company's servers.",
   imageAlt:
@@ -236,6 +236,17 @@ export const partners: Traducao<typeof pt.partners> = {
     { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
   ],
   anthropic: { name: "Anthropic" },
+};
+
+export const clientes: Traducao<typeof pt.clientes> = {
+  label: "Companies that use IAgentics solutions",
+  logos: [
+    { name: "QuintoAndar", src: "/clientes/quintoandar-v1.png", w: 787, h: 104 },
+    { name: "CTC", src: "/academy/ctc.png", w: 600, h: 334 },
+    { name: "Envu", src: "/clientes/envu-v1.png", w: 900, h: 203 },
+    { name: "Grupo Petrópolis", src: "/clientes/grupo-petropolis-v1.png", w: 901, h: 266 },
+    { name: "Uchem (Universal Chemical)", src: "/clientes/uchem-v1.png", w: 377, h: 256 },
+  ],
 };
 
 export const credenciais: Traducao<typeof pt.credenciais> = {

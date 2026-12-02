@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { OrquestradorGraph } from "@/components/ui/OrquestradorGraph";
+import { ClientesRow } from "@/components/ui/ClientesRow";
 import { PartnersRow } from "@/components/ui/PartnersRow";
 import { linguaAtual, textos } from "@/lib/textos";
 
@@ -23,7 +24,7 @@ import { linguaAtual, textos } from "@/lib/textos";
  * parceiro aparece uma vez só.
  */
 export function Hero() {
-  const { hero, cta, partners } = textos();
+  const { hero, cta, partners, clientes } = textos();
   /* ALTURA: `100dvh - 4rem`, não `100dvh`. O nav mede 4rem e fica POR CIMA da
      hero, então a tela cheia menos o nav é a medida honesta do que sobra para
      o conteúdo — é a mesma das capas da /academy e do /spend-lab. A regra do
@@ -106,6 +107,16 @@ export function Hero() {
                 {partners.label}
               </p>
               <PartnersRow variante="coluna" />
+            </div>
+
+            {/* Clientes, logo abaixo das parcerias (2026-12-02, pedido do
+                Rodrigo). Cinco placas numa linha a partir de `sm`; no celular,
+                duas por linha. */}
+            <div className="hero-fade mt-8" style={{ animationDelay: "540ms" }}>
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">
+                {clientes.label}
+              </p>
+              <ClientesRow />
             </div>
           </div>
 

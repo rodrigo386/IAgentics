@@ -35,6 +35,24 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
   await expect(parcerias.getByRole("listitem")).toHaveCount(6);
   await expect(parcerias.getByRole("img", { name: "NVIDIA Inception Program" })).toBeVisible();
   await expect(parcerias).toBeVisible();
+
+  /* Os clientes ficam logo abaixo das parcerias (2026-12-02): cinco logos,
+     cada um carregado de verdade, e a frase da hero sem o trecho que saiu. */
+  const clientes = page.locator('#topo ul[aria-label="Empresas que utilizam soluções IAgentics"]');
+  await expect(clientes.getByRole("listitem")).toHaveCount(5);
+  for (const nome of ["QuintoAndar", "CTC", "Envu", "Grupo Petrópolis", "Uchem (Universal Chemical)"]) {
+    const logo = clientes.getByRole("img", { name: nome, exact: true });
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(
+    await clientes.evaluate((c) => {
+      const p = document.querySelector('#topo ul[aria-label="Parcerias"]')!;
+      return c.getBoundingClientRect().top >= p.getBoundingClientRect().bottom;
+    }),
+  ).toBe(true);
+  await expect(page.locator("#topo")).toContainText("integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001");
+  await expect(page.locator("#topo")).not.toContainText("Space da Desk Manager");
 });
 
 test("'O problema' traz os dois números do pitch com a fonte visível", async ({ page }) => {
