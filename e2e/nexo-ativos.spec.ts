@@ -10,6 +10,12 @@ test("é página pública, com canonical, no sitemap, e mostra as quatro telas d
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Colaboradores e custo", "Desligamento e recolhimento", "Leasing e garantias", "IA: insights e copiloto"]);
   await expect(page.locator('video[src="/nexo/nexo-ativos-passos-v2.mp4"]')).toBeAttached();
+  /* O segundo filme (2026-12-03): o copiloto respondendo, depois do filme do produto. */
+  const copiloto = page.locator("#copiloto");
+  await expect(copiloto.getByRole("heading", { level: 2 })).toHaveText("Pergunte. O copiloto responde na sua frente.");
+  await expect(copiloto.locator('video[src="/nexo/nexo-copiloto-v1.mp4"]')).toBeAttached();
+  await expect(page.locator("video")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(2);
   for (const fora of ["Vot.", "POG", "CMDB", "provisório"]) await expect(page.locator("main")).not.toContainText(fora);
   await expect(page.locator("#contato")).toBeAttached();
   const xml = await (await request.get("/sitemap.xml")).text();

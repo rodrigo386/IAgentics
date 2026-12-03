@@ -255,6 +255,22 @@ export const nexoPaginas = {
       src: "/nexo/nexo-ativos-passos-v2.mp4",
       label: "Vídeo sem som do Nexo Gestão de Ativos: custo por área, desligamento e recolhimento, leasing e garantias, e as recomendações da IA.",
     },
+    /* O segundo filme da página (2026-12-03, pedido do Rodrigo: "faça o mesmo
+       na página de gestão de ativos", depois do filme da MIA montando o painel
+       em Compras). O módulo de Ativos não tem construtor de painel; o
+       equivalente é o copiloto respondendo sobre o inventário. Cinco capturas
+       reais da aba Copiloto (homologação, dados fictícios; lá o copiloto
+       responde por regras, e o quadro mostra esse aviso). `frase` e `pronto`
+       aparecem dentro do filme: mudou, renderize (`nexo-copiloto`). */
+    copiloto: {
+      titulo: "Pergunte. O copiloto responde na sua frente.",
+      texto: "Quantos notebooks estão parados no estoque? Quanto vale o que ficou com quem saiu da empresa? Quantas linhas ninguém usa? O copiloto consulta o inventário e responde na hora, dentro do que o seu papel pode ver.",
+      frase: "Perguntando ao copiloto do inventário",
+      pronto: "Quatro respostas. Nenhuma planilha aberta.",
+      src: "/nexo/nexo-copiloto-v1.mp4",
+      label: "Vídeo sem som: o copiloto do Nexo Gestão de Ativos responde quantos notebooks há em estoque, o valor em risco com desligados, as garantias vencendo e as linhas sem uso.",
+      legenda: "Tela do ambiente de demonstração, com dados fictícios.",
+    },
     telas: {
       eyebrow: "O produto",
       titulo: "O que tem dentro",

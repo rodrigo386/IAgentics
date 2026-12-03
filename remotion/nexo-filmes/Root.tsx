@@ -20,6 +20,11 @@ import q08 from "./painel/q08.jpg";
 import q09 from "./painel/q09.jpg";
 import q10 from "./painel/q10.jpg";
 import q11 from "./painel/q11.jpg";
+import k01 from "./copiloto/q01.jpg";
+import k02 from "./copiloto/q02.jpg";
+import k03 from "./copiloto/q03.jpg";
+import k04 from "./copiloto/q04.jpg";
+import k05 from "./copiloto/q05.jpg";
 import { FilmeMontagem, duracaoDaMontagem, type PropsMontagem } from "./FilmeMontagem";
 import rVisao from "./telas/reports-visao.jpg";
 import rCategorias from "./telas/reports-categorias.jpg";
@@ -68,12 +73,24 @@ const painel: PropsMontagem = {
   pronto: nexoPaginas.compras.reports.painel.pronto,
 };
 
+/* O copiloto da Gestão de Ativos respondendo: cinco capturas reais, uma por
+   pergunta, com mais tempo por quadro para dar leitura. */
+const PASSO_COPILOTO = 2.6;
+const copiloto: PropsMontagem = {
+  quadros: [k01, k02, k03, k04, k05].map(url),
+  frase: nexoPaginas.gestaoAtivos.copiloto.frase,
+  pronto: nexoPaginas.gestaoAtivos.copiloto.pronto,
+  rotulo: "IA",
+  passo: PASSO_COPILOTO,
+};
+
 export function RootNexoFilmes() {
   return (
     <>
       <Composition id="nexo-compras-passos" component={FilmePassos} defaultProps={compras} durationInFrames={Math.round(duracaoDoFilme(compras.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-reports" component={FilmePassos} defaultProps={reports} durationInFrames={Math.round(duracaoDoFilme(reports.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-painel" component={FilmeMontagem} defaultProps={painel} durationInFrames={Math.round(duracaoDaMontagem(painel.quadros.length) * FPS)} fps={FPS} width={1920} height={1080} />
+      <Composition id="nexo-copiloto" component={FilmeMontagem} defaultProps={copiloto} durationInFrames={Math.round(duracaoDaMontagem(copiloto.quadros.length, PASSO_COPILOTO) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-ativos-passos" component={FilmePassos} defaultProps={ativos} durationInFrames={Math.round(duracaoDoFilme(ativos.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
     </>
   );

@@ -10,6 +10,7 @@ import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterPainel from "@/public/nexo/nexo-painel-v1-poster.jpg";
+import posterCopiloto from "@/public/nexo/nexo-copiloto-v1-poster.jpg";
 import posterReports from "@/public/nexo/nexo-reports-v2-poster.jpg";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
@@ -198,6 +199,18 @@ export function PaginaAtivos() {
           <Rotulo className="text-brand-blue">{a.video.eyebrow}</Rotulo>
           <h2 id="video-ativos" className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.video.titulo}</h2>
           <VideoVitrine className="mt-10 aspect-video w-full max-w-[1100px]" src={a.video.src} poster={posterAtivos} label={a.video.label} textos={nexo.controlesVideo} semSom />
+        </div>
+      </section>
+      {/* O copiloto respondendo sobre o inventário (capturas reais em
+          sequência, não gravação de tela): o par do filme do painel em Compras. */}
+      <section id="copiloto" className="border-t border-line py-20 sm:py-24">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-3xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-4xl">{a.copiloto.titulo}</h2>
+            <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-fg-muted">{a.copiloto.texto}</p>
+            <p className="mt-6 text-sm text-fg-muted">{a.copiloto.legenda}</p>
+          </div>
+          <VideoVitrine className="aspect-video w-full lg:col-span-8" src={a.copiloto.src} poster={posterCopiloto} label={a.copiloto.label} textos={nexo.controlesVideo} semSom />
         </div>
       </section>
       <section className="border-t border-line py-20 sm:py-24">
