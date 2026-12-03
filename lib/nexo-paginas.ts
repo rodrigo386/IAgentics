@@ -128,6 +128,23 @@ export const nexoPaginas = {
 
   home: {
     titulo: "As soluções da IAgentics",
+    /* As telas que se revezam no cartão de cada produto (a animação da home,
+       2026-12-03), com o nome que aparece sobre cada uma. Sempre quatro: o
+       ciclo em CSS (.palco-tela) divide o tempo em quatro partes iguais. */
+    palco: {
+      compras: [
+        { tela: "mia", rotulo: "MIA, a assistente" },
+        { tela: "abrir", rotulo: "Requisição de compra" },
+        { tela: "cotacoes", rotulo: "Central de Compras" },
+        { tela: "spend", rotulo: "Spend Análise" },
+      ],
+      ativos: [
+        { tela: "ativosCusto", rotulo: "Custo por área" },
+        { tela: "ativosDesligamento", rotulo: "Desligamento e recolhimento" },
+        { tela: "ativosLeasing", rotulo: "Leasing e garantias" },
+        { tela: "ativosInsights", rotulo: "Insights da IA" },
+      ],
+    },
     itens: [
       {
         id: "compras",

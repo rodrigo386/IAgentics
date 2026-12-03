@@ -411,6 +411,30 @@
   transform-origin: center;
 }
 
+/* O palco das soluções da home (2026-12-03): quatro telas em revezamento, 3 s
+   cada (12 s o ciclo). Cada tela entra em fade, sobe um pouco de escala e sai
+   quando a próxima chega; o atraso de cada uma vem no `style`. Pausa com o
+   mouse ou o foco em cima do cartão. Sem movimento, fica a primeira tela. */
+@keyframes palco-tela {
+  0% { opacity: 0; transform: scale(1); }
+  5% { opacity: 1; }
+  25% { opacity: 1; transform: scale(1.035); }
+  31% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palco-tela {
+    animation: palco-tela 12s ease-in-out infinite;
+    transform-origin: left top;
+  }
+
+  li:hover .palco-tela,
+  li:focus-within .palco-tela {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .graph-line {
     animation: graph-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;

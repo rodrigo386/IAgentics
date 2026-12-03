@@ -159,11 +159,31 @@ export function PaginaAtivos() {
   );
 }
 
+/** O palco do cartão: quatro telas do produto que se revezam em fade, cada
+ *  uma com o nome sobre ela. CSS puro (.palco-tela, globals.css); sem
+ *  movimento fica a primeira, parada. O cartão inteiro é aria-hidden: as
+ *  telas são ilustração, o nome e a promessa estão escritos abaixo. */
+function PalcoTelas({ itens, defasagem = 0 }: { itens: readonly { tela: string; rotulo: string }[]; defasagem?: number }) {
+  return (
+    <div className="palco-telas absolute inset-0">
+      {itens.map((i, n) => {
+        const tela = t.telas[i.tela as ChaveTela];
+        return (
+          <div key={i.tela} className="palco-tela absolute inset-0" style={{ animationDelay: `${n * 3 - 0.4 + defasagem}s`, opacity: n === 0 ? 1 : 0 }}>
+            <Image src={tela.src} alt="" width={tela.w} height={tela.h} sizes="(min-width: 1024px) 33vw, 100vw" priority={n === 0} className="absolute inset-0 size-full object-cover object-left-top" />
+            <span className="absolute bottom-3 left-3 bg-brand-ink/85 px-3 py-1.5 text-xs font-medium tracking-wide text-white">{i.rotulo}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** As soluções da home com TRÊS cartões: os dois produtos do Nexo e a Academy. */
 export function SolucoesTres() {
   const academy = solutions.items.find((i) => i.id === "academy")!;
   const cartoes = [
-    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <Image src={t.telas.ativosCusto.src} alt="" width={t.telas.ativosCusto.w} height={t.telas.ativosCusto.h} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> })),
+    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <PalcoTelas itens={t.home.palco.compras} /> : <PalcoTelas itens={t.home.palco.ativos} defasagem={1.5} /> })),
     {
       id: academy.id,
       nome: academy.name,
