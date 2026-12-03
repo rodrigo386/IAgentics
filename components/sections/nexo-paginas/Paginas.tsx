@@ -29,8 +29,8 @@ function FaixaClientes() {
 }
 
 /** Nexo Compras (reorganizada em 2026-12-03, ideias tiradas da dgenny e tom
- *  de guerrilha, aprovada pelo Rodrigo em prévia): capa, sinais, clientes,
- *  fluxo, perfis, calculadora, demo, ERPs, concorrência, cinco perguntas e
+ *  de guerrilha, aprovada pelo Rodrigo em prévia; ordem dele do mesmo dia): capa, clientes,
+ *  fluxo, sinais, perfis, calculadora, demo, ERPs, concorrência, cinco perguntas e
  *  segurança dos dados. */
 export function PaginaCompras() {
   const c = t.compras;
@@ -41,7 +41,9 @@ export function PaginaCompras() {
         <BotaoContato principal />
         <BotaoDemo escuro />
       </CapaNexo>
-      <section className="border-b border-line py-20 sm:py-24">
+      <FaixaClientes />
+      <div id="fluxo-compras"><NexoFluxoCompras /></div>
+      <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <h2 className="max-w-[22ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.sinaisGuerra.titulo}</h2>
           <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-fg-muted">{c.sinaisGuerra.texto}</p>
@@ -57,8 +59,6 @@ export function PaginaCompras() {
           </ol>
         </div>
       </section>
-      <FaixaClientes />
-      <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Rotulo>{c.perfis.eyebrow}</Rotulo>

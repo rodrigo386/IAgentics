@@ -33,6 +33,14 @@ test("a capa abre com a manchete de três verbos e a pergunta, com o contato e a
   /* Os seis sinais vêm logo depois da capa. */
   await expect(page.getByRole("heading", { level: 2, name: "Por que implementar o Nexo Compras em sua empresa" })).toBeVisible();
   await expect(page.locator("main li", { hasText: "Sua cotação tem sete versões." })).toBeVisible();
+  /* Ordem do Rodrigo (2026-12-03): clientes e processo antes dos sinais. */
+  expect(
+    await page.evaluate(() => {
+      const y = (e: Element | null | undefined) => e!.getBoundingClientRect().top;
+      const sinais = [...document.querySelectorAll("h2")].find((h) => h.textContent?.startsWith("Por que implementar"));
+      return y(document.querySelector('ul[aria-label="Empresas que utilizam soluções IAgentics"]')) < y(document.querySelector("#fluxo-compras")) && y(document.querySelector("#fluxo-compras")) < y(sinais);
+    }),
+  ).toBe(true);
   /* O antes e depois ("A mesma compra, sem o trabalho manual") saiu em 2026-12-03. */
   await expect(page.locator("main")).not.toContainText("sem o trabalho manual");
   const capa = page.locator("section", { has: h1 });
