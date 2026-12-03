@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { OrquestradorGraph } from "@/components/ui/OrquestradorGraph";
-import { PartnersRow } from "@/components/ui/PartnersRow";
 import { textos } from "@/lib/textos";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
@@ -9,7 +8,8 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
  * Capa da /nexo com o orquestrador — o mesmo esqueleto da hero da home
  * (components/sections/Hero.tsx), de propósito e a pedido: manchete em duas
  * linhas saindo de trás da máscara, filete na rampa da marca, subtexto e CTAs
- * entrando em cascata, o grafo à direita, a faixa de parceiros presa ao pé.
+ * entrando em cascata, o grafo à direita. A faixa de parceiros, que fechava a
+ * capa, saiu em 2026-12-03 e ficou só na home.
  *
  * O que é da /nexo e não da home: o fundo (aurora + grão da capa anterior, que
  * dão a esta página a identidade dela) e a linha de plataforma sob os CTAs.
@@ -20,7 +20,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
  * que as explica.
  */
 export function NexoCoverOrquestrador() {
-  const { nexoPage, cta, partners } = textos();
+  const { nexoPage, cta } = textos();
   const t = nexoPage.hero;
 
   /* ALTURA: `100dvh - 4rem`, e aqui não é gosto — é conta. Nesta página o
@@ -111,12 +111,8 @@ export function NexoCoverOrquestrador() {
         </div>
       </div>
 
-      <div className="hero-fade mt-8 shrink-0" style={{ animationDelay: "460ms" }}>
-        <p className="mx-auto mb-4 w-full max-w-[1400px] px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted sm:px-8">
-          {partners.label}
-        </p>
-        <PartnersRow />
-      </div>
+      {/* A faixa de parcerias saiu daqui em 2026-12-03 (pedido do Rodrigo:
+          "deixa apenas na home"). */}
     </section>
   );
 }

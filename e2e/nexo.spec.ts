@@ -67,19 +67,18 @@ test("o comparativo compara com 'SaaS de Compras' e não nomeia concorrentes", a
   await expect(sec.getByText(/única/i)).toHaveCount(0);
 });
 
-/* A capa do /nexo passava 64px da dobra (2026-09-22): nesta página o <main>
-   tem `pt-16`, então `min-h-[100dvh]` somava a altura do nav à da tela, e a
-   faixa de parcerias que fecha a capa ficava cortada pela borda da janela —
-   medido, parcerias até y=907 numa janela de 900. O que este teste trava é o
-   efeito visível, não a classe: a faixa inteira na primeira tela. */
-test("a faixa de parcerias da capa cabe inteira na primeira tela", async ({ browser }) => {
+/* A faixa de parcerias saiu da /nexo em 2026-12-03 (pedido do Rodrigo: "deixa
+   apenas na home"). A capa continua medindo tela menos nav (o <main> tem
+   `pt-16`), e os botões dela cabem na primeira tela. */
+test("a /nexo não tem a faixa de parcerias e os botões da capa cabem na primeira tela", async ({ browser }) => {
   for (const [largura, altura] of [[1440, 900], [1280, 800]]) {
     const contexto = await browser.newContext({ viewport: { width: largura, height: altura } });
     const page = await contexto.newPage();
     await page.goto("/nexo");
-    const caixa = await page.locator('#orquestrador ul[aria-label="Parcerias"]').boundingBox();
-    expect(caixa, `${largura}x${altura}: faixa não encontrada`).not.toBeNull();
-    expect(caixa!.y + caixa!.height, `${largura}x${altura}: faixa passa da dobra`).toBeLessThanOrEqual(altura);
+    await expect(page.locator('ul[aria-label="Parcerias"]')).toHaveCount(0);
+    const caixa = await page.locator("#orquestrador").getByRole("link", { name: "Testar o Nexo Demo" }).boundingBox();
+    expect(caixa, `${largura}x${altura}: botão não encontrado`).not.toBeNull();
+    expect(caixa!.y + caixa!.height, `${largura}x${altura}: botão passa da dobra`).toBeLessThanOrEqual(altura);
     await contexto.close();
   }
 });
