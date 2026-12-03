@@ -19,20 +19,22 @@ export const nexoPaginas = {
     descricao: "Agentes de IA no processo de compras: requisição, cotação, mapa comparativo, aprovação por alçada e ordem de compra, dentro do ambiente da sua empresa.",
   },
   cta: { demo: "Testar o Nexo Demo", contato: "Vamos conversar" },
-  /* `demo-*` são capturas do Nexo Demo; `compras-*` e `ativos-*` vieram do
+  /* Desde 2026-12-03 TODAS as telas são do sistema real (pedido do Rodrigo:
+     "não use as telas da /demo, use as do sistema real"); as `demo-*` saíram.
+     `compras-*` e `ativos-*` vieram do
      ambiente de homologação do Nexo no Desk Manager (2026-12-03), recortadas
      para ficar só a área de trabalho. Tudo com dados de demonstração. */
   telas: {
-    mia: { src: "/nexo/telas/demo-mia-v1.jpg", w: 1600, h: 1000, alt: "Tela inicial do Nexo Demo: a assistente MIA oferece abrir uma requisição, listar aprovações e montar gráficos de gasto." },
-    abrir: { src: "/nexo/telas/demo-abrir-v1.jpg", w: 1600, h: 1000, alt: "Nexo Demo: formulário de requisição de compra preenchido pela MIA." },
-    cotacoes: { src: "/nexo/telas/demo-cotacoes-v1.jpg", w: 1600, h: 1000, alt: "Nexo Demo: Central de Compras com as cotações em andamento, prazos e status." },
+    mia: { src: "/nexo/telas/compras-mia-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: a tela inicial da MIA, com as requisições e cotações em aberto, os alertas e a fila por categoria." },
+    abrir: { src: "/nexo/telas/compras-abrir-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: formulário de nova requisição de compra, com o resumo ao lado." },
+    cotacoes: { src: "/nexo/telas/compras-cotacoes-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: Central de Compras com as cotações em andamento, prazos e status." },
     spend: { src: "/nexo/telas/compras-spend-v1.jpg", w: 979, h: 581, alt: "Nexo Compras: Spend Análise com o gasto total, a parte comprada sem cotação, o gasto por mês, por categoria e por unidade." },
     sala: { src: "/nexo/telas/compras-sala-v1.jpg", w: 863, h: 280, alt: "Nexo Compras: Sala de Comando com valor comprado, saving realizado, compras fora do processo e cotações dentro do prazo." },
     ativosCusto: { src: "/nexo/telas/ativos-custo-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: custo mensal por centro de custo, com colaboradores, equipamentos, orçamento e termos pendentes." },
     ativosDesligamento: { src: "/nexo/telas/ativos-desligamento-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: casos de desligamento com prazo, equipamentos recebidos, cobranças e valor em risco." },
     ativosLeasing: { src: "/nexo/telas/ativos-leasing-v1.jpg", w: 1076, h: 515, alt: "Nexo Gestão de Ativos: contratos de leasing com vigência, mensalidade, fim de ciclo e garantias a vencer." },
     ativosInsights: { src: "/nexo/telas/ativos-insights-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: recomendações da IA com urgência, impacto estimado e ação sugerida." },
-    legenda: "Telas do Nexo e do Nexo Demo, com dados de demonstração.",
+    legenda: "Telas do Nexo, com dados de demonstração.",
   },
   porQue: {
     eyebrow: "Por que o Nexo",
@@ -95,7 +97,7 @@ export const nexoPaginas = {
       nota: "Conta simples: compras × horas × custo da hora. Não é promessa de economia.",
     },
     clientes: "Empresas que utilizam soluções IAgentics",
-    fluxo: { legenda: "Telas do Nexo e do Nexo Demo, com dados de demonstração." },
+    fluxo: { legenda: "Telas do Nexo, com dados de demonstração." },
     /* PRÉVIA (/preview/nexo-compras, 2026-12-03): dois blocos novos, ideia
        tirada da página da dgenny (ganhos por perfil; a reforma como gancho).
        Cada frase dos perfis descreve o que a pessoa faz no Nexo Demo. */

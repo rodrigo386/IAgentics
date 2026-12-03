@@ -602,10 +602,11 @@ export const nexo = {
      *  prints ficam como registro, mas não aparecem mais na página. */
     video: {
       /* Filme novo em 2026-12-03 (remotion/nexo-filmes): mudo, um capítulo
-         por passo, com as telas do Nexo Demo. O antigo era narrado. */
-      legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo Demo",
+         por passo. Desde a v2 (mesmo dia) com as telas do Nexo real, não as
+         do Nexo Demo. O antigo era narrado. */
+      legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo",
       irPara: "Ver no vídeo:",
-      src: "/nexo/nexo-compras-passos-v1.mp4",
+      src: "/nexo/nexo-compras-passos-v2.mp4",
       label: "Vídeo sem som do passo a passo do Nexo Compras: abertura, triagem, fornecedores, propostas, mapa, aprovação e ordem de compra.",
     },
   },
