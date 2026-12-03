@@ -9,6 +9,18 @@ import c4 from "./telas/compras-04.jpg";
 import c5 from "./telas/compras-05.jpg";
 import c6 from "./telas/compras-06.jpg";
 import c7 from "./telas/compras-07.jpg";
+import q01 from "./painel/q01.jpg";
+import q02 from "./painel/q02.jpg";
+import q03 from "./painel/q03.jpg";
+import q04 from "./painel/q04.jpg";
+import q05 from "./painel/q05.jpg";
+import q06 from "./painel/q06.jpg";
+import q07 from "./painel/q07.jpg";
+import q08 from "./painel/q08.jpg";
+import q09 from "./painel/q09.jpg";
+import q10 from "./painel/q10.jpg";
+import q11 from "./painel/q11.jpg";
+import { FilmeMontagem, duracaoDaMontagem, type PropsMontagem } from "./FilmeMontagem";
 import rVisao from "./telas/reports-visao.jpg";
 import rCategorias from "./telas/reports-categorias.jpg";
 import rFornecedores from "./telas/reports-fornecedores.jpg";
@@ -49,11 +61,19 @@ const reports: PropsFilme = {
   capitulos: nexoPaginas.compras.reports.itens.map((i, n) => ({ nome: i.pergunta, tela: telasReports[n] })),
 };
 
+/* A MIA montando o painel: onze capturas reais em sequência. */
+const painel: PropsMontagem = {
+  quadros: [q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, q11].map(url),
+  frase: nexoPaginas.compras.reports.painel.frase,
+  pronto: nexoPaginas.compras.reports.painel.pronto,
+};
+
 export function RootNexoFilmes() {
   return (
     <>
       <Composition id="nexo-compras-passos" component={FilmePassos} defaultProps={compras} durationInFrames={Math.round(duracaoDoFilme(compras.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-reports" component={FilmePassos} defaultProps={reports} durationInFrames={Math.round(duracaoDoFilme(reports.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
+      <Composition id="nexo-painel" component={FilmeMontagem} defaultProps={painel} durationInFrames={Math.round(duracaoDaMontagem(painel.quadros.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-ativos-passos" component={FilmePassos} defaultProps={ativos} durationInFrames={Math.round(duracaoDoFilme(ativos.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
     </>
   );

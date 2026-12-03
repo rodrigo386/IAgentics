@@ -146,6 +146,18 @@ export const nexoPaginas = {
         src: "/nexo/nexo-reports-v2.mp4",
         label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
       },
+      /* O segundo filme da seção (pedido do Rodrigo: "grave o painel montando
+         o report customizado"; "coloca junto com o atual"): capturas reais
+         do Painel enquanto a MIA monta o modelo "Visão executiva". `frase` e
+         `pronto` aparecem dentro do filme: mudou, renderize. */
+      painel: {
+        titulo: "Peça o relatório. A MIA monta na sua frente.",
+        texto: "Você escolhe um modelo ou descreve o que quer ver. A MIA põe os números e os gráficos na lousa, e você ajusta métrica, agrupamento e cor.",
+        frase: "Montando a visão executiva de compras",
+        pronto: "Painel pronto. Sem planilha, sem esperar o mês fechar.",
+        src: "/nexo/nexo-painel-v1.mp4",
+        label: "Vídeo sem som: a assistente MIA monta um painel de gastos no Nexo, com indicadores, gasto por mês e gasto por categoria.",
+      },
       legenda: "Telas do Nexo, com dados de demonstração.",
     },
     /* Concorrência em tom de guerrilha (prévia, 2026-12-03, pedido do

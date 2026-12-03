@@ -9,6 +9,7 @@ import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
+import posterPainel from "@/public/nexo/nexo-painel-v1-poster.jpg";
 import posterReports from "@/public/nexo/nexo-reports-v2-poster.jpg";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
@@ -92,6 +93,15 @@ export function PaginaCompras() {
               </li>
             ))}
           </ol>
+          {/* O segundo filme: a MIA montando um painel na lousa (capturas
+              reais em sequência, não gravação de tela). */}
+          <div className="mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h3 className="text-3xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-4xl">{c.reports.painel.titulo}</h3>
+              <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-fg-muted">{c.reports.painel.texto}</p>
+            </div>
+            <VideoVitrine className="aspect-video w-full lg:col-span-8" src={c.reports.painel.src} poster={posterPainel} label={c.reports.painel.label} textos={nexo.controlesVideo} semSom />
+          </div>
           <p className="mt-8 text-sm text-fg-muted">{c.reports.legenda}</p>
         </div>
       </section>
