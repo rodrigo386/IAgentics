@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/ui/Reveal";
 import { nexoCenarios as t } from "@/lib/nexo-cenarios";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
@@ -35,7 +35,7 @@ export function BotaoContato({ principal = false, escuro = false, rotulo = t.cta
   );
 }
 
-/** Barra da prévia: troca de cenário sem voltar ao chat. */
+/** Barra da prévia: leva de uma página nova à outra. */
 export function SeletorCenario({ atual }: { atual: string }) {
   return (
     <nav aria-label={t.seletor.rotulo} className="border-b border-line bg-surface">
@@ -43,11 +43,11 @@ export function SeletorCenario({ atual }: { atual: string }) {
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.seletor.rotulo}</p>
         <ul className="flex flex-wrap gap-2">
           {t.seletor.itens.map((i) => (
-            <li key={i.id}>
+            <li key={i.href}>
               <Link
-                href={`/preview/nexo/${i.id}`}
-                aria-current={i.id === atual ? "page" : undefined}
-                className={`inline-flex items-center gap-2 rounded-control border px-4 py-1.5 text-sm transition-colors ${i.id === atual ? "border-accent bg-accent text-accent-on" : "border-line-strong text-fg hover:border-fg"}`}
+                href={i.href}
+                aria-current={i.href === atual ? "page" : undefined}
+                className={`inline-flex items-center gap-2 rounded-control border px-4 py-1.5 text-sm transition-colors ${i.href === atual ? "border-accent bg-accent text-accent-on" : "border-line-strong text-fg hover:border-fg"}`}
               >
                 <span className="font-medium">{i.nome}</span>
                 <span className="hidden opacity-80 md:inline">{i.ideia}</span>
@@ -85,75 +85,6 @@ export function TelaPendente({ className = "" }: { className?: string }) {
       </div>
       <p className="text-sm text-fg-muted">{t.avisoProvisorio}</p>
     </div>
-  );
-}
-
-/** Os dois produtos lado a lado, cada um com o próprio botão. */
-export function DoisProdutos({ titulo = t.produtos.titulo, eyebrow = t.produtos.eyebrow }: { titulo?: string; eyebrow?: string }) {
-  const { compras, ativos } = t.produtos;
-  return (
-    <section id="produtos" className="border-t border-line py-20 sm:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Reveal>
-          <Rotulo>{eyebrow}</Rotulo>
-          <h2 className="mt-4 max-w-[20ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{titulo}</h2>
-        </Reveal>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-          <Reveal className="flex flex-col border border-line-strong border-t-4 border-t-accent bg-surface p-6 sm:p-8">
-            <Tela chave="cotacoes" />
-            <h3 className="mt-8 text-2xl font-medium tracking-[-0.02em] text-fg sm:text-3xl">{compras.nome}</h3>
-            <p className="mt-3 text-lg leading-relaxed text-fg-muted">{compras.promessa}</p>
-            <Lista itens={compras.pontos} />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BotaoDemo />
-              <a href="#compras" className={`${BOTAO} border border-line-strong text-fg hover:border-fg`}><span className="whitespace-nowrap">{t.cta.verCompras}</span></a>
-            </div>
-          </Reveal>
-          <Reveal className="flex flex-col border border-line-strong border-t-4 border-t-brand-blue bg-surface p-6 sm:p-8">
-            <TelaPendente />
-            <h3 className="mt-8 text-2xl font-medium tracking-[-0.02em] text-fg sm:text-3xl">{ativos.nome}</h3>
-            <p className="mt-3 text-lg leading-relaxed text-fg-muted">{ativos.promessa}</p>
-            <Lista itens={ativos.pontos} />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BotaoContato principal />
-              <a href="#ativos" className={`${BOTAO} border border-line-strong text-fg hover:border-fg`}><span className="whitespace-nowrap">{t.cta.verAtivos}</span></a>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Lista({ itens }: { itens: readonly string[] }) {
-  return (
-    <ul className="mt-6 flex flex-col gap-3">
-      {itens.map((p) => (
-        <li key={p} className="flex gap-3 text-base text-fg">
-          <Check size={18} weight="bold" aria-hidden="true" className="mt-1 shrink-0 text-accent-text" />
-          <span>{p}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Seção própria de Gestão de Ativos: texto, imagem pendente e contato. */
-export function BlocoAtivos() {
-  const a = t.ativos;
-  return (
-    <section id="ativos" className="border-t border-line py-20 sm:py-24">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-5">
-          <Rotulo className="text-brand-blue">{a.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.titulo}</h2>
-          <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-fg-muted">{a.texto}</p>
-          <Lista itens={t.produtos.ativos.pontos} />
-          <div className="mt-8"><BotaoContato principal rotulo={a.cta} /></div>
-        </Reveal>
-        <Reveal className="lg:col-span-7"><TelaPendente /></Reveal>
-      </div>
-    </section>
   );
 }
 

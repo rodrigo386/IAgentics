@@ -5,7 +5,7 @@ import { nexoCenarios } from "@/lib/nexo-cenarios";
 
 /* Cenário 3: a conta do trabalho manual. Só multiplica o que a pessoa
    informa (compras × horas × custo da hora): não promete economia. */
-const t = nexoCenarios.tres.calculadora;
+const t = nexoCenarios.compras.calculadora;
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const inteiro = new Intl.NumberFormat("pt-BR");
 

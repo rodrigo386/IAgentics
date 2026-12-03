@@ -96,8 +96,10 @@ test("o cartão do Nexo é o orquestrador com os dois módulos em chips", async 
   await expect(page.locator("#solucoes")).not.toContainText("Modelos de negócio");
 });
 
-test("as rotas de prévia não existem mais", async ({ page }) => {
-  for (const rota of ["/preview/home", "/preview/nexo"]) {
+/* /preview/home voltou a existir em 2026-12-03 (home com três soluções,
+   esperando aprovação): ver e2e/nexo-cenarios.spec.ts. */
+test("a prévia antiga /preview/nexo não existe mais", async ({ page }) => {
+  for (const rota of ["/preview/nexo"]) {
     const r = await page.goto(rota);
     expect(r?.status(), `${rota} deveria ser 404`).toBe(404);
   }

@@ -44,7 +44,9 @@ export function faqDaHome(lingua: Lingua) {
   ];
 }
 
-export function PaginaHome({ lingua }: { lingua: Lingua }) {
+/* `solucoes` troca a seção de soluções: é como a prévia /preview/home
+   (2026-12-03) mostra a home com três cartões sem mexer na oficial. */
+export function PaginaHome({ lingua, solucoes }: { lingua: Lingua; solucoes?: React.ReactNode }) {
   definirLingua(lingua);
   const { solutions } = textosEm(lingua);
   const faq = faqDaHome(lingua);
@@ -59,7 +61,7 @@ export function PaginaHome({ lingua }: { lingua: Lingua }) {
       <main id="conteudo">
         <Hero />
         <Problema />
-        <Solutions />
+        {solucoes ?? <Solutions />}
         {/* As ferramentas e os artigos são em português: só na versão em português. */}
         {lingua === "pt" ? <FerramentasHome /> : null}
         {lingua === "pt" ? <ArtigosRelacionados pagina="home" limite={6} /> : null}

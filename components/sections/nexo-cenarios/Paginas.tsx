@@ -1,0 +1,193 @@
+import { Fragment } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ClientesRow } from "@/components/ui/ClientesRow";
+import { Reveal } from "@/components/ui/Reveal";
+import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
+import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
+import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
+import { NexoAssurance } from "@/components/sections/nexo/Assurance";
+import { nexoCenarios as t } from "@/lib/nexo-cenarios";
+import { solutions } from "@/lib/content";
+import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, TelaPendente } from "./Pecas";
+import { CalculadoraTrabalho } from "./Calculadora";
+
+/* As duas páginas do Nexo e as soluções da home, no desenho do cenário 3
+   (2026-12-03). Ver lib/nexo-cenarios.ts. */
+
+type Capa = { eyebrow: string; titulo: readonly string[]; texto: string };
+type AntesDepois = { eyebrow: string; titulo: string; colunas: readonly string[]; linhas: readonly { antes: string; depois: string }[] };
+
+function CapaEscura({ capa, children }: { capa: Capa; children: React.ReactNode }) {
+  return (
+    <section className="bg-brand-ink py-24 text-brand-paper sm:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <Rotulo className="text-white/60">{capa.eyebrow}</Rotulo>
+        <h1 className="mt-6 max-w-[22ch] text-[min(8vw,2.3rem)] font-medium leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
+          {capa.titulo.map((l, i) => (
+            <Fragment key={l}>
+              <span className="block">{l}</span>
+              {i < capa.titulo.length - 1 ? " " : null}
+            </Fragment>
+          ))}
+        </h1>
+        <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-white/75 sm:text-xl">{capa.texto}</p>
+        <div className="mt-10 flex flex-wrap gap-3">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+function SecaoAntesDepois({ dados }: { dados: AntesDepois }) {
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <Reveal>
+          <Rotulo>{dados.eyebrow}</Rotulo>
+          <h2 className="mt-4 max-w-[20ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{dados.titulo}</h2>
+        </Reveal>
+        <div className="mt-12 border-t border-line-strong">
+          <div className="hidden grid-cols-2 gap-8 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted sm:grid">
+            <span>{dados.colunas[0]}</span>
+            <span className="text-accent-text">{dados.colunas[1]}</span>
+          </div>
+          {dados.linhas.map((l) => (
+            <Reveal key={l.antes} className="grid grid-cols-1 gap-2 border-t border-line py-6 sm:grid-cols-2 sm:gap-8">
+              <p className="text-lg text-fg-muted line-through decoration-fg-subtle/60">{l.antes}</p>
+              <p className="text-lg font-medium text-fg">{l.depois}</p>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-10"><BotaoContato principal /></div>
+      </div>
+    </section>
+  );
+}
+
+function FaixaClientes() {
+  return (
+    <section className="border-b border-line py-14">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <Rotulo>{t.compras.clientes}</Rotulo>
+        <div className="mt-6"><ClientesRow /></div>
+      </div>
+    </section>
+  );
+}
+
+/** Nexo Compras: a dor, a conta, o produto como prova, a demo e o contato. */
+export function PaginaCompras() {
+  const c = t.compras;
+  return (
+    <>
+      <CapaEscura capa={c.hero}>
+        <BotaoContato principal />
+        <BotaoDemo escuro />
+      </CapaEscura>
+      <SecaoAntesDepois dados={c.antesDepois} />
+      <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{c.calculadora.titulo}</h2>
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">{c.calculadora.texto}</p>
+          <div className="mt-12"><CalculadoraTrabalho /></div>
+        </div>
+      </section>
+      <FaixaClientes />
+      <div id="fluxo-compras"><NexoFluxoCompras /></div>
+      <section className="pb-20 sm:pb-24">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-3">
+          <Tela chave="abrir" />
+          <Tela chave="cotacoes" />
+          <Tela chave="spend" />
+          <p className="text-sm text-fg-muted md:col-span-3">{c.fluxo.legenda}</p>
+        </div>
+      </section>
+      <NexoDemoFaixa />
+      <NexoComparativo />
+      <NexoAssurance />
+      <PorQue escuro />
+      <FaixaContato comDemo />
+    </>
+  );
+}
+
+/** Nexo Gestão de Ativos: mesma estrutura, com o conteúdo ainda provisório. */
+export function PaginaAtivos() {
+  const a = t.gestaoAtivos;
+  return (
+    <>
+      <p role="note" className="border-b border-brand-blue/40 bg-brand-blue/10 px-5 py-3 text-center text-sm text-fg sm:px-8">{t.avisoProvisorio}</p>
+      <CapaEscura capa={a.hero}>
+        <BotaoContato principal />
+      </CapaEscura>
+      <SecaoAntesDepois dados={a.antesDepois} />
+      <section className="border-t border-line py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-brand-blue">{a.tela.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.tela.titulo}</h2>
+          <TelaPendente className="mt-10 max-w-[1000px]" />
+        </div>
+      </section>
+      <FaixaClientes />
+      <NexoAssurance />
+      <PorQue escuro />
+      <FaixaContato />
+    </>
+  );
+}
+
+/** As soluções da home com TRÊS cartões: os dois produtos do Nexo e a Academy. */
+export function SolucoesTres() {
+  const academy = solutions.items.find((i) => i.id === "academy")!;
+  const cartoes = [
+    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <TelaPendente className="absolute inset-0 !aspect-auto border-0" /> })),
+    {
+      id: academy.id,
+      nome: academy.name,
+      promessa: academy.promise,
+      plataforma: academy.platform,
+      etiquetas: academy.scope,
+      cta: academy.cta,
+      href: academy.href,
+      segundo: { rotulo: solutions.assinaturaAcademy.cta, href: "/cursos" },
+      midia: <video src={academy.filme} poster={academy.capa} muted loop playsInline autoPlay preload="none" tabIndex={-1} className="absolute inset-0 size-full object-contain" />,
+    },
+  ];
+  return (
+    <section id="solucoes" className="pb-24 sm:pb-32">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <Reveal>
+          <h2 className="text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl lg:text-5xl">{t.home.titulo}</h2>
+        </Reveal>
+        <ol className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {cartoes.map((c) => (
+            <li key={c.id} className="flex flex-col border border-line-strong">
+              <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden border-b border-line bg-brand-paper">{c.midia}</div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="text-3xl font-medium tracking-[-0.03em] text-fg">{c.nome}</h3>
+                <p className="mt-3 text-lg text-fg">{c.promessa}</p>
+                <p className="mt-1 text-sm text-fg-muted">{c.plataforma}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {c.etiquetas.map((e) => (
+                    <li key={e} className="border border-line-strong px-2.5 py-1 font-mono text-[11px] text-fg-muted">{e}</li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-col items-start gap-3 pt-8">
+                  <Link href={c.href} className="group inline-flex items-center gap-2 rounded-control bg-accent px-6 py-3 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
+                    <span className="whitespace-nowrap">{c.cta}</span>
+                    <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                  <a href={c.segundo.href} className="inline-flex items-center rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]">
+                    {c.segundo.rotulo}
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
