@@ -111,9 +111,13 @@ export function Hero() {
 
             {/* Clientes, logo abaixo das parcerias (2026-12-02, pedido do
                 Rodrigo). Cinco placas numa linha a partir de `sm`; no celular,
-                duas por linha. */}
-            <div className="hero-fade mt-8" style={{ animationDelay: "540ms" }}>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">
+                duas por linha. A entrada em cascata, com o
+                logo passando de cinza para cor, mora na `ClientesRow`. */}
+            <div className="mt-8">
+              <p
+                className="hero-fade mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted"
+                style={{ animationDelay: "500ms" }}
+              >
                 {clientes.label}
               </p>
               <ClientesRow />

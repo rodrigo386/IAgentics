@@ -197,6 +197,13 @@
   }
 }
 
+@keyframes cliente-cor-in {
+  from {
+    filter: grayscale(1);
+    opacity: 0.5;
+  }
+}
+
 @keyframes hero-slide-in {
   from {
     transform: translate3d(0, 16px, 0);
@@ -221,6 +228,17 @@
 
   .hero-fade {
     animation: hero-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* Clientes da hero (2026-12-02): as placas entram em cascata e o logo chega
+     em cinza, ganhando cor em seguida. Toca uma vez; o atraso de cada placa
+     vem no `style`. Sem movimento, a regra não se aplica e tudo já está em cor. */
+  .cliente-placa {
+    animation: hero-fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .cliente-logo {
+    animation: cliente-cor-in 0.9s ease-out backwards;
   }
 
   /* Só desliza, sem partir de opacity 0: o texto já está visível na primeira
