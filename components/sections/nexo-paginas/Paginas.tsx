@@ -46,7 +46,6 @@ export function PaginaCompras() {
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <h2 className="max-w-[22ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.sinaisGuerra.titulo}</h2>
-          <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-fg-muted">{c.sinaisGuerra.texto}</p>
           <ol className="mt-12 grid grid-cols-1 gap-x-12 border-t border-line-strong md:grid-cols-2">
             {c.sinaisGuerra.itens.map((s, n) => (
               <li key={s.forte} className="flex gap-5 border-b border-line py-7">
@@ -61,8 +60,7 @@ export function PaginaCompras() {
       </section>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo>{c.perfis.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.perfis.titulo}</h2>
+          <h2 className="text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.perfis.titulo}</h2>
           <ol className="mt-12 grid grid-cols-1 gap-px border border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-4">
             {c.perfis.itens.map((i, n) => (
               <li key={i.papel} className="bg-bg p-6 sm:p-7">
@@ -88,7 +86,6 @@ export function PaginaCompras() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Rotulo>{c.erps.eyebrow}</Rotulo>
           <h2 className="mt-4 max-w-[22ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.erps.titulo}</h2>
-          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-fg-muted">{c.erps.texto}</p>
           <ul className="mt-10 grid grid-cols-2 gap-px border border-line-strong bg-line-strong lg:grid-cols-4">
             {c.erps.itens.map((e) => (
               <li key={e.nome} className="grid h-28 place-items-center bg-brand-paper px-6">

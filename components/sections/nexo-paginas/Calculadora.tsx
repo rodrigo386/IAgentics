@@ -42,7 +42,6 @@ export function CalculadoraTrabalho() {
         <p className="mt-8 text-5xl font-medium tracking-[-0.03em] sm:text-6xl">{reais.format(custoAno)}</p>
         <p className="mt-2 text-white/70">{t.resultados.custoAno}</p>
       </div>
-      <p className="text-sm text-white/60 lg:col-span-12">{t.nota}</p>
     </div>
   );
 }

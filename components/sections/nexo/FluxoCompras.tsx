@@ -19,6 +19,10 @@ import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v2-poster.jpg";
  *   - clicar num passo leva o vídeo até o capítulo dele.
  * No celular o trilho mostra só os números; o nome e o texto do passo da vez
  * estão logo abaixo do vídeo. Sem JavaScript fica o passo 01.
+ *
+ * A frase de apoio (`fluxo.lead`) e a legenda do vídeo (`fluxo.video.legenda`)
+ * saíram da tela em 2026-12-03, a pedido do Rodrigo; os textos seguem em
+ * content.ts (o teste da folha de tempos confere a duração na legenda).
  */
 /* Os tempos (`inicio`) são os mesmos nos dois idiomas: o vídeo é um só. */
 const tempos = nexoPt.fluxo.passos.map((p) => p.inicio);
@@ -48,7 +52,6 @@ export function NexoFluxoCompras() {
             <Image src="/nexo-app-icon.svg" alt="" width={512} height={512} className="size-10 shrink-0 sm:size-12" />
             {nexo.fluxo.titulo}
           </h2>
-          <p className="mx-auto mt-5 max-w-[52ch] text-lg leading-relaxed text-fg-muted">{nexo.fluxo.lead}</p>
         </div>
 
         <ol className="mx-auto mt-12 grid max-w-[1100px] grid-cols-7 border-t border-line-strong">
@@ -86,7 +89,6 @@ export function NexoFluxoCompras() {
             </h3>
             <p className="mt-2 max-w-[70ch] text-lg leading-relaxed text-fg-muted">{passos[ativo].texto}</p>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">{nexo.fluxo.video.legenda}</p>
         </div>
       </div>
     </section>

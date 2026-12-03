@@ -94,7 +94,6 @@ export const nexoPaginas = {
       texto: "Preencha com os números da sua operação. A conta mostra quanto tempo o time gasta hoje com o processo de compra.",
       campos: { compras: "Compras por mês", horas: "Horas de trabalho por compra", custo: "Custo médio da hora (R$)" },
       resultados: { horasMes: "horas por mês", custoAno: "por ano em trabalho manual" },
-      nota: "Conta simples: compras × horas × custo da hora. Não é promessa de economia.",
     },
     clientes: "Empresas que utilizam soluções IAgentics",
     fluxo: { legenda: "Telas do Nexo, com dados de demonstração." },
@@ -108,7 +107,6 @@ export const nexoPaginas = {
        dos perfis descreve o que a pessoa faz no Nexo Demo. */
     sinaisGuerra: {
       titulo: "Por que implementar o Nexo Compras em sua empresa",
-      texto: "Porque hoje a sua área de Compras trabalha assim. Reconheceu três? Você está pagando caro para comprar.",
       itens: [
         { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá." },
         { forte: "Sua cotação tem sete versões.", resto: "Ninguém sabe qual vale." },
@@ -119,7 +117,6 @@ export const nexoPaginas = {
       ],
     },
     perfis: {
-      eyebrow: "Para quem",
       titulo: "O que muda para cada pessoa",
       itens: [
         { papel: "Quem pede", golpe: "Para de correr atrás do comprador.", texto: "Escreve o que precisa em texto livre. A MIA monta a requisição e avisa o que falta." },
@@ -165,7 +162,6 @@ export const nexoPaginas = {
     erps: {
       eyebrow: "Integrações",
       titulo: "Integra ao ERP que sua empresa já usa",
-      texto: "A ordem de compra aprovada segue para o ERP, sem ninguém digitar de novo.",
       itens: [
         { nome: "SAP", src: "/erps/sap-v1.png", w: 606, h: 300 },
         { nome: "Oracle", src: "/erps/oracle-v1.png", w: 800, h: 104 },

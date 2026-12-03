@@ -61,7 +61,10 @@ test("a calculadora multiplica o que a pessoa informa", async ({ page }) => {
   await page.getByLabel("Custo médio da hora (R$)").fill("50");
   await expect(page.getByText("200", { exact: true })).toBeVisible();
   await expect(page.getByText(/120\.000/)).toBeVisible();
-  await expect(page.getByText(/Não é promessa de economia/)).toBeVisible();
+  /* Seis textos de apoio saíram da página em 2026-12-03, a pedido do Rodrigo. */
+  for (const fora of ["Não é promessa de economia", "sete passos conduzidos pelos agentes", "Passo a passo · 55 s", "Reconheceu três?", "sem ninguém digitar de novo"]) {
+    await expect(page.locator("main")).not.toContainText(fora);
+  }
 });
 
 test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", async ({ page }) => {
