@@ -38,8 +38,8 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
   /* Os clientes ficam logo abaixo das parcerias (2026-12-02): cinco logos,
      cada um carregado de verdade, e a frase da hero sem o trecho que saiu. */
   const clientes = page.locator('#topo ul[aria-label="Empresas que utilizam soluções IAgentics"]');
-  await expect(clientes.getByRole("listitem")).toHaveCount(5);
-  for (const nome of ["QuintoAndar", "CTC", "Envu", "Grupo Petrópolis", "Uchem (Universal Chemical)"]) {
+  await expect(clientes.getByRole("listitem")).toHaveCount(6);
+  for (const nome of ["QuintoAndar", "CTC", "Envu", "Grupo Petrópolis", "Uchem (Universal Chemical)", "Veiling Holambra"]) {
     const logo = clientes.getByRole("img", { name: nome, exact: true });
     await expect(logo).toBeVisible();
     expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);

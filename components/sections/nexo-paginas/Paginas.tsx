@@ -18,12 +18,13 @@ import { CapaNexo, Sinais } from "./Capas";
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
    (2026-12-03). Ver lib/nexo-paginas.ts. */
 
-function FaixaClientes() {
+function FaixaClientes({ nota }: { nota?: string } = {}) {
   return (
     <section className="border-b border-line py-14">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Rotulo>{t.compras.clientes}</Rotulo>
         <div className="mt-6"><ClientesRow /></div>
+        {nota ? <p className="mt-5 text-base text-fg-muted">{nota}</p> : null}
       </div>
     </section>
   );
@@ -79,7 +80,7 @@ export function PaginaComprasNova() {
         <BotaoDemo escuro />
       </CapaNexo>
       <Sinais dados={c.sinais} />
-      <FaixaClientes />
+      <FaixaClientes nota={c.clienteCompras} />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
@@ -104,7 +105,9 @@ export function PaginaComprasNova() {
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-fg-muted">{c.erps.texto}</p>
           <ul className="mt-10 grid grid-cols-2 gap-px border border-line-strong bg-line-strong lg:grid-cols-4">
             {c.erps.itens.map((e) => (
-              <li key={e} className="grid h-28 place-items-center bg-bg text-2xl font-medium tracking-[-0.02em] text-fg sm:text-3xl">{e}</li>
+              <li key={e.nome} className="grid h-28 place-items-center bg-brand-paper px-6">
+                <Image src={e.src} alt={e.nome} width={e.w} height={e.h} sizes="200px" className={`w-auto max-w-full object-contain ${e.w / e.h > 5 ? "max-h-6" : "max-h-12"}`} />
+              </li>
             ))}
           </ul>
         </div>

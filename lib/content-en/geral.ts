@@ -252,6 +252,7 @@ export const clientes: Traducao<typeof pt.clientes> = {
     { name: "Envu", src: "/clientes/envu-v1.png", w: 900, h: 203 },
     { name: "Grupo Petrópolis", src: "/clientes/grupo-petropolis-v1.png", w: 901, h: 266 },
     { name: "Uchem (Universal Chemical)", src: "/clientes/uchem-v1.png", w: 377, h: 256 },
+    { name: "Veiling Holambra", src: "/clientes/veiling-holambra-v1.png", w: 767, h: 300 },
   ],
 };
 

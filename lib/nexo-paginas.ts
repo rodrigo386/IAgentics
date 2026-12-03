@@ -116,12 +116,20 @@ export const nexoPaginas = {
     },
     fatosEyebrow: "Na implantação",
     /* Lista do Rodrigo (2026-12-03): "SAP, Oracle, TOTVS, Sankya". A marca se
-       escreve Sankhya. Nomes em texto: os logos precisam dos arquivos. */
+       escreve Sankhya. Logos oficiais (SAP, Oracle e TOTVS do Wikimedia Commons; Sankhya do
+       site dela), convertidos para PNG, sem recolorir. */
+    /* Quem usa o Nexo Compras, dito pelo Rodrigo (2026-12-03). */
+    clienteCompras: "O Veiling Holambra usa o Nexo Compras.",
     erps: {
       eyebrow: "Integrações",
       titulo: "Integra ao ERP que sua empresa já usa",
       texto: "A ordem de compra aprovada segue para o ERP, sem ninguém digitar de novo.",
-      itens: ["SAP", "Oracle", "TOTVS", "Sankhya"],
+      itens: [
+        { nome: "SAP", src: "/erps/sap-v1.png", w: 606, h: 300 },
+        { nome: "Oracle", src: "/erps/oracle-v1.png", w: 800, h: 104 },
+        { nome: "TOTVS", src: "/erps/totvs-v1.png", w: 800, h: 229 },
+        { nome: "Sankhya", src: "/erps/sankhya-v1.png", w: 800, h: 181 },
+      ],
     },
   },
 
