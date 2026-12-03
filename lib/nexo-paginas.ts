@@ -103,6 +103,12 @@ export const nexoPaginas = {
         { antes: "Custo de TI sem dono", depois: "Custo mensal por centro de custo e por colaborador" },
       ],
     },
+    video: {
+      eyebrow: "Em 34 segundos",
+      titulo: "O Nexo Gestão de Ativos por dentro",
+      src: "/nexo/nexo-ativos-passos-v1.mp4",
+      label: "Vídeo sem som do Nexo Gestão de Ativos: custo por área, desligamento e recolhimento, leasing e garantias, e as recomendações da IA.",
+    },
     telas: {
       eyebrow: "O produto",
       titulo: "O que tem dentro",

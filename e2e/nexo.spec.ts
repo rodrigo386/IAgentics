@@ -59,8 +59,12 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   expect(
     await page.evaluate(() => document.querySelector("#demo")!.getBoundingClientRect().top >= document.querySelector("#fluxo-compras")!.getBoundingClientRect().bottom),
   ).toBe(true);
-  /* Um vídeo só: o passo a passo. O comercial de 1 minuto saiu com a /nexo. */
+  /* Um vídeo só: o passo a passo novo (2026-12-03), mudo, sem botão de som.
+     O comercial de 1 minuto saiu com a /nexo. */
   await expect(page.locator("video")).toHaveCount(1);
+  await expect(page.locator('video[src="/nexo/nexo-compras-passos-v1.mp4"]')).toBeAttached();
+  await expect(page.getByRole("button", { name: "Assistir do começo com som" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(1);
 });
 
 test("o comparativo compara com 'SaaS de Compras' e não nomeia concorrentes", async ({ page }) => {
@@ -89,7 +93,7 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
   await expect(video).toHaveCount(1);
 
   await fluxo.getByRole("button", { name: /Ver no vídeo: Negociação com suporte de IA/ }).click();
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(55.6);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(31);
   await expect(fluxo.getByText("05 · Negociação com suporte de IA")).toBeVisible();
 });
 

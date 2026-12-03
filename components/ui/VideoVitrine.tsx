@@ -34,6 +34,7 @@ export function VideoVitrine({
   className = "",
   controle,
   aoTempo,
+  semSom = false,
 }: {
   src: string;
   poster: StaticImageData;
@@ -45,6 +46,8 @@ export function VideoVitrine({
   controle?: RefObject<HTMLVideoElement | null>;
   /** Avisado a cada `timeupdate` (umas 4 vezes por segundo), com o tempo em segundos. */
   aoTempo?: (segundos: number) => void;
+  /** Filme sem trilha de áudio: o botão de som não aparece. */
+  semSom?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const pausaDoVisitante = useRef(false);
@@ -135,10 +138,12 @@ export function VideoVitrine({
       />
 
       <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
-        <button type="button" onClick={alternarSom} aria-pressed={!mudo} aria-label={mudo ? textos.ligarSom : textos.desligarSom} className={botao}>
-          <SpeakerSlash size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-100" : "opacity-0"}`} />
-          <SpeakerHigh size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-0" : "opacity-100"}`} />
-        </button>
+        {semSom ? null : (
+          <button type="button" onClick={alternarSom} aria-pressed={!mudo} aria-label={mudo ? textos.ligarSom : textos.desligarSom} className={botao}>
+            <SpeakerSlash size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-100" : "opacity-0"}`} />
+            <SpeakerHigh size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-0" : "opacity-100"}`} />
+          </button>
+        )}
         <button type="button" onClick={alternarPausa} aria-label={tocando ? textos.pausar : textos.continuar} className={botao}>
           <Pause size={18} weight="fill" aria-hidden="true" className={`${icone} ${tocando ? "opacity-100" : "opacity-0"}`} />
           <Play size={18} weight="fill" aria-hidden="true" className={`${icone} ${tocando ? "opacity-0" : "opacity-100"}`} />

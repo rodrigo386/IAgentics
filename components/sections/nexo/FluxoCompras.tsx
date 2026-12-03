@@ -7,7 +7,7 @@ import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import { nexo as nexoPt } from "@/lib/content";
 import { nexo as nexoEn } from "@/lib/content-en/nexo";
 import { useLingua } from "@/lib/lingua-cliente";
-import posterPassoAPasso from "@/public/nexo/nexo-passo-a-passo-poster.jpg";
+import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v1-poster.jpg";
 
 /**
  * O fluxo de compras de ponta a ponta (deck IAgentics_DeskManager_Promo,
@@ -95,6 +95,7 @@ export function NexoFluxoCompras() {
               textos={nexo.controlesVideo}
               controle={video}
               aoTempo={(s) => setAtivo(capituloEm(s))}
+              semSom
             />
             <p
               className="mt-4 min-h-[1lh] font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted"

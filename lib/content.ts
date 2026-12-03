@@ -544,43 +544,43 @@ export const nexo = {
         n: "01",
         nome: "Abertura da Requisição de Compras",
         texto: "O chatbot MIA abre a RC a partir de uma descrição em linguagem natural — e a IA confere os dados antes de enviar para Compras.",
-        src: "/nexo-print-rc-v2.png", w: 1917, h: 1078, inicio: 5.6,
+        src: "/nexo-print-rc-v2.png", w: 1917, h: 1078, inicio: 3,
       },
       {
         n: "02",
         nome: "Triagem e aprovação",
         texto: "A IA classifica por categoria, define a cadeia de aprovação por alçada e audita a requisição sozinha.",
-        src: "/nexo-fluxo-triagem-v1.png", w: 1917, h: 1078, inicio: 21.6,
+        src: "/nexo-fluxo-triagem-v1.png", w: 1917, h: 1078, inicio: 10,
       },
       {
         n: "03",
         nome: "RFQ — seleção de fornecedores",
         texto: "A IA busca fornecedores na base cadastrada e novos na internet, e dispara a solicitação de cotação.",
-        src: "/nexo-print-rfp-v2.png", w: 1917, h: 1078, inicio: 37.6,
+        src: "/nexo-print-rfp-v2.png", w: 1917, h: 1078, inicio: 17,
       },
       {
         n: "04",
         nome: "Propostas via formulário web",
         texto: "Convite por link, sem senha e sem conta: o Portal do Fornecedor recebe proposta e anexo.",
-        src: "/nexo-fluxo-portal-v1.jpg", w: 1568, h: 688, inicio: 46.6,
+        src: "/nexo-fluxo-portal-v1.jpg", w: 1568, h: 688, inicio: 24,
       },
       {
         n: "05",
         nome: "Negociação com suporte de IA",
         texto: "A IA lê os anexos, monta o mapa comparativo com scores e sugere a próxima mensagem de negociação.",
-        src: "/nexo-fluxo-mapa-v1.jpg", w: 1568, h: 688, inicio: 55.6,
+        src: "/nexo-fluxo-mapa-v1.jpg", w: 1568, h: 688, inicio: 31,
       },
       {
         n: "06",
         nome: "Seleção e aprovação final",
         texto: "A proposta vencedora é aprovada com nome e motivo registrados — a trilha fica no histórico.",
-        src: "/nexo-fluxo-aprovacao-v1.jpg", w: 1568, h: 688, inicio: 65.6,
+        src: "/nexo-fluxo-aprovacao-v1.jpg", w: 1568, h: 688, inicio: 38,
       },
       {
         n: "07",
         nome: "Pedido de compras no ERP",
         texto: "A OC nasce sozinha: RC, RFQ e proposta vencedora consolidadas, prontas para o ERP do cliente.",
-        src: "/nexo-fluxo-oc-v1.jpg", w: 1568, h: 688, inicio: 72.6,
+        src: "/nexo-fluxo-oc-v1.jpg", w: 1568, h: 688, inicio: 45,
       },
     ],
     /** O passo a passo em vídeo (Nexo_Compras_v11_passo_a_passo, 2026-10-06)
@@ -590,10 +590,12 @@ export const nexo = {
      *  o vídeo anda, e clicar num passo leva o vídeo até ele. Os `src` dos
      *  prints ficam como registro, mas não aparecem mais na página. */
     video: {
-      legenda: "Passo a passo · 1min29 · 100 notebooks para o time de TI, da conversa com a MIA à ordem de compra",
+      /* Filme novo em 2026-12-03 (remotion/nexo-filmes): mudo, um capítulo
+         por passo, com as telas do Nexo Demo. O antigo era narrado. */
+      legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo Demo",
       irPara: "Ver no vídeo:",
-      src: "/nexo/nexo-passo-a-passo.mp4",
-      label: "Vídeo do passo a passo do Nexo Compras: abertura, triagem, gestor, cotação, mapa, aprovação e ordem de compra.",
+      src: "/nexo/nexo-compras-passos-v1.mp4",
+      label: "Vídeo sem som do passo a passo do Nexo Compras: abertura, triagem, fornecedores, propostas, mapa, aprovação e ordem de compra.",
     },
   },
   /** Botões dos vídeos da /nexo (VideoVitrine). */

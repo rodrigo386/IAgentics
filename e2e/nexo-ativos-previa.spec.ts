@@ -9,6 +9,7 @@ test("a prévia de Gestão de Ativos tem as travas e mostra as quatro telas do m
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Colaboradores e custo", "Desligamento e recolhimento", "Leasing e garantias", "IA: insights e copiloto"]);
   await expect(page.locator("main")).not.toContainText("provisório");
+  await expect(page.locator('video[src="/nexo/nexo-ativos-passos-v1.mp4"]')).toBeAttached();
   /* O nome do projeto do cliente e os códigos internos não aparecem. */
   for (const fora of ["Vot.", "POG", "CMDB"]) await expect(page.locator("main")).not.toContainText(fora);
   await expect(page.locator("#contato")).toBeAttached();

@@ -9,7 +9,9 @@ import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
-import { solutions } from "@/lib/content";
+import { nexo, solutions } from "@/lib/content";
+import { VideoVitrine } from "@/components/ui/VideoVitrine";
+import posterAtivos from "@/public/nexo/nexo-ativos-passos-v1-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
 
@@ -122,6 +124,15 @@ export function PaginaAtivos() {
         <BotaoContato principal />
       </CapaEscura>
       <SecaoAntesDepois dados={a.antesDepois} />
+      {/* O filme do produto (remotion/nexo-filmes, 2026-12-03): mudo, em laço,
+          um capítulo por tela. */}
+      <section aria-labelledby="video-ativos" className="border-t border-line py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-brand-blue">{a.video.eyebrow}</Rotulo>
+          <h2 id="video-ativos" className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.video.titulo}</h2>
+          <VideoVitrine className="mt-10 aspect-video w-full max-w-[1100px]" src={a.video.src} poster={posterAtivos} label={a.video.label} textos={nexo.controlesVideo} semSom />
+        </div>
+      </section>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Rotulo className="text-brand-blue">{a.telas.eyebrow}</Rotulo>
