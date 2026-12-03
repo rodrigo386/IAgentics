@@ -115,6 +115,14 @@ export const nexoPaginas = {
       texto: "Com IBS e CBS, o crédito do imposto entra na comparação entre fornecedores. A IAgentics tem ferramentas gratuitas para fazer essa conta antes de cotar.",
     },
     fatosEyebrow: "Na implantação",
+    /* Lista do Rodrigo (2026-12-03): "SAP, Oracle, TOTVS, Sankya". A marca se
+       escreve Sankhya. Nomes em texto: os logos precisam dos arquivos. */
+    erps: {
+      eyebrow: "Integrações",
+      titulo: "Integra ao ERP que sua empresa já usa",
+      texto: "A ordem de compra aprovada segue para o ERP, sem ninguém digitar de novo.",
+      itens: ["SAP", "Oracle", "TOTVS", "Sankhya"],
+    },
   },
 
   /** Gestão de Ativos, escrita a partir do módulo que roda no Desk Manager

@@ -97,6 +97,18 @@ export function PaginaComprasNova() {
         </div>
       </section>
       <NexoDemoFaixa />
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo>{c.erps.eyebrow}</Rotulo>
+          <h2 className="mt-4 max-w-[22ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.erps.titulo}</h2>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-fg-muted">{c.erps.texto}</p>
+          <ul className="mt-10 grid grid-cols-2 gap-px border border-line-strong bg-line-strong lg:grid-cols-4">
+            {c.erps.itens.map((e) => (
+              <li key={e} className="grid h-28 place-items-center bg-bg text-2xl font-medium tracking-[-0.02em] text-fg sm:text-3xl">{e}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <NexoComparativo />
       <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
