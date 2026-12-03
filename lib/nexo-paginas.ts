@@ -109,17 +109,40 @@ export const nexoPaginas = {
         { papel: "Quem dirige", texto: "Acompanha o gasto por categoria e por unidade, o que foi comprado sem cotação e os prazos das cotações." },
       ],
     },
-    reforma: {
-      eyebrow: "Reforma Tributária",
-      titulo: "A cotação mais barata pode deixar de ser a melhor",
-      texto: "Com IBS e CBS, o crédito do imposto entra na comparação entre fornecedores. A IAgentics tem ferramentas gratuitas para fazer essa conta antes de cotar.",
+    /* Concorrência em tom de guerrilha (prévia, 2026-12-03, pedido do
+       Rodrigo: "seja agressivo na parte de concorrência e diferenciais,
+       marketing de guerrilha"). Os fatos são os do comparativo que a página
+       já publicava (pitch Hacktown, slide 12). Duas travas continuam: nenhum
+       concorrente pelo nome e nada de "única". A linha da ISO virou pergunta:
+       afirmar que nenhum SaaS tem a certificação seria falso. */
+    guerra: {
+      eyebrow: "Concorrência e diferenciais",
+      titulo: ["Seu SaaS de Compras cobra licença", "para o seu time continuar trabalhando."],
+      texto: "Eles vendem software e uma implantação de 12 a 18 meses. Nós entregamos agentes operando em 90 dias, dentro do seu ambiente.",
+      colunas: ["SaaS de Compras", "Nexo Compras"],
+      linhas: [
+        { criterio: "A conta", eles: "Licença anual antes do primeiro resultado", nos: "Sem licença de plataforma" },
+        { criterio: "Seus dados", eles: "Na base do fornecedor, fora da sua empresa", nos: "No seu ERP e no seu servidor" },
+        { criterio: "O prazo", eles: "12 a 18 meses de implantação", nos: "Agente operando em 90 dias" },
+        { criterio: "Quem trabalha", eles: "Seu time, em mais um sistema para aprender", nos: "Os agentes, na plataforma que o time já usa" },
+        { criterio: "O resultado", eles: "ROI não demonstrado", nos: "Horas de trabalho manual a menos" },
+        { criterio: "A segurança", eles: "Pergunte se eles têm", nos: "ISO/IEC 27001 certificada" },
+      ],
+      perguntas: {
+        titulo: "Cinco perguntas para fazer ao seu fornecedor antes de renovar",
+        itens: [
+          "Onde ficam os meus dados de compra, e quem mais tem acesso a eles?",
+          "Quanto eu pago antes de ver o primeiro resultado?",
+          "Em quantos meses o primeiro processo roda sem o meu time empurrar?",
+          "Quantas horas de trabalho manual vocês tiraram de uma empresa como a minha?",
+          "Posso testar o produto hoje, sem marcar reunião?",
+        ],
+        fecho: "Nós respondemos as cinco. A última você resolve agora.",
+      },
     },
-    fatosEyebrow: "Na implantação",
     /* Lista do Rodrigo (2026-12-03): "SAP, Oracle, TOTVS, Sankya". A marca se
        escreve Sankhya. Logos oficiais (SAP, Oracle e TOTVS do Wikimedia Commons; Sankhya do
        site dela), convertidos para PNG, sem recolorir. */
-    /* Quem usa o Nexo Compras, dito pelo Rodrigo (2026-12-03). */
-    clienteCompras: "O Veiling Holambra usa o Nexo Compras.",
     erps: {
       eyebrow: "Integrações",
       titulo: "Integra ao ERP que sua empresa já usa",

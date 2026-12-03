@@ -8,7 +8,7 @@ import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
-import { nexo, pacoteReforma, solutions } from "@/lib/content";
+import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
@@ -18,13 +18,12 @@ import { CapaNexo, Sinais } from "./Capas";
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
    (2026-12-03). Ver lib/nexo-paginas.ts. */
 
-function FaixaClientes({ nota }: { nota?: string } = {}) {
+function FaixaClientes() {
   return (
     <section className="border-b border-line py-14">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Rotulo>{t.compras.clientes}</Rotulo>
         <div className="mt-6"><ClientesRow /></div>
-        {nota ? <p className="mt-5 text-base text-fg-muted">{nota}</p> : null}
       </div>
     </section>
   );
@@ -73,6 +72,7 @@ export function PaginaCompras() {
  *  faixa de contato antes da FAQ. */
 export function PaginaComprasNova() {
   const c = t.compras;
+  const g = c.guerra;
   return (
     <>
       <CapaNexo capa={c.hero}>
@@ -80,7 +80,7 @@ export function PaginaComprasNova() {
         <BotaoDemo escuro />
       </CapaNexo>
       <Sinais dados={c.sinais} />
-      <FaixaClientes nota={c.clienteCompras} />
+      <FaixaClientes />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
@@ -95,6 +95,14 @@ export function PaginaComprasNova() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+      <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{c.calculadora.titulo}</h2>
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">{c.calculadora.texto}</p>
+          <div className="mt-12"><CalculadoraTrabalho /></div>
         </div>
       </section>
       <NexoDemoFaixa />
@@ -112,37 +120,57 @@ export function PaginaComprasNova() {
           </ul>
         </div>
       </section>
-      <NexoComparativo />
-      <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
+      {/* Concorrência em tom de guerrilha: manchete que provoca, o lado
+          deles riscado, o nosso em destaque. Tabela de verdade, como o
+          comparativo que ela substitui. */}
+      <section id="comparativo" className="bg-brand-ink py-24 text-brand-paper sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{c.calculadora.titulo}</h2>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">{c.calculadora.texto}</p>
-          <div className="mt-12"><CalculadoraTrabalho /></div>
+          <Rotulo className="text-brand-periwinkle">{g.eyebrow}</Rotulo>
+          <h2 className="mt-5 max-w-[20ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            {g.titulo[0]} <span className="text-brand-periwinkle">{g.titulo[1]}</span>
+          </h2>
+          <p className="mt-8 max-w-[56ch] text-xl leading-relaxed text-white/80">{g.texto}</p>
+          <div className="mt-14 overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-white/30">
+                  <th scope="col" className="w-3/12 py-4 pr-6" />
+                  <th scope="col" className="w-4/12 py-4 pr-6 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-white/50">{g.colunas[0]}</th>
+                  <th scope="col" className="w-5/12 bg-accent px-5 py-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-accent-on">{g.colunas[1]}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.linhas.map((l) => (
+                  <tr key={l.criterio} className="border-b border-white/15">
+                    <th scope="row" className="py-6 pr-6 align-top font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-white/60">{l.criterio}</th>
+                    <td className="py-6 pr-6 align-top text-lg text-white/45 line-through decoration-white/30">{l.eles}</td>
+                    <td className="bg-accent/20 px-5 py-6 align-top text-xl font-medium sm:text-2xl">{l.nos}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo>{c.reforma.eyebrow}</Rotulo>
-          <h2 className="mt-4 max-w-[22ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.reforma.titulo}</h2>
-          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-fg-muted">{c.reforma.texto}</p>
-          <ul className="mt-10 grid grid-cols-1 gap-px border border-line-strong bg-line-strong md:grid-cols-3">
-            {pacoteReforma.itens.map((i) => (
-              <li key={i.id} className="bg-bg">
-                <Link href={i.rota} className="group flex h-full flex-col p-6 sm:p-7">
-                  <span className="flex items-center gap-2 text-xl font-medium text-fg">
-                    {i.titulo}
-                    <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                  <span className="mt-2 text-base text-fg-muted">{i.texto}</span>
-                </Link>
+          <h2 className="max-w-[24ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{g.perguntas.titulo}</h2>
+          <ol className="mt-10 border-t border-line-strong">
+            {g.perguntas.itens.map((p, n) => (
+              <li key={p} className="flex gap-6 border-b border-line py-6 text-xl font-medium leading-snug text-fg sm:text-2xl">
+                <span aria-hidden="true" className="font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
+                {p}
               </li>
             ))}
-          </ul>
+          </ol>
+          <p className="mt-10 text-xl text-fg">{g.perguntas.fecho}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <BotaoDemo />
+            <BotaoContato />
+          </div>
         </div>
       </section>
       <NexoAssurance />
-      <PorQue escuro eyebrow={c.fatosEyebrow} />
     </>
   );
 }
