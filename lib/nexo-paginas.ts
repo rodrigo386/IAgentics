@@ -107,22 +107,27 @@ export const nexoPaginas = {
        dos perfis descreve o que a pessoa faz no Nexo Demo. */
     sinaisGuerra: {
       titulo: "Por que implementar o Nexo Compras em sua empresa",
+      /* `nexo` (2026-12-03, pedido do Rodrigo: "inclua o que o Nexo faz que
+         resolve aquela dor"): o que o produto faz, como está no Nexo Demo e
+         na seção de gastos. Sem número de resultado. */
+      rotuloNexo: "Com o Nexo",
       itens: [
-        { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá." },
-        { forte: "Sua cotação tem sete versões.", resto: "Ninguém sabe qual vale." },
-        { forte: "Seu fornecedor negocia pelo WhatsApp.", resto: "O mapa comparativo nunca viu a proposta." },
-        { forte: "Sua aprovação está parada.", resto: "Na caixa de alguém que saiu de férias." },
-        { forte: "Compraram por fora do processo.", resto: "Você descobre quando a nota fiscal chega." },
-        { forte: "Seu saving existe no PowerPoint.", resto: "O financeiro não acredita nele." },
+        { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá.", nexo: "O pedido vira requisição com número, dono e status. A MIA confere o que foi pedido e avisa o que falta." },
+        { forte: "Sua cotação tem sete versões.", resto: "Ninguém sabe qual vale.", nexo: "Cada cotação tem um registro só, com as propostas, o histórico e a etapa em que está." },
+        { forte: "Seu fornecedor negocia pelo WhatsApp.", resto: "O mapa comparativo nunca viu a proposta.", nexo: "O fornecedor responde pelo Portal do Fornecedor, por um link no e-mail, e a proposta cai direto no mapa comparativo." },
+        { forte: "Sua aprovação está parada.", resto: "Na caixa de alguém que saiu de férias.", nexo: "A aprovação segue a alçada de compra e fica à vista: com quem está, desde quando e por quê." },
+        { forte: "Compraram por fora do processo.", resto: "Você descobre quando a nota fiscal chega.", nexo: "A Spend Análise mostra o que foi comprado sem cotação, por categoria e por unidade." },
+        { forte: "Seu saving existe no PowerPoint.", resto: "O financeiro não acredita nele.", nexo: "O saving sai das cotações registradas, e a Sala de Comando põe o realizado contra a meta." },
       ],
     },
     perfis: {
       titulo: "O que muda para cada pessoa",
+      rotuloNexo: "Com o Nexo",
       itens: [
-        { papel: "Quem pede", golpe: "Para de correr atrás do comprador.", texto: "Escreve o que precisa em texto livre. A MIA monta a requisição e avisa o que falta." },
-        { papel: "Quem compra", golpe: "Para de copiar proposta para planilha.", texto: "As propostas chegam pelo Portal do Fornecedor e caem no mapa comparativo, com a sugestão da MIA." },
-        { papel: "Quem aprova", golpe: "Para de aprovar no escuro.", texto: "Aprova pela alçada, vendo o histórico da compra e por que a decisão é dele." },
-        { papel: "Quem dirige", golpe: "Para de esperar o relatório do mês.", texto: "Vê o gasto por categoria e por unidade, e o que foi comprado sem cotação." },
+        { papel: "Quem pede", golpe: "Para de correr atrás do comprador.", texto: "Escreve o que precisa em texto livre. A MIA monta a requisição, avisa o que falta e mostra em que etapa o pedido está." },
+        { papel: "Quem compra", golpe: "Para de copiar proposta para planilha.", texto: "As propostas chegam pelo Portal do Fornecedor e caem sozinhas no mapa comparativo, com a sugestão da MIA para cada item." },
+        { papel: "Quem aprova", golpe: "Para de aprovar no escuro.", texto: "Aprova pela alçada, com as propostas, o histórico da compra e o motivo de a decisão ser dele na mesma tela." },
+        { papel: "Quem dirige", golpe: "Para de esperar o relatório do mês.", texto: "A Spend Análise e a Sala de Comando mostram, no dia, o gasto por categoria e por unidade e o que foi comprado sem cotação." },
       ],
     },
     /* Reports em tempo real (2026-12-03, pedido do Rodrigo: "nova seção de

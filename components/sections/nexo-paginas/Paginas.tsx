@@ -53,9 +53,15 @@ export function PaginaCompras() {
             {c.sinaisGuerra.itens.map((s, n) => (
               <li key={s.forte} className="flex gap-5 border-b border-line py-7">
                 <span aria-hidden="true" className="pt-1.5 font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
-                <p className="text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">
-                  {s.forte} <span className="text-fg-muted">{s.resto}</span>
-                </p>
+                <div>
+                  <p className="text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">
+                    {s.forte} <span className="text-fg-muted">{s.resto}</span>
+                  </p>
+                  <p className="mt-4 border-l-2 border-accent pl-4 text-base leading-relaxed text-fg-muted">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{c.sinaisGuerra.rotuloNexo}</span>{" "}
+                    {s.nexo}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
@@ -70,7 +76,10 @@ export function PaginaCompras() {
                 <span aria-hidden="true" className="font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 font-mono text-[11px] font-normal uppercase tracking-[0.2em] text-fg-muted">{i.papel}</h3>
                 <p className="mt-3 text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">{i.golpe}</p>
-                <p className="mt-4 text-base leading-relaxed text-fg-muted">{i.texto}</p>
+                <p className="mt-5 border-t border-line pt-4 text-base leading-relaxed text-fg-muted">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{c.perfis.rotuloNexo}</span>{" "}
+                  {i.texto}
+                </p>
               </li>
             ))}
           </ol>

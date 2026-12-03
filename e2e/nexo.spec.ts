@@ -92,6 +92,9 @@ test("os perfis, os ERPs e a ordem das seções novas", async ({ page }) => {
   for (const golpe of ["Para de correr atrás do comprador.", "Para de copiar proposta para planilha.", "Para de aprovar no escuro.", "Para de esperar o relatório do mês."]) {
     await expect(page.getByText(golpe)).toBeVisible();
   }
+  /* Cada dor e cada perfil dizem o que o Nexo faz (2026-12-03). */
+  await expect(page.getByText("Com o Nexo", { exact: true })).toHaveCount(10);
+  await expect(page.locator("main li", { hasText: "Sua cotação tem sete versões." })).toContainText("Cada cotação tem um registro só");
   for (const erp of ["SAP", "Oracle", "TOTVS", "Sankhya"]) {
     const logo = page.getByRole("img", { name: erp, exact: true });
     await logo.scrollIntoViewIfNeeded();
