@@ -20,7 +20,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
  * linhas de texto sublinhado no pé.
  *
  * Agora cada solução é um cartão: o filme em cima (os mesmos loops mudos de
- * 8 s de remotion/home-solucoes), nome, promessa, etiquetas e DOIS botões
+ * 8 s de remotion/home-solucoes), nome, promessa e DOIS botões (sem a linha de plataforma e as etiquetas desde 2026-12-03)
  * próprios, o da página e o do caminho curto (Nexo Demo; assinatura).
  *
  * Decisões:
@@ -99,18 +99,6 @@ export function Solutions() {
                     {item.name}
                   </h3>
                   <p className="mt-3 text-lg text-fg sm:text-xl">{item.promise}</p>
-                  <p className="mt-1 text-sm text-fg-muted">{item.platform}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {item.scope.map((s) => (
-                      <li
-                        key={s}
-                        className="border border-line-strong px-2.5 py-1 font-mono text-[11px] text-fg-muted"
-                      >
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-
                   <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
                     <Link
                       href={item.href}

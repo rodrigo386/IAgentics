@@ -86,10 +86,17 @@ test("a home mostra três soluções: os dois produtos do Nexo e a Academy", asy
   const cartao = (nome: string) => sec.locator("ol > li").filter({ has: page.getByRole("heading", { name: nome, exact: true }) });
   await expect(cartao("Nexo Compras").getByRole("link", { name: "Conhecer o Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
   await expect(cartao("Nexo Compras").getByRole("link", { name: "Testar a demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(cartao("Nexo Gestão de Ativos")).toContainText("Ciclo de Vida dos ativos da empresa, do cadastro ao descarte");
   await expect(cartao("Nexo Gestão de Ativos").getByRole("link")).toHaveCount(1);
   await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   await expect(sec).not.toContainText("provisório");
+  /* Sem a linha de plataforma nem as etiquetas (2026-12-03, pedido do Rodrigo). */
+  await expect(sec.locator("ol > li ul")).toHaveCount(0);
+  for (const fora of ["Integrado ao seu ERP", "Dentro do Desk Manager", "Escola de negócios de IA", "In Company", "Requisição"]) {
+    await expect(sec.getByText(fora, { exact: true })).toHaveCount(0);
+  }
   const academy = cartao("Academy");
+  await expect(academy).toContainText("Escola de Negócios de IA Incompany e Online");
   await expect(academy.getByRole("link", { name: "Conhecer a Academy" })).toHaveAttribute("href", "/academy");
   await expect(academy.getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
   /* No desktop os três ficam lado a lado. */

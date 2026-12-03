@@ -106,7 +106,7 @@ export const nexoPaginas = {
     video: {
       eyebrow: "Em 34 segundos",
       titulo: "O Nexo Gestão de Ativos por dentro",
-      src: "/nexo/nexo-ativos-passos-v1.mp4",
+      src: "/nexo/nexo-ativos-passos-v2.mp4",
       label: "Vídeo sem som do Nexo Gestão de Ativos: custo por área, desligamento e recolhimento, leasing e garantias, e as recomendações da IA.",
     },
     telas: {
@@ -129,8 +129,6 @@ export const nexoPaginas = {
         id: "compras",
         nome: "Nexo Compras",
         promessa: "Do pedido à ordem de compra, com agentes de IA",
-        plataforma: "Integrado ao seu ERP",
-        etiquetas: ["Requisição", "Cotação", "Aprovação", "Ordem de compra"],
         cta: "Conhecer o Nexo Compras",
         href: "/nexo/compras",
         segundo: { rotulo: "Testar a demo", href: "/nexo/demo" },
@@ -138,9 +136,7 @@ export const nexoPaginas = {
       {
         id: "ativos",
         nome: "Nexo Gestão de Ativos",
-        promessa: "Inventário de TI vivo, do cadastro ao recolhimento",
-        plataforma: "Dentro do Desk Manager",
-        etiquetas: ["Inventário", "Custo por área", "Desligamento", "Leasing e garantias"],
+        promessa: "Ciclo de Vida dos ativos da empresa, do cadastro ao descarte",
         /* Sem página própria por enquanto (a de Gestão de Ativos espera o
            material do módulo): o cartão leva ao contato. */
         cta: "Vamos conversar",

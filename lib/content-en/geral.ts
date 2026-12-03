@@ -291,7 +291,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
       filme: "/solucoes/solucao-academy-v3.mp4",
       capa: "/solucoes/solucao-academy-v3-poster.jpg",
       name: "Academy",
-      promise: "Training for you and your team",
+      promise: "AI business school, in-company and online",
       platform: "AI business school",
       scope: ["In-Company", "Mentoring", "Online"],
       cta: "Explore Academy",

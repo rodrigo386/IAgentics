@@ -467,7 +467,7 @@ export const solutions = {
       filme: "/solucoes/solucao-academy-v3.mp4",
       capa: "/solucoes/solucao-academy-v3-poster.jpg",
       name: "Academy",
-      promise: "Capacitação para você e sua equipe",
+      promise: "Escola de Negócios de IA Incompany e Online",
       platform: "Escola de negócios de IA",
       scope: ["In Company", "Mentorias", "Online"],
       cta: "Conhecer a Academy",

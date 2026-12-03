@@ -11,7 +11,7 @@ import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
-import posterAtivos from "@/public/nexo/nexo-ativos-passos-v1-poster.jpg";
+import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
 
@@ -168,8 +168,6 @@ export function SolucoesTres() {
       id: academy.id,
       nome: academy.name,
       promessa: academy.promise,
-      plataforma: academy.platform,
-      etiquetas: academy.scope,
       cta: academy.cta,
       href: academy.href,
       segundo: { rotulo: solutions.assinaturaAcademy.cta, href: "/cursos" },
@@ -189,12 +187,6 @@ export function SolucoesTres() {
               <div className="flex flex-1 flex-col p-6 sm:p-7">
                 <h3 className="text-3xl font-medium tracking-[-0.03em] text-fg">{c.nome}</h3>
                 <p className="mt-3 text-lg text-fg">{c.promessa}</p>
-                <p className="mt-1 text-sm text-fg-muted">{c.plataforma}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {c.etiquetas.map((e) => (
-                    <li key={e} className="border border-line-strong px-2.5 py-1 font-mono text-[11px] text-fg-muted">{e}</li>
-                  ))}
-                </ul>
                 <div className="mt-auto flex flex-col items-start gap-3 pt-8">
                   <Link href={c.href} className="group inline-flex items-center gap-2 rounded-control bg-accent px-6 py-3 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
                     <span className="whitespace-nowrap">{c.cta}</span>
