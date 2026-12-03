@@ -29,7 +29,7 @@ export function Footer() {
             prefetch aqui viraria consulta ao banco em cada rolagem até o fim. */}
         <nav aria-label={ui.rodape} className="md:col-span-3">
           <ul className="grid grid-cols-2 gap-y-3">
-            {nav.links.map((link) => (
+            {nav.links.flatMap((link) => ("filhos" in link ? link.filhos : [link])).map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}

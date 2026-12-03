@@ -78,7 +78,7 @@ test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", asy
 
 /* Três soluções desde 2026-12-03 (decisão do Rodrigo: "na página inicial,
    incluímos os 2 + Academy na solução"): Nexo Compras, Nexo Gestão de Ativos
-   e Academy. A de Ativos ainda não tem página e leva ao contato. */
+   e Academy. Os dois Nexo têm página própria. */
 test("a home mostra três soluções: os dois produtos do Nexo e a Academy", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#solucoes");
@@ -87,7 +87,8 @@ test("a home mostra três soluções: os dois produtos do Nexo e a Academy", asy
   await expect(cartao("Nexo Compras").getByRole("link", { name: "Conhecer o Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
   await expect(cartao("Nexo Compras").getByRole("link", { name: "Testar a demo" })).toHaveAttribute("href", "/nexo/demo");
   await expect(cartao("Nexo Gestão de Ativos")).toContainText("Ciclo de Vida dos ativos da empresa, do cadastro ao descarte");
-  await expect(cartao("Nexo Gestão de Ativos").getByRole("link")).toHaveCount(1);
+  await expect(cartao("Nexo Gestão de Ativos").getByRole("link")).toHaveCount(2);
+  await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Conhecer o Nexo Gestão de Ativos" })).toHaveAttribute("href", "/nexo/gestao-de-ativos");
   await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   await expect(sec).not.toContainText("provisório");
   /* Sem a linha de plataforma nem as etiquetas (2026-12-03, pedido do Rodrigo). */
@@ -106,7 +107,7 @@ test("a home mostra três soluções: os dois produtos do Nexo e a Academy", asy
 });
 
 test("as prévias promovidas não existem mais, e a /nexo leva à página de Compras", async ({ page }) => {
-  for (const rota of ["/preview/home", "/preview/nexo", "/preview/nexo/compras"]) {
+  for (const rota of ["/preview/home", "/preview/nexo", "/preview/nexo/compras", "/preview/nexo/gestao-de-ativos"]) {
     const r = await page.goto(rota);
     expect(r?.status(), `${rota} deveria ser 404`).toBe(404);
   }

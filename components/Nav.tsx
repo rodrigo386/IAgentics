@@ -49,16 +49,32 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
         </Link>
 
         <ul className="ml-auto hidden items-center gap-7 lg:flex">
-          {nav.links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {nav.links.map((link) => {
+            const filhos = "filhos" in link ? link.filhos : null;
+            return (
+              <li key={link.href} className={filhos ? "group relative" : undefined}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
+                >
+                  {link.label}
+                </Link>
+                {filhos ? (
+                  /* Abre com o mouse ou com o foco do teclado; sem JavaScript.
+                     O padding de cima cobre o vão entre o link e a lista. */
+                  <ul className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <li className="min-w-[220px] border border-line bg-bg py-2 shadow-none">
+                      {filhos.map((f) => (
+                        <Link key={f.href} href={f.href} className="block whitespace-nowrap px-4 py-2 text-sm text-fg-muted transition-colors duration-200 hover:text-fg">
+                          {f.label}
+                        </Link>
+                      ))}
+                    </li>
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="ml-auto flex items-center gap-3 lg:ml-0">
@@ -101,7 +117,11 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           className="border-t border-line bg-bg lg:hidden"
         >
           <ul className="mx-auto flex max-w-[1400px] flex-col px-5 sm:px-8">
-            {nav.links.map((link) => (
+            {nav.links.flatMap((link) =>
+              "filhos" in link
+                ? link.filhos.map((f) => ({ label: f.label, href: f.href }))
+                : [{ label: link.label, href: link.href }],
+            ).map((link) => (
               <li key={link.href} className="border-b border-line last:border-b-0">
                 <Link
                   href={link.href}

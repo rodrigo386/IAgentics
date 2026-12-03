@@ -11,6 +11,7 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 const PAGINAS = [
   "/",
   "/nexo/compras",
+  "/nexo/gestao-de-ativos",
   "/academy",
   "/cursos",
   "/diagnose-compras",

@@ -189,7 +189,15 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
 export const nav: Traducao<typeof pt.nav> = {
   links: [
     { label: "Solutions", href: "/en#solucoes" },
-    { label: "Nexo", href: "/nexo/compras" },
+    {
+      label: "Nexo",
+      href: "/nexo/compras",
+      /* As duas páginas do Nexo só existem em português. */
+      filhos: [
+        { label: "Nexo Procurement (in Portuguese)", href: "/nexo/compras" },
+        { label: "Nexo Asset Management (in Portuguese)", href: "/nexo/gestao-de-ativos" },
+      ],
+    },
     { label: "Academy", href: "/en/academy" },
     { label: "Courses", href: "/cursos" },
     { label: "Articles", href: "/artigos" },

@@ -22,7 +22,7 @@ import { site, contact, privacidade } from "@/lib/content";
  * do índice por `robots: noindex` na própria página, e não por bloqueio no
  * robots.txt, senão o LinkedIn pararia de gerar a prévia ao compartilhar.
  */
-export const ROTAS_SITEMAP = ["/", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"] as const;
+export const ROTAS_SITEMAP = ["/", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"] as const;
 
 /* `priority` e `changefreq` saíram do sitemap em 2026-11-24 (auditoria de
    SEO): o Google ignora os dois, e a conta de prioridade do inglês ainda
@@ -292,15 +292,15 @@ export function solucoesJsonLd(itens: ReadonlyArray<{ name: string; promise: str
 /** O Nexo como serviço da IAgentics, na /nexo (2026-11-24). Nome, descrição e
  *  título são os da própria página; sem preço, porque a página não mostra um
  *  (o Nexo é vendido por proposta). */
-export function nexoServicoJsonLd(t: { titulo: string; descricao: string }, lingua: Lingua) {
+export function nexoServicoJsonLd(t: { titulo: string; descricao: string; nome?: string; caminho?: string; tipo?: string }, lingua: Lingua) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Nexo Compras",
+    name: t.nome ?? "Nexo Compras",
     alternateName: t.titulo,
     description: t.descricao,
-    url: absoluta("/nexo/compras"),
-    serviceType: lingua === "en" ? "AI agents for procurement and spend management" : "Agentes de IA para Compras e gestão de gastos",
+    url: absoluta(t.caminho ?? "/nexo/compras"),
+    serviceType: t.tipo ?? (lingua === "en" ? "AI agents for procurement and spend management" : "Agentes de IA para Compras e gestão de gastos"),
     provider: { "@type": "Organization", "@id": ORGANIZACAO_ID, name: site.name, url: site.url },
     areaServed: { "@type": "Country", name: "Brasil" },
     inLanguage: lingua === "en" ? "en" : "pt-BR",

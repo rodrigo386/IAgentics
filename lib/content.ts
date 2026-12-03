@@ -277,7 +277,17 @@ export const ui = {
 export const nav = {
   links: [
     { label: "Soluções", href: "/#solucoes" },
-    { label: "Nexo", href: "/nexo/compras" },
+    /* Um item só que abre os dois produtos (2026-12-03, decisão do Rodrigo).
+       `href` segue sendo o de Compras: é o que o rodapé, o JSON-LD e quem não
+       abre o menu usam; `filhos` só existe no português. */
+    {
+      label: "Nexo",
+      href: "/nexo/compras",
+      filhos: [
+        { label: "Nexo Compras", href: "/nexo/compras" },
+        { label: "Nexo Gestão de Ativos", href: "/nexo/gestao-de-ativos" },
+      ],
+    },
     { label: "Academy", href: "/academy" },
     { label: "Cursos", href: "/cursos" },
     /* Entrou junto com a primeira publicação (2026-08-20). Fica por último de

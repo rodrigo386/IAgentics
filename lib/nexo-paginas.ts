@@ -7,8 +7,7 @@
  * enquanto".
  *
  * NO AR: `compras` (/nexo/compras) e `home` (os três cartões da home).
- * EM PRÉVIA: `gestaoAtivos` (/preview/nexo/gestao-de-ativos), esperando a
- * aprovação do Rodrigo.
+ * `gestaoAtivos` está no ar em /nexo/gestao-de-ativos desde 2026-12-03 (era prévia).
  *
  * Os fatos de Compras vêm do que a /nexo já publicava (nexoPage em
  * content.ts). Reexportado por content.ts; NÃO importe content.ts daqui.
@@ -86,6 +85,11 @@ export const nexoPaginas = {
    *  desligamento e recolhimento, leasing e garantias, alertas e insights da
    *  IA. Cada linha abaixo descreve uma tela que existe lá. */
   gestaoAtivos: {
+    meta: {
+      titulo: "Nexo Gestão de Ativos: inventário de TI com agentes de IA",
+      og: "Nexo Gestão de Ativos · IAgentics",
+      descricao: "Inventário de TI vivo, termos assinados, desligamento e recolhimento, leasing e garantias, com agentes de IA que cobram, alertam e recomendam.",
+    },
     hero: {
       eyebrow: "Nexo Gestão de Ativos",
       titulo: ["Sua empresa sabe com quem está", "cada equipamento?"],
@@ -137,11 +141,9 @@ export const nexoPaginas = {
         id: "ativos",
         nome: "Nexo Gestão de Ativos",
         promessa: "Ciclo de Vida dos ativos da empresa, do cadastro ao descarte",
-        /* Sem página própria por enquanto (a de Gestão de Ativos espera o
-           material do módulo): o cartão leva ao contato. */
-        cta: "Vamos conversar",
-        href: "#contato",
-        segundo: null,
+        cta: "Conhecer o Nexo Gestão de Ativos",
+        href: "/nexo/gestao-de-ativos",
+        segundo: { rotulo: "Vamos conversar", href: "#contato" },
       },
     ],
   },

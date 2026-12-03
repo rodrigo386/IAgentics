@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+
+/* /nexo/gestao-de-ativos (2026-12-03): promovida da prévia por pedido do
+   Rodrigo. Página pública, só em português. */
+test("é página pública, com canonical, no sitemap, e mostra as quatro telas do módulo", async ({ page, request }) => {
+  await page.goto("/nexo/gestao-de-ativos");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://iagentics.com.br/nexo/gestao-de-ativos");
+  await expect(page).toHaveTitle(/Nexo Gestão de Ativos/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Colaboradores e custo", "Desligamento e recolhimento", "Leasing e garantias", "IA: insights e copiloto"]);
+  await expect(page.locator('video[src="/nexo/nexo-ativos-passos-v2.mp4"]')).toBeAttached();
+  for (const fora of ["Vot.", "POG", "CMDB", "provisório"]) await expect(page.locator("main")).not.toContainText(fora);
+  await expect(page.locator("#contato")).toBeAttached();
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("/nexo/gestao-de-ativos</loc>");
+  expect(xml).not.toContain("/preview/");
+  const md = await request.get("/nexo/gestao-de-ativos", { headers: { Accept: "text/markdown" } });
+  expect(md.status()).toBe(200);
+  expect(await md.text()).toContain("Sua empresa sabe com quem está");
+});
+
+test("o menu Nexo abre os dois produtos", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.getByRole("navigation", { name: "Principal" });
+  await menu.getByRole("link", { name: "Nexo", exact: true }).hover();
+  await expect(menu.getByRole("link", { name: "Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
+  await expect(menu.getByRole("link", { name: "Nexo Gestão de Ativos" })).toHaveAttribute("href", "/nexo/gestao-de-ativos");
+  await expect(menu.getByRole("link", { name: "Nexo Gestão de Ativos" })).toBeVisible();
+  await menu.getByRole("link", { name: "Nexo Gestão de Ativos" }).click();
+  await expect(page).toHaveURL(/\/nexo\/gestao-de-ativos$/);
+});

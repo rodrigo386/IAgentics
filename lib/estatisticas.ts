@@ -21,7 +21,7 @@ import { site } from "@/lib/content";
  * com "/artigos/qualquer-coisa" criaria uma linha nova por chute, e o endpoint
  * é público. Slug desconhecido cai em "/outras" como qualquer caminho estranho.
  */
-export const ROTAS_RASTREADAS = ["/", "/nexo", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
+export const ROTAS_RASTREADAS = ["/", "/nexo", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
 
 export const ROTA_OUTRAS = "/outras";
 
@@ -59,6 +59,7 @@ export function normalizarRota(bruta: unknown, slugsDeArtigo: readonly string[] 
   /* A página do Nexo Compras (2026-12-03): a /nexo antiga redireciona para
      ela, e "/nexo" fica na lista só pelo histórico. */
   if (primeiroSegmento === "/nexo" && partes[2] === "compras") return "/nexo/compras";
+  if (primeiroSegmento === "/nexo" && partes[2] === "gestao-de-ativos") return "/nexo/gestao-de-ativos";
 
   if ((ROTAS_RASTREADAS as readonly string[]).includes(primeiroSegmento)) return primeiroSegmento;
   return ROTA_OUTRAS;
