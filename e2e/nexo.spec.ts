@@ -32,15 +32,15 @@ test("a capa abre com a manchete de três verbos e a pergunta, com o contato e a
   await expect(page.getByText("Quanto custa comprar do jeito que sua empresa compra hoje?")).toBeVisible();
   /* Os seis sinais vêm logo depois da capa. */
   await expect(page.getByRole("heading", { level: 2, name: "Por que implementar o Nexo Compras em sua empresa" })).toBeVisible();
-  await expect(page.locator("main li", { hasText: "A cotação vive em planilha" })).toBeVisible();
-  /* A seção "O que muda" saiu (2026-12-03): ficam só os sinais. */
-  await expect(page.locator("main")).not.toContainText("O que muda");
+  await expect(page.locator("main li", { hasText: "Sua cotação tem sete versões." })).toBeVisible();
+  /* O antes e depois ("A mesma compra, sem o trabalho manual") saiu em 2026-12-03. */
+  await expect(page.locator("main")).not.toContainText("sem o trabalho manual");
   const capa = page.locator("section", { has: h1 });
   await expect(capa.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
   await expect(page.locator("#contato")).toBeAttached();
   /* O que saiu do Nexo não volta, e nada provisório vai ao ar. */
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Spend via dados da NF", "Como o Nexo é construído", "provisório"]) {
+  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Spend via dados da NF", "Como o Nexo é construído", "provisório", "Veiling Holambra usa", "Na implantação"]) {
     await expect(page.locator("main")).not.toContainText(fora);
   }
   await expect(page.locator('ul[aria-label="Parcerias"]')).toHaveCount(0);
@@ -73,19 +73,43 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(1);
 });
 
-test("o comparativo compara com 'SaaS de Compras' e não nomeia concorrentes", async ({ page }) => {
+/* Página reorganizada (2026-12-03): perfis, ERPs com logo e a concorrência em
+   tom de guerrilha, com as cinco perguntas que fecham na demo. */
+test("os perfis, os ERPs e a ordem das seções novas", async ({ page }) => {
+  await page.goto(ROTA);
+  await expect(page.getByRole("heading", { level: 2, name: "O que muda para cada pessoa" })).toBeVisible();
+  for (const golpe of ["Para de correr atrás do comprador.", "Para de copiar proposta para planilha.", "Para de aprovar no escuro.", "Para de esperar o relatório do mês."]) {
+    await expect(page.getByText(golpe)).toBeVisible();
+  }
+  for (const erp of ["SAP", "Oracle", "TOTVS", "Sankhya"]) {
+    const logo = page.getByRole("img", { name: erp, exact: true });
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+  /* A calculadora vem antes da faixa da demo; a concorrência, depois dos ERPs. */
+  const topo = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+  expect(await topo("#demo")).toBeGreaterThan(await page.getByLabel("Compras por mês").evaluate((e) => e.getBoundingClientRect().top));
+  expect(await topo("#comparativo")).toBeGreaterThan(await topo("#demo"));
+});
+
+test("a concorrência provoca sem nomear concorrentes, e fecha com as cinco perguntas", async ({ page }) => {
   await page.goto(ROTA);
   const sec = page.locator("#comparativo");
+  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Seu SaaS de Compras cobra licença");
   await expect(sec.getByRole("table")).toBeVisible();
-  await expect(sec.getByRole("row")).toHaveCount(6); // cabeçalho + 5 critérios
+  await expect(sec.getByRole("row")).toHaveCount(7); // cabeçalho + 6 critérios
   await expect(sec.getByText("Agente operando em 90 dias")).toBeVisible();
-  /* Decisões registradas no plano: sem nomes de concorrentes (propaganda
-     comparativa contestável) e sem "única" na ISO (exclusividade pública
-     difícil de sustentar). Se algum dos dois voltar, o teste avisa. */
-  for (const nome of ["GEP", "Coupa", "Ariba", "Nimbi", "Mercado Eletrônico"]) {
+  /* Travas que continuam: sem nomes de concorrentes (propaganda comparativa
+     contestável), sem "única" na ISO, e o lado deles da ISO é uma pergunta
+     (dizer que nenhum SaaS tem a certificação seria falso). */
+  for (const nome of ["GEP", "Coupa", "Ariba", "Nimbi", "Mercado Eletrônico", "dgenny"]) {
     await expect(sec.getByText(nome)).toHaveCount(0);
   }
   await expect(sec.getByText(/única/i)).toHaveCount(0);
+  await expect(sec.getByText("Pergunte se eles têm")).toBeVisible();
+  const perguntas = page.locator("section", { has: page.getByRole("heading", { name: "Cinco perguntas para fazer ao seu fornecedor antes de renovar" }) });
+  await expect(perguntas.getByRole("listitem")).toHaveCount(5);
+  await expect(perguntas.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
 });
 
 /* Desde 2026-10-07 o palco do fluxo de Compras é o vídeo do passo a passo, no

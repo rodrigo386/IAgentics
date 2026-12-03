@@ -5,7 +5,6 @@ import { ClientesRow } from "@/components/ui/ClientesRow";
 import { Reveal } from "@/components/ui/Reveal";
 import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
 import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
-import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
@@ -29,48 +28,11 @@ function FaixaClientes() {
   );
 }
 
-/** Nexo Compras: a dor, a conta, o produto como prova, a demo e o contato. */
+/** Nexo Compras (reorganizada em 2026-12-03, ideias tiradas da dgenny e tom
+ *  de guerrilha, aprovada pelo Rodrigo em prévia): capa, sinais, clientes,
+ *  fluxo, perfis, calculadora, demo, ERPs, concorrência, cinco perguntas e
+ *  segurança dos dados. */
 export function PaginaCompras() {
-  const c = t.compras;
-  return (
-    <>
-      <CapaNexo capa={c.hero}>
-        <BotaoContato principal />
-        <BotaoDemo escuro />
-      </CapaNexo>
-      <Sinais dados={c.sinais} />
-      <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{c.calculadora.titulo}</h2>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">{c.calculadora.texto}</p>
-          <div className="mt-12"><CalculadoraTrabalho /></div>
-        </div>
-      </section>
-      <FaixaClientes />
-      <div id="fluxo-compras"><NexoFluxoCompras /></div>
-      <section className="pb-20 sm:pb-24">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-3">
-          <Tela chave="abrir" />
-          <Tela chave="cotacoes" />
-          <Tela chave="spend" />
-          <p className="text-sm text-fg-muted md:col-span-3">{c.fluxo.legenda}</p>
-        </div>
-      </section>
-      <NexoDemoFaixa />
-      <NexoComparativo />
-      <NexoAssurance />
-      <PorQue escuro />
-      <FaixaContato comDemo />
-    </>
-  );
-}
-
-/** PRÉVIA da página de Compras reorganizada (2026-12-03, ideias tiradas da
- *  dgenny): sinais, clientes, fluxo, perfis, demo, comparativo, calculadora,
- *  reforma, segurança com os quatro fatos. Saíram as três telas soltas e a
- *  faixa de contato antes da FAQ. */
-export function PaginaComprasNova() {
   const c = t.compras;
   const g = c.guerra;
   return (
