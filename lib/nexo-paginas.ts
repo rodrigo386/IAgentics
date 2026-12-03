@@ -132,9 +132,10 @@ export const nexoPaginas = {
        do filme (remotion/nexo-filmes, `nexo-reports`): mudou uma, renderize.
        Nenhum número de economia: os números das telas são de demonstração. */
     reports: {
-      eyebrow: "Reports em tempo real",
-      titulo: ["Seu saving está escondido", "no relatório que ninguém abre."],
-      frase: "Reports em tempo real, para achar saving",
+      /* Título ditado pelo Rodrigo no mesmo dia; o rótulo "Reports em tempo
+         real" e a manchete anterior saíram. `frase` abre o filme. */
+      titulo: "Gestão de Gastos em tempo real",
+      frase: "Gestão de Gastos em tempo real",
       itens: [
         { pergunta: "Quanto do seu gasto saiu sem cotação?", texto: "A Spend Análise mostra na hora o que foi comprado direto, sem concorrência. É por aí que se começa a procurar saving." },
         { pergunta: "Onde o seu dinheiro está concentrado?", texto: "Categoria por categoria, unidade por unidade. O que cresceu de um semestre para o outro aparece sozinho." },
@@ -142,7 +143,7 @@ export const nexoPaginas = {
         { pergunta: "Seu saving bate a meta ou só o PowerPoint?", texto: "A Sala de Comando põe valor comprado, saving realizado e compras fora do processo contra a meta." },
       ],
       video: {
-        src: "/nexo/nexo-reports-v1.mp4",
+        src: "/nexo/nexo-reports-v2.mp4",
         label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
       },
       legenda: "Telas do Nexo, com dados de demonstração.",

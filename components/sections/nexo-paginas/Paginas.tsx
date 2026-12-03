@@ -9,7 +9,7 @@ import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
-import posterReports from "@/public/nexo/nexo-reports-v1-poster.jpg";
+import posterReports from "@/public/nexo/nexo-reports-v2-poster.jpg";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
@@ -79,10 +79,7 @@ export function PaginaCompras() {
           vídeo é mudo e aria-hidden não serve: o texto é o que se lê). */}
       <section id="reports" className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo className="text-accent-text">{c.reports.eyebrow}</Rotulo>
-          <h2 className="mt-4 max-w-[20ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">
-            {c.reports.titulo[0]} <span className="text-fg-muted">{c.reports.titulo[1]}</span>
-          </h2>
+          <h2 className="max-w-[20ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.reports.titulo}</h2>
           <VideoVitrine className="mt-12 aspect-video w-full max-w-[1100px]" src={c.reports.video.src} poster={posterReports} label={c.reports.video.label} textos={nexo.controlesVideo} semSom />
           <ol className="mt-12 grid grid-cols-1 gap-x-12 border-t border-line-strong md:grid-cols-2">
             {c.reports.itens.map((r, n) => (

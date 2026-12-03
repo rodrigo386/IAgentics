@@ -108,8 +108,9 @@ test("os perfis, os ERPs e a ordem das seções novas", async ({ page }) => {
 test("a seção de reports tem o filme e as quatro perguntas", async ({ page }) => {
   await page.goto(ROTA);
   const sec = page.locator("#reports");
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Seu saving está escondido");
-  await expect(sec.locator('video[src="/nexo/nexo-reports-v1.mp4"]')).toBeAttached();
+  await expect(sec.getByRole("heading", { level: 2 })).toHaveText("Gestão de Gastos em tempo real");
+  await expect(page.locator("main")).not.toContainText("Reports em tempo real");
+  await expect(sec.locator('video[src="/nexo/nexo-reports-v2.mp4"]')).toBeAttached();
   await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Quanto do seu gasto saiu sem cotação?", "Onde o seu dinheiro está concentrado?", "Quantos fornecedores levam 80% do gasto?", "Seu saving bate a meta ou só o PowerPoint?"]);
   const topo = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
   expect(await topo("#reports")).toBeLessThan(await page.getByLabel("Compras por mês").evaluate((e) => e.getBoundingClientRect().top));
