@@ -7,7 +7,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 /* Peças dos três cenários da prévia da /nexo (2026-12-03). Ver
    lib/nexo-cenarios.ts. Superfície reta, como o resto do site. */
 
-export type ChaveTela = "mia" | "abrir" | "cotacoes" | "spend" | "sala";
+export type ChaveTela = Exclude<keyof typeof t.telas, "legenda">;
 
 const BOTAO = "group inline-flex items-center gap-2 rounded-control px-7 py-3.5 font-medium transition-[background-color,transform,border-color] duration-200 active:scale-[0.98]";
 
@@ -39,28 +39,13 @@ export function Tela({ chave, prioridade = false, className = "" }: { chave: Cha
   const tela = t.telas[chave];
   return (
     <div className={`overflow-hidden border border-line-strong bg-white shadow-[0_24px_60px_-30px_rgba(40,20,120,0.45)] ${className}`}>
-      <Image src={tela.src} alt={tela.alt} width={1600} height={1000} priority={prioridade} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
+      <Image src={tela.src} alt={tela.alt} width={tela.w} height={tela.h} priority={prioridade} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
     </div>
   );
 }
 
 export function Rotulo({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${className || "text-fg-muted"}`}>{children}</p>;
-}
-
-/** Lugar da imagem de Gestão de Ativos, que ainda não existe. */
-export function TelaPendente({ className = "", aviso = true }: { className?: string; aviso?: boolean }) {
-  return (
-    <div className={`flex aspect-[16/10] flex-col justify-between border border-dashed border-brand-blue/60 bg-brand-blue/5 p-6 ${className}`}>
-      <div className="grid grid-cols-4 gap-3" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => (
-          <span key={i} className="h-12 border border-brand-blue/30 bg-brand-blue/10" />
-        ))}
-      </div>
-      {/* Na home (no ar) o desenho fica sem o aviso: ele é da prévia. */}
-      {aviso ? <p className="text-sm text-fg-muted">{t.avisoProvisorio}</p> : null}
-    </div>
-  );
 }
 
 /** Quatro fatos que a /nexo já publica, em números grandes. */

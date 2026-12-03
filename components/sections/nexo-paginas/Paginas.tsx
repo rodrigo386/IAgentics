@@ -10,7 +10,7 @@ import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { solutions } from "@/lib/content";
-import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, TelaPendente } from "./Pecas";
+import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
 
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
@@ -113,21 +113,31 @@ export function PaginaCompras() {
   );
 }
 
-/** Nexo Gestão de Ativos: mesma estrutura, com o conteúdo ainda provisório. */
+/** Nexo Gestão de Ativos: a mesma estrutura, com as telas do módulo. */
 export function PaginaAtivos() {
   const a = t.gestaoAtivos;
   return (
     <>
-      <p role="note" className="border-b border-brand-blue/40 bg-brand-blue/10 px-5 py-3 text-center text-sm text-fg sm:px-8">{t.avisoProvisorio}</p>
       <CapaEscura capa={a.hero}>
         <BotaoContato principal />
       </CapaEscura>
       <SecaoAntesDepois dados={a.antesDepois} />
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Rotulo className="text-brand-blue">{a.tela.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.tela.titulo}</h2>
-          <TelaPendente className="mt-10 max-w-[1000px]" />
+          <Rotulo className="text-brand-blue">{a.telas.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{a.telas.titulo}</h2>
+          <ol className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+            {a.telas.itens.map((i) => (
+              <li key={i.nome}>
+                <Reveal>
+                  <Tela chave={i.tela as ChaveTela} />
+                  <h3 className="mt-6 text-2xl font-medium tracking-[-0.02em] text-fg">{i.nome}</h3>
+                  <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-fg-muted">{i.texto}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 text-sm text-fg-muted">{a.telas.legenda}</p>
         </div>
       </section>
       <FaixaClientes />
@@ -142,7 +152,7 @@ export function PaginaAtivos() {
 export function SolucoesTres() {
   const academy = solutions.items.find((i) => i.id === "academy")!;
   const cartoes = [
-    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <TelaPendente aviso={false} className="absolute inset-0 !aspect-auto border-0" /> })),
+    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <Image src={t.telas.ativosCusto.src} alt="" width={t.telas.ativosCusto.w} height={t.telas.ativosCusto.h} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> })),
     {
       id: academy.id,
       nome: academy.name,

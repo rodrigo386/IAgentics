@@ -7,8 +7,8 @@
  * enquanto".
  *
  * NO AR: `compras` (/nexo/compras) e `home` (os três cartões da home).
- * EM PRÉVIA: `gestaoAtivos` (/preview/nexo/gestao-de-ativos), com texto
- * PROVISÓRIO, escrito sem fonte: falta o material do módulo.
+ * EM PRÉVIA: `gestaoAtivos` (/preview/nexo/gestao-de-ativos), esperando a
+ * aprovação do Rodrigo.
  *
  * Os fatos de Compras vêm do que a /nexo já publicava (nexoPage em
  * content.ts). Reexportado por content.ts; NÃO importe content.ts daqui.
@@ -20,14 +20,20 @@ export const nexoPaginas = {
     descricao: "Agentes de IA no processo de compras: requisição, cotação, mapa comparativo, aprovação por alçada e ordem de compra, dentro do ambiente da sua empresa.",
   },
   cta: { demo: "Testar o Nexo Demo", contato: "Vamos conversar" },
-  avisoProvisorio: "Texto e imagem provisórios: falta o material do módulo.",
+  /* `demo-*` são capturas do Nexo Demo; `compras-*` e `ativos-*` vieram do
+     ambiente de homologação do Nexo no Desk Manager (2026-12-03), recortadas
+     para ficar só a área de trabalho. Tudo com dados de demonstração. */
   telas: {
-    mia: { src: "/nexo/telas/demo-mia-v1.jpg", alt: "Tela inicial do Nexo Demo: a assistente MIA oferece abrir uma requisição, listar aprovações e montar gráficos de gasto." },
-    abrir: { src: "/nexo/telas/demo-abrir-v1.jpg", alt: "Nexo Demo: formulário de requisição de compra preenchido pela MIA." },
-    cotacoes: { src: "/nexo/telas/demo-cotacoes-v1.jpg", alt: "Nexo Demo: Central de Compras com as cotações em andamento, prazos e status." },
-    spend: { src: "/nexo/telas/demo-spend-v1.jpg", alt: "Nexo Demo: painel de Spend com o gasto por categoria e por fornecedor." },
-    sala: { src: "/nexo/telas/demo-sala-v1.jpg", alt: "Nexo Demo: Sala de comando com os indicadores da operação de Compras." },
-    legenda: "Telas do Nexo Demo, com dados fictícios.",
+    mia: { src: "/nexo/telas/demo-mia-v1.jpg", w: 1600, h: 1000, alt: "Tela inicial do Nexo Demo: a assistente MIA oferece abrir uma requisição, listar aprovações e montar gráficos de gasto." },
+    abrir: { src: "/nexo/telas/demo-abrir-v1.jpg", w: 1600, h: 1000, alt: "Nexo Demo: formulário de requisição de compra preenchido pela MIA." },
+    cotacoes: { src: "/nexo/telas/demo-cotacoes-v1.jpg", w: 1600, h: 1000, alt: "Nexo Demo: Central de Compras com as cotações em andamento, prazos e status." },
+    spend: { src: "/nexo/telas/compras-spend-v1.jpg", w: 979, h: 581, alt: "Nexo Compras: Spend Análise com o gasto total, a parte comprada sem cotação, o gasto por mês, por categoria e por unidade." },
+    sala: { src: "/nexo/telas/compras-sala-v1.jpg", w: 863, h: 280, alt: "Nexo Compras: Sala de Comando com valor comprado, saving realizado, compras fora do processo e cotações dentro do prazo." },
+    ativosCusto: { src: "/nexo/telas/ativos-custo-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: custo mensal por centro de custo, com colaboradores, equipamentos, orçamento e termos pendentes." },
+    ativosDesligamento: { src: "/nexo/telas/ativos-desligamento-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: casos de desligamento com prazo, equipamentos recebidos, cobranças e valor em risco." },
+    ativosLeasing: { src: "/nexo/telas/ativos-leasing-v1.jpg", w: 1076, h: 515, alt: "Nexo Gestão de Ativos: contratos de leasing com vigência, mensalidade, fim de ciclo e garantias a vencer." },
+    ativosInsights: { src: "/nexo/telas/ativos-insights-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: recomendações da IA com urgência, impacto estimado e ação sugerida." },
+    legenda: "Telas do Nexo e do Nexo Demo, com dados de demonstração.",
   },
   porQue: {
     eyebrow: "Por que o Nexo",
@@ -71,28 +77,43 @@ export const nexoPaginas = {
       nota: "Conta simples: compras × horas × custo da hora. Não é promessa de economia.",
     },
     clientes: "Empresas que utilizam soluções IAgentics",
-    fluxo: { legenda: "Telas do Nexo Demo, com dados fictícios." },
+    fluxo: { legenda: "Telas do Nexo e do Nexo Demo, com dados de demonstração." },
   },
 
-  /** TUDO PROVISÓRIO: falta o material do módulo de Gestão de Ativos. */
+  /** Gestão de Ativos, escrita a partir do módulo que roda no Desk Manager
+   *  (ambiente de homologação, demonstração com dados fictícios, visto em
+   *  2026-12-03): inventário de TI (CMDB), custo por centro de custo, termos,
+   *  desligamento e recolhimento, leasing e garantias, alertas e insights da
+   *  IA. Cada linha abaixo descreve uma tela que existe lá. */
   gestaoAtivos: {
     hero: {
       eyebrow: "Nexo Gestão de Ativos",
-      titulo: ["Sua empresa sabe onde está", "cada ativo que comprou?"],
-      texto: "Notebook sem responsável, equipamento parado, planilha desatualizada. O Nexo Gestão de Ativos põe agentes de IA para manter esse controle, dentro do seu ambiente.",
+      titulo: ["Sua empresa sabe com quem está", "cada equipamento?"],
+      texto: "Notebook com quem já saiu da empresa, linha móvel sem uso, garantia vencida sem ninguém ver. O Nexo Gestão de Ativos mantém o inventário de TI vivo e põe agentes de IA para cobrar, alertar e recomendar.",
     },
     antesDepois: {
       eyebrow: "O que muda",
       titulo: "O controle dos ativos, sem a planilha",
       colunas: ["Hoje", "Com o Nexo"],
       linhas: [
-        { antes: "Inventário em planilha, conferido uma vez por ano", depois: "Cadastro vivo, com a localização de cada ativo" },
-        { antes: "Ninguém sabe com quem está o equipamento", depois: "Responsável e histórico de movimentações" },
-        { antes: "Compra de item que a empresa já tem parado", depois: "Consulta ao que existe antes de comprar" },
-        { antes: "Dados soltos, fora do ERP", depois: "Integração ao ERP do cliente" },
+        { antes: "Inventário em planilha, conferido uma vez por ano", depois: "Inventário único de computadores, celulares, linhas, impressoras e softwares" },
+        { antes: "Equipamento fica com quem foi desligado", depois: "O agente detecta o desligamento, abre o caso, cobra e acompanha o recolhimento" },
+        { antes: "Termo de responsabilidade em papel", depois: "Termo assinado digitalmente e ligado ao equipamento" },
+        { antes: "Garantia e leasing vencem sem aviso", depois: "Alertas de garantia e de fim de ciclo do leasing" },
+        { antes: "Custo de TI sem dono", depois: "Custo mensal por centro de custo e por colaborador" },
       ],
     },
-    tela: { eyebrow: "O produto", titulo: "As telas entram aqui" },
+    telas: {
+      eyebrow: "O produto",
+      titulo: "O que tem dentro",
+      itens: [
+        { tela: "ativosCusto", nome: "Colaboradores e custo", texto: "Quanto cada área custa por mês em equipamentos, linhas e serviços, com o orçamento e os termos pendentes." },
+        { tela: "ativosDesligamento", nome: "Desligamento e recolhimento", texto: "O agente acompanha cada caso até o equipamento voltar ao estoque e mostra o valor em risco." },
+        { tela: "ativosLeasing", nome: "Leasing e garantias", texto: "Contratos, mensalidades, fim de ciclo e garantias a vencer em um lugar só." },
+        { tela: "ativosInsights", nome: "IA: insights e copiloto", texto: "Recomendações com impacto estimado, como linhas sem uso e contratos perto do fim. Nenhum dado pessoal sai do ambiente." },
+      ],
+      legenda: "Telas do ambiente de demonstração, com dados fictícios.",
+    },
   },
 
   home: {
@@ -111,9 +132,9 @@ export const nexoPaginas = {
       {
         id: "ativos",
         nome: "Nexo Gestão de Ativos",
-        promessa: "Cada ativo com dono, lugar e histórico",
-        plataforma: "Integrado ao seu ERP",
-        etiquetas: ["Cadastro", "Responsável", "Movimentações"],
+        promessa: "Inventário de TI vivo, do cadastro ao recolhimento",
+        plataforma: "Dentro do Desk Manager",
+        etiquetas: ["Inventário", "Custo por área", "Desligamento", "Leasing e garantias"],
         /* Sem página própria por enquanto (a de Gestão de Ativos espera o
            material do módulo): o cartão leva ao contato. */
         cta: "Vamos conversar",
