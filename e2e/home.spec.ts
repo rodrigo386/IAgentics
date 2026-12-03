@@ -76,52 +76,37 @@ test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", asy
   await expect(sec.getByRole("listitem")).toHaveCount(0);
 });
 
-test("o cartão do Nexo é o orquestrador com os dois módulos em chips", async ({ page }) => {
+/* Três soluções desde 2026-12-03 (decisão do Rodrigo: "na página inicial,
+   incluímos os 2 + Academy na solução"): Nexo Compras, Nexo Gestão de Ativos
+   e Academy. A de Ativos ainda não tem página e leva ao contato. */
+test("a home mostra três soluções: os dois produtos do Nexo e a Academy", async ({ page }) => {
   await page.goto("/");
-  const card = page.locator("#solucoes ol > li").filter({ has: page.getByRole("heading", { name: "Nexo", exact: true }) });
-  await expect(card.getByText("Orquestrador de gestão de gastos")).toBeVisible();
-  await expect(card.getByRole("listitem")).toHaveCount(2);
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Orçamento", "NF"]) {
-    await expect(card.getByText(fora, { exact: true })).toHaveCount(0);
-  }
-  // Os chips antigos dos agentes (RC, RFP) não aparecem mais.
-  await expect(card.getByText("RFP", { exact: true })).toHaveCount(0);
-  /* Dois botões por cartão (2026-12-02): a página e o caminho curto. */
-  await expect(card.getByRole("link", { name: "Conhecer o Nexo" })).toHaveAttribute("href", "/nexo");
-  await expect(card.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
-  const academy = page.locator("#solucoes ol > li").filter({ has: page.getByRole("heading", { name: "Academy", exact: true }) });
-  await expect(academy.getByRole("listitem")).toHaveCount(3);
+  const sec = page.locator("#solucoes");
+  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Nexo Compras", "Nexo Gestão de Ativos", "Academy"]);
+  const cartao = (nome: string) => sec.locator("ol > li").filter({ has: page.getByRole("heading", { name: nome, exact: true }) });
+  await expect(cartao("Nexo Compras").getByRole("link", { name: "Conhecer o Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
+  await expect(cartao("Nexo Compras").getByRole("link", { name: "Testar a demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(cartao("Nexo Gestão de Ativos").getByRole("link")).toHaveCount(1);
+  await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
+  await expect(sec).not.toContainText("provisório");
+  const academy = cartao("Academy");
   await expect(academy.getByRole("link", { name: "Conhecer a Academy" })).toHaveAttribute("href", "/academy");
   await expect(academy.getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
-  await expect(page.locator("#solucoes")).not.toContainText("Modelos de negócio");
+  /* No desktop os três ficam lado a lado. */
+  const topos = await sec.locator("ol > li").evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(topos).size).toBe(1);
+  await expect(sec).not.toContainText("Spend Lab");
 });
 
-/* /preview/home voltou a existir em 2026-12-03 (home com três soluções,
-   esperando aprovação): ver e2e/nexo-cenarios.spec.ts. */
-test("a prévia antiga /preview/nexo não existe mais", async ({ page }) => {
-  for (const rota of ["/preview/nexo"]) {
+test("as prévias promovidas não existem mais, e a /nexo leva à página de Compras", async ({ page }) => {
+  for (const rota of ["/preview/home", "/preview/nexo", "/preview/nexo/compras"]) {
     const r = await page.goto(rota);
     expect(r?.status(), `${rota} deveria ser 404`).toBe(404);
   }
-});
-
-/* Dois cartões lado a lado (2026-12-02; antes, um palco fixo que trocava de
-   filme): um filme por solução, que toca com o cartão na tela. */
-test("cada solução tem o próprio filme, que toca com o cartão na tela", async ({ page }) => {
-  await page.goto("/");
-  const sec = page.locator("#solucoes");
-  const filmes = sec.locator("video");
-  /* Dois desde 2026-11-30: o Spend Lab foi arquivado. */
-  await expect(filmes).toHaveCount(2);
-  await expect(sec).not.toContainText("Spend Lab");
-  for (const src of ["/solucoes/solucao-nexo-v3.mp4", "/solucoes/solucao-academy-v3.mp4"]) {
-    const filme = sec.locator(`video[src="${src}"]`);
-    await filme.scrollIntoViewIfNeeded();
-    await expect.poll(() => filme.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
-  }
-  /* No desktop os dois cartões ficam lado a lado. */
-  const caixas = await sec.locator("ol > li").evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(caixas[0]).toBe(caixas[1]);
+  await page.goto("/nexo");
+  await expect(page).toHaveURL(/\/nexo\/compras$/);
+  await page.goto("/en/nexo");
+  await expect(page).toHaveURL(/\/en$/);
 });
 
 /* Selo Claude Partner (2026-10-08): no rodapé de toda página e na faixa de

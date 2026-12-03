@@ -211,7 +211,7 @@ proposta chegar.
 
 A parte operacional de uma cotação é repetitiva: achar fornecedores, enviar
 convites, cobrar respostas, ler anexos em formatos diferentes e colocar tudo
-lado a lado. No fluxo de Compras do [Nexo](/nexo), a IAgentics organiza essa
+lado a lado. No fluxo de Compras do [Nexo](/nexo/compras), a IAgentics organiza essa
 etapa como RFQ: a IA busca fornecedores na base cadastrada e novos na
 internet, e dispara a solicitação de cotação. Cada fornecedor recebe um link
 para o Portal do Fornecedor, sem senha e sem conta, e responde ali com

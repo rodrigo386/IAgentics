@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { nexoCenarios } from "@/lib/nexo-cenarios";
+import { nexoPaginas } from "@/lib/nexo-paginas";
 
 /* Cenário 3: a conta do trabalho manual. Só multiplica o que a pessoa
    informa (compras × horas × custo da hora): não promete economia. */
-const t = nexoCenarios.compras.calculadora;
+const t = nexoPaginas.compras.calculadora;
 const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const inteiro = new Intl.NumberFormat("pt-BR");
 

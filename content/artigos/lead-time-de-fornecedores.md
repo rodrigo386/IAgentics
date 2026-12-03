@@ -205,7 +205,7 @@ Boa parte dos dias do lead time interno é espera entre uma etapa e outra:
 requisição voltando, aprovador sem aviso, proposta para redigitar. É o tipo de
 intervalo que um agente de IA consegue encurtar.
 
-No [Nexo](/nexo), o módulo de Compras da IAgentics, a MIA abre a requisição a
+No [Nexo](/nexo/compras), o módulo de Compras da IAgentics, a MIA abre a requisição a
 partir de uma descrição em linguagem natural e a IA confere os dados antes de
 enviar para Compras. A triagem classifica por categoria e define a cadeia de
 aprovação por alçada. O fornecedor recebe convite por link, sem senha e sem

@@ -6,6 +6,7 @@ describe("normalizarRota", () => {
     expect(normalizarRota("/")).toBe("/");
     expect(normalizarRota("/nexo")).toBe("/nexo");
     expect(normalizarRota("/nexo/demo")).toBe("/nexo/demo");
+    expect(normalizarRota("/nexo/compras")).toBe("/nexo/compras");
     expect(normalizarRota("/nexo/demo?acesso=abc#rc")).toBe("/nexo/demo");
     expect(normalizarRota("/nexo/outra")).toBe("/nexo");
     expect(normalizarRota("/academy")).toBe("/academy");
@@ -124,7 +125,9 @@ describe("normalizarOrigem", () => {
 describe("normalizarRota na versão em inglês", () => {
   it("conta cada página em inglês e manda o resto para /outras", () => {
     expect(normalizarRota("/en")).toBe("/en");
-    expect(normalizarRota("/en/nexo?x=1")).toBe("/en/nexo");
+    expect(normalizarRota("/en/academy?x=1")).toBe("/en/academy");
+    /* /en/nexo saiu em 2026-12-03 (o Nexo não tem mais página em inglês). */
+    expect(normalizarRota("/en/nexo")).toBe("/outras");
     expect(normalizarRota("/en/privacy")).toBe("/en/privacy");
     expect(normalizarRota("/en/cursos")).toBe("/outras");
   });

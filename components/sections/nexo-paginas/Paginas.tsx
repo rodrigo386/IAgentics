@@ -8,13 +8,13 @@ import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
 import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
-import { nexoCenarios as t } from "@/lib/nexo-cenarios";
+import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { solutions } from "@/lib/content";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, TelaPendente } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
 
-/* As duas páginas do Nexo e as soluções da home, no desenho do cenário 3
-   (2026-12-03). Ver lib/nexo-cenarios.ts. */
+/* As páginas do Nexo e as soluções da home, no desenho do cenário 3
+   (2026-12-03). Ver lib/nexo-paginas.ts. */
 
 type Capa = { eyebrow: string; titulo: readonly string[]; texto: string };
 type AntesDepois = { eyebrow: string; titulo: string; colunas: readonly string[]; linhas: readonly { antes: string; depois: string }[] };
@@ -142,7 +142,7 @@ export function PaginaAtivos() {
 export function SolucoesTres() {
   const academy = solutions.items.find((i) => i.id === "academy")!;
   const cartoes = [
-    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <TelaPendente className="absolute inset-0 !aspect-auto border-0" /> })),
+    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <Image src={t.telas.cotacoes.src} alt="" width={1600} height={1000} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 size-full object-cover object-left-top" /> : <TelaPendente aviso={false} className="absolute inset-0 !aspect-auto border-0" /> })),
     {
       id: academy.id,
       nome: academy.name,
@@ -179,9 +179,11 @@ export function SolucoesTres() {
                     <span className="whitespace-nowrap">{c.cta}</span>
                     <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
-                  <a href={c.segundo.href} className="inline-flex items-center rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]">
-                    {c.segundo.rotulo}
-                  </a>
+                  {c.segundo ? (
+                    <a href={c.segundo.href} className="inline-flex items-center rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]">
+                      {c.segundo.rotulo}
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </li>

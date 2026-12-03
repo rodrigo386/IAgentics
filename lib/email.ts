@@ -438,7 +438,7 @@ export function emailReforma(nome: string, c: Cenario, url: string) {
         `<p style="margin:8px 0 10px;font-size:17px;font-weight:bold;color:#131723">${e(t.checklist.titulo)}</p>` +
         lista +
         botao +
-        p(`${e(t.nexo.titulo)} ${e(t.nexo.texto)} <a href="${site.url}/nexo" style="color:#7607e8">${e(t.nexo.cta)}</a>`) +
+        p(`${e(t.nexo.titulo)} ${e(t.nexo.texto)} <a href="${site.url}/nexo/compras" style="color:#7607e8">${e(t.nexo.cta)}</a>`) +
         `<p style="margin:16px 0 0;font-size:12px;line-height:1.5;color:#5a6070">${e(t.email.rodape)}</p>`,
       false,
     ),

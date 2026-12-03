@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/ui/Reveal";
-import { nexoCenarios as t } from "@/lib/nexo-cenarios";
+import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /* Peças dos três cenários da prévia da /nexo (2026-12-03). Ver
@@ -35,31 +34,6 @@ export function BotaoContato({ principal = false, escuro = false, rotulo = t.cta
   );
 }
 
-/** Barra da prévia: leva de uma página nova à outra. */
-export function SeletorCenario({ atual }: { atual: string }) {
-  return (
-    <nav aria-label={t.seletor.rotulo} className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.seletor.rotulo}</p>
-        <ul className="flex flex-wrap gap-2">
-          {t.seletor.itens.map((i) => (
-            <li key={i.href}>
-              <Link
-                href={i.href}
-                aria-current={i.href === atual ? "page" : undefined}
-                className={`inline-flex items-center gap-2 rounded-control border px-4 py-1.5 text-sm transition-colors ${i.href === atual ? "border-accent bg-accent text-accent-on" : "border-line-strong text-fg hover:border-fg"}`}
-              >
-                <span className="font-medium">{i.nome}</span>
-                <span className="hidden opacity-80 md:inline">{i.ideia}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
-  );
-}
-
 /** Tela do produto numa moldura reta, com sombra leve. */
 export function Tela({ chave, prioridade = false, className = "" }: { chave: ChaveTela; prioridade?: boolean; className?: string }) {
   const tela = t.telas[chave];
@@ -75,7 +49,7 @@ export function Rotulo({ children, className = "" }: { children: React.ReactNode
 }
 
 /** Lugar da imagem de Gestão de Ativos, que ainda não existe. */
-export function TelaPendente({ className = "" }: { className?: string }) {
+export function TelaPendente({ className = "", aviso = true }: { className?: string; aviso?: boolean }) {
   return (
     <div className={`flex aspect-[16/10] flex-col justify-between border border-dashed border-brand-blue/60 bg-brand-blue/5 p-6 ${className}`}>
       <div className="grid grid-cols-4 gap-3" aria-hidden="true">
@@ -83,7 +57,8 @@ export function TelaPendente({ className = "" }: { className?: string }) {
           <span key={i} className="h-12 border border-brand-blue/30 bg-brand-blue/10" />
         ))}
       </div>
-      <p className="text-sm text-fg-muted">{t.avisoProvisorio}</p>
+      {/* Na home (no ar) o desenho fica sem o aviso: ele é da prévia. */}
+      {aviso ? <p className="text-sm text-fg-muted">{t.avisoProvisorio}</p> : null}
     </div>
   );
 }

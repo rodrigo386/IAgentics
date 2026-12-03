@@ -3,6 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/sections/Hero";
 import { Problema } from "@/components/sections/Problema";
 import { Solutions } from "@/components/sections/Solutions";
+import { SolucoesTres } from "@/components/sections/nexo-paginas/Paginas";
 import { Contact } from "@/components/sections/Contact";
 import { ArtigosRelacionados } from "@/components/sections/ArtigosRelacionados";
 import { FerramentasHome } from "@/components/sections/FerramentasHome";
@@ -44,9 +45,7 @@ export function faqDaHome(lingua: Lingua) {
   ];
 }
 
-/* `solucoes` troca a seção de soluções: é como a prévia /preview/home
-   (2026-12-03) mostra a home com três cartões sem mexer na oficial. */
-export function PaginaHome({ lingua, solucoes }: { lingua: Lingua; solucoes?: React.ReactNode }) {
+export function PaginaHome({ lingua }: { lingua: Lingua }) {
   definirLingua(lingua);
   const { solutions } = textosEm(lingua);
   const faq = faqDaHome(lingua);
@@ -61,7 +60,10 @@ export function PaginaHome({ lingua, solucoes }: { lingua: Lingua; solucoes?: Re
       <main id="conteudo">
         <Hero />
         <Problema />
-        {solucoes ?? <Solutions />}
+        {/* Três soluções em português desde 2026-12-03 (Nexo Compras, Nexo
+            Gestão de Ativos e Academy). O inglês segue com os dois cartões:
+            as páginas do Nexo não têm versão em inglês. */}
+        {lingua === "pt" ? <SolucoesTres /> : <Solutions />}
         {/* As ferramentas e os artigos são em português: só na versão em português. */}
         {lingua === "pt" ? <FerramentasHome /> : null}
         {lingua === "pt" ? <ArtigosRelacionados pagina="home" limite={6} /> : null}

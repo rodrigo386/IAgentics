@@ -642,7 +642,7 @@ export const nexoDemo = {
     formulario: "Enviar uma mensagem",
     formularioHref: "/#contato",
     conhecer: "Conhecer o Nexo",
-    conhecerHref: "/nexo",
+    conhecerHref: "/nexo/compras",
     refazer: "Refazer a demonstração",
     naoViu: "O que a demonstração não mostra",
     naoViuItens: ["Leitura das notas fiscais que alimenta o Spend", "Equipe, acessos e substituição por ausência", "Regras de cotação e master data por centro de custo", "Integração real com o ERP e com o e-mail dos fornecedores"],

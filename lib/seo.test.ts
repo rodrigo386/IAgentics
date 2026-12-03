@@ -15,7 +15,7 @@ describe("endereço canônico", () => {
 
 describe("rotas do sitemap", () => {
   it("lista as páginas públicas", () => {
-    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
+    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
   });
 
   it("não inclui área logada, admin nem certificados", () => {
@@ -45,17 +45,17 @@ describe("JSON-LD do site, das trilhas, do Nexo e da assinatura (2026-11-24)", (
   });
 
   it("a trilha começa na home e usa o rótulo do menu", () => {
-    const dados = trilhaDaPagina(nav.links, "/nexo", "pt");
+    const dados = trilhaDaPagina(nav.links, "/nexo/compras", "pt");
     expect(dados.itemListElement.map((i) => [i.position, i.name, i.item])).toEqual([
       [1, "Início", "https://iagentics.com.br"],
-      [2, "Nexo", "https://iagentics.com.br/nexo"],
+      [2, "Nexo", "https://iagentics.com.br/nexo/compras"],
     ]);
     expect(() => trilhaDaPagina(nav.links, "/sorteio", "pt")).toThrow();
   });
 
   it("o Nexo é um serviço da IAgentics, sem preço inventado", () => {
-    const dados = nexoServicoJsonLd({ titulo: "t", descricao: "d" }, "en");
-    expect(dados.url).toBe("https://iagentics.com.br/en/nexo");
+    const dados = nexoServicoJsonLd({ titulo: "t", descricao: "d" }, "pt");
+    expect(dados.url).toBe("https://iagentics.com.br/nexo/compras");
     expect(dados.provider["@id"]).toBe(ORGANIZACAO_ID);
     expect(dados).not.toHaveProperty("offers");
   });
@@ -101,7 +101,7 @@ describe("JSON-LD do FAQ", () => {
      nova não entre no ar com pergunta sem "?" ou resposta longa demais para
      ser citada — o formato é a razão de o bloco existir. */
   const paginasComFaq = [
-    { rota: "/nexo", faq: nexoPage.faq },
+    { rota: "/nexo/compras", faq: nexoPage.faq },
     { rota: "/academy", faq: academy.faq },
     /* Arquivada em 2026-11-30, mas os textos seguem valendo a regra: a
        página pode voltar ao ar como está. */

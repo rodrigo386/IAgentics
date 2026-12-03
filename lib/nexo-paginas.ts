@@ -1,23 +1,23 @@
 /**
- * PRÉVIA da nova estrutura do Nexo (2026-12-03). O Rodrigo viu três cenários
- * para a /nexo, escolheu o 3 ("a conta para o diretor": a dor e a conta
- * primeiro, capa escura) e decidiu: "vamos ter que criar 2 páginas, uma para
- * Compras e outra para Gestão de Ativos, aí na página inicial incluímos os 2
- * + Academy na solução".
+ * As páginas do Nexo, uma por produto (2026-12-03). O Rodrigo viu três
+ * cenários para a /nexo, escolheu o 3 ("a conta para o diretor": a dor e a
+ * conta primeiro, capa escura) e decidiu: "vamos ter que criar 2 páginas, uma
+ * para Compras e outra para Gestão de Ativos, aí na página inicial incluímos
+ * os 2 + Academy na solução", "sem inglês, promove só Compras e a home por
+ * enquanto".
  *
- * Os fatos de Compras vêm do que a /nexo já publica (nexoPage em content.ts).
- * Gestão de Ativos está com texto PROVISÓRIO: falta o material do módulo.
- * Aprovadas as páginas, os textos vão para content.ts (com o inglês) e este
- * arquivo some.
+ * NO AR: `compras` (/nexo/compras) e `home` (os três cartões da home).
+ * EM PRÉVIA: `gestaoAtivos` (/preview/nexo/gestao-de-ativos), com texto
+ * PROVISÓRIO, escrito sem fonte: falta o material do módulo.
+ *
+ * Os fatos de Compras vêm do que a /nexo já publicava (nexoPage em
+ * content.ts). Reexportado por content.ts; NÃO importe content.ts daqui.
  */
-export const nexoCenarios = {
-  seletor: {
-    rotulo: "Prévia da nova estrutura",
-    itens: [
-      { href: "/preview/home", nome: "Home", ideia: "três soluções" },
-      { href: "/preview/nexo/compras", nome: "Nexo Compras", ideia: "página própria" },
-      { href: "/preview/nexo/gestao-de-ativos", nome: "Nexo Gestão de Ativos", ideia: "página própria" },
-    ],
+export const nexoPaginas = {
+  meta: {
+    titulo: "Nexo Compras: agentes de IA do pedido à ordem de compra",
+    og: "Nexo Compras · IAgentics",
+    descricao: "Agentes de IA no processo de compras: requisição, cotação, mapa comparativo, aprovação por alçada e ordem de compra, dentro do ambiente da sua empresa.",
   },
   cta: { demo: "Testar o Nexo Demo", contato: "Vamos conversar" },
   avisoProvisorio: "Texto e imagem provisórios: falta o material do módulo.",
@@ -105,7 +105,7 @@ export const nexoCenarios = {
         plataforma: "Integrado ao seu ERP",
         etiquetas: ["Requisição", "Cotação", "Aprovação", "Ordem de compra"],
         cta: "Conhecer o Nexo Compras",
-        href: "/preview/nexo/compras",
+        href: "/nexo/compras",
         segundo: { rotulo: "Testar a demo", href: "/nexo/demo" },
       },
       {
@@ -114,9 +114,11 @@ export const nexoCenarios = {
         promessa: "Cada ativo com dono, lugar e histórico",
         plataforma: "Integrado ao seu ERP",
         etiquetas: ["Cadastro", "Responsável", "Movimentações"],
-        cta: "Conhecer a Gestão de Ativos",
-        href: "/preview/nexo/gestao-de-ativos",
-        segundo: { rotulo: "Vamos conversar", href: "#contato" },
+        /* Sem página própria por enquanto (a de Gestão de Ativos espera o
+           material do módulo): o cartão leva ao contato. */
+        cta: "Vamos conversar",
+        href: "#contato",
+        segundo: null,
       },
     ],
   },

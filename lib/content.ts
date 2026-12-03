@@ -229,6 +229,10 @@ export const privacidade = {
 /** Título e descrição de busca das páginas que têm versão em inglês
  *  (2026-11-06: estavam escritos em cada page.tsx). A home usa o título
  *  padrão do layout e a descrição da hero. */
+/** As páginas do Nexo por produto (2026-12-03): os textos moram em arquivo
+ *  próprio, como os do Nexo Demo. */
+export { nexoPaginas } from "./nexo-paginas";
+
 export const paginas = {
   nexo: {
     /* "Nexo" sozinho dava 16 caracteres com o sufixo do template, e o Bing
@@ -273,7 +277,7 @@ export const ui = {
 export const nav = {
   links: [
     { label: "Soluções", href: "/#solucoes" },
-    { label: "Nexo", href: "/nexo" },
+    { label: "Nexo", href: "/nexo/compras" },
     { label: "Academy", href: "/academy" },
     { label: "Cursos", href: "/cursos" },
     /* Entrou junto com a primeira publicação (2026-08-20). Fica por último de
@@ -453,7 +457,7 @@ export const solutions = {
       platform: "Microsoft · Desk Manager",
       scope: ["Compras", "Gestão de Ativos"],
       cta: "Conhecer o Nexo",
-      href: "/nexo",
+      href: "/nexo/compras",
       image: "/agent-contratos.jpg",
       imageAlt: "Mãos revisando e anotando um documento impresso",
     },

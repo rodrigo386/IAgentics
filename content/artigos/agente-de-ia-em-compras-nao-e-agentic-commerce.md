@@ -149,7 +149,7 @@ ignorando cadastro está automatizando o atalho, não o processo.
 ---
 
 *A IAgentics desenvolve agentes de IA para o processo de compras. O
-[Nexo](/nexo) implementa os cinco agentes descritos acima dentro do Desk
+[Nexo](/nexo/compras) implementa os cinco agentes descritos acima dentro do Desk
 Manager.*
 
 ## Fontes

@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 /* Negociação de conteúdo: a mesma URL devolve HTML para navegador e markdown
    para quem pede `Accept: text/markdown`. */
 
-const ROTAS = ["/", "/nexo", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade", "/artigos"];
+const ROTAS = ["/", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade", "/artigos"];
 const ARTIGO = "/artigos/prompts-para-compras";
 
 test("as páginas públicas respondem markdown quando pedido", async ({ request }) => {
@@ -26,21 +26,21 @@ test("cada rota devolve o SEU conteúdo, não a home", async ({ request }) => {
 
   const [home, nexo, cursos, artigo] = await Promise.all([
     corpo("/"),
-    corpo("/nexo"),
+    corpo("/nexo/compras"),
     corpo("/cursos"),
     corpo(ARTIGO),
   ]);
 
   expect(new Set([home, nexo, cursos, artigo]).size).toBe(4);
-  expect(nexo).toContain("https://iagentics.com.br/nexo");
-  expect(nexo).toContain("Nexo orquestra");
+  expect(nexo).toContain("https://iagentics.com.br/nexo/compras");
+  expect(nexo).toContain("Quanto custa comprar");
   expect(cursos).toContain("Solution");
   expect(artigo).toContain("Prompts para quem trabalha com Compras");
 });
 
 test("navegador continua recebendo HTML", async ({ request }) => {
   for (const accept of ["text/html,application/xhtml+xml,application/xml;q=0.9", "*/*"]) {
-    const r = await request.get("/nexo", { headers: { Accept: accept } });
+    const r = await request.get("/nexo/compras", { headers: { Accept: accept } });
     expect(r.headers()["content-type"], accept).toContain("text/html");
   }
 });
@@ -49,8 +49,8 @@ test("navegador continua recebendo HTML", async ({ request }) => {
    representações e a serviria para o outro tipo de cliente — markdown para
    navegador, HTML para agente. */
 test("as duas representações declaram Vary: Accept", async ({ request }) => {
-  const html = await request.get("/nexo");
-  const md = await request.get("/nexo", { headers: { Accept: "text/markdown" } });
+  const html = await request.get("/nexo/compras");
+  const md = await request.get("/nexo/compras", { headers: { Accept: "text/markdown" } });
   expect(html.headers()["vary"] ?? "").toContain("Accept");
   expect(md.headers()["vary"] ?? "").toContain("Accept");
 });

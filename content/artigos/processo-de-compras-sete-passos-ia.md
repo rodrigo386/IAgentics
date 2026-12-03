@@ -189,4 +189,4 @@ tempo que volta.
 ---
 
 *A IAgentics desenvolve agentes de IA para o processo de compras. O
-[Nexo](/nexo) implementa os sete passos acima dentro do Desk Manager.*
+[Nexo](/nexo/compras) implementa os sete passos acima dentro do Desk Manager.*

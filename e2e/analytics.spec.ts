@@ -54,7 +54,7 @@ test("com a marca, nada sai do navegador", async ({ page }) => {
   await page.evaluate((chave) => localStorage.setItem(chave, "1"), CHAVE);
 
   const urls = contarBeacons(page);
-  await page.goto("/nexo");
+  await page.goto("/nexo/compras");
   await page.waitForTimeout(1200);
   await page.goto("/academy");
   await page.waitForTimeout(1200);
@@ -72,11 +72,11 @@ test("a origem viaja uma vez por documento, não por página", async ({ page }) 
   await expect.poll(() => corpos.length, { timeout: 5000 }).toBeGreaterThan(0);
 
   await page.getByRole("navigation").getByRole("link", { name: "Nexo", exact: true }).first().click();
-  await expect(page).toHaveURL(/\/nexo$/);
+  await expect(page).toHaveURL(/\/nexo\/compras$/);
   await expect.poll(() => corpos.length, { timeout: 5000 }).toBeGreaterThan(1);
 
   expect(corpos[0]).toHaveProperty("origem");
-  expect(corpos[1].rota).toBe("/nexo");
+  expect(corpos[1].rota).toBe("/nexo/compras");
   expect(corpos[1]).not.toHaveProperty("origem");
 });
 

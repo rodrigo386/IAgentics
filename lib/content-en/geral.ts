@@ -189,7 +189,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
 export const nav: Traducao<typeof pt.nav> = {
   links: [
     { label: "Solutions", href: "/en#solucoes" },
-    { label: "Nexo", href: "/en/nexo" },
+    { label: "Nexo", href: "/nexo/compras" },
     { label: "Academy", href: "/en/academy" },
     { label: "Courses", href: "/cursos" },
     { label: "Articles", href: "/artigos" },
@@ -282,7 +282,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
       platform: "Microsoft · Desk Manager",
       scope: ["Procurement", "Asset Management"],
       cta: "Explore Nexo",
-      href: "/en/nexo",
+      href: "/nexo/compras",
       image: "/agent-contratos.jpg",
       imageAlt: "Hands reviewing and annotating a printed document",
     },

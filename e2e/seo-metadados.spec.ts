@@ -10,7 +10,7 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 
 const PAGINAS = [
   "/",
-  "/nexo",
+  "/nexo/compras",
   "/academy",
   "/cursos",
   "/diagnose-compras",
@@ -92,12 +92,12 @@ test("home com Organization e WebSite; páginas do menu com trilha; /cursos com 
     ["Service", "Nexo"], ["Service", "Academy"],
   ]);
   expect(await tipos("/en")).toEqual(expect.arrayContaining(["FAQPage", "ItemList"]));
-  for (const rota of ["/nexo", "/academy", "/cursos", "/en/nexo"]) {
+  for (const rota of ["/nexo/compras", "/academy", "/cursos"]) {
     const trilha = (await blocosJsonLd(request, rota)).find((b) => b["@type"] === "BreadcrumbList");
     expect(trilha?.itemListElement, rota).toHaveLength(2);
     expect(trilha.itemListElement[1].item.endsWith(rota)).toBe(true);
   }
-  expect(await tipos("/nexo")).toContain("Service");
+  expect(await tipos("/nexo/compras")).toContain("Service");
   const produto = (await blocosJsonLd(request, "/cursos")).find((b) => b["@type"] === "Product");
   expect(produto.offers.price).toBe("49.90");
   expect(produto.offers.priceCurrency).toBe("BRL");
@@ -120,10 +120,10 @@ test("a manchete da home e do Nexo é uma frase, não palavras coladas", async (
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("para Compras");
 
-  await page.goto("/nexo");
-  await expect(page.locator("h1")).toContainText("orquestra toda");
+  await page.goto("/nexo/compras");
+  await expect(page.locator("h1")).toContainText("comprar do jeito");
 
-  for (const rota of ["/", "/nexo"]) {
+  for (const rota of ["/", "/nexo/compras"]) {
     await page.goto(rota);
     const texto = (await page.locator("h1").textContent()) ?? "";
     /* minúscula colada em maiúscula é o rastro do defeito: "paraCompras". */

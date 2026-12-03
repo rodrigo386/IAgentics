@@ -25,7 +25,6 @@ export type Traducao<T> = T extends string
 /** Páginas com versão em inglês: português → inglês. */
 export const ROTAS_EN = {
   "/": "/en",
-  "/nexo": "/en/nexo",
   "/academy": "/en/academy",
   "/privacidade": "/en/privacy",
 } as const;

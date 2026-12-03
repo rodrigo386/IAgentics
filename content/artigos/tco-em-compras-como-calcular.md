@@ -210,7 +210,7 @@ histórico ou relacionamento.
 
 A parte trabalhosa do TCO é juntar as peças: ler cada proposta, achar o que
 está incluso e o que é cobrado à parte, colocar tudo na mesma base. É o mesmo
-trabalho de normalização do mapa de cotação. No [Nexo](/nexo), a IA lê os
+trabalho de normalização do mapa de cotação. No [Nexo](/nexo/compras), a IA lê os
 anexos das propostas e monta o mapa comparativo, pontuando cada fornecedor por
 preço, prazo e condições, e o Spend Analysis consolida o gasto por fornecedor,
 categoria e período, que é de onde sai o histórico de compras para

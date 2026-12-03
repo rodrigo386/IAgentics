@@ -4,21 +4,18 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Contact } from "@/components/sections/Contact";
 import { SecaoFaq } from "@/components/sections/Faq";
-import { PaginaAtivos, PaginaCompras } from "@/components/sections/nexo-cenarios/Paginas";
-import { SeletorCenario } from "@/components/sections/nexo-cenarios/Pecas";
+import { PaginaAtivos } from "@/components/sections/nexo-paginas/Paginas";
 import { definirLingua, textosEm } from "@/lib/textos";
 
 /**
- * PRÉVIA das duas páginas do Nexo (2026-12-03, decisão do Rodrigo depois de
- * ver três cenários: o desenho do cenário 3, "uma para Compras e outra para
- * Gestão de Ativos"). As travas de toda prévia: noindex aqui, /preview/ no
+ * PRÉVIA da página do Nexo Gestão de Ativos (2026-12-03). A de Compras foi
+ * promovida para /nexo/compras no mesmo dia; esta espera o material do módulo. As travas de toda prévia: noindex aqui, /preview/ no
  * Disallow do robots.txt, fora do sitemap, sem link no site e fora do
  * contador de visitas. Sem canonical.
  */
 export const dynamicParams = false;
 
 const PAGINAS = {
-  compras: { Conteudo: PaginaCompras, titulo: "Prévia: Nexo Compras", faq: true },
   "gestao-de-ativos": { Conteudo: PaginaAtivos, titulo: "Prévia: Nexo Gestão de Ativos", faq: false },
 } as const;
 
@@ -43,7 +40,6 @@ export default async function PreviaNexo({ params }: Props) {
     <>
       <Nav contato="#contato" />
       <main id="conteudo" className="pt-16">
-        <SeletorCenario atual={`/preview/nexo/${pagina}`} />
         <p.Conteudo />
         {/* A FAQ atual é toda de Compras; a de Ativos espera o material. */}
         {p.faq ? <SecaoFaq eyebrow={nexoPage.faq.eyebrow} titulo={nexoPage.faq.titulo} itens={nexoPage.faq.itens} /> : null}

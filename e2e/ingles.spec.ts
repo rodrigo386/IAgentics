@@ -4,7 +4,6 @@ import { test, expect } from "@playwright/test";
    hreflang dos dois lados e o seletor de idioma no menu. */
 const PARES = [
   ["/", "/en"],
-  ["/nexo", "/en/nexo"],
   ["/academy", "/en/academy"],
   ["/privacidade", "/en/privacy"],
 ] as const;
@@ -24,7 +23,7 @@ test("cada página em inglês abre em inglês, declara o idioma e aponta a vers�
 });
 
 test("as páginas em português seguem com o documento em pt-BR, e URL inexistente cai no 404 da marca", async ({ page }) => {
-  for (const pt of ["/", "/nexo", "/cursos", "/artigos"]) {
+  for (const pt of ["/", "/nexo/compras", "/cursos", "/artigos"]) {
     await page.goto(pt);
     await expect(page.locator("html"), pt).toHaveAttribute("lang", "pt-BR");
   }
@@ -35,9 +34,9 @@ test("as páginas em português seguem com o documento em pt-BR, e URL inexisten
 });
 
 test("o seletor leva da página em português à mesma página em inglês, e a sem versão leva à home em inglês", async ({ page }) => {
-  await page.goto("/nexo");
+  await page.goto("/academy");
   await page.getByRole("link", { name: "Read this page in English" }).click();
-  await expect(page).toHaveURL(/\/en\/nexo$/);
+  await expect(page).toHaveURL(/\/en\/academy$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.goto("/cursos");
   await expect(page.getByRole("link", { name: "Read this page in English" })).toHaveAttribute("href", "/en");

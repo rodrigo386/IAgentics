@@ -201,7 +201,7 @@ tendência, área por área.
 Boa parte desse roteiro depende de reduzir o trabalho de quem requisita e de
 quem aprova, e é aí que agentes de IA têm aplicação direta.
 
-No [Nexo](/nexo), o chatbot MIA abre a requisição de compra a partir de uma
+No [Nexo](/nexo/compras), o chatbot MIA abre a requisição de compra a partir de uma
 descrição em linguagem natural, e a IA confere os dados antes de enviar para
 Compras. Na triagem, a IA classifica o pedido por categoria e define a cadeia
 de aprovação por alçada. A aprovação final é de uma pessoa, e o sistema

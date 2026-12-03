@@ -113,7 +113,7 @@ export const config = {
     "/admin/:path*",
     "/admin",
     "/",
-    "/nexo",
+    "/nexo/compras",
     "/nexo/demo",
     "/academy",
     "/cursos",

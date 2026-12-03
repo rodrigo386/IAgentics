@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
    responde 200. Um Link header para recurso inexistente passa em verificador
    automático e quebra na cara do agente que seguir o link. */
 
-const ROTAS_HTML = ["/", "/nexo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade"];
+const ROTAS_HTML = ["/", "/nexo/compras", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/artigos", "/privacidade"];
 
 test("as páginas HTML trazem Link headers com describedby e privacy-policy", async ({ request }) => {
   for (const rota of ROTAS_HTML) {
@@ -44,7 +44,9 @@ test("assets não carregam Link header", async ({ request }) => {
 test("o llms.txt descreve o site atual, não o desligado", async ({ request }) => {
   const txt = await (await request.get("/llms.txt")).text();
   // O que o site é hoje.
-  expect(txt).toContain("dois módulos: Compras e Gestão de Ativos");
+  expect(txt).toContain("dois produtos: Compras e Gestão de Ativos");
+  expect(txt).toContain("https://iagentics.com.br/nexo/compras");
+  expect(txt).not.toContain("/en/nexo");
   expect(txt).not.toContain("seis módulos");
   expect(txt).toContain("plataformasolution.com.br");
   expect(txt).toContain("/artigos");
@@ -55,7 +57,7 @@ test("o llms.txt descreve o site atual, não o desligado", async ({ request }) =
 });
 
 test("home e páginas de solução levam aos artigos e à /artigos", async ({ page }) => {
-  for (const rota of ["/", "/nexo", "/academy"]) {
+  for (const rota of ["/", "/nexo/compras", "/academy"]) {
     await page.goto(rota);
     const bloco = page.locator("section", { has: page.locator("#artigos-relacionados") });
     await expect(bloco.getByRole("link", { name: "Ver todos os artigos" })).toHaveAttribute("href", "/artigos");

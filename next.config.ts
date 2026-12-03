@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
       /* Nexo Demo promovido em 2026-11-30: os e-mails de acesso enviados na
          prévia levam este endereço (a query `?acesso=` segue junto). */
       { source: "/preview/nexo-demo", destination: "/nexo/demo", permanent: true },
+      /* O Nexo virou duas páginas em 2026-12-03 (decisão do Rodrigo: "uma para
+         Compras e outra para Gestão de Ativos", "sem inglês"). A /nexo, já
+         indexada e com conteúdo de Compras, leva a autoridade para lá. */
+      { source: "/nexo", destination: "/nexo/compras", permanent: true },
+      { source: "/en/nexo", destination: "/en", permanent: true },
       /* Spend Lab arquivado em 2026-11-30 (pedido do Rodrigo). TEMPORÁRIO
          (307) de propósito: ele pediu a página guardada "caso eu queira
          voltar", e um 301 ficaria gravado no navegador e no Google. */

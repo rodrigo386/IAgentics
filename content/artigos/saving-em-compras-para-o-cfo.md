@@ -308,7 +308,7 @@ seja medido com uma régua combinada desde o primeiro dia.
 Antes de fechar a régua, vale saber em que ponto a sua área está:
 [avalie a maturidade da sua área de Compras](/diagnose-compras) com a Diagnose
 gratuita, em sete pilares. E se a dificuldade é registrar cotação, contrato e
-pedido no mesmo lugar, o módulo de Compras do [Nexo](/nexo) cobre requisição,
+pedido no mesmo lugar, o módulo de Compras do [Nexo](/nexo/compras) cobre requisição,
 cotação, contratos, homologação e análise de gastos.
 
 Se você precisa fechar a régua de saving com a sua controladoria, ou montar o
