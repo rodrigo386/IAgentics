@@ -30,14 +30,11 @@ test("a capa é o orquestrador: h1 sobre o orquestrador, dois módulos no grafo,
   await expect(page.locator("#fluxo-compras")).toHaveCount(1);
 });
 
-test("a Camada 1 lista os dois módulos, não os cinco agentes do Compras", async ({ page }) => {
+/* "Como o Nexo é construído" saiu em 2026-12-02, a pedido do Rodrigo. */
+test("a seção das três camadas não está mais na página", async ({ page }) => {
   await page.goto("/nexo");
-  const camadas = page.locator("#camadas");
-  /* getByText, não listitem+filter: a <li> da camada contém a <li> do módulo
-     e as duas casariam. */
-  await expect(camadas.getByText("Gestão de Ativos", { exact: true })).toBeVisible();
-  await expect(camadas.locator("ol > li").first().locator("li")).toHaveCount(2);
-  await expect(camadas.getByText("Requisição de Compra", { exact: true })).toHaveCount(0);
+  await expect(page.locator("#camadas")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("Como o Nexo é construído");
 });
 
 /* O CTA da demonstração (2026-12-02, pedido do Rodrigo): na capa e numa

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { NexoCoverOrquestrador } from "@/components/sections/nexo/CoverOrquestrador";
 import { NexoVideoComercial } from "@/components/sections/nexo/VideoComercial";
-import { NexoCamadas } from "@/components/sections/nexo/Camadas";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
 import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
@@ -40,7 +39,9 @@ export function PaginaNexo({ lingua }: { lingua: Lingua }) {
       <main id="conteudo" className="pt-16">
         <NexoCoverOrquestrador />
         <NexoVideoComercial />
-        <NexoCamadas />
+        {/* "Como o Nexo é construído" (as três camadas) saiu em 2026-12-02, a
+            pedido do Rodrigo. O componente segue em nexo/Camadas.tsx e os
+            textos em `nexoPage.camadas`, fora de uso. */}
         <NexoAssurance />
         <div id="fluxo-compras">
           <NexoFluxoCompras />
