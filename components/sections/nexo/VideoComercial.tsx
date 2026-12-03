@@ -14,7 +14,7 @@ export function NexoVideoComercial() {
   const t = nexoPage.videoComercial;
 
   return (
-    <section aria-labelledby="video-comercial" className="border-t border-line py-24 sm:py-32">
+    <section aria-labelledby="video-comercial" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-y-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-x-12">
         <Reveal className="lg:col-span-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-text">{t.eyebrow}</p>

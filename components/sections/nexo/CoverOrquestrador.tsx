@@ -23,22 +23,16 @@ export function NexoCoverOrquestrador() {
   const { nexoPage, cta } = textos();
   const t = nexoPage.hero;
 
-  /* ALTURA: `100dvh - 4rem`, e aqui não é gosto — é conta. Nesta página o
-     <main> tem `pt-16`: o nav fica ACIMA da capa, não por cima. Com
-     `min-h-[100dvh]` a capa começava em y=64 e media a tela inteira, então
-     terminava 64px abaixo da dobra — e a faixa de parcerias, que fecha a capa,
-     ficava cortada pela borda da janela (medido em 1440x900: parcerias até
-     y=907, dobra em 900). Tela menos nav é exatamente o que sobra. É a mesma
-     altura da /academy e do /spend-lab, que têm a mesma estrutura.
-
-     (Na home o número é o mesmo mas o motivo não: lá o <main> não tem padding
-     e o nav fica POR CIMA da hero. Ver Hero.tsx.) */
+  /* ALTURA: sem altura mínima desde 2026-12-03. A capa ocupava a tela inteira
+     (`100dvh - 4rem`) para a faixa de parcerias fechar a primeira tela; com a
+     faixa só na home, isso deixava um vazio grande até o vídeo comercial
+     (pedido do Rodrigo). Agora a capa tem a altura do conteúdo. */
   return (
-    <section id="orquestrador" className="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col overflow-hidden border-b border-line pb-12 pt-24">
+    <section id="orquestrador" className="relative isolate flex flex-col overflow-hidden border-b border-line py-20 sm:py-24">
       <div className="cover-aurora -z-10" aria-hidden="true" />
       <div className="cover-grain -z-10" aria-hidden="true" />
 
-      <div className="flex flex-1 items-center">
+      <div className="flex items-center">
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <h1 className="font-medium tracking-[-0.03em] text-fg">
