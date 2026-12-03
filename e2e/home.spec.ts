@@ -80,7 +80,7 @@ test("'O problema' traz os dois números do pitch com a fonte visível", async (
 
 test("o cartão do Nexo é o orquestrador com os seis módulos em chips", async ({ page }) => {
   await page.goto("/");
-  const card = page.locator('#solucoes a[href="/nexo"]');
+  const card = page.locator("#solucoes ol > li").filter({ has: page.getByRole("heading", { name: "Nexo", exact: true }) });
   await expect(card.getByText("Orquestrador de gestão de gastos")).toBeVisible();
   await expect(card.getByRole("listitem")).toHaveCount(6);
   for (const fora of ["Logístico", "Contas a Pagar", "Varejo"]) {
@@ -88,8 +88,14 @@ test("o cartão do Nexo é o orquestrador com os seis módulos em chips", async 
   }
   // Os chips antigos dos agentes (RC, RFP) não aparecem mais.
   await expect(card.getByText("RFP", { exact: true })).toHaveCount(0);
-  // Os outros dois cartões não mudaram.
-  await expect(page.locator('#solucoes a[href="/academy"]').getByRole("listitem")).toHaveCount(3);
+  /* Dois botões por cartão (2026-12-02): a página e o caminho curto. */
+  await expect(card.getByRole("link", { name: "Conhecer o Nexo" })).toHaveAttribute("href", "/nexo");
+  await expect(card.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  const academy = page.locator("#solucoes ol > li").filter({ has: page.getByRole("heading", { name: "Academy", exact: true }) });
+  await expect(academy.getByRole("listitem")).toHaveCount(3);
+  await expect(academy.getByRole("link", { name: "Conhecer a Academy" })).toHaveAttribute("href", "/academy");
+  await expect(academy.getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
+  await expect(page.locator("#solucoes")).not.toContainText("Modelos de negócio");
 });
 
 test("as rotas de prévia não existem mais", async ({ page }) => {
@@ -99,20 +105,23 @@ test("as rotas de prévia não existem mais", async ({ page }) => {
   }
 });
 
-/* "Palco fixo" das 3 soluções (2026-10-07): um filme por solução, um só em
-   cena por vez, e o palco troca quando o mouse chega no nome. */
-test("as soluções trocam o filme do palco", async ({ page }) => {
+/* Dois cartões lado a lado (2026-12-02; antes, um palco fixo que trocava de
+   filme): um filme por solução, que toca com o cartão na tela. */
+test("cada solução tem o próprio filme, que toca com o cartão na tela", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#solucoes");
   const filmes = sec.locator("video");
   /* Dois desde 2026-11-30: o Spend Lab foi arquivado. */
   await expect(filmes).toHaveCount(2);
   await expect(sec).not.toContainText("Spend Lab");
-  await sec.scrollIntoViewIfNeeded();
-  await sec.locator('a[href="/academy"]').hover();
-  await expect(sec.locator('video[src="/solucoes/solucao-academy-v3.mp4"]')).toHaveClass(/opacity-100/);
-  await expect(sec.locator('video[src="/solucoes/solucao-nexo-v2.mp4"]')).toHaveClass(/opacity-0/);
-  await expect.poll(() => sec.locator('video[src="/solucoes/solucao-academy-v3.mp4"]').evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+  for (const src of ["/solucoes/solucao-nexo-v2.mp4", "/solucoes/solucao-academy-v3.mp4"]) {
+    const filme = sec.locator(`video[src="${src}"]`);
+    await filme.scrollIntoViewIfNeeded();
+    await expect.poll(() => filme.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+  }
+  /* No desktop os dois cartões ficam lado a lado. */
+  const caixas = await sec.locator("ol > li").evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(caixas[0]).toBe(caixas[1]);
 });
 
 /* Selo Claude Partner (2026-10-08): no rodapé de toda página e na faixa de

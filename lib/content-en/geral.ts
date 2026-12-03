@@ -264,14 +264,12 @@ export const credenciais: Traducao<typeof pt.credenciais> = {
 
 export const solutions: Traducao<typeof pt.solutions> = {
   assinaturaAcademy: {
-    texto: `IAgentics Academy is also available online, by subscription: ${PRECO_MENSAL} per month.`,
-    cta: "Explore the learning tracks (in Portuguese)",
+    cta: "Online courses (in Portuguese)",
   },
   demoNexo: {
-    texto: "Want to see Nexo at work? Take a purchase from request to purchase order, with fictional data.",
-    cta: "Try the Nexo Demo (in Portuguese)",
+    cta: "Try the demo (in Portuguese)",
   },
-  eyebrow: "Business models",
+  eyebrow: "Solutions",
   headline: "IAgentics solutions",
   faq: {
     eyebrow: "Frequently asked questions",
@@ -286,6 +284,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
       promise: "Spend management orchestrator",
       platform: "Microsoft · Desk Manager",
       scope: ["Procurement", "Assets", "Invoices", "Budget", "Contracts", "Supplier Qualification"],
+      cta: "Explore Nexo",
       href: "/en/nexo",
       image: "/agent-contratos.jpg",
       imageAlt: "Hands reviewing and annotating a printed document",
@@ -298,6 +297,7 @@ export const solutions: Traducao<typeof pt.solutions> = {
       promise: "Training for you and your team",
       platform: "AI business school",
       scope: ["In-Company", "Mentoring", "Online"],
+      cta: "Explore Academy",
       href: "/en/academy",
       image: "/academy-formacao.jpg",
       imageAlt: "Four professionals gathered around a laptop screen, analyzing it",
@@ -348,6 +348,7 @@ export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
       promise: "AI Implementation Consulting for Procurement",
       platform: "From maturity to results",
       scope: ["Assessment", "Consulting", "Training"],
+      cta: "Explore AI Spend Lab",
       href: "/en/spend-lab",
       image: "/agent-spend.jpg",
       imageAlt: "Hands examining printed spend reports with a magnifying glass",

@@ -94,7 +94,7 @@ test("academy, home e artigos levam para a assinatura", async ({ page }) => {
   await expect(page.getByText(/Em construção com o Pecege/)).toHaveCount(0);
 
   await page.goto("/");
-  await expect(page.locator("#solucoes").getByRole("link", { name: "Conhecer as trilhas" })).toHaveAttribute("href", "/cursos");
+  await expect(page.locator("#solucoes").getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
 
   await page.goto("/artigos");
   const artigo = await page.locator('main a[href^="/artigos/"]').first().getAttribute("href");

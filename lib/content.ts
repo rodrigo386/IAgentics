@@ -417,18 +417,18 @@ export const credenciais = {
 export const PRECO_MENSAL = "R$ 49,90";
 
 export const solutions = {
-  /** Linha embaixo das três soluções na home (2026-10-29): o caminho da home
-   *  para a assinatura, que antes só existia no menu. */
+  /** Segundo botão de cada cartão (2026-12-02): os dois caminhos que antes
+   *  eram linhas de texto no pé da seção. O da Academy leva à /cursos, a
+   *  página da assinatura; o do Nexo, ao Nexo Demo (/nexo/demo). */
   assinaturaAcademy: {
-    texto: `A IAgentics Academy também é online, por assinatura: ${PRECO_MENSAL} por mês.`,
-    cta: "Conhecer as trilhas",
+    cta: `Assinar por ${PRECO_MENSAL} por mês`,
   },
-  /** O caminho da home para o Nexo Demo (/nexo/demo, 2026-11-30). */
   demoNexo: {
-    texto: "Quer ver o Nexo funcionando? Leve uma compra do pedido à ordem de compra, com dados fictícios.",
     cta: "Testar o Nexo Demo",
   },
-  eyebrow: "Modelos de negócio",
+  /* Era "Modelos de negócio" até 2026-12-02: a seção mostra produtos, não
+     formas de contratar. */
+  eyebrow: "Soluções",
   headline: "As soluções da IAgentics",
   /** A FAQ da home (2026-11-24, auditoria de SEO: FAQPage só vale com a FAQ
    *  visível). As perguntas NÃO são novas: são as das páginas de solução,
@@ -451,6 +451,7 @@ export const solutions = {
       promise: "Orquestrador de gestão de gastos",
       platform: "Microsoft · Desk Manager",
       scope: ["Compras", "Ativos", "NF", "Orçamento", "Contratos", "Homologação"],
+      cta: "Conhecer o Nexo",
       href: "/nexo",
       image: "/agent-contratos.jpg",
       imageAlt: "Mãos revisando e anotando um documento impresso",
@@ -464,6 +465,7 @@ export const solutions = {
       promise: "Capacitação para você e sua equipe",
       platform: "Escola de negócios de IA",
       scope: ["In Company", "Mentorias", "Online"],
+      cta: "Conhecer a Academy",
       href: "/academy",
       image: "/academy-formacao.jpg",
       imageAlt: "Quatro profissionais reunidos analisando a tela de um notebook",
@@ -485,6 +487,7 @@ export const solucoesArquivadas = [
       promise: "Consultoria de Implementação de IA em Compras",
       platform: "Da maturidade ao resultado",
       scope: ["Diagnóstico", "Consultoria", "Formação"],
+      cta: "Conhecer o IA Spend Lab",
       href: "/spend-lab",
       image: "/agent-spend.jpg",
       imageAlt: "Mãos examinando relatórios de gastos impressos com o apoio de uma lupa",
