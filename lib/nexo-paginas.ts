@@ -112,7 +112,7 @@ export const nexoPaginas = {
          na seção de gastos. Sem número de resultado. */
       rotuloNexo: "Com o Nexo",
       itens: [
-        { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá.", nexo: "O pedido vira requisição com número, dono e status. A MIA confere o que foi pedido e avisa o que falta." },
+        { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá.", nexo: "Rastreio total da requisição de Compras, do começo ao fim, com status automático, consultado por e-mail ou pelo portal." },
         { forte: "Sua cotação tem sete versões.", resto: "Ninguém sabe qual vale.", nexo: "Cada cotação tem um registro só, com as propostas, o histórico e a etapa em que está." },
         { forte: "Seu fornecedor negocia pelo WhatsApp.", resto: "O mapa comparativo nunca viu a proposta.", nexo: "O fornecedor responde pelo Portal do Fornecedor, por um link no e-mail, e a proposta cai direto no mapa comparativo." },
         { forte: "Sua aprovação está parada.", resto: "Na caixa de alguém que saiu de férias.", nexo: "A aprovação segue a alçada de compra e fica à vista: com quem está, desde quando e por quê." },
