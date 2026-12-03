@@ -105,9 +105,9 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
             "On the first page of each visit, we record the TYPE of site that brought you here: search, social network, AI assistant, a link from another site, or none. Your browser sends us only the referring domain (for example, google.com), never the full address or the term you searched for, and that domain is turned into a category before it is stored. The category is kept; the domain is not.",
         },
         {
-          termo: "What happens on the courses and Challenge pages",
+          termo: "What happens on the courses, Challenge and Nexo Demo pages",
           texto:
-            "On the courses, Prova Real Challenge and Tax Reform calculator pages, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice or completes the sign-up. On the Challenge form, we also count which required field stopped the submission and why a sign-up was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
+            "On the courses, Prova Real Challenge and Tax Reform calculator pages, and on the Nexo Demo entry page, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice, completes the sign-up or registration, asks for the access link or returns to the demo. On the Challenge and Nexo Demo forms, we also count which required field stopped the submission and why a submission was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
         },
         {
           termo: "Google Analytics",

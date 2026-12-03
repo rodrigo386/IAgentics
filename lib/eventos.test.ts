@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { bolsas, reforma } from "./content";
+import { nexoDemo } from "./nexo-demo/textos";
 import { admin } from "./content-admin";
-import { CAMPOS_BOLSAS, EVENTOS_BOLSAS, EVENTOS_CURSOS, EVENTOS_REFORMA, eventoValido, MOTIVOS_BOLSAS, MOTIVOS_REFORMA } from "./eventos";
+import { CAMPOS_BOLSAS, CAMPOS_DEMO, EVENTOS_BOLSAS, EVENTOS_DEMO, MOTIVOS_DEMO, EVENTOS_CURSOS, EVENTOS_REFORMA, eventoValido, MOTIVOS_BOLSAS, MOTIVOS_REFORMA } from "./eventos";
 
 describe("eventoValido", () => {
   it("aceita só a lista fechada", () => {
@@ -41,5 +42,22 @@ describe("eventos da calculadora da Reforma (2026-11-27)", () => {
   });
   it("os motivos medidos são mensagens que o formulário sabe mostrar", () => {
     for (const m of MOTIVOS_REFORMA) expect(reforma.lead.erros[m], m).toBeTruthy();
+  });
+});
+
+describe("eventos do Nexo Demo (2026-12-03)", () => {
+  it("são aceitos pelo endpoint e têm prefixo próprio", () => {
+    expect(eventoValido("demo_formulario_ok")).toBe(true);
+    expect(eventoValido("demo_bloqueio_linkedin")).toBe(true);
+    expect(eventoValido("demo_erro_inventado")).toBe(false);
+    expect(EVENTOS_DEMO.every((e) => e.startsWith("demo_"))).toBe(true);
+  });
+  it("os motivos medidos são os motivos que o cadastro sabe explicar", () => {
+    expect([...MOTIVOS_DEMO].sort()).toEqual(Object.keys(nexoDemo.formulario.erros).sort());
+  });
+  it("todo campo medido tem rótulo no painel e todo evento do painel é da demo", () => {
+    for (const c of CAMPOS_DEMO) expect(admin.nexoDemo.dentro.bloqueios.campos[c]).toBeTruthy();
+    const usados = [...admin.nexoDemo.dentro.etapas.flatMap((e) => e.eventos), ...admin.nexoDemo.dentro.outros.itens.map((x) => x.evento)];
+    expect(usados.every((e) => (EVENTOS_DEMO as readonly string[]).includes(e))).toBe(true);
   });
 });

@@ -141,9 +141,9 @@ export const privacidade = {
             "Na primeira página de cada visita, registramos o TIPO de site que trouxe você — busca, rede social, assistente de IA, indicação de outro site, ou nenhum. Seu navegador nos envia apenas o domínio de quem indicou (por exemplo, google.com), nunca o endereço completo nem o termo que você pesquisou, e esse domínio vira categoria antes de ser gravado. É a categoria que fica; o domínio, não.",
         },
         {
-          termo: "O que acontece nas páginas de cursos e do Desafio",
+          termo: "O que acontece nas páginas de cursos, do Desafio e do Nexo Demo",
           texto:
-            "Nas páginas de cursos, do Desafio Prova Real e da calculadora da Reforma Tributária, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura ou conclui a inscrição. No formulário do Desafio, contamos também qual campo obrigatório impediu o envio e o motivo de uma inscrição recusada (por exemplo, e-mail inválido). Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
+            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e na entrada do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, pede o link de acesso ou volta para a demonstração. Nos formulários do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido). Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
         },
         {
           termo: "Google Analytics",

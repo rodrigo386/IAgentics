@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { CHAVE_LOCAL, ESTADO_INICIAL, estadoGuardado, type Estado } from "@/lib/nexo-demo/regras";
 import { Aplicativo, type Acesso } from "./Aplicativo";
+import { MEDICAO_DEMO, MedidorPagina } from "@/components/site/MedidorPagina";
+import { registrarEvento } from "@/lib/eventos-cliente";
+import { CAMPOS_DEMO, MOTIVOS_DEMO } from "@/lib/eventos";
 
 /**
  * Nexo Demo (2026-11-27, pedido do Rodrigo): cadastro curto e, logo depois,
@@ -69,6 +72,7 @@ export function NexoDemo({
       if (guardado) {
         setInicial(guardado.estado);
         setAcesso(guardado.acesso);
+        registrarEvento("demo_retorno");
       }
       return;
     }
@@ -76,6 +80,7 @@ export function NexoDemo({
     if (guardado?.acesso.token === token) {
       setInicial(guardado.estado);
       setAcesso(guardado.acesso);
+      registrarEvento("demo_retorno");
       return;
     }
     fetch("/api/nexo-demo/entrar", {
@@ -85,13 +90,14 @@ export function NexoDemo({
     })
       .then(async (r) => {
         const corpo = await r.json().catch(() => ({}));
-        if (r.ok && typeof corpo.empresa === "string")
+        if (r.ok && typeof corpo.empresa === "string") {
+          registrarEvento("demo_retorno");
           setAcesso({
             token,
             nome: typeof corpo.nome === "string" ? corpo.nome : "",
             empresa: corpo.empresa,
           });
-        else setAvisoAcesso(true);
+        } else setAvisoAcesso(true);
       })
       .catch(() => setAvisoAcesso(true));
   }, []);
@@ -135,11 +141,36 @@ function Entrada({
   const [erro, setErro] = useState<string | null>(null);
   const [isca, setIsca] = useState("");
 
+  /* Medição (2026-12-03, como na /bolsas): o começo do cadastro uma vez por
+     visita, o campo em que o navegador barrou o envio (o primeiro de cada
+     tentativa) e o motivo da recusa do servidor. Nada do que foi digitado. */
+  const comecou = useRef(false);
+  const ultimoBloqueio = useRef(0);
+  function aoFocar() {
+    if (comecou.current) return;
+    comecou.current = true;
+    registrarEvento("demo_formulario_inicio");
+  }
+  function aoBarrar(ev: FormEvent<HTMLFormElement>) {
+    /* O navegador dispara `invalid` em cada campo barrado, de uma vez: conta o primeiro. */
+    const agora = Date.now();
+    if (agora - ultimoBloqueio.current < 1000) return;
+    ultimoBloqueio.current = agora;
+    const nome = (ev.target as HTMLInputElement).name;
+    const campo = CAMPOS_DEMO.find((c) => c === nome);
+    if (campo) registrarEvento(`demo_bloqueio_${campo}`);
+  }
+  function recusa(motivo: unknown) {
+    const m = MOTIVOS_DEMO.find((x) => x === motivo) ?? "falha";
+    registrarEvento(`demo_erro_${m}`);
+  }
+
   async function enviar(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const d = new FormData(ev.currentTarget);
     setEnviando(true);
     setErro(null);
+    registrarEvento("demo_formulario_envio");
     try {
       const r = await fetch("/api/nexo-demo", {
         method: "POST",
@@ -156,6 +187,7 @@ function Entrada({
       });
       const corpo = await r.json().catch(() => ({}));
       if (r.ok && typeof corpo.token === "string") {
+        registrarEvento("demo_formulario_ok");
         window.scrollTo(0, 0);
         entrar({
           token: corpo.token,
@@ -164,8 +196,10 @@ function Entrada({
         });
         return;
       }
+      recusa(corpo.error);
       setErro(f.erros[corpo.error] ?? f.erros.falha);
     } catch {
+      recusa("falha");
       setErro(f.erros.falha);
     } finally {
       setEnviando(false);
@@ -175,6 +209,7 @@ function Entrada({
   const [modo, setModo] = useState<"cadastro" | "login">("cadastro");
   const [linkPara, setLinkPara] = useState<string | null>(null);
   const trocar = (m: "cadastro" | "login") => {
+    if (m === "login") registrarEvento("demo_login_abrir");
     setModo(m);
     setErro(null);
     setLinkPara(null);
@@ -188,6 +223,7 @@ function Entrada({
     ).trim();
     setEnviando(true);
     setErro(null);
+    registrarEvento("demo_login_envio");
     try {
       const r = await fetch("/api/nexo-demo/login", {
         method: "POST",
@@ -210,6 +246,7 @@ function Entrada({
     "w-full rounded-control border border-line bg-bg px-4 py-3 text-base text-fg outline-none focus-visible:border-fg";
   return (
     <section className="mx-auto grid max-w-[1100px] gap-10 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16">
+      <MedidorPagina medicao={MEDICAO_DEMO} />
       <div className="flex flex-col gap-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">
           {t.entrada.eyebrow}
@@ -298,7 +335,7 @@ function Entrada({
             </form>
           )
         ) : (
-          <form onSubmit={enviar} className="flex flex-col gap-4">
+          <form onSubmit={enviar} onFocus={aoFocar} onInvalidCapture={aoBarrar} className="flex flex-col gap-4">
             <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
               {f.titulo}
             </h2>

@@ -65,10 +65,33 @@ export const EVENTOS_REFORMA = [
   ...MOTIVOS_REFORMA.map((m) => `reforma_erro_${m}` as const), // o pedido foi barrado por este motivo
 ] as const;
 
-export const EVENTOS = [...EVENTOS_CURSOS, ...EVENTOS_BOLSAS, ...EVENTOS_REFORMA] as const;
+/** Campos do cadastro do Nexo Demo que o NAVEGADOR pode barrar, e motivos com que o
+ *  SERVIDOR recusa (as chaves de nexoDemo.formulario.erros). */
+export const CAMPOS_DEMO = ["nome", "email", "empresa", "celular", "linkedin", "ciencia"] as const;
+export const MOTIVOS_DEMO = ["nome", "email", "empresa", "celular", "linkedin", "ciencia", "limite", "falha"] as const;
+
+/** O Nexo Demo (/nexo/demo), medido desde 2026-12-03 (pedido do Rodrigo, "faça a
+ *  medição" como na /bolsas): 5 visitas e nenhum cadastro nos três primeiros dias
+ *  depois da promoção, e sem estes eventos não dá para saber onde a pessoa para.
+ *  Até onde cada cadastro foi DENTRO da demonstração já está no banco (passo). */
+export const EVENTOS_DEMO = [
+  "demo_rolagem_50",
+  "demo_rolagem_100",
+  "demo_formulario_inicio", // tocou num campo do cadastro
+  "demo_formulario_envio", // o cadastro saiu do navegador para o servidor
+  "demo_formulario_ok", // cadastro feito: entrou na demonstração
+  ...CAMPOS_DEMO.map((c) => `demo_bloqueio_${c}` as const), // o navegador barrou o envio neste campo
+  ...MOTIVOS_DEMO.map((m) => `demo_erro_${m}` as const), // o servidor recusou por este motivo
+  "demo_login_abrir", // clicou em "Já tem cadastro? Entrar com o seu e-mail"
+  "demo_login_envio", // pediu o link de acesso por e-mail
+  "demo_retorno", // voltou para dentro da demo (acesso guardado no navegador ou link do e-mail)
+] as const;
+
+export const EVENTOS = [...EVENTOS_CURSOS, ...EVENTOS_BOLSAS, ...EVENTOS_REFORMA, ...EVENTOS_DEMO] as const;
 export type EventoCursos = (typeof EVENTOS_CURSOS)[number];
 export type EventoBolsas = (typeof EVENTOS_BOLSAS)[number];
 export type EventoReforma = (typeof EVENTOS_REFORMA)[number];
+export type EventoDemo = (typeof EVENTOS_DEMO)[number];
 export type Evento = (typeof EVENTOS)[number];
 
 export function eventoValido(e: unknown): e is Evento {

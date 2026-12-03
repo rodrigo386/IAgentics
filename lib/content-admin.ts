@@ -217,6 +217,40 @@ export const admin = {
     concluiu: "concluiu",
     vazio: "Nenhum cadastro ainda.",
     lgpd: "Dados pessoais: uso para liberar o acesso à demonstração e para contato comercial, como diz a política de privacidade. Quem pedir para sair deve ser removido.",
+    /** Funil da entrada (2026-12-03), como o da /bolsas. */
+    dentro: {
+      titulo: "Na entrada da demo, desde 03/12/2026",
+      etapas: [
+        { rotulo: "Visitas na /nexo/demo", eventos: [] as string[] },
+        { rotulo: "Rolaram até a metade", eventos: ["demo_rolagem_50"] },
+        { rotulo: "Rolaram até o fim", eventos: ["demo_rolagem_100"] },
+        { rotulo: "Começaram o cadastro", eventos: ["demo_formulario_inicio"] },
+        { rotulo: "Enviaram ao servidor", eventos: ["demo_formulario_envio"] },
+        { rotulo: "Cadastraram-se e entraram", eventos: ["demo_formulario_ok"] },
+      ],
+      outros: {
+        titulo: "Quem já tinha cadastro",
+        itens: [
+          { rotulo: "Voltaram para dentro da demo (navegador ou link do e-mail)", evento: "demo_retorno" },
+          { rotulo: "Abriram o \"Entrar com o seu e-mail\"", evento: "demo_login_abrir" },
+          { rotulo: "Pediram o link de acesso", evento: "demo_login_envio" },
+        ],
+      },
+      dasVisitas: (p: string) => `${p}% das visitas`,
+      desde: (dia: string) => `Medindo desde ${dia}.`,
+      semDados: "Nenhum evento medido ainda. A medição começou em 03/12/2026.",
+      bloqueios: {
+        titulo: "Onde o navegador barrou o envio",
+        nota: "O campo obrigatório vazio ou inválido que impediu o envio, contado uma vez por tentativa. Quem é barrado aqui nunca chega ao servidor.",
+        campos: { nome: "Nome", email: "E-mail", empresa: "Empresa", celular: "Celular", linkedin: "LinkedIn", ciencia: "Caixa de ciência" } as Record<string, string>,
+      },
+      erros: {
+        titulo: "Por que o servidor recusou",
+        nota: "O motivo da recusa, com o mesmo texto que a pessoa leu embaixo do botão.",
+      },
+      nenhum: "Nenhum.",
+      nota: "Cada etapa é contada sobre as visitas, não sobre a anterior. São ações, não pessoas: quem tenta duas vezes conta duas. Quem marcou \"não contar\" no painel fica de fora. Até onde cada cadastro foi dentro da demonstração está na tabela acima.",
+    },
   },
 
   /** /admin/cursos (2026-10-16, pedido do Rodrigo: "controle mais completo da

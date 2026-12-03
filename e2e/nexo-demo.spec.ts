@@ -375,3 +375,43 @@ test("quem já tem cadastro pede o link pelo e-mail, e a tela não diz quem est�
   expect(com.status()).toBe(200);
   expect((await request.post("/api/nexo-demo/login", { data: { email: "ana@" } })).status()).toBe(422);
 });
+
+/* Medição da entrada (2026-12-03), como na /bolsas: o sendBeacon manda Blob,
+   que o Playwright não expõe, então o teste troca o sendBeacon por um gravador. */
+test("a entrada mede o começo do cadastro, o campo barrado, o cadastro feito e o login", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { eventos: string[] }).eventos = [];
+    navigator.sendBeacon = (_url, dados) => {
+      void (dados as Blob).text().then((t) => {
+        const e = JSON.parse(t).evento;
+        if (typeof e === "string") (window as unknown as { eventos: string[] }).eventos.push(e);
+      });
+      return true;
+    };
+  });
+  const eventos = () => page.evaluate(() => (window as unknown as { eventos: string[] }).eventos);
+  await page.goto(ROTA);
+  await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
+  await page.getByRole("button", { name: "Entrar no Nexo Demo" }).click();
+  await expect.poll(async () => (await eventos()).includes("demo_formulario_inicio")).toBe(true);
+  await expect.poll(async () => (await eventos()).filter((e) => e.startsWith("demo_bloqueio_"))).toEqual(["demo_bloqueio_email"]);
+  expect(await eventos()).not.toContain("demo_formulario_envio");
+
+  await page.getByRole("button", { name: "Entrar com o seu e-mail" }).click();
+  await expect.poll(async () => (await eventos()).includes("demo_login_abrir")).toBe(true);
+
+  await page.goto(ROTA);
+  await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
+  await page.getByLabel("E-mail corporativo").fill(`medir-${Date.now()}@exemplo-teste.com`);
+  await page.getByLabel("Empresa").fill("Medição Teste");
+  await page.getByLabel("Celular, com DDD").fill("(11) 98888-7777");
+  await page.getByLabel("LinkedIn").fill("ana-souza-teste");
+  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
+  await page.getByRole("button", { name: "Entrar no Nexo Demo" }).click();
+  await expect(page.getByText("Passo 1 de 8")).toBeVisible();
+  await expect.poll(eventos).toEqual(expect.arrayContaining(["demo_formulario_envio", "demo_formulario_ok"]));
+
+  // Recarregar com o acesso guardado conta como retorno.
+  await page.reload();
+  await expect.poll(async () => (await eventos()).includes("demo_retorno")).toBe(true);
+});
