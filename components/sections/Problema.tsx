@@ -14,8 +14,11 @@ import { textos } from "@/lib/textos";
  * dia, também a pedido dele.
  *
  * O número segue protagonista, no acento da marca via `text-accent-text`
- * (nunca o violeta cru como texto: DESIGN.md §1), e a fonte segue visível em
- * mono: número sem fonte na tela é copy que a regra da casa proíbe.
+ * (nunca o violeta cru como texto: DESIGN.md §1).
+ *
+ * Em 2026-12-02, pedido do Rodrigo, saíram as três etiquetas de cada número e
+ * a linha da fonte: ficam só o número e a legenda. A referência da McKinsey
+ * continua registrada em `problema.paineis[].fonte` (content.ts), fora da tela.
  */
 export function Problema() {
   const { problema } = textos();
@@ -42,16 +45,6 @@ export function Problema() {
                 className="tnum text-7xl font-medium leading-none tracking-[-0.04em] text-accent-text sm:text-8xl lg:text-9xl"
               />
               <p className="mt-6 max-w-[34ch] text-lg leading-snug text-fg">{painel.legenda}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {painel.itens.map((item) => (
-                  <li key={item} className="border border-line-strong px-3 py-1.5 text-sm text-fg-muted">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 max-w-[46ch] font-mono text-[11px] leading-relaxed tracking-[0.04em] text-fg-muted">
-                {painel.fonte}
-              </p>
             </Reveal>
           ))}
         </div>

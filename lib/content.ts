@@ -325,7 +325,10 @@ export const hero = {
  *  animação"). Sem manchete: houve uma, ditada por ele, e ele mesmo tirou no
  *  mesmo dia ("está ocupando muito espaço sem necessidade"). A frase de apoio
  *  e a descrição de cada item saíram, e os itens ficaram só com o nome.
- *  `valor` é o número que a tela conta; `numero` é o texto. */
+ *  `valor` é o número que a tela conta; `numero` é o texto.
+ *  Em 2026-12-02 saíram da tela, também a pedido dele, as três etiquetas de
+ *  cada número e a linha da fonte. `fonte` continua AQUI, sem aparecer: é o
+ *  registro de onde o número veio, para quem perguntar. */
 export const problema = {
   eyebrow: "O problema",
   paineis: [
@@ -334,14 +337,12 @@ export const problema = {
       valor: 57,
       legenda: "das horas de trabalho já podem ser automatizadas com a tecnologia atual",
       fonte: "McKinsey Global Institute — “Agents, robots, and us” (2025)",
-      itens: ["Atendimento", "Gerenciamento no Excel", "Disparo manual"],
     },
     {
       numero: "70%",
       valor: 70,
       legenda: "do custo total de uma empresa pode estar em gastos externos com fornecedores",
       fonte: "McKinsey & Company — Procurement insights (2017, 2019)",
-      itens: ["Baixa visibilidade", "Impacto direto na margem", "Potencial não capturado"],
     },
   ],
 } as const;

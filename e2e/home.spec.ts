@@ -55,7 +55,7 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
   await expect(page.locator("#topo")).not.toContainText("Space da Desk Manager");
 });
 
-test("'O problema' traz os dois números do pitch com a fonte visível", async ({ page }) => {
+test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#problema");
   /* Um painel só desde 2026-11-30: os dois números lado a lado contando até
@@ -71,11 +71,10 @@ test("'O problema' traz os dois números do pitch com a fonte visível", async (
   await expect(contagens.nth(0)).toHaveText("57%");
   await expect(contagens.nth(1)).toHaveText("70%");
   await expect(sec.locator(".sr-only")).toHaveText(["57%", "70%"]);
-  /* Número sem fonte na tela é o que a regra de copy proíbe: as duas
-     referências McKinsey precisam estar renderizadas, não só no código. */
-  await expect(sec.getByText(/McKinsey Global Institute/)).toBeVisible();
-  await expect(sec.getByText(/Procurement insights/)).toBeVisible();
-  await expect(sec.getByRole("listitem")).toHaveCount(6);
+  /* As etiquetas e a linha da fonte saíram em 2026-12-02, a pedido do
+     Rodrigo: ficam só o número e a legenda. */
+  await expect(sec.getByText(/McKinsey/)).toHaveCount(0);
+  await expect(sec.getByRole("listitem")).toHaveCount(0);
 });
 
 test("o cartão do Nexo é o orquestrador com os seis módulos em chips", async ({ page }) => {

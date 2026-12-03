@@ -214,14 +214,12 @@ export const problema: Traducao<typeof pt.problema> = {
       valor: 57,
       legenda: "of work hours can already be automated with current technology",
       fonte: "McKinsey Global Institute, “Agents, robots, and us” (2025)",
-      itens: ["Internal requests", "Managing in Excel", "Manual outreach"],
     },
     {
       numero: "70%",
       valor: 70,
       legenda: "of a company's total cost can sit in external spend with suppliers",
       fonte: "McKinsey & Company, Procurement insights (2017, 2019)",
-      itens: ["Low visibility", "Direct impact on margin", "Uncaptured potential"],
     },
   ],
 };
