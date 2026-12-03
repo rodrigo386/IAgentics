@@ -100,6 +100,9 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
 
   await fluxo.getByRole("button", { name: /Ver no vídeo: Negociação com suporte de IA/ }).click();
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(31);
-  await expect(fluxo.getByText("05 · Negociação com suporte de IA")).toBeVisible();
+  /* Trilho (2026-12-03): o passo da vez fica marcado e o nome e o texto dele aparecem sob o vídeo. */
+  await expect(fluxo.getByRole("button", { name: /Negociação com suporte de IA/ })).toHaveAttribute("aria-current", "step");
+  await expect(fluxo.getByRole("heading", { level: 3 })).toContainText("Negociação com suporte de IA");
+  await expect(fluxo.getByRole("listitem")).toHaveCount(7);
 });
 
