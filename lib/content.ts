@@ -306,7 +306,7 @@ export const hero = {
    *  cortada nos ~160 que o Google e o Bing exibem. O selo continua na página,
    *  onde a pessoa chega; aqui fica o que a faz clicar. */
   descricao:
-    "O Nexo orquestra seis módulos de agentes de IA em Compras e Gestão de Gastos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
+    "O Nexo orquestra agentes de IA em Compras e Gestão de Ativos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
   imageAlt:
     "Edifício corporativo iluminado à noite, com dezenas de estações de trabalho visíveis pelas janelas",
   /* O "NEXO APP" sob o grafo SAIU em 2026-09-22, a pedido do Rodrigo. Com ele
@@ -442,15 +442,16 @@ export const solutions = {
     {
       id: "nexo",
       /** Loop do palco da home (remotion/home-solucoes, 2026-10-07). */
-      filme: "/solucoes/solucao-nexo-v2.mp4",
-      capa: "/solucoes/solucao-nexo-v2-poster.jpg",
+      filme: "/solucoes/solucao-nexo-v3.mp4",
+      capa: "/solucoes/solucao-nexo-v3-poster.jpg",
       name: "Nexo",
       /* 2026-09-04: era "Agentes de IA para Compras" com os cinco agentes em
-         chips. O Nexo é o orquestrador; os módulos entram em nome curto (seis desde
-         2026-11-30: saíram Logístico, Contas a Pagar e Varejo). */
+         chips. O Nexo é o orquestrador; os módulos entram pelo nome. DOIS
+         desde 2026-12-02 (pedido do Rodrigo: "deixar apenas nexo Compras e
+         nexo Gestão de Ativos"); foram seis de 2026-11-30 até lá. */
       promise: "Orquestrador de gestão de gastos",
       platform: "Microsoft · Desk Manager",
-      scope: ["Compras", "Ativos", "NF", "Orçamento", "Contratos", "Homologação"],
+      scope: ["Compras", "Gestão de Ativos"],
       cta: "Conhecer o Nexo",
       href: "/nexo",
       image: "/agent-contratos.jpg",
@@ -1462,6 +1463,15 @@ export const nexoPage = {
     src: "/nexo/nexo-comercial.mp4",
     label: "Vídeo comercial do Nexo Compras, com um minuto de duração.",
   },
+  /** Faixa da demonstração, depois do fluxo de Compras (2026-12-02, pedido
+   *  do Rodrigo: "inclui o CTA para a demo na página"). A capa já tem o botão;
+   *  aqui ele volta para quem acabou de ver o fluxo. */
+  demo: {
+    eyebrow: "Nexo Demo",
+    titulo: "Teste o Nexo Compras agora",
+    texto: "Leve uma compra do pedido à ordem de compra, com dados fictícios, direto no navegador. O cadastro leva um minuto.",
+    cta: "Testar o Nexo Demo",
+  },
   differentiators: {
     title: "Por que o Nexo é diferente",
     items: [
@@ -1541,25 +1551,22 @@ export const nexoPage = {
     /* 22 palavras. Teto da hero é 20; aqui a marca entra na frase e vale a
        exceção — sem "Nexo" no subtexto a headline seria a única menção. */
     subtext:
-      "Seis módulos de agentes de IA, de Compras a Orçamento, operando dentro do ambiente da sua empresa — com governança, segurança e gestão dos dados.",
+      "Dois módulos de agentes de IA, Compras e Gestão de Ativos, operando dentro do ambiente da sua empresa, com governança, segurança e gestão dos dados.",
     platform: "Entrega embarcada, integrada ao ERP do cliente. Certificação ISO/IEC 27001.",
     ctaSecundario: "Ver na prática",
     /** Botão para o Nexo Demo (/nexo/demo, promovido em 2026-11-30). */
     ctaDemo: "Testar o Nexo Demo",
     /* O que o leitor de tela recebe pelo grafo inteiro. */
-    grafoAlt: "Nexo, o orquestrador, conectado a seis módulos: Compras, Gestão de Ativos, Spend via dados da NF, Orçamento, Contratos e Homologação de Fornecedores.",
+    grafoAlt: "Nexo, o orquestrador, conectado a dois módulos: Compras e Gestão de Ativos.",
   },
 
-  /** SEIS MÓDULOS DESDE 2026-11-30 (pedido do Rodrigo: "remover Spend
-   *  Logístico, Contas a pagar, Benchmark preços varejo", primeiro do grafo da
-   *  home e em seguida "atualize a /nexo e qualquer outra menção aos
-   *  módulos"). Eram nove, como no slide 5 do pitch; saíram também as duas
-   *  seções de "Na prática" e os filmes desses módulos.
+  /** DOIS MÓDULOS DESDE 2026-12-02 (pedido do Rodrigo: "deixar apenas nexo
+   *  Compras e nexo Gestão de Ativos"). Eram nove no slide 5 do pitch e seis
+   *  de 2026-11-30 até aqui; saíram Spend via dados da NF, Orçamento,
+   *  Contratos e Homologação Fornecedores, e com eles a seção "Na prática".
    *
-   *  Slide 5: Nexo no centro, os módulos ao redor. `compras` aponta para o
-   *  fluxo que a página já conta (#fluxo-compras) em vez de repeti-lo — foi o
-   *  Rodrigo quem lembrou que "Compras" é o Nexo Compras atual. Os demais não
-   *  têm descrição no pitch e entram só com nome, como no slide. */
+   *  `compras` aponta para o fluxo que a página já conta (#fluxo-compras).
+   *  Gestão de Ativos não tem descrição no pitch e entra só com o nome. */
   orquestrador: {
     eyebrow: "A plataforma",
     titulo: ["Nexo orquestra", "toda a gestão de gastos"],
@@ -1567,10 +1574,6 @@ export const nexoPage = {
     modulos: [
       { id: "compras", nome: "Compras", href: "#fluxo-compras" },
       { id: "ativos", nome: "Gestão de Ativos" },
-      { id: "nf", nome: "Spend via dados da NF", href: "#na-pratica-nf" },
-      { id: "orcamento", nome: "Orçamento", href: "#na-pratica-orcamento" },
-      { id: "contratos", nome: "Contratos" },
-      { id: "homologacao", nome: "Homologação Fornecedores" },
     ],
   },
 
@@ -1592,14 +1595,10 @@ export const nexoPage = {
            Ativos não tem descrição em slide nenhum e entra
            só com o nome: papel inventado aqui seria copy sem fonte. */
         texto:
-          "Seis módulos de agentes de IA, um para cada frente da gestão de gastos — de Compras a Orçamento. Em todos, a IA suporta o humano durante o processo: a decisão continua com uma pessoa.",
+          "Dois módulos de agentes de IA: Compras e Gestão de Ativos. Nos dois, a IA suporta o humano durante o processo: a decisão continua com uma pessoa.",
         modulos: [
           { nome: "Compras", papel: "Requisição, cotação, contratos, homologação e análise de gastos" },
           { nome: "Gestão de Ativos" },
-          { nome: "Spend via dados da NF", papel: "Cada nota fiscal vira inteligência de compras" },
-          { nome: "Orçamento", papel: "Fonte única, sem planilhas paralelas" },
-          { nome: "Contratos", papel: "Ciclo contratual de ponta a ponta" },
-          { nome: "Homologação Fornecedores", papel: "Onboarding e homologação de fornecedor" },
         ],
       },
       {
@@ -1621,7 +1620,12 @@ export const nexoPage = {
     ],
   },
 
-  /** Slides 8–11: um módulo por seção, no formato do pitch — três passos, um
+  /** FORA DA PÁGINA DESDE 2026-12-02: os dois módulos que restavam aqui
+   *  (Spend via NF e Orçamento) saíram do Nexo, e a seção "Na prática" saiu
+   *  da /nexo com eles. Os textos ficam guardados porque os filmes
+   *  (remotion/nexo-nf, remotion/nexo-orcamento) leem daqui.
+   *
+   *  Slides 8–11: um módulo por seção, no formato do pitch — três passos, um
    *  número de prova, uma frase. As telas são prints reais do produto
    *  (~/Documents/Prints, 2026-09-01), convertidas em public/nexo/. Orçamento
    *  não tem print: a seção sai com número e texto, e a tela entra quando

@@ -5,7 +5,7 @@ import { NexoVideoComercial } from "@/components/sections/nexo/VideoComercial";
 import { NexoCamadas } from "@/components/sections/nexo/Camadas";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
-import { NexoNaPratica } from "@/components/sections/nexo/NaPratica";
+import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoDifferentiators } from "@/components/sections/nexo/Differentiators";
 import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { Contact } from "@/components/sections/Contact";
@@ -45,7 +45,10 @@ export function PaginaNexo({ lingua }: { lingua: Lingua }) {
         <div id="fluxo-compras">
           <NexoFluxoCompras />
         </div>
-        <NexoNaPratica />
+        {/* A seção "Na prática" (Spend via NF e Orçamento) saiu em 2026-12-02,
+            quando o Nexo ficou com dois módulos. O componente segue em
+            components/sections/nexo/NaPratica.tsx, fora de uso. */}
+        <NexoDemoFaixa />
         <NexoDifferentiators />
         <NexoComparativo />
         <SecaoFaq eyebrow={nexoPage.faq.eyebrow} titulo={nexoPage.faq.titulo} itens={nexoPage.faq.itens} />

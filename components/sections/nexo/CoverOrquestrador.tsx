@@ -83,7 +83,7 @@ export function NexoCoverOrquestrador() {
                 <ArrowRight size={17} weight="regular" className="transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
-                href="#na-pratica"
+                href="#fluxo-compras"
                 className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
               >
                 <span className="whitespace-nowrap">{t.ctaSecundario}</span>

@@ -3,65 +3,56 @@ import { test, expect } from "@playwright/test";
 /* /nexo alinhada ao pitch Hacktown (2026-09-04). Nasceu como /preview/nexo e
    virou oficial depois de aprovada. */
 
-test("a capa é o orquestrador: h1 sobre o orquestrador, seis módulos no grafo, links para as seções", async ({ page }) => {
+test("a capa é o orquestrador: h1 sobre o orquestrador, dois módulos no grafo, links para as seções", async ({ page }) => {
   await page.goto("/nexo");
   const capa = page.locator("#orquestrador");
   /* A manchete fala do orquestrador, não do módulo de Compras. E é h1: a capa
      é a primeira coisa da página. */
   await expect(capa.getByRole("heading", { level: 1 })).toContainText("Nexo orquestra");
-  await expect(capa.getByRole("img", { name: /orquestrador, conectado a seis módulos/ })).toBeAttached();
+  await expect(capa.getByRole("img", { name: /orquestrador, conectado a dois módulos: Compras e Gestão de Ativos/ })).toBeAttached();
 
-  /* Seis desde 2026-11-30 (eram nove; saíram Spend Logístico, Contas a Pagar
-     e Benchmark de Preços Varejo, a pedido do Rodrigo). O Nexo é o
-     orquestrador, não um módulo: o nome dele fica sob o ícone, fora da conta. */
-  await expect(capa.locator(".orq-pulse")).toHaveCount(6);
+  /* Dois desde 2026-12-02 (pedido do Rodrigo: "deixar apenas nexo Compras e
+     nexo Gestão de Ativos"); eram nove no pitch e seis desde 2026-11-30. O
+     Nexo é o orquestrador, não um módulo: o nome dele fica sob o ícone. */
+  await expect(capa.locator(".orq-pulse")).toHaveCount(2);
   await expect(capa.locator(".hero-graph svg text")).toHaveText("Nexo");
-  for (const nome of [
-    "Compras",
-    "Gestão de Ativos",
-    "Spend via dados da NF",
-    "Orçamento",
-    "Contratos",
-    "Homologação Fornecedores",
-  ]) {
+  for (const nome of ["Compras", "Gestão de Ativos"]) {
     await expect(capa.getByText(nome, { exact: true })).toBeAttached();
   }
-  /* Os três que saíram não aparecem em lugar nenhum da página. */
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo"]) {
+  /* Os que saíram não aparecem em lugar nenhum da página. */
+  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Spend via dados da NF", "Homologação Fornecedores", "Seis módulos"]) {
     await expect(page.locator("main")).not.toContainText(fora);
   }
+  await expect(page.locator("#na-pratica, #na-pratica-nf, #na-pratica-orcamento")).toHaveCount(0);
 
   // Compras aponta para o fluxo que a página já conta, não repete o conteúdo.
   await expect(capa.locator('a[href="#fluxo-compras"]').first()).toBeAttached();
   await expect(page.locator("#fluxo-compras")).toHaveCount(1);
 });
 
-test("a Camada 1 lista os seis módulos, não os cinco agentes do Compras", async ({ page }) => {
+test("a Camada 1 lista os dois módulos, não os cinco agentes do Compras", async ({ page }) => {
   await page.goto("/nexo");
   const camadas = page.locator("#camadas");
   /* getByText, não listitem+filter: a <li> da camada contém a <li> do módulo
      e as duas casariam. */
-  await expect(camadas.getByText("Spend via dados da NF", { exact: true })).toBeVisible();
-  await expect(camadas.locator("ol > li").first().locator("li")).toHaveCount(6);
+  await expect(camadas.getByText("Gestão de Ativos", { exact: true })).toBeVisible();
+  await expect(camadas.locator("ol > li").first().locator("li")).toHaveCount(2);
   await expect(camadas.getByText("Requisição de Compra", { exact: true })).toHaveCount(0);
 });
 
-test("cada módulo 'na prática' traz três passos e o número de prova do pitch", async ({ page }) => {
+/* O CTA da demonstração (2026-12-02, pedido do Rodrigo): na capa e numa
+   faixa própria depois do fluxo de Compras. "Ver na prática" leva ao fluxo. */
+test("a demo tem botão na capa e uma faixa depois do fluxo de Compras", async ({ page }) => {
   await page.goto("/nexo");
-  const provas: Record<string, string> = { nf: "$216k", orcamento: "100%" };
-  for (const [id, numero] of Object.entries(provas)) {
-    const bloco = page.locator(`#na-pratica-${id}`);
-    await expect(bloco.getByRole("listitem")).toHaveCount(3);
-    await expect(bloco.getByText(numero, { exact: true })).toBeVisible();
-  }
-  // Orçamento não tem tela — e não finge ter: desde 2026-10-07 tem um filme,
-  // com números declarados ilustrativos na legenda.
-  await expect(page.locator("#na-pratica-orcamento video")).toHaveAttribute("src", "/nexo/nexo-orcamento.mp4");
-  await expect(page.locator("#na-pratica-orcamento")).toContainText("números ilustrativos");
-  // Desde 2026-10-07 os módulos com tela mostram filme: a tela vira a capa do vídeo.
-  await expect(page.locator("#na-pratica-nf video")).toHaveCount(1);
-  // Logístico e Varejo saíram do Nexo em 2026-11-30, com as seções deles.
-  await expect(page.locator("#na-pratica-logistico, #na-pratica-varejo")).toHaveCount(0);
+  const capa = page.locator("#orquestrador");
+  await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(capa.getByRole("link", { name: "Ver na prática" })).toHaveAttribute("href", "#fluxo-compras");
+  const faixa = page.locator("#demo");
+  await expect(faixa.getByRole("heading", { level: 2 })).toHaveText("Teste o Nexo Compras agora");
+  await expect(faixa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  expect(
+    await page.evaluate(() => document.querySelector("#demo")!.getBoundingClientRect().top >= document.querySelector("#fluxo-compras")!.getBoundingClientRect().bottom),
+  ).toBe(true);
 });
 
 test("o comparativo compara com 'SaaS de Compras' e não nomeia concorrentes", async ({ page }) => {
@@ -101,8 +92,7 @@ test("a faixa de parcerias da capa cabe inteira na primeira tela", async ({ brow
 test("os vídeos do Nexo tocam mudos e o botão de som liga a narração do começo", async ({ page }) => {
   await page.goto("/nexo");
   const videos = page.locator("video");
-  await expect(videos).toHaveCount(4); // seis até 2026-11-30, quando saíram os filmes do Logístico e do Varejo
-  await expect(page.locator('video[src="/nexo/nexo-spend-nf.mp4"]')).toBeAttached();
+  await expect(videos).toHaveCount(2); // quatro até 2026-12-02, quando saiu a seção "Na prática"
   await expect(page.locator('video[src="/nexo/nexo-comercial.mp4"]')).toBeAttached();
   await expect(page.locator('video[src="/nexo/nexo-passo-a-passo.mp4"]')).toBeAttached();
 
@@ -137,11 +127,3 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
   await expect(fluxo.getByText("05 · Negociação com suporte de IA")).toBeVisible();
 });
 
-test("os módulos de Na prática mostram o filme no lugar das telas", async ({ page }) => {
-  await page.goto("/nexo");
-  const nf = page.locator("#na-pratica-nf");
-  await expect(nf.locator("video")).toHaveAttribute("src", "/nexo/nexo-spend-nf.mp4");
-  await expect(nf.locator("img[src*='nf-visao-geral'], img[src*='nf-recomendacoes']")).toHaveCount(0);
-  // Nenhum dos prints antigos aparece (as imagens que restam são as capas dos vídeos).
-  await expect(page.locator(["nf-visao-geral", "nf-recomendacoes"].map((n) => `#na-pratica img[src*='${n}']`).join(", "))).toHaveCount(0);
-});

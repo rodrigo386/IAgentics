@@ -100,6 +100,12 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
     src: "/nexo/nexo-comercial.mp4",
     label: "One-minute commercial video of Nexo Procurement, in Portuguese.",
   },
+  demo: {
+    eyebrow: "Nexo Demo",
+    titulo: "Try Nexo Procurement now",
+    texto: "Take a purchase from request to purchase order, with fictional data, right in your browser. Signing up takes a minute. The demo is in Portuguese.",
+    cta: "Try the Nexo Demo (in Portuguese)",
+  },
   differentiators: {
     title: "What makes Nexo different",
     items: [
@@ -161,11 +167,11 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
   hero: {
     headline: ["Nexo orchestrates", "all of spend management"],
     subtext:
-      "Six modules of AI agents, from Procurement to Budgeting, running inside your company's environment, with governance, security and data management.",
+      "Two modules of AI agents, Procurement and Asset Management, running inside your company's environment, with governance, security and data management.",
     platform: "Embedded delivery, integrated with the client's ERP. ISO/IEC 27001 certified.",
     ctaSecundario: "See it in action",
     ctaDemo: "Try the Nexo Demo (in Portuguese)",
-    grafoAlt: "Nexo, the orchestrator, connected to six modules: Procurement, Asset Management, Invoice-Based Spend, Budgeting, Contracts and Supplier Qualification.",
+    grafoAlt: "Nexo, the orchestrator, connected to two modules: Procurement and Asset Management.",
   },
 
   orquestrador: {
@@ -175,10 +181,6 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
     modulos: [
       { id: "compras", nome: "Procurement", href: "#fluxo-compras" },
       { id: "ativos", nome: "Asset Management" },
-      { id: "nf", nome: "Spend from Invoice Data", href: "#na-pratica-nf" },
-      { id: "orcamento", nome: "Budgeting", href: "#na-pratica-orcamento" },
-      { id: "contratos", nome: "Contracts" },
-      { id: "homologacao", nome: "Supplier Qualification" },
     ],
   },
 
@@ -190,14 +192,10 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
         numero: "Layer 1",
         nome: "Agents",
         texto:
-          "Six modules of AI agents, one for each front of spend management, from Procurement to Budgeting. In every one, AI supports people throughout the process: the decision stays with a person.",
+          "Two modules of AI agents: Procurement and Asset Management. In both, AI supports people throughout the process: the decision stays with a person.",
         modulos: [
           { nome: "Procurement", papel: "Requisitions, quotations, contracts, supplier qualification and spend analysis" },
           { nome: "Asset Management" },
-          { nome: "Spend from Invoice Data", papel: "Every invoice becomes procurement intelligence" },
-          { nome: "Budgeting", papel: "A single source, with no parallel spreadsheets" },
-          { nome: "Contracts", papel: "End-to-end contract lifecycle" },
-          { nome: "Supplier Qualification", papel: "Supplier onboarding and qualification" },
         ],
       },
       {

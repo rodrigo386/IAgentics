@@ -6,17 +6,16 @@ import { test, expect } from "@playwright/test";
 test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Compras e Gestão de Gastos");
-  /* Seis módulos na home desde 2026-11-30 (pedido do Rodrigo): saíram Spend
-     Logístico, Contas a Pagar e Benchmark de Preços Varejo, e o nome "Nexo"
-     passou a ficar escrito sob o ícone. Na /nexo também. */
-  await expect(page.locator("#topo .orq-pulse")).toHaveCount(6);
+  /* Dois módulos desde 2026-12-02 (Compras e Gestão de Ativos; eram seis
+     desde 2026-11-30), com o nome "Nexo" escrito sob o ícone. Na /nexo também. */
+  await expect(page.locator("#topo .orq-pulse")).toHaveCount(2);
   const grafo = page.locator("#topo .hero-graph");
-  await expect(grafo.getByRole("img", { name: /conectado a seis módulos/ })).toBeAttached();
+  await expect(grafo.getByRole("img", { name: /conectado a dois módulos/ })).toBeAttached();
   await expect(grafo.locator("svg text")).toHaveText("Nexo");
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo"]) {
+  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Orçamento", "Contratos"]) {
     await expect(grafo).not.toContainText(fora);
   }
-  await expect(grafo.getByText("Orçamento")).toBeVisible();
+  await expect(grafo.getByText("Gestão de Ativos")).toBeVisible();
   // O subtexto não fala mais só de "suprimentos".
   await expect(page.locator("#topo")).not.toContainText("suprimentos");
   /* Subtexto reescrito em 2026-09-22: saiu "Nove módulos" e entrou a posição
@@ -77,12 +76,12 @@ test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", asy
   await expect(sec.getByRole("listitem")).toHaveCount(0);
 });
 
-test("o cartão do Nexo é o orquestrador com os seis módulos em chips", async ({ page }) => {
+test("o cartão do Nexo é o orquestrador com os dois módulos em chips", async ({ page }) => {
   await page.goto("/");
   const card = page.locator("#solucoes ol > li").filter({ has: page.getByRole("heading", { name: "Nexo", exact: true }) });
   await expect(card.getByText("Orquestrador de gestão de gastos")).toBeVisible();
-  await expect(card.getByRole("listitem")).toHaveCount(6);
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo"]) {
+  await expect(card.getByRole("listitem")).toHaveCount(2);
+  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Orçamento", "NF"]) {
     await expect(card.getByText(fora, { exact: true })).toHaveCount(0);
   }
   // Os chips antigos dos agentes (RC, RFP) não aparecem mais.
@@ -113,7 +112,7 @@ test("cada solução tem o próprio filme, que toca com o cartão na tela", asyn
   /* Dois desde 2026-11-30: o Spend Lab foi arquivado. */
   await expect(filmes).toHaveCount(2);
   await expect(sec).not.toContainText("Spend Lab");
-  for (const src of ["/solucoes/solucao-nexo-v2.mp4", "/solucoes/solucao-academy-v3.mp4"]) {
+  for (const src of ["/solucoes/solucao-nexo-v3.mp4", "/solucoes/solucao-academy-v3.mp4"]) {
     const filme = sec.locator(`video[src="${src}"]`);
     await filme.scrollIntoViewIfNeeded();
     await expect.poll(() => filme.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);

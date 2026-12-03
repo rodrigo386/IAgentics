@@ -38,7 +38,7 @@ export function NexoCamadas() {
                   /* Seis em três colunas (eram nove até 2026-11-30): o nome carrega, o papel explica. Módulo
                      sem papel no pitch mostra só o nome — sem linha vazia
                      fingindo texto. */
-                  <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
                     {c.modulos.map((m) => (
                       <li key={m.nome} className="border-t border-line-strong pt-3">
                         <p className="text-sm font-medium leading-snug text-fg">{m.nome}</p>
