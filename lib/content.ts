@@ -427,9 +427,8 @@ export const solutions = {
   demoNexo: {
     cta: "Testar o Nexo Demo",
   },
-  /* Era "Modelos de negócio" até 2026-12-02: a seção mostra produtos, não
-     formas de contratar. */
-  eyebrow: "Soluções",
+  /* Sem rótulo acima do título desde 2026-12-02 (era "Modelos de negócio",
+     virou "Soluções" e saiu no mesmo dia, a pedido do Rodrigo). */
   headline: "As soluções da IAgentics",
   /** A FAQ da home (2026-11-24, auditoria de SEO: FAQPage só vale com a FAQ
    *  visível). As perguntas NÃO são novas: são as das páginas de solução,

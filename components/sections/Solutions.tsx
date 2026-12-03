@@ -65,10 +65,7 @@ export function Solutions() {
     <section id="solucoes" className="pb-24 sm:pb-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">
-            {solutions.eyebrow}
-          </p>
-          <h2 className="mt-5 text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl lg:text-5xl">
             {solutions.headline}
           </h2>
         </Reveal>

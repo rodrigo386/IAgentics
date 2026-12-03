@@ -267,7 +267,6 @@ export const solutions: Traducao<typeof pt.solutions> = {
   demoNexo: {
     cta: "Try the demo (in Portuguese)",
   },
-  eyebrow: "Solutions",
   headline: "IAgentics solutions",
   faq: {
     eyebrow: "Frequently asked questions",
