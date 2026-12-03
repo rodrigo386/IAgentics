@@ -49,13 +49,13 @@ export function Rotulo({ children, className = "" }: { children: React.ReactNode
 }
 
 /** Quatro fatos que a /nexo já publica, em números grandes. */
-export function PorQue({ escuro = false }: { escuro?: boolean }) {
+export function PorQue({ escuro = false, eyebrow }: { escuro?: boolean; eyebrow?: string }) {
   const p = t.porQue;
   return (
     <section className={escuro ? "bg-brand-ink py-20 text-brand-paper sm:py-24" : "border-t border-line py-20 sm:py-24"}>
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <Rotulo className={escuro ? "text-white/60" : ""}>{p.eyebrow}</Rotulo>
+          <Rotulo className={escuro ? "text-white/60" : ""}>{eyebrow ?? p.eyebrow}</Rotulo>
           <h2 className={`mt-4 max-w-[20ch] text-4xl font-medium tracking-[-0.03em] sm:text-5xl ${escuro ? "" : "text-fg"}`}>{p.titulo}</h2>
         </Reveal>
         <dl className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

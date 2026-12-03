@@ -8,7 +8,7 @@ import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoComparativo } from "@/components/sections/nexo/Comparativo";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
-import { nexo, solutions } from "@/lib/content";
+import { nexo, pacoteReforma, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
@@ -62,6 +62,72 @@ export function PaginaCompras() {
       <NexoAssurance />
       <PorQue escuro />
       <FaixaContato comDemo />
+    </>
+  );
+}
+
+/** PRÉVIA da página de Compras reorganizada (2026-12-03, ideias tiradas da
+ *  dgenny): sinais, clientes, fluxo, perfis, demo, comparativo, calculadora,
+ *  reforma, segurança com os quatro fatos. Saíram as três telas soltas e a
+ *  faixa de contato antes da FAQ. */
+export function PaginaComprasNova() {
+  const c = t.compras;
+  return (
+    <>
+      <CapaNexo capa={c.hero}>
+        <BotaoContato principal />
+        <BotaoDemo escuro />
+      </CapaNexo>
+      <Sinais dados={c.sinais} />
+      <FaixaClientes />
+      <div id="fluxo-compras"><NexoFluxoCompras /></div>
+      <section className="border-t border-line py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo>{c.perfis.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.perfis.titulo}</h2>
+          <ol className="mt-12 grid grid-cols-1 gap-px border border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-4">
+            {c.perfis.itens.map((i, n) => (
+              <li key={i.papel} className="bg-bg p-6 sm:p-7">
+                <span aria-hidden="true" className="font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-fg">{i.papel}</h3>
+                <p className="mt-3 text-base leading-relaxed text-fg-muted">{i.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <NexoDemoFaixa />
+      <NexoComparativo />
+      <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
+          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{c.calculadora.titulo}</h2>
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">{c.calculadora.texto}</p>
+          <div className="mt-12"><CalculadoraTrabalho /></div>
+        </div>
+      </section>
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo>{c.reforma.eyebrow}</Rotulo>
+          <h2 className="mt-4 max-w-[22ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.reforma.titulo}</h2>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-fg-muted">{c.reforma.texto}</p>
+          <ul className="mt-10 grid grid-cols-1 gap-px border border-line-strong bg-line-strong md:grid-cols-3">
+            {pacoteReforma.itens.map((i) => (
+              <li key={i.id} className="bg-bg">
+                <Link href={i.rota} className="group flex h-full flex-col p-6 sm:p-7">
+                  <span className="flex items-center gap-2 text-xl font-medium text-fg">
+                    {i.titulo}
+                    <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                  <span className="mt-2 text-base text-fg-muted">{i.texto}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <NexoAssurance />
+      <PorQue escuro eyebrow={c.fatosEyebrow} />
     </>
   );
 }

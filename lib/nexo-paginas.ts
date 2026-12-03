@@ -96,6 +96,25 @@ export const nexoPaginas = {
     },
     clientes: "Empresas que utilizam soluções IAgentics",
     fluxo: { legenda: "Telas do Nexo e do Nexo Demo, com dados de demonstração." },
+    /* PRÉVIA (/preview/nexo-compras, 2026-12-03): dois blocos novos, ideia
+       tirada da página da dgenny (ganhos por perfil; a reforma como gancho).
+       Cada frase dos perfis descreve o que a pessoa faz no Nexo Demo. */
+    perfis: {
+      eyebrow: "Para quem",
+      titulo: "O que muda para cada pessoa",
+      itens: [
+        { papel: "Quem pede", texto: "Escreve o que precisa em texto livre. A MIA reconhece o item, preenche a requisição e avisa quando falta informação." },
+        { papel: "Quem compra", texto: "Convida os fornecedores, recebe as propostas pelo Portal do Fornecedor e compara tudo num mapa só, com a sugestão da MIA." },
+        { papel: "Quem aprova", texto: "Aprova pela alçada, vendo o histórico da compra e por que a decisão é dele." },
+        { papel: "Quem dirige", texto: "Acompanha o gasto por categoria e por unidade, o que foi comprado sem cotação e os prazos das cotações." },
+      ],
+    },
+    reforma: {
+      eyebrow: "Reforma Tributária",
+      titulo: "A cotação mais barata pode deixar de ser a melhor",
+      texto: "Com IBS e CBS, o crédito do imposto entra na comparação entre fornecedores. A IAgentics tem ferramentas gratuitas para fazer essa conta antes de cotar.",
+    },
+    fatosEyebrow: "Na implantação",
   },
 
   /** Gestão de Ativos, escrita a partir do módulo que roda no Desk Manager
