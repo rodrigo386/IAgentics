@@ -62,7 +62,7 @@ export const nexoPaginas = {
       avisos: ["MIA preencheu a requisição", "Aprovação enviada ao gestor", "3 propostas na comparação"],
     },
     sinais: {
-      eyebrow: "Sinais de que está na hora",
+      titulo: "Por que implementar o Nexo Compras em sua empresa",
       itens: [
         "A requisição chega por e-mail e se perde no caminho",
         "A cotação vive em planilha, uma versão por pessoa",
@@ -72,6 +72,8 @@ export const nexoPaginas = {
         "O saving existe, mas ninguém consegue provar",
       ],
     },
+    /* Fora da página desde 2026-12-03 (pedido do Rodrigo: "tira a seção O que
+       muda, deixa só os sinais"); guardado. */
     antesDepois: {
       eyebrow: "O que muda",
       titulo: "A mesma compra, sem o trabalho manual",
@@ -115,7 +117,7 @@ export const nexoPaginas = {
       texto: "Sua empresa sabe com quem está cada equipamento? Notebook com quem já saiu da empresa, linha móvel sem uso, garantia vencida sem ninguém ver. O Nexo Gestão de Ativos mantém o inventário de TI vivo e põe agentes de IA para cobrar, alertar e recomendar.",
     },
     sinais: {
-      eyebrow: "Sinais de que está na hora",
+      titulo: "Por que implementar o Nexo Gestão de Ativos em sua empresa",
       itens: [
         "O inventário está numa planilha conferida uma vez por ano",
         "O notebook continua com quem já saiu da empresa",
@@ -125,6 +127,8 @@ export const nexoPaginas = {
         "O custo de TI não tem dono",
       ],
     },
+    /* Fora da página desde 2026-12-03 (pedido do Rodrigo: "tira a seção O que
+       muda, deixa só os sinais"); guardado. */
     antesDepois: {
       eyebrow: "O que muda",
       titulo: "O controle dos ativos, sem a planilha",

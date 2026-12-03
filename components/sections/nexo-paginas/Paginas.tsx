@@ -18,34 +18,6 @@ import { CapaNexo, Sinais } from "./Capas";
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
    (2026-12-03). Ver lib/nexo-paginas.ts. */
 
-type AntesDepois = { eyebrow: string; titulo: string; colunas: readonly string[]; linhas: readonly { antes: string; depois: string }[] };
-
-function SecaoAntesDepois({ dados }: { dados: AntesDepois }) {
-  return (
-    <section className="py-20 sm:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Reveal>
-          <Rotulo>{dados.eyebrow}</Rotulo>
-          <h2 className="mt-4 max-w-[20ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{dados.titulo}</h2>
-        </Reveal>
-        <div className="mt-12 border-t border-line-strong">
-          <div className="hidden grid-cols-2 gap-8 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted sm:grid">
-            <span>{dados.colunas[0]}</span>
-            <span className="text-accent-text">{dados.colunas[1]}</span>
-          </div>
-          {dados.linhas.map((l) => (
-            <Reveal key={l.antes} className="grid grid-cols-1 gap-2 border-t border-line py-6 sm:grid-cols-2 sm:gap-8">
-              <p className="text-lg text-fg-muted line-through decoration-fg-subtle/60">{l.antes}</p>
-              <p className="text-lg font-medium text-fg">{l.depois}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-10"><BotaoContato principal /></div>
-      </div>
-    </section>
-  );
-}
-
 function FaixaClientes() {
   return (
     <section className="border-b border-line py-14">
@@ -67,7 +39,6 @@ export function PaginaCompras() {
         <BotaoDemo escuro />
       </CapaNexo>
       <Sinais dados={c.sinais} />
-      <SecaoAntesDepois dados={c.antesDepois} />
       <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Rotulo className="text-white/60">{c.calculadora.eyebrow}</Rotulo>
@@ -104,7 +75,6 @@ export function PaginaAtivos() {
         <BotaoContato principal />
       </CapaNexo>
       <Sinais dados={a.sinais} />
-      <SecaoAntesDepois dados={a.antesDepois} />
       {/* O filme do produto (remotion/nexo-filmes, 2026-12-03): mudo, em laço,
           um capítulo por tela. */}
       <section aria-labelledby="video-ativos" className="border-t border-line py-20 sm:py-24">

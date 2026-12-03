@@ -51,12 +51,12 @@ export function CapaNexo({ capa, children }: { capa: Capa; children: React.React
 
 /* Seis sinais logo abaixo da capa (a ideia da seção de dor da dgenny): o que
    a pessoa reconhece da rotina dela antes de ouvir falar do produto. */
-export function Sinais({ dados }: { dados: { eyebrow: string; itens: readonly string[] } }) {
+export function Sinais({ dados }: { dados: { titulo: string; itens: readonly string[] } }) {
   return (
     <section className="border-b border-line py-16 sm:py-20">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Rotulo>{dados.eyebrow}</Rotulo>
-        <ul className="mt-8 grid grid-cols-1 gap-px border border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="max-w-[22ch] text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{dados.titulo}</h2>
+        <ul className="mt-10 grid grid-cols-1 gap-px border border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-3">
           {dados.itens.map((s, i) => (
             <li key={s} className="flex gap-4 bg-bg p-6 text-lg leading-snug text-fg">
               <span aria-hidden="true" className="font-mono text-sm text-accent-text">{String(i + 1).padStart(2, "0")}</span>

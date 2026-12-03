@@ -31,7 +31,10 @@ test("a capa abre com a manchete de três verbos e a pergunta, com o contato e a
   await expect(h1).toHaveText(/Peça\.\s*Compare\.\s*Aprove\./);
   await expect(page.getByText("Quanto custa comprar do jeito que sua empresa compra hoje?")).toBeVisible();
   /* Os seis sinais vêm logo depois da capa. */
+  await expect(page.getByRole("heading", { level: 2, name: "Por que implementar o Nexo Compras em sua empresa" })).toBeVisible();
   await expect(page.locator("main li", { hasText: "A cotação vive em planilha" })).toBeVisible();
+  /* A seção "O que muda" saiu (2026-12-03): ficam só os sinais. */
+  await expect(page.locator("main")).not.toContainText("O que muda");
   const capa = page.locator("section", { has: h1 });
   await expect(capa.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
