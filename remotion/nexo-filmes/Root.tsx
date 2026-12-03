@@ -9,6 +9,10 @@ import c4 from "./telas/compras-04.jpg";
 import c5 from "./telas/compras-05.jpg";
 import c6 from "./telas/compras-06.jpg";
 import c7 from "./telas/compras-07.jpg";
+import rVisao from "./telas/reports-visao.jpg";
+import rCategorias from "./telas/reports-categorias.jpg";
+import rFornecedores from "./telas/reports-fornecedores.jpg";
+import rSala from "./telas/reports-sala.jpg";
 import aCusto from "./telas/ativos-custo.jpg";
 import aDesligamento from "./telas/ativos-desligamento.jpg";
 import aLeasing from "./telas/ativos-leasing.jpg";
@@ -36,10 +40,20 @@ const ativos: PropsFilme = {
   capitulos: nexoPaginas.gestaoAtivos.telas.itens.map((i) => ({ nome: i.nome, tela: telasAtivos[i.tela] })),
 };
 
+/* Reports em tempo real: as quatro perguntas da seção são os capítulos. */
+const telasReports = [rVisao, rCategorias, rFornecedores, rSala].map(url);
+const reports: PropsFilme = {
+  produto: "Nexo Compras",
+  frase: nexoPaginas.compras.reports.frase,
+  icone: staticFile("nexo-app-icon.svg"),
+  capitulos: nexoPaginas.compras.reports.itens.map((i, n) => ({ nome: i.pergunta, tela: telasReports[n] })),
+};
+
 export function RootNexoFilmes() {
   return (
     <>
       <Composition id="nexo-compras-passos" component={FilmePassos} defaultProps={compras} durationInFrames={Math.round(duracaoDoFilme(compras.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
+      <Composition id="nexo-reports" component={FilmePassos} defaultProps={reports} durationInFrames={Math.round(duracaoDoFilme(reports.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-ativos-passos" component={FilmePassos} defaultProps={ativos} durationInFrames={Math.round(duracaoDoFilme(ativos.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
     </>
   );

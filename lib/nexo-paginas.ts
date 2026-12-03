@@ -125,6 +125,28 @@ export const nexoPaginas = {
         { papel: "Quem dirige", golpe: "Para de esperar o relatório do mês.", texto: "Vê o gasto por categoria e por unidade, e o que foi comprado sem cotação." },
       ],
     },
+    /* Reports em tempo real (2026-12-03, pedido do Rodrigo: "nova seção de
+       Reports em tempo real e faça um vídeo mostrando a análise de gastos e o
+       painel em funcionamento, marketing de guerrilha falando de como isso
+       pode ajudar a encontrar savings"). As quatro perguntas são os capítulos
+       do filme (remotion/nexo-filmes, `nexo-reports`): mudou uma, renderize.
+       Nenhum número de economia: os números das telas são de demonstração. */
+    reports: {
+      eyebrow: "Reports em tempo real",
+      titulo: ["Seu saving está escondido", "no relatório que ninguém abre."],
+      frase: "Reports em tempo real, para achar saving",
+      itens: [
+        { pergunta: "Quanto do seu gasto saiu sem cotação?", texto: "A Spend Análise mostra na hora o que foi comprado direto, sem concorrência. É por aí que se começa a procurar saving." },
+        { pergunta: "Onde o seu dinheiro está concentrado?", texto: "Categoria por categoria, unidade por unidade. O que cresceu de um semestre para o outro aparece sozinho." },
+        { pergunta: "Quantos fornecedores levam 80% do gasto?", texto: "A curva mostra a concentração e a cauda longa: centenas de fornecedores pequenos que ninguém negocia." },
+        { pergunta: "Seu saving bate a meta ou só o PowerPoint?", texto: "A Sala de Comando põe valor comprado, saving realizado e compras fora do processo contra a meta." },
+      ],
+      video: {
+        src: "/nexo/nexo-reports-v1.mp4",
+        label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
+      },
+      legenda: "Telas do Nexo, com dados de demonstração.",
+    },
     /* Concorrência em tom de guerrilha (prévia, 2026-12-03, pedido do
        Rodrigo: "seja agressivo na parte de concorrência e diferenciais,
        marketing de guerrilha"). Os fatos são os do comparativo que a página

@@ -17,8 +17,9 @@ import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v2-poster.jpg";
  *   - o passo cujo capítulo está passando acende (`inicio` em content.ts,
  *     que sai de lib/nexo-filme-tempos.ts) e o texto dele aparece embaixo;
  *   - clicar num passo leva o vídeo até o capítulo dele.
- * No celular o trilho mostra só os números; o nome e o texto do passo da vez
- * estão logo abaixo do vídeo. Sem JavaScript fica o passo 01.
+ * O nome e o texto do passo da vez, que ficavam sob o vídeo, saíram em
+ * 2026-12-03 a pedido do Rodrigo: o nome está no trilho e no próprio filme.
+ * No celular o trilho mostra só os números. Sem JavaScript fica o passo 01.
  *
  * A frase de apoio (`fluxo.lead`) e a legenda do vídeo (`fluxo.video.legenda`)
  * saíram da tela em 2026-12-03, a pedido do Rodrigo; os textos seguem em
@@ -82,13 +83,6 @@ export function NexoFluxoCompras() {
             aoTempo={(s) => setAtivo(Math.max(0, capituloEm(s)))}
             semSom
           />
-          <div className="mt-6 min-h-[7rem]">
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-fg">
-              <span className="mr-3 font-mono text-sm text-accent-text">{passos[ativo].n}</span>
-              {passos[ativo].nome}
-            </h3>
-            <p className="mt-2 max-w-[70ch] text-lg leading-relaxed text-fg-muted">{passos[ativo].texto}</p>
-          </div>
         </div>
       </div>
     </section>

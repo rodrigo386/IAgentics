@@ -78,10 +78,10 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   ).toBe(true);
   /* Um vídeo só: o passo a passo novo (2026-12-03), mudo, sem botão de som.
      O comercial de 1 minuto saiu com a /nexo. */
-  await expect(page.locator("video")).toHaveCount(1);
+  await expect(page.locator("video")).toHaveCount(2); // o do processo e o dos reports
   await expect(page.locator('video[src="/nexo/nexo-compras-passos-v2.mp4"]')).toBeAttached();
   await expect(page.getByRole("button", { name: "Assistir do começo com som" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(2);
 });
 
 /* Página reorganizada (2026-12-03): perfis, ERPs com logo e a concorrência em
@@ -101,6 +101,18 @@ test("os perfis, os ERPs e a ordem das seções novas", async ({ page }) => {
   const topo = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
   expect(await topo("#demo")).toBeGreaterThan(await page.getByLabel("Compras por mês").evaluate((e) => e.getBoundingClientRect().top));
   expect(await topo("#comparativo")).toBeGreaterThan(await topo("#demo"));
+});
+
+/* Reports em tempo real (2026-12-03): o filme da Spend Análise e da Sala de
+   Comando, com as quatro perguntas escritas embaixo, depois dos perfis. */
+test("a seção de reports tem o filme e as quatro perguntas", async ({ page }) => {
+  await page.goto(ROTA);
+  const sec = page.locator("#reports");
+  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Seu saving está escondido");
+  await expect(sec.locator('video[src="/nexo/nexo-reports-v1.mp4"]')).toBeAttached();
+  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Quanto do seu gasto saiu sem cotação?", "Onde o seu dinheiro está concentrado?", "Quantos fornecedores levam 80% do gasto?", "Seu saving bate a meta ou só o PowerPoint?"]);
+  const topo = (sel: string) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+  expect(await topo("#reports")).toBeLessThan(await page.getByLabel("Compras por mês").evaluate((e) => e.getBoundingClientRect().top));
 });
 
 test("a concorrência provoca sem nomear concorrentes, e fecha com as cinco perguntas", async ({ page }) => {
@@ -137,7 +149,9 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(31);
   /* Trilho (2026-12-03): o passo da vez fica marcado e o nome e o texto dele aparecem sob o vídeo. */
   await expect(fluxo.getByRole("button", { name: /Negociação com suporte de IA/ })).toHaveAttribute("aria-current", "step");
-  await expect(fluxo.getByRole("heading", { level: 3 })).toContainText("Negociação com suporte de IA");
+  /* O nome e o texto do passo sob o vídeo saíram (2026-12-03). */
+  await expect(fluxo.getByRole("heading", { level: 3 })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("audita a requisição sozinha");
   await expect(fluxo.getByRole("listitem")).toHaveCount(7);
 });
 

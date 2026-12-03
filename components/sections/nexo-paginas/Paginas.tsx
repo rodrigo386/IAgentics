@@ -9,6 +9,7 @@ import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
+import posterReports from "@/public/nexo/nexo-reports-v1-poster.jpg";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
@@ -71,6 +72,30 @@ export function PaginaCompras() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+      {/* Reports em tempo real (2026-12-03): o filme com a Spend Análise e a
+          Sala de Comando, e as quatro perguntas dele escritas embaixo (o
+          vídeo é mudo e aria-hidden não serve: o texto é o que se lê). */}
+      <section id="reports" className="border-t border-line py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <Rotulo className="text-accent-text">{c.reports.eyebrow}</Rotulo>
+          <h2 className="mt-4 max-w-[20ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">
+            {c.reports.titulo[0]} <span className="text-fg-muted">{c.reports.titulo[1]}</span>
+          </h2>
+          <VideoVitrine className="mt-12 aspect-video w-full max-w-[1100px]" src={c.reports.video.src} poster={posterReports} label={c.reports.video.label} textos={nexo.controlesVideo} semSom />
+          <ol className="mt-12 grid grid-cols-1 gap-x-12 border-t border-line-strong md:grid-cols-2">
+            {c.reports.itens.map((r, n) => (
+              <li key={r.pergunta} className="flex gap-5 border-b border-line py-7">
+                <span aria-hidden="true" className="pt-1.5 font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">{r.pergunta}</h3>
+                  <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-fg-muted">{r.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 text-sm text-fg-muted">{c.reports.legenda}</p>
         </div>
       </section>
       <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
