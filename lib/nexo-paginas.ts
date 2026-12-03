@@ -27,7 +27,7 @@ export const nexoPaginas = {
   telas: {
     mia: { src: "/nexo/telas/compras-mia-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: a tela inicial da MIA, com as requisições e cotações em aberto, os alertas e a fila por categoria." },
     abrir: { src: "/nexo/telas/compras-abrir-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: formulário de nova requisição de compra, com o resumo ao lado." },
-    cotacoes: { src: "/nexo/telas/compras-cotacoes-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: Central de Compras com as cotações em andamento, prazos e status." },
+    cotacoes: { src: "/nexo/telas/compras-cotacoes-v2.jpg", w: 1600, h: 1000, alt: "Nexo Compras: as cotações em cartões, com a etapa, as respostas dos fornecedores, o valor estimado e o prazo de cada uma." },
     spend: { src: "/nexo/telas/compras-spend-v1.jpg", w: 979, h: 581, alt: "Nexo Compras: Spend Análise com o gasto total, a parte comprada sem cotação, o gasto por mês, por categoria e por unidade." },
     sala: { src: "/nexo/telas/compras-sala-v1.jpg", w: 863, h: 280, alt: "Nexo Compras: Sala de Comando com valor comprado, saving realizado, compras fora do processo e cotações dentro do prazo." },
     ativosCusto: { src: "/nexo/telas/ativos-custo-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: custo mensal por centro de custo, com colaboradores, equipamentos, orçamento e termos pendentes." },

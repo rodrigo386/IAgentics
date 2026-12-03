@@ -606,7 +606,7 @@ export const nexo = {
          do Nexo Demo. O antigo era narrado. */
       legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo",
       irPara: "Ver no vídeo:",
-      src: "/nexo/nexo-compras-passos-v2.mp4",
+      src: "/nexo/nexo-compras-passos-v3.mp4",
       label: "Vídeo sem som do passo a passo do Nexo Compras: abertura, triagem, fornecedores, propostas, mapa, aprovação e ordem de compra.",
     },
   },

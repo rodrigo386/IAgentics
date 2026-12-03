@@ -79,7 +79,7 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   /* Um vídeo só: o passo a passo novo (2026-12-03), mudo, sem botão de som.
      O comercial de 1 minuto saiu com a /nexo. */
   await expect(page.locator("video")).toHaveCount(3); // o do processo, o dos gastos e o do painel
-  await expect(page.locator('video[src="/nexo/nexo-compras-passos-v2.mp4"]')).toBeAttached();
+  await expect(page.locator('video[src="/nexo/nexo-compras-passos-v3.mp4"]')).toBeAttached();
   await expect(page.getByRole("button", { name: "Assistir do começo com som" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(3);
 });

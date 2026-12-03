@@ -5,7 +5,7 @@ import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import { nexo as nexoPt } from "@/lib/content";
 import { nexo as nexoEn } from "@/lib/content-en/nexo";
 import { useLingua } from "@/lib/lingua-cliente";
-import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v2-poster.jpg";
+import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v3-poster.jpg";
 
 /**
  * O fluxo de compras de ponta a ponta, no desenho "trilho" (2026-12-03,

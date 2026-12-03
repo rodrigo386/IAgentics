@@ -79,7 +79,7 @@ export const nexo: Traducao<typeof pt.nexo> = {
     video: {
       legenda: "Step by step · 55 s · from request to purchase order, with Nexo screens (in Portuguese)",
       irPara: "Jump to:",
-      src: "/nexo/nexo-compras-passos-v2.mp4",
+      src: "/nexo/nexo-compras-passos-v3.mp4",
       label: "Silent step-by-step video of Nexo Procurement: requisition, triage, suppliers, proposals, bid comparison, approval and purchase order.",
     },
   },
