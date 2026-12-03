@@ -79,19 +79,35 @@ export function PaginaComprasNova() {
         <BotaoContato principal />
         <BotaoDemo escuro />
       </CapaNexo>
-      <Sinais dados={c.sinais} />
+      <section className="border-b border-line py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+          <h2 className="max-w-[22ch] text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.sinaisGuerra.titulo}</h2>
+          <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-fg-muted">{c.sinaisGuerra.texto}</p>
+          <ol className="mt-12 grid grid-cols-1 gap-x-12 border-t border-line-strong md:grid-cols-2">
+            {c.sinaisGuerra.itens.map((s, n) => (
+              <li key={s.forte} className="flex gap-5 border-b border-line py-7">
+                <span aria-hidden="true" className="pt-1.5 font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
+                <p className="text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">
+                  {s.forte} <span className="text-fg-muted">{s.resto}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <FaixaClientes />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <Rotulo>{c.perfis.eyebrow}</Rotulo>
-          <h2 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{c.perfis.titulo}</h2>
+          <h2 className="mt-4 text-4xl font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">{c.perfis.titulo}</h2>
           <ol className="mt-12 grid grid-cols-1 gap-px border border-line-strong bg-line-strong sm:grid-cols-2 lg:grid-cols-4">
             {c.perfis.itens.map((i, n) => (
               <li key={i.papel} className="bg-bg p-6 sm:p-7">
                 <span aria-hidden="true" className="font-mono text-sm text-accent-text">{String(n + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-fg">{i.papel}</h3>
-                <p className="mt-3 text-base leading-relaxed text-fg-muted">{i.texto}</p>
+                <h3 className="mt-4 font-mono text-[11px] font-normal uppercase tracking-[0.2em] text-fg-muted">{i.papel}</h3>
+                <p className="mt-3 text-2xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-3xl">{i.golpe}</p>
+                <p className="mt-4 text-base leading-relaxed text-fg-muted">{i.texto}</p>
               </li>
             ))}
           </ol>

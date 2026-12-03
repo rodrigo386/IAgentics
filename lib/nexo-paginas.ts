@@ -99,14 +99,31 @@ export const nexoPaginas = {
     /* PRÉVIA (/preview/nexo-compras, 2026-12-03): dois blocos novos, ideia
        tirada da página da dgenny (ganhos por perfil; a reforma como gancho).
        Cada frase dos perfis descreve o que a pessoa faz no Nexo Demo. */
+    /* Os sinais e os perfis em tom de guerrilha (prévia, pedido do Rodrigo:
+       "use o marketing de guerrilha nas seções por que implementar e o que
+       muda para quem usa"). O título dos sinais é o que ele ditou. Cada
+       frase parte de uma dor que a página já descrevia; a segunda metade
+       dos perfis descreve o que a pessoa faz no Nexo Demo. */
+    sinaisGuerra: {
+      titulo: "Por que implementar o Nexo Compras em sua empresa",
+      texto: "Porque hoje a sua área de Compras trabalha assim. Reconheceu três? Você está pagando caro para comprar.",
+      itens: [
+        { forte: "Sua requisição mora numa caixa de e-mail.", resto: "E some lá." },
+        { forte: "Sua cotação tem sete versões.", resto: "Ninguém sabe qual vale." },
+        { forte: "Seu fornecedor negocia pelo WhatsApp.", resto: "O mapa comparativo nunca viu a proposta." },
+        { forte: "Sua aprovação está parada.", resto: "Na caixa de alguém que saiu de férias." },
+        { forte: "Compraram por fora do processo.", resto: "Você descobre quando a nota fiscal chega." },
+        { forte: "Seu saving existe no PowerPoint.", resto: "O financeiro não acredita nele." },
+      ],
+    },
     perfis: {
       eyebrow: "Para quem",
       titulo: "O que muda para cada pessoa",
       itens: [
-        { papel: "Quem pede", texto: "Escreve o que precisa em texto livre. A MIA reconhece o item, preenche a requisição e avisa quando falta informação." },
-        { papel: "Quem compra", texto: "Convida os fornecedores, recebe as propostas pelo Portal do Fornecedor e compara tudo num mapa só, com a sugestão da MIA." },
-        { papel: "Quem aprova", texto: "Aprova pela alçada, vendo o histórico da compra e por que a decisão é dele." },
-        { papel: "Quem dirige", texto: "Acompanha o gasto por categoria e por unidade, o que foi comprado sem cotação e os prazos das cotações." },
+        { papel: "Quem pede", golpe: "Para de correr atrás do comprador.", texto: "Escreve o que precisa em texto livre. A MIA monta a requisição e avisa o que falta." },
+        { papel: "Quem compra", golpe: "Para de copiar proposta para planilha.", texto: "As propostas chegam pelo Portal do Fornecedor e caem no mapa comparativo, com a sugestão da MIA." },
+        { papel: "Quem aprova", golpe: "Para de aprovar no escuro.", texto: "Aprova pela alçada, vendo o histórico da compra e por que a decisão é dele." },
+        { papel: "Quem dirige", golpe: "Para de esperar o relatório do mês.", texto: "Vê o gasto por categoria e por unidade, e o que foi comprado sem cotação." },
       ],
     },
     /* Concorrência em tom de guerrilha (prévia, 2026-12-03, pedido do
