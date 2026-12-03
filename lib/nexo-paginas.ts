@@ -52,8 +52,25 @@ export const nexoPaginas = {
   compras: {
     hero: {
       eyebrow: "Nexo Compras",
-      titulo: ["Quanto custa comprar", "do jeito que sua empresa compra hoje?"],
-      texto: "Requisição por e-mail, cotação em planilha, aprovação parada na caixa de alguém. O Nexo põe agentes de IA para fazer esse trabalho, dentro do seu ambiente.",
+      /* Capa A (2026-12-03, escolha do Rodrigo entre três prévias): manchete
+         de três verbos, a pergunta de antes abrindo o texto de apoio, três
+         telas reais em perspectiva e avisos do que o agente faz. Os avisos
+         descrevem coisas que o produto faz; nada de número de economia. */
+      titulo: ["Peça.", "Compare.", "Aprove."],
+      texto: "Quanto custa comprar do jeito que sua empresa compra hoje? Requisição por e-mail, cotação em planilha, aprovação parada na caixa de alguém. O Nexo põe agentes de IA para fazer esse trabalho, dentro do seu ambiente.",
+      telas: ["mia", "cotacoes", "spend"],
+      avisos: ["MIA preencheu a requisição", "Aprovação enviada ao gestor", "3 propostas na comparação"],
+    },
+    sinais: {
+      eyebrow: "Sinais de que está na hora",
+      itens: [
+        "A requisição chega por e-mail e se perde no caminho",
+        "A cotação vive em planilha, uma versão por pessoa",
+        "O fornecedor responde por WhatsApp, fora do mapa comparativo",
+        "A aprovação fica parada na caixa de alguém",
+        "A compra sai do processo e não deixa rastro",
+        "O saving existe, mas ninguém consegue provar",
+      ],
     },
     antesDepois: {
       eyebrow: "O que muda",
@@ -92,8 +109,21 @@ export const nexoPaginas = {
     },
     hero: {
       eyebrow: "Nexo Gestão de Ativos",
-      titulo: ["Sua empresa sabe com quem está", "cada equipamento?"],
-      texto: "Notebook com quem já saiu da empresa, linha móvel sem uso, garantia vencida sem ninguém ver. O Nexo Gestão de Ativos mantém o inventário de TI vivo e põe agentes de IA para cobrar, alertar e recomendar.",
+      titulo: ["Cadastre.", "Acompanhe.", "Recolha."],
+      telas: ["ativosCusto", "ativosDesligamento", "ativosInsights"],
+      avisos: ["Equipamento recolhido", "Garantia vence em 30 dias", "Linha sem uso detectada"],
+      texto: "Sua empresa sabe com quem está cada equipamento? Notebook com quem já saiu da empresa, linha móvel sem uso, garantia vencida sem ninguém ver. O Nexo Gestão de Ativos mantém o inventário de TI vivo e põe agentes de IA para cobrar, alertar e recomendar.",
+    },
+    sinais: {
+      eyebrow: "Sinais de que está na hora",
+      itens: [
+        "O inventário está numa planilha conferida uma vez por ano",
+        "O notebook continua com quem já saiu da empresa",
+        "O termo de responsabilidade está em papel, numa gaveta",
+        "A garantia e o leasing vencem sem aviso",
+        "A linha móvel sem uso segue sendo paga todo mês",
+        "O custo de TI não tem dono",
+      ],
     },
     antesDepois: {
       eyebrow: "O que muda",

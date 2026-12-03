@@ -25,10 +25,13 @@ test("é página pública: canonical próprio, sem noindex, no sitemap", async (
   expect(xml).not.toContain("/preview/");
 });
 
-test("a capa abre pela dor, com o contato e a demo como botões", async ({ page }) => {
+test("a capa abre com a manchete de três verbos e a pergunta, com o contato e a demo como botões", async ({ page }) => {
   await page.goto(ROTA);
   const h1 = page.getByRole("heading", { level: 1 });
-  await expect(h1).toContainText("Quanto custa comprar");
+  await expect(h1).toHaveText(/Peça\.\s*Compare\.\s*Aprove\./);
+  await expect(page.getByText("Quanto custa comprar do jeito que sua empresa compra hoje?")).toBeVisible();
+  /* Os seis sinais vêm logo depois da capa. */
+  await expect(page.locator("main li", { hasText: "A cotação vive em planilha" })).toBeVisible();
   const capa = page.locator("section", { has: h1 });
   await expect(capa.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");

@@ -122,7 +122,7 @@ test("a manchete da home e do Nexo é uma frase, não palavras coladas", async (
   await expect(page.locator("h1")).toContainText("para Compras");
 
   await page.goto("/nexo/compras");
-  await expect(page.locator("h1")).toContainText("comprar do jeito");
+  await expect(page.locator("h1")).toContainText("Peça. Compare. Aprove.");
 
   for (const rota of ["/", "/nexo/compras"]) {
     await page.goto(rota);

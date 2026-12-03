@@ -2054,8 +2054,8 @@ dialog.gaveta.gaveta-centro[open] {
 }
 
 /* ---------------------------------------------------------------------------
-   CAPAS DO NEXO (prévia, 2026-12-03): três propostas. O estado sem animação é
-   o completo; o movimento entra só com `no-preference`.
+   CAPA DAS PÁGINAS DO NEXO (2026-12-03, opção A de três). O estado sem
+   animação é o completo; o movimento entra só com `no-preference`.
    --------------------------------------------------------------------------- */
 .capa-malha {
   background-image:
@@ -2093,30 +2093,7 @@ dialog.gaveta.gaveta-centro[open] {
   12%, 80% { opacity: 1; translate: 0 0; }
 }
 
-/* B: do caos à ordem */
-.capa-b-caos { transform: rotate(calc((var(--i) - 2) * 0.9deg)) translateX(calc(var(--i) * 4px)); }
-@keyframes capa-b-ordem {
-  0%, 8% { opacity: 0.12; translate: -16px 0; }
-  22%, 86% { opacity: 1; translate: 0 0; }
-  96%, 100% { opacity: 0.12; translate: -16px 0; }
-}
-@keyframes capa-b-fio {
-  0%, 8% { transform: scaleX(0); }
-  22%, 86% { transform: scaleX(1); }
-  96%, 100% { transform: scaleX(0); }
-}
-.capa-b-fio { width: 72px; height: 1px; background: var(--brand-periwinkle); transform-origin: left; }
-
-/* C: órbita. O anel gira; cada etapa gira ao contrário para ficar de pé. */
-.capa-o-chip { transform: rotate(var(--a)) translateX(calc(min(260px, 50vw - 28px) - 8px)) rotate(calc(-1 * var(--a))); }
-@keyframes capa-o-gira { to { transform: rotate(360deg); } }
-@keyframes capa-o-desgira { to { transform: rotate(-360deg); } }
-
 @media (prefers-reduced-motion: no-preference) {
   .capa-a-tela { animation: capa-a-flutua 9s ease-in-out infinite; animation-delay: calc(var(--i) * -2.5s); }
   .capa-a-aviso { animation: capa-a-aviso 8s ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
-  .capa-b-ordem { animation: capa-b-ordem 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.8s); }
-  .capa-b-fio { animation: capa-b-fio 9s ease-in-out infinite; animation-delay: calc(var(--i) * 0.8s); }
-  .capa-o-anel { animation: capa-o-gira 48s linear infinite; }
-  .capa-o-contra { animation: capa-o-desgira 48s linear infinite; }
 }

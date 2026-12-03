@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
@@ -14,32 +13,12 @@ import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
+import { CapaNexo, Sinais } from "./Capas";
 
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
    (2026-12-03). Ver lib/nexo-paginas.ts. */
 
-type Capa = { eyebrow: string; titulo: readonly string[]; texto: string };
 type AntesDepois = { eyebrow: string; titulo: string; colunas: readonly string[]; linhas: readonly { antes: string; depois: string }[] };
-
-function CapaEscura({ capa, children }: { capa: Capa; children: React.ReactNode }) {
-  return (
-    <section className="bg-brand-ink py-24 text-brand-paper sm:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Rotulo className="text-white/60">{capa.eyebrow}</Rotulo>
-        <h1 className="mt-6 max-w-[22ch] text-[min(8vw,2.3rem)] font-medium leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-          {capa.titulo.map((l, i) => (
-            <Fragment key={l}>
-              <span className="block">{l}</span>
-              {i < capa.titulo.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-        </h1>
-        <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-white/75 sm:text-xl">{capa.texto}</p>
-        <div className="mt-10 flex flex-wrap gap-3">{children}</div>
-      </div>
-    </section>
-  );
-}
 
 function SecaoAntesDepois({ dados }: { dados: AntesDepois }) {
   return (
@@ -83,10 +62,11 @@ export function PaginaCompras() {
   const c = t.compras;
   return (
     <>
-      <CapaEscura capa={c.hero}>
+      <CapaNexo capa={c.hero}>
         <BotaoContato principal />
         <BotaoDemo escuro />
-      </CapaEscura>
+      </CapaNexo>
+      <Sinais dados={c.sinais} />
       <SecaoAntesDepois dados={c.antesDepois} />
       <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
@@ -120,9 +100,10 @@ export function PaginaAtivos() {
   const a = t.gestaoAtivos;
   return (
     <>
-      <CapaEscura capa={a.hero}>
+      <CapaNexo capa={a.hero}>
         <BotaoContato principal />
-      </CapaEscura>
+      </CapaNexo>
+      <Sinais dados={a.sinais} />
       <SecaoAntesDepois dados={a.antesDepois} />
       {/* O filme do produto (remotion/nexo-filmes, 2026-12-03): mudo, em laço,
           um capítulo por tela. */}
