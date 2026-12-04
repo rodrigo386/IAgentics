@@ -8,6 +8,17 @@ autor: "Rodrigo Costa"
 categoria: "Sourcing e cotação"
 produto: "nexo"
 status: "publicado"
+faq:
+  - pergunta: "Quantas cotações um mapa precisa ter?"
+    resposta: "Não há número mágico. Muitas empresas adotam três como regra interna, com exceção justificada quando o mercado não tem três fornecedores capazes. O que importa é a regra existir e a exceção ficar registrada."
+  - pergunta: "Mapa de cotação e mapa comparativo são a mesma coisa?"
+    resposta: "Sim. Os nomes variam de empresa para empresa (mapa de cotação, mapa comparativo, quadro comparativo de preços), e o documento é o mesmo."
+  - pergunta: "Posso escolher um fornecedor que não é o mais barato?"
+    resposta: "Pode, e muitas vezes deve. O mapa existe para que essa escolha seja consciente e explicada, não para obrigar a escolher o menor número."
+  - pergunta: "O que vai num mapa de cotação?"
+    resposta: "Os itens, as quantidades e o preço unitário de cada fornecedor. Para servir à decisão, também o prazo de entrega, a condição de pagamento, o frete (CIF ou FOB), se o preço já inclui impostos, a validade da proposta e os itens não cotados, marcados como tal. O mapa fecha com a escolha e o motivo dela."
+  - pergunta: "Como comparar quando um fornecedor não cotou todos os itens?"
+    resposta: "Não compare pelo total: quem cotou menos itens parece mais barato só porque a conta tem um item a menos. Compare o menor total entre os fornecedores que cotaram tudo e o melhor preço por item, com a diferença entre os dois à vista, e marque o que não foi cotado como não cotado, nunca como zero."
 ---
 
 **Mapa de cotação** — também chamado de mapa comparativo ou quadro comparativo
@@ -116,17 +127,4 @@ Se você ainda monta o mapa à mão e quer acelerar a análise, o [prompt de map
 comparativo](/artigos/prompts-para-compras) é um começo — com a ressalva, que
 vale para qualquer prompt, de não colar ali dado que não pode sair da empresa.
 
-## Perguntas rápidas
-
-**Quantas cotações um mapa precisa ter?** Não há número mágico. Muitas
-empresas adotam três como regra interna, com exceção justificada quando o
-mercado não tem três fornecedores capazes. O que importa é a regra existir e a
-exceção ficar registrada.
-
-**Mapa de cotação e mapa comparativo são a mesma coisa?** Sim. Os nomes variam
-de empresa para empresa — mapa de cotação, mapa comparativo, quadro
-comparativo de preços —, e o documento é o mesmo.
-
-**Posso escolher um fornecedor que não é o mais barato?** Pode, e muitas vezes
-deve. O mapa existe para que essa escolha seja consciente e explicada, não
-para obrigar a escolher o menor número.
+<!-- faq -->

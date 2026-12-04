@@ -10,6 +10,15 @@ produto: "nexo"
 status: "publicado"
 ordem: 1
 titulo_linkedin: "O CFO pergunta o ROI da IA. E agora?"
+faq:
+  - pergunta: "Por que o saving direto não basta para justificar a fase 2?"
+    resposta: "O saving direto justifica o piloto, mas não o próximo investimento. A métrica de saving puro não tem curva de escala embutida, e a pergunta seguinte do CFO é quanto vai ser no próximo trimestre e quanto investir para escalar."
+  - pergunta: "O que é capacidade liberada em Compras?"
+    resposta: "Não é o mesmo que horas economizadas. É o trabalho de valor que passa a caber no tempo que antes não existia, como preparar a negociação com um fornecedor estratégico, analisar o spend a fundo ou avaliar o risco de um fornecedor antes da reunião de aprovação."
+  - pergunta: "Como medir a capacidade liberada?"
+    resposta: "Com quatro cortes sobre as horas economizadas: medir por tarefa e não no agregado; atribuir a uma pessoa e não ao time; descontar o tempo que volta em fatias pequenas, com um piso de bloco contínuo (30 minutos costuma ser razoável); e ancorar numa categoria com trabalho represado."
+  - pergunta: "Que slides levar ao CFO depois de um piloto?"
+    resposta: "Três: o saving direto somado às horas economizadas, que é o que o CFO pediu; a capacidade liberada por semana e por categoria, com o que o time fará com ela, dono e prazo; e o roadmap dos próximos 90 dias com base nessa capacidade."
 ---
 
 Em uma reunião com um Diretor de Compras de uma multinacional industrial no
@@ -157,6 +166,8 @@ semanas, o framework que estamos usando com clientes tem três slides:
 Se o terceiro slide for forte, o CFO vai pedir pra ver mais. Se for fraco, ele
 vai dizer "ótimo trabalho, continua assim" — que é o jeito educado de dizer "não
 vou aprovar fase 2".
+
+<!-- faq -->
 
 ---
 

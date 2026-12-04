@@ -9,6 +9,17 @@ categoria: "IA e agentes em Compras"
 produto: "academy"
 status: "publicado"
 ordem: 5
+faq:
+  - pergunta: "Posso colar a proposta de um fornecedor numa IA pública?"
+    resposta: "Não sem cuidado. Proposta de fornecedor é informação confidencial de terceiro, muitas vezes sob NDA. Verifique a política da empresa, prefira um ambiente corporativo contratado em que o dado não seja usado para treinamento e, sem ele, anonimize: fornecedor A, B e C, valores em índice e nome de produto genérico."
+  - pergunta: "Por que o prompt precisa proibir a estimativa?"
+    resposta: "Sem uma instrução como “nunca estime” e “escreva não informado”, o modelo preenche a lacuna com um valor plausível, e uma tabela completa parece confiável. É o erro mais perigoso do prompt que normaliza propostas."
+  - pergunta: "A IA substitui o jurídico na leitura de um contrato?"
+    resposta: "Não. O prompt serve para chegar ao jurídico com as perguntas certas, em vez de encaminhar 40 páginas sem priorização."
+  - pergunta: "Qual dos seis prompts rende mais?"
+    resposta: "Na lista deste artigo, o de auditar a carteira de contratos. Perder o prazo de aviso prévio de uma renovação automática é o erro mais caro e mais comum da gestão de contratos, e é um erro puramente de calendário."
+  - pergunta: "Por que o contexto importa mais do que a redação do prompt?"
+    resposta: "O mesmo prompt com o histórico do fornecedor, o volume e as alternativas produz um resultado muito melhor do que sem. A maior parte da frustração com IA em Compras é falta de contexto, não falta de prompt bom."
 ---
 
 A internet em português tem muita lista de "50 prompts para Compras". Quase toda
@@ -212,6 +223,8 @@ porque parece pronta.
 
 **A saída é insumo, não decisão.** Todos os prompts acima produzem material para
 você decidir. Nenhum decide. Quem assina continua assinando.
+
+<!-- faq -->
 
 ---
 

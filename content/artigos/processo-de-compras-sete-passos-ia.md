@@ -9,6 +9,15 @@ categoria: "Sourcing e cotação"
 produto: "nexo"
 status: "publicado"
 ordem: 2
+faq:
+  - pergunta: "Quais são os sete passos do processo de compras?"
+    resposta: "Abertura da requisição, triagem e aprovação, seleção de fornecedores e RFQ, recebimento das propostas, análise comparativa e negociação, seleção e aprovação final, e pedido de compra no ERP."
+  - pergunta: "Onde o processo de compras mais trava?"
+    resposta: "Nos intervalos entre as etapas, não no desenho do fluxo: requisição parada à espera do aprovador, propostas em formatos diferentes que alguém redigita, comparativo montado à mão e pedido digitado de novo no ERP."
+  - pergunta: "O que a IA faz em cada etapa do processo de compras?"
+    resposta: "Traduz a requisição para a estrutura que Compras precisa, classifica e audita os pedidos, varre a base de fornecedores, lê as propostas e monta o mapa comparativo já normalizado, registra nome, motivo e data da aprovação e consolida a ordem de compra pronta para o ERP."
+  - pergunta: "O que não se automatiza em Compras?"
+    resposta: "A relação com o fornecedor, o critério (quanto pesam qualidade e prazo, por exemplo) e a responsabilidade: quem assina continua assinando."
 ---
 
 Todo mundo que trabalha com Compras já viu o fluxograma. Requisição, aprovação,
@@ -185,6 +194,8 @@ O que os sete passos acima mostram é outra coisa: a maior parte do tempo de um
 comprador não é gasta em nenhuma dessas três. É gasta traduzindo pedido mal
 escrito, perseguindo aprovação, redigitando proposta e montando planilha. É esse
 tempo que volta.
+
+<!-- faq -->
 
 ---
 

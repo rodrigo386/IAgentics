@@ -9,6 +9,17 @@ categoria: "IA e agentes em Compras"
 produto: "nexo"
 status: "publicado"
 titulo_linkedin: "8 horas viram 22 minutos. O que muda em Compras quando o agente entra na cadeia certa"
+faq:
+  - pergunta: "Por onde começar com IA em Compras?"
+    resposta: "Pelas tarefas em que o time gasta mais tempo traduzindo do que decidindo, como normalizar propostas em formatos diferentes, traduzir uma requisição mal escrita ou classificar gasto. Decisão, como escolher o fornecedor ou definir o peso dos critérios, continua com a pessoa."
+  - pergunta: "Quanto custou e quanto economizou o caso do artigo?"
+    resposta: "A análise semanal de RFP passou de 8 horas para 22 minutos. O setup levou de 8 a 16 horas, uma vez, incluindo o treinamento do time, e a economia foi de cerca de 7,5 horas por semana, com payback entre 1 e 3 semanas."
+  - pergunta: "Qual a sequência para quem vai começar?"
+    resposta: "Cinco passos: definir o dono dentro de Compras, mapear de 3 a 5 processos repetitivos, escolher o ambiente que a empresa já aprovou, construir um agente por vez e documentar o aprendizado de cada um."
+  - pergunta: "Quem deve ser o dono da iniciativa de IA em Compras?"
+    resposta: "Alguém de dentro de Compras, com mandato claro. O artigo chama a função de Líder de Agentes de IA em Compras. Pode acumular com o cargo atual, mas precisa existir nominalmente."
+  - pergunta: "Que ambiente usar para o primeiro agente?"
+    resposta: "O que a empresa já aprovou. Quem paga Microsoft Enterprise pode começar pelo Copilot Studio: os dados ficam no tenant do cliente, e o IAM e as políticas de acesso já existem."
 ---
 
 Em uma reunião com um Diretor de Compras no início de maio, ele abriu a
@@ -155,6 +166,8 @@ escolha de onde colocar o agente: na etapa onde havia conciliação demais e
 decisão de menos.
 
 Onde no seu processo isso acontece hoje?
+
+<!-- faq -->
 
 ---
 

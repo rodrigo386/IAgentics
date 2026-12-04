@@ -9,6 +9,15 @@ categoria: "IA e agentes em Compras"
 produto: "nexo"
 status: "publicado"
 ordem: 3
+faq:
+  - pergunta: "O que é agentic commerce?"
+    resposta: "É a compra de consumo mediada por um agente: você delega, e ele busca, compara, escolhe e paga. O que o torna bom é a conveniência, com menos cliques e menos tempo gasto."
+  - pergunta: "Qual a diferença entre agentic commerce e agente de IA em Compras?"
+    resposta: "O agente em Compras conduz o processo da empresa, com alçada, fornecedor homologado e trilha de decisão. Em agentic commerce a autonomia é o produto. Em Compras a autonomia é o risco, e o produto é o processo conduzido com governança."
+  - pergunta: "Quais são os cinco agentes do processo de compras?"
+    resposta: "Requisição de Compra, Cotação e concorrência (RFP/RFQ), Análise de gastos (Spend), Homologação de fornecedor (Onboarding) e Ciclo contratual (Contratos). Nenhum compra sozinho: cada um conduz uma etapa até o ponto em que existe uma decisão."
+  - pergunta: "O que perguntar a quem vende agente para Compras?"
+    resposta: "Três coisas: onde o agente para, ou seja, onde a decisão volta para o humano; o que fica registrado, incluindo quem aprovou, por qual motivo e com base em qual comparativo; e se ele respeita alçada e homologação ou contorna."
 ---
 
 Procure "agente de IA para compras" em português e veja o que aparece.
@@ -145,6 +154,8 @@ velocidade vira passivo de auditoria.
 
 **Ele respeita alçada e homologação, ou contorna?** Sistema que "resolve rápido"
 ignorando cadastro está automatizando o atalho, não o processo.
+
+<!-- faq -->
 
 ---
 
