@@ -6,22 +6,20 @@ import { Pause, Play } from "@phosphor-icons/react";
 import { atoDaCapa } from "@/lib/nexo-capa-tempos";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo } from "@/lib/content";
-import poster from "@/public/nexo/nexo-capa-v1-poster.jpg";
+import poster from "@/public/nexo/nexo-capa-v2-poster.jpg";
 import { Rotulo } from "./Pecas";
 
 /**
- * PRÉVIA (2026-12-03, pedido do Rodrigo: "na hero, um vídeo estilizado do
- * Nexo funcionando ao vivo"; pediu as opções 1 e 3 em prévia). A capa do
- * Nexo Compras com o filme `nexo-capa` (telas reais, cursor e avisos
- * desenhados), em duas montagens:
- *   - "janela": o filme numa janela inclinada, no lugar das três telas;
- *   - "fundo": o filme atrás da manchete, escurecido, e o verbo do ato que
- *     está passando acende ("Peça. Compare. Aprove.").
- * Mudo, em laço, só com a capa na tela; sob reduced motion fica o pôster e o
- * botão de tocar. Tudo o que o filme diz está escrito na página, por isso o
- * vídeo é aria-hidden; o botão de pausa atende a WCAG 2.2.2.
+ * A capa do Nexo Compras (2026-12-03, opção 1 de três, escolha do Rodrigo:
+ * "opção 1, com os verbos acendendo"): o filme `nexo-capa` (telas reais com
+ * cursor, cliques e avisos desenhados) numa janela inclinada, e o verbo da
+ * manchete que corresponde ao ato que está passando fica aceso ("Peça.
+ * Compare. Aprove."; lib/nexo-capa-tempos.ts). Mudo, em laço, só com a capa
+ * na tela; sob reduced motion fica o pôster, a manchete inteira e o botão de
+ * tocar. O vídeo é aria-hidden (a página diz o mesmo em texto) e o botão de
+ * pausa atende a WCAG 2.2.2. Sem legenda sob o filme: pedido do Rodrigo.
  */
-export function CapaFilme({ variante, children }: { variante: "janela" | "fundo"; children: React.ReactNode }) {
+export function CapaFilme({ children }: { children: React.ReactNode }) {
   const capa = t.compras.hero;
   const filme = t.compras.heroFilme;
   const ref = useRef<HTMLVideoElement | null>(null);
@@ -96,9 +94,9 @@ export function CapaFilme({ variante, children }: { variante: "janela" | "fundo"
       {tocando ? <Pause size={18} weight="fill" aria-hidden="true" /> : <Play size={18} weight="fill" aria-hidden="true" />}
     </button>
   );
-  /* No fundo, o verbo da vez fica aceso e os outros recuam; parado (antes do
-     primeiro quadro, em pausa ou sem animação), a manchete fica inteira. */
-  const acende = variante === "fundo" && tocando;
+  /* O verbo da vez fica aceso e os outros recuam; parado (antes do primeiro
+     quadro, em pausa ou sem animação), a manchete fica inteira. */
+  const acende = tocando;
   const texto = (
     <div>
       <Rotulo className="text-white/60">{capa.eyebrow}</Rotulo>
@@ -114,25 +112,6 @@ export function CapaFilme({ variante, children }: { variante: "janela" | "fundo"
       <div className="mt-10 flex flex-wrap gap-3">{children}</div>
     </div>
   );
-
-  if (variante === "fundo") {
-    return (
-      <section className="relative overflow-hidden bg-brand-ink text-brand-paper">
-        <div aria-hidden="true" className="absolute inset-0 lg:left-[36%]">
-          <Image src={poster} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover" />
-          {video}
-        </div>
-        <div aria-hidden="true" className="capa-v-veu absolute inset-0" />
-        <div className="relative mx-auto flex max-w-[1400px] flex-col justify-center px-5 py-24 sm:px-8 lg:min-h-[640px] lg:py-28">
-          <div className="max-w-[640px]">{texto}</div>
-          <div className="mt-12 flex items-center gap-4 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0">
-            <p className="max-w-[44ch] text-xs leading-relaxed text-white/75 lg:bg-brand-ink/80 lg:px-3 lg:py-2 lg:text-right">{filme.legenda}</p>
-            {botao}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section className="relative overflow-hidden bg-brand-ink text-brand-paper">
@@ -154,10 +133,7 @@ export function CapaFilme({ variante, children }: { variante: "janela" | "fundo"
               </div>
             </div>
           </div>
-          <div className="mx-auto mt-8 flex w-full max-w-[680px] items-center justify-between gap-4">
-            <p className="text-xs leading-relaxed text-white/60">{filme.legenda}</p>
-            {botao}
-          </div>
+          <div className="mx-auto mt-8 flex w-full max-w-[680px] justify-end">{botao}</div>
         </div>
       </div>
     </section>

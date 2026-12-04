@@ -63,14 +63,12 @@ export const nexoPaginas = {
       telas: ["mia", "cotacoes", "spend"],
       avisos: ["MIA preencheu a requisição", "Aprovação enviada ao gestor", "3 propostas na comparação"],
     },
-    /* PRÉVIA (/preview/nexo-capa/1 e /3, 2026-12-03, pedido do Rodrigo: "na
-       hero, um vídeo estilizado do Nexo funcionando ao vivo"). `avisos` e
-       `digitado` aparecem DENTRO do filme (remotion/nexo-filmes, `nexo-capa`):
-       mudou, renderize. Um aviso por ato, na ordem dos verbos da manchete. */
+    /* O filme da capa (2026-12-03, opção 1 de três, escolha do Rodrigo).
+       `avisos` e `digitado` aparecem DENTRO do filme (remotion/nexo-filmes,
+       `nexo-capa`): mudou, renderize. Um aviso por ato, na ordem dos verbos. */
     heroFilme: {
-      src: "/nexo/nexo-capa-v1.mp4",
+      src: "/nexo/nexo-capa-v2.mp4",
       label: "Vídeo sem som do Nexo Compras em uso: a requisição é escrita, a proposta aparece no mapa comparativo e o vencedor segue para aprovação.",
-      legenda: "Telas do Nexo com dados de demonstração. Cursor e avisos são ilustração.",
       digitado: "Licença Microsoft 365 Business Standard",
       avisos: ["Requisição conferida", "Melhor preço no mapa comparativo", "Enviado para aprovação"],
     },

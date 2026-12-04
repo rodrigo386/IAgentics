@@ -25,6 +25,10 @@ import k02 from "./copiloto/q02.jpg";
 import k03 from "./copiloto/q03.jpg";
 import k04 from "./copiloto/q04.jpg";
 import k05 from "./copiloto/q05.jpg";
+import h1 from "./capa/c01.jpg";
+import h4 from "./capa/c04.jpg";
+import h5 from "./capa/c05.jpg";
+import h6 from "./capa/c06.jpg";
 import { FilmeCapa, type PropsCapa } from "./FilmeCapa";
 import { DURACAO_CAPA } from "@/lib/nexo-capa-tempos";
 import { FilmeMontagem, duracaoDaMontagem, type PropsMontagem } from "./FilmeMontagem";
@@ -87,9 +91,10 @@ const copiloto: PropsMontagem = {
 };
 
 /* O filme da capa: quatro capturas reais com cursor, cliques e avisos
-   desenhados por cima. Os avisos e o texto digitado vêm do site. */
+   desenhados por cima. As capturas vêm em 1x; as de `capa/` são as mesmas
+   ampliadas para o dobro com nitidez, porque a câmera se aproxima. Os avisos e o texto digitado vêm do site. */
 const capa: PropsCapa = {
-  telas: { requisicao: url(c1), propostas: url(c4), mapa: url(c5), selecao: url(c6) },
+  telas: { requisicao: url(h1), propostas: url(h4), mapa: url(h5), selecao: url(h6) },
   avisos: nexoPaginas.compras.heroFilme.avisos,
   digitado: nexoPaginas.compras.heroFilme.digitado,
 };

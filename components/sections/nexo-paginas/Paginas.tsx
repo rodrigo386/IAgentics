@@ -36,7 +36,7 @@ function FaixaClientes() {
  *  de guerrilha, aprovada pelo Rodrigo em prévia; ordem dele do mesmo dia): capa, clientes,
  *  fluxo, sinais, perfis, calculadora, demo, ERPs, concorrência, cinco perguntas e
  *  segurança dos dados. */
-export function PaginaCompras({ capaFilme }: { /** PRÉVIA: a capa com o filme (/preview/nexo-capa). */ capaFilme?: "janela" | "fundo" } = {}) {
+export function PaginaCompras() {
   const c = t.compras;
   const g = c.guerra;
   const botoes = (
@@ -47,7 +47,7 @@ export function PaginaCompras({ capaFilme }: { /** PRÉVIA: a capa com o filme (
   );
   return (
     <>
-      {capaFilme ? <CapaFilme variante={capaFilme}>{botoes}</CapaFilme> : <CapaNexo capa={c.hero}>{botoes}</CapaNexo>}
+      <CapaFilme>{botoes}</CapaFilme>
       <FaixaClientes />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">

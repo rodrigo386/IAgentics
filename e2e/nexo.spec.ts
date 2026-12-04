@@ -78,10 +78,10 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   ).toBe(true);
   /* Um vídeo só: o passo a passo novo (2026-12-03), mudo, sem botão de som.
      O comercial de 1 minuto saiu com a /nexo. */
-  await expect(page.locator("video")).toHaveCount(3); // o do processo, o dos gastos e o do painel
+  await expect(page.locator("video")).toHaveCount(4); // o da capa, o do processo, o dos gastos e o do painel
   await expect(page.locator('video[src="/nexo/nexo-compras-passos-v3.mp4"]')).toBeAttached();
   await expect(page.getByRole("button", { name: "Assistir do começo com som" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(3);
+  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(4);
 });
 
 /* Página reorganizada (2026-12-03): perfis, ERPs com logo e a concorrência em
@@ -162,21 +162,20 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
 });
 
 
-/* PRÉVIA da capa com filme (2026-12-03): duas montagens do mesmo filme, as
-   duas com as travas de prévia; a página oficial segue com as três telas. */
-test("as prévias da capa com filme são noindex e trazem o filme, a legenda e a pausa", async ({ page, request }) => {
-  for (const opcao of ["1", "3"]) {
-    await page.goto(`/preview/nexo-capa/${opcao}`);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    const capa = page.locator("section", { has: page.getByRole("heading", { level: 1 }) });
-    await expect(capa.getByRole("heading", { level: 1 })).toHaveText(/Peça\.\s*Compare\.\s*Aprove\./);
-    await expect(capa.locator('video[src="/nexo/nexo-capa-v1.mp4"]')).toBeAttached();
-    await expect(capa.getByText("Cursor e avisos são ilustração.")).toBeVisible();
-    await expect(capa.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toBeVisible();
-    await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
-  }
-  expect((await request.get("/preview/nexo-capa/2")).status()).toBe(404);
+/* A capa com o filme (2026-12-03, opção 1 de três): janela inclinada com o
+   filme das telas em uso, verbos da manchete acendendo com o ato, e sem
+   legenda de aviso sob o filme (pedido do Rodrigo). A prévia saiu. */
+test("a capa traz o filme numa janela, com pausa, e os verbos acendem com o ato", async ({ page, request }) => {
   await page.goto(ROTA);
-  await expect(page.locator('video[src="/nexo/nexo-capa-v1.mp4"]')).toHaveCount(0);
+  const h1 = page.getByRole("heading", { level: 1 });
+  const capa = page.locator("section", { has: h1 });
+  const video = capa.locator('video[src="/nexo/nexo-capa-v2.mp4"]');
+  await expect(video).toBeAttached();
+  await expect(capa.getByRole("button", { name: "Pausar vídeo" })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("são ilustração");
+  /* Tocando, um verbo fica aceso e dois recuam; em pausa, os três voltam. */
+  await expect(h1.locator("span.opacity-35")).toHaveCount(2);
+  await capa.getByRole("button", { name: "Pausar vídeo" }).click();
+  await expect(h1.locator("span.opacity-35")).toHaveCount(0);
+  expect((await request.get("/preview/nexo-capa/1")).status()).toBe(404);
 });
