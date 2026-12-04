@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead}>
+    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead} faq={t.faq} seo={{ nome: "ICMS com IBS e CBS na base", descricao: t.meta.descricao, caminho: ROTA_ICMS, aplicativo: true }}>
       <CalculadoraIcms />
     </Molde>
   );

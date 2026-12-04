@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead} notas={t.notas}>
+    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead} notas={t.notas} faq={t.faq} seo={{ nome: "Raio-x do gasto", descricao: t.meta.descricao, caminho: ROTA_RAIO_X, aplicativo: true }}>
       <RaioXGasto />
     </Molde>
   );

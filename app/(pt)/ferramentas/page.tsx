@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead} privacidade={false}>
+    <Molde kicker={t.kicker} titulo={t.titulo} lead={t.lead} privacidade={false} seo={{ nome: "Ferramentas gratuitas de Compras", descricao: t.meta.descricao, caminho: BASE_FERRAMENTAS }}>
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {t.itens.map((i) => (
           <li key={i.id}>

@@ -38,7 +38,7 @@ export const ferramentas = {
 
   raioX: {
     meta: {
-      titulo: "Raio-x do gasto: curva ABC de fornecedores e itens | IAgentics",
+      titulo: "Raio-x do gasto: curva ABC de fornecedores | IAgentics",
       descricao: "Cole o relatório de compras e veja a curva ABC por fornecedor e por item, a cauda de fornecedores e os itens comprados de mais de um. Grátis, no navegador.",
     },
     kicker: "Spend",
@@ -105,6 +105,38 @@ export const ferramentas = {
         "Não classificamos o item em categoria de gasto. Isso exige ler a descrição de cada linha, o que o Nexo faz na análise de spend.",
       ],
     },
+    /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que a
+       própria ferramenta já diz na tela. O mesmo array alimenta o FAQPage. */
+    faq: {
+      titulo: "Perguntas frequentes",
+      itens: [
+        {
+          pergunta: "O que o raio-x do gasto faz?",
+          resposta:
+            "Lê o relatório de compras que você cola do ERP ou envia em CSV, soma o gasto por fornecedor e por item e mostra a curva ABC, a cauda de fornecedores e os itens comprados de mais de um fornecedor.",
+        },
+        {
+          pergunta: "Que colunas o relatório precisa ter?",
+          resposta:
+            "Uma de fornecedor e uma de valor. A ferramenta acha as colunas pelo título: fornecedor, supplier, vendor, razão social ou favorecido para o fornecedor, e valor, total, vlr, montante ou amount para o valor. Descrição do item e quantidade são opcionais e liberam mais análises.",
+        },
+        {
+          pergunta: "Como a curva ABC é montada?",
+          resposta:
+            "A classe A reúne os fornecedores ou itens que somam os primeiros 80% do gasto, a B vai até 95% e a C é o restante. A curva mostra concentração do gasto, não a qualidade nem a criticidade de quem fornece.",
+        },
+        {
+          pergunta: "O que é a cauda de fornecedores?",
+          resposta:
+            "São os fornecedores da classe C, que juntos somam uma parte pequena do gasto. É onde cadastro, cotação e pagamento custam mais do que a compra vale, e por isso é um ponto de partida para consolidar.",
+        },
+        {
+          pergunta: "O relatório que eu colo é enviado a algum servidor?",
+          resposta:
+            "Não. Tudo é calculado no seu navegador, e nada do que você digita ou cola é enviado ou guardado.",
+        },
+      ],
+    },
     exemplos: {
       produtos:
         "Fornecedor;Descrição;Quantidade;Valor total\nPapelaria Central Ltda;Papel A4 75g resma;400;11.800,00\nPAPELARIA CENTRAL;Caneta esferográfica azul;2000;3.100,00\nMega Escritório S/A;Papel A4 75g resma;600;19.200,00\nTech Suprimentos ME;Toner HP 85A;40;14.400,00\nMega Escritório S/A;Toner HP 85A;25;9.500,00\nDistribuidora Alfa;Cadeira de escritório ergonômica;30;27.000,00\nDistribuidora Alfa;Mesa de reunião 8 lugares;4;12.400,00\nMóveis Beta Ltda;Cadeira de escritório ergonômica;20;19.400,00\nClean Pro Ltda;Álcool em gel 500 ml;300;2.700,00\nLoja do Zé;Grampeador de mesa;12;540,00\nLoja do Zé;Pasta suspensa;200;980,00\nPapelaria Express;Clipes 100 un;150;420,00\nSul Embalagens;Fita adesiva 48 mm;100;610,00",
@@ -116,7 +148,7 @@ export const ferramentas = {
 
   icms: {
     meta: {
-      titulo: "ICMS com IBS e CBS na base: calculadora para Compras | IAgentics",
+      titulo: "ICMS com IBS e CBS na base: calculadora | IAgentics",
       descricao: "Veja quanto o ICMS de uma compra muda quando IBS e CBS entram na base de cálculo, com a alíquota de ICMS e o ano da transição à sua escolha. Grátis.",
     },
     kicker: "Reforma Tributária",
@@ -159,12 +191,44 @@ export const ferramentas = {
       titulo: "Qual regra vale?",
       texto: "Se IBS e CBS integram a base do ICMS a partir de 2027 é um tema em discussão entre fiscos estaduais, contribuintes e tribunais, e a resposta pode variar com o estado e com a decisão que a empresa tenha. A calculadora não escolhe lado: mostra as duas contas. Confirme a regra da sua operação com a contabilidade ou a consultoria tributária antes de decidir preço.",
     },
+    /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que a
+       própria ferramenta já diz na tela. O mesmo array alimenta o FAQPage. */
+    faq: {
+      titulo: "Perguntas frequentes",
+      itens: [
+        {
+          pergunta: "O que a calculadora de ICMS com IBS e CBS mede?",
+          resposta:
+            "Mostra o ICMS de uma compra com e sem IBS e CBS na base de cálculo, a diferença em reais e a carga total da compra, a partir do valor da mercadoria, da alíquota de ICMS e do ano.",
+        },
+        {
+          pergunta: "Como a conta é feita?",
+          resposta:
+            "O ICMS é calculado por dentro: sem a inclusão, ICMS = valor × a ÷ (1 − a), com a a alíquota. IBS e CBS são calculados por fora, cada um como alíquota vezes o valor. Com IBS e CBS na base, o ICMS é multiplicado por (1 + IBS + CBS).",
+        },
+        {
+          pergunta: "IBS e CBS vão mesmo entrar na base do ICMS?",
+          resposta:
+            "É um tema em discussão entre fiscos estaduais, contribuintes e tribunais, e a resposta pode variar com o estado e com a decisão que a empresa tenha. A calculadora mostra as duas contas e não escolhe lado. Confirme a regra da sua operação com a contabilidade ou a consultoria tributária.",
+        },
+        {
+          pergunta: "A calculadora considera crédito, IPI, ISS ou Imposto Seletivo?",
+          resposta:
+            "Não. Ela mede só o efeito de IBS e CBS na base do ICMS. Para o crédito de IBS e CBS por cotação, use a calculadora de custo líquido da Reforma Tributária.",
+        },
+        {
+          pergunta: "De onde vêm as alíquotas de IBS e CBS?",
+          resposta:
+            "Da mesma tabela da calculadora de custo líquido. São estimativas, e você pode editar se souber as da sua operação.",
+        },
+      ],
+    },
     ligacao: { texto: "Quer o crédito de IBS e CBS de cada cotação, até 2033?", cta: "Calculadora de custo líquido" },
   },
 
   rfq: {
     meta: {
-      titulo: "Gerador de pedido de cotação (RFQ) para Compras | IAgentics",
+      titulo: "Gerador de pedido de cotação (RFQ) | IAgentics",
       descricao: "Descreva o que você precisa comprar e receba o pedido de cotação pronto: escopo, prazos, critérios e o que a proposta deve trazer. Grátis, no navegador.",
     },
     kicker: "Cotação",
@@ -220,6 +284,38 @@ export const ferramentas = {
         "Pedir imposto destacado e regime tributário já na cotação evita comparar preços com e sem tributos, que é o erro mais comum na Reforma Tributária.",
         "Critérios avisados antes deixam a escolha defensável: o fornecedor sabe como será avaliado e a decisão fica registrada.",
         "O texto é montado por modelo, sem IA e sem enviar o que você escreveu a nenhum servidor.",
+      ],
+    },
+    /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que a
+       própria ferramenta já diz na tela. O mesmo array alimenta o FAQPage. */
+    faq: {
+      titulo: "Perguntas frequentes",
+      itens: [
+        {
+          pergunta: "O que é um pedido de cotação (RFQ)?",
+          resposta:
+            "É o texto que a empresa envia aos fornecedores dizendo o que quer comprar, em que prazo e com que condições, para receber propostas que possam ser comparadas.",
+        },
+        {
+          pergunta: "O que o pedido gerado traz?",
+          resposta:
+            "Escopo, prazos, condições, critérios de escolha e a lista do que cada fornecedor precisa informar. Para produto, entram preço com tributos destacados, regime tributário, marca, modelo, NCM, prazo, frete, garantia, validade e pagamento. Para serviço, escopo, preço, regime tributário, NBS, prazo, equipe e nível de serviço.",
+        },
+        {
+          pergunta: "Por que pedir o imposto destacado e o regime tributário na cotação?",
+          resposta:
+            "Para não comparar preços com e sem tributos, que é o erro mais comum na Reforma Tributária. Com o regime tributário do fornecedor na proposta, a comparação sai no mesmo critério.",
+        },
+        {
+          pergunta: "Por que avisar os critérios de escolha no pedido?",
+          resposta:
+            "O fornecedor sabe como será avaliado e a decisão fica registrada. Os critérios entram no pedido na ordem em que serão considerados.",
+        },
+        {
+          pergunta: "O texto é feito por IA? O que eu escrevo sai do navegador?",
+          resposta:
+            "Não é IA: o texto é montado por modelo, no seu navegador, e o que você escreve não é enviado a nenhum servidor. Você pode editar o resultado antes de copiar, baixar ou abrir no e-mail.",
+        },
       ],
     },
     modelo: {

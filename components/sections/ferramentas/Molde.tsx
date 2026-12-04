@@ -3,18 +3,48 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ferramentas } from "@/lib/content";
 import { BASE_FERRAMENTAS } from "@/lib/ferramentas/rotas";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
+import { calculadoraJsonLd, faqJsonLd, trilhaJsonLd } from "@/lib/seo";
 
 /**
  * Moldura das ferramentas gratuitas (2026-12-03): menu, capa, a ferramenta,
  * "como ler" e o convite ao Nexo, igual nas três páginas. Servidor, sem estado.
  */
-export function Molde({ kicker, titulo, lead, notas, privacidade = true, children }: { kicker: string; titulo: string; lead: string; notas?: { titulo: string; itens: readonly string[] }; privacidade?: boolean; children: ReactNode }) {
+export function Molde({
+  kicker,
+  titulo,
+  lead,
+  notas,
+  faq,
+  seo,
+  privacidade = true,
+  children,
+}: {
+  kicker: string;
+  titulo: string;
+  lead: string;
+  notas?: { titulo: string; itens: readonly string[] };
+  /** Perguntas frequentes da ferramenta: aparecem abertas e viram o FAQPage. */
+  faq?: { titulo: string; itens: ReadonlyArray<{ pergunta: string; resposta: string }> };
+  /** Dados estruturados (2026-12-03, SEO): trilha Início > Ferramentas > nome e, nas
+   *  ferramentas (`aplicativo`), o WebApplication gratuito. Sem `seo`, nada é emitido. */
+  seo?: { nome: string; descricao: string; caminho: string; aplicativo?: boolean };
+  privacidade?: boolean;
+  children: ReactNode;
+}) {
   const c = ferramentas.comum;
   return (
     <>
+      {seo ? (
+        <>
+          <JsonLd dados={trilhaJsonLd(seo.caminho === BASE_FERRAMENTAS ? [{ nome: seo.nome, caminho: seo.caminho }] : [{ nome: c.todas, caminho: BASE_FERRAMENTAS }, { nome: seo.nome, caminho: seo.caminho }], "pt")} />
+          {seo.aplicativo ? <JsonLd dados={calculadoraJsonLd({ nome: seo.nome, descricao: seo.descricao, caminho: seo.caminho })} /> : null}
+        </>
+      ) : null}
+      {faq ? <JsonLd dados={faqJsonLd(faq.itens)} /> : null}
       <Nav />
       <main id="conteudo" className="pt-16">
         <section className="border-b border-line py-16 sm:py-20">
@@ -56,6 +86,22 @@ export function Molde({ kicker, titulo, lead, notas, privacidade = true, childre
                   </li>
                 ))}
               </ul>
+            </div>
+          </section>
+        ) : null}
+
+        {faq ? (
+          <section className="border-b border-line py-14 sm:py-16">
+            <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+              <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg sm:text-3xl">{faq.titulo}</h2>
+              <dl className="mt-6 flex max-w-[70ch] flex-col gap-6">
+                {faq.itens.map((i) => (
+                  <div key={i.pergunta}>
+                    <dt className="font-medium text-fg">{i.pergunta}</dt>
+                    <dd className="mt-1 leading-relaxed text-fg-muted">{i.resposta}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
         ) : null}
