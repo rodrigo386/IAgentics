@@ -14,7 +14,7 @@
  */
 export const nexoPaginas = {
   meta: {
-    titulo: "Nexo Compras: agentes de IA do pedido à ordem de compra",
+    titulo: "Nexo Compras: IA do pedido à ordem de compra",
     og: "Nexo Compras · IAgentics",
     descricao: "Agentes de IA no processo de compras: requisição, cotação, mapa comparativo, aprovação por alçada e ordem de compra, dentro do ambiente da sua empresa.",
   },
@@ -226,7 +226,7 @@ export const nexoPaginas = {
    *  IA. Cada linha abaixo descreve uma tela que existe lá. */
   gestaoAtivos: {
     meta: {
-      titulo: "Nexo Gestão de Ativos: inventário de TI com agentes de IA",
+      titulo: "Nexo Gestão de Ativos: inventário de TI com IA",
       og: "Nexo Gestão de Ativos · IAgentics",
       descricao: "Inventário de TI vivo, termos assinados, desligamento e recolhimento, leasing e garantias, com agentes de IA que cobram, alertam e recomendam.",
     },
@@ -300,6 +300,45 @@ export const nexoPaginas = {
         { tela: "ativosDesligamento", nome: "Desligamento e recolhimento", texto: "O agente acompanha cada caso até o equipamento voltar ao estoque e mostra o valor em risco." },
         { tela: "ativosLeasing", nome: "Leasing e garantias", texto: "Contratos, mensalidades, fim de ciclo e garantias a vencer em um lugar só." },
         { tela: "ativosInsights", nome: "IA: insights e copiloto", texto: "Recomendações com impacto estimado, como linhas sem uso e contratos perto do fim. Nenhum dado pessoal sai do ambiente." },
+      ],
+    },
+    /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que
+       a própria página e a descrição já afirmam, sem número novo. O mesmo array
+       alimenta o FAQPage (faqJsonLd), como nas outras páginas. */
+    faq: {
+      eyebrow: "Perguntas frequentes",
+      titulo: "O que perguntam sobre o Nexo Gestão de Ativos",
+      itens: [
+        {
+          pergunta: "O que é o Nexo Gestão de Ativos?",
+          resposta:
+            "É um inventário de TI com agentes de IA. Ele reúne em um só cadastro computadores, celulares, linhas, impressoras e softwares, e põe agentes para cobrar o recolhimento de equipamentos, alertar sobre garantias e leasing e recomendar ações.",
+        },
+        {
+          pergunta: "O que acontece quando um colaborador é desligado?",
+          resposta:
+            "O agente detecta o desligamento, abre o caso, cobra e acompanha o recolhimento até o equipamento voltar ao estoque. A página do caso mostra o valor em risco enquanto o equipamento não volta.",
+        },
+        {
+          pergunta: "O termo de responsabilidade pode ser assinado digitalmente?",
+          resposta:
+            "Pode. O termo é assinado digitalmente e fica ligado ao equipamento, no lugar do papel guardado em gaveta. A tela de custo mostra os termos pendentes de cada área.",
+        },
+        {
+          pergunta: "O Nexo mostra quanto a TI custa por área e por pessoa?",
+          resposta:
+            "Mostra o custo mensal por centro de custo e por colaborador, com equipamentos, linhas e serviços, junto do orçamento e dos termos pendentes.",
+        },
+        {
+          pergunta: "Como o Nexo avisa de garantia e leasing?",
+          resposta:
+            "Os contratos de leasing ficam em um lugar só, com vigência, mensalidade e fim de ciclo, e o agente alerta quando uma garantia está perto de vencer.",
+        },
+        {
+          pergunta: "Os dados da empresa saem do ambiente dela?",
+          resposta:
+            "Não. Os dados ficam no ambiente do cliente, e nenhum dado pessoal sai dele.",
+        },
       ],
     },
   },
