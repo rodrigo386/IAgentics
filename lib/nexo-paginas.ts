@@ -172,7 +172,6 @@ export const nexoPaginas = {
         src: "/nexo/nexo-painel-v1.mp4",
         label: "Vídeo sem som: a assistente MIA monta um painel de gastos no Nexo, com indicadores, gasto por mês e gasto por categoria.",
       },
-      legenda: "Telas do Nexo, com dados de demonstração.",
     },
     /* Concorrência em tom de guerrilha (prévia, 2026-12-03, pedido do
        Rodrigo: "seja agressivo na parte de concorrência e diferenciais,
@@ -292,7 +291,6 @@ export const nexoPaginas = {
       pronto: "Quatro respostas. Nenhuma planilha aberta.",
       src: "/nexo/nexo-copiloto-v1.mp4",
       label: "Vídeo sem som: o copiloto do Nexo Gestão de Ativos responde quantos notebooks há em estoque, o valor em risco com desligados, as garantias vencendo e as linhas sem uso.",
-      legenda: "Tela do ambiente de demonstração, com dados fictícios.",
     },
     telas: {
       eyebrow: "O produto",
@@ -303,7 +301,6 @@ export const nexoPaginas = {
         { tela: "ativosLeasing", nome: "Leasing e garantias", texto: "Contratos, mensalidades, fim de ciclo e garantias a vencer em um lugar só." },
         { tela: "ativosInsights", nome: "IA: insights e copiloto", texto: "Recomendações com impacto estimado, como linhas sem uso e contratos perto do fim. Nenhum dado pessoal sai do ambiente." },
       ],
-      legenda: "Telas do ambiente de demonstração, com dados fictícios.",
     },
   },
 

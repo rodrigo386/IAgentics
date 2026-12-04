@@ -25,7 +25,8 @@ test("é página pública, com canonical, no sitemap, e mostra as quatro telas d
   await expect(h1.locator("span.opacity-35")).toHaveCount(2);
   await capa.getByRole("button", { name: "Pausar vídeo" }).click();
   await expect(h1.locator("span.opacity-35")).toHaveCount(0);
-  for (const fora of ["Vot.", "POG", "CMDB", "provisório"]) await expect(page.locator("main")).not.toContainText(fora);
+  /* As legendas de aviso saíram em 2026-12-03 ("não precisa deste tipo de frase nunca"). */
+  for (const fora of ["Vot.", "POG", "CMDB", "provisório", "ambiente de demonstração", "dados fictícios"]) await expect(page.locator("main")).not.toContainText(fora);
   await expect(page.locator("#contato")).toBeAttached();
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml).toContain("/nexo/gestao-de-ativos</loc>");

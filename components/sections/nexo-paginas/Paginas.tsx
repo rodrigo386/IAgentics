@@ -118,7 +118,6 @@ export function PaginaCompras() {
             </div>
             <VideoVitrine className="aspect-video w-full lg:col-span-8" src={c.reports.painel.src} poster={posterPainel} label={c.reports.painel.label} textos={nexo.controlesVideo} semSom />
           </div>
-          <p className="mt-8 text-sm text-fg-muted">{c.reports.legenda}</p>
         </div>
       </section>
       <section className="bg-brand-ink py-20 text-brand-paper sm:py-24">
@@ -223,7 +222,6 @@ export function PaginaAtivos() {
           <div className="lg:col-span-4">
             <h2 className="text-3xl font-medium leading-tight tracking-[-0.02em] text-fg sm:text-4xl">{a.copiloto.titulo}</h2>
             <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-fg-muted">{a.copiloto.texto}</p>
-            <p className="mt-6 text-sm text-fg-muted">{a.copiloto.legenda}</p>
           </div>
           <VideoVitrine className="aspect-video w-full lg:col-span-8" src={a.copiloto.src} poster={posterCopiloto} label={a.copiloto.label} textos={nexo.controlesVideo} semSom />
         </div>
@@ -243,7 +241,6 @@ export function PaginaAtivos() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-sm text-fg-muted">{a.telas.legenda}</p>
         </div>
       </section>
       <FaixaClientes />

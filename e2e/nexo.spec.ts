@@ -173,6 +173,7 @@ test("a capa traz o filme numa janela, com pausa, e os verbos acendem com o ato"
   await expect(video).toBeAttached();
   await expect(capa.getByRole("button", { name: "Pausar vídeo" })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("são ilustração");
+  await expect(page.locator("main")).not.toContainText("dados de demonstração");
   /* Tocando, um verbo fica aceso e dois recuam; em pausa, os três voltam. */
   await expect(h1.locator("span.opacity-35")).toHaveCount(2);
   await capa.getByRole("button", { name: "Pausar vídeo" }).click();
