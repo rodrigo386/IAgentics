@@ -42,6 +42,11 @@ export default defineConfig({
         SORTEIO_LIMITE: "1000",
         NEXO_DEMO_LIMITE: "1000",
         BOLSAS_LIMITE: "1000",
+        /* Buscador de fornecedores (2026-12-03): sempre em demonstração no e2e,
+           para nunca chamar a Anthropic nem a base do CNPJ, mesmo que alguma
+           das chaves apareça no .env.local. */
+        BUSCADOR_DEMO: "1",
+        BUSCADOR_LIMITE: "1000",
         RESEND_API_KEY: "",
       },
     },

@@ -504,6 +504,29 @@ export function emailNexoDemo(nome: string, url: string) {
   };
 }
 
+/** Aviso ao comercial (2026-12-03): alguém se cadastrou no buscador de fornecedores. Interno, sem moldura de marca. */
+export function emailAvisoBuscador(lead: { nome: string; email: string; empresa: string; cargo?: string; telefone?: string; produto?: string; uf?: string; demo: boolean }) {
+  const e = escapeHtml;
+  const titulo = lead.demo ? "Novo cadastro no buscador de fornecedores (demonstração)" : "Novo cadastro no buscador de fornecedores";
+  const linhas: [string, string][] = [
+    ["Nome", lead.nome],
+    ["Empresa", lead.empresa],
+    ["Cargo", lead.cargo ?? ""],
+    ["E-mail", lead.email],
+    ["Telefone", lead.telefone ?? ""],
+    ["Buscava", [lead.produto, lead.uf].filter(Boolean).join(" em ")],
+  ].filter(([, v]) => v) as [string, string][];
+  return {
+    assunto: `${titulo}: ${lead.nome}, ${lead.empresa}`,
+    texto: [titulo, ...linhas.map(([k, v]) => `${k}: ${v}`)].join("\n"),
+    html: moldura(
+      `<p style="margin:0 0 16px;font-size:16px;font-weight:bold">${e(titulo)}</p>` +
+        `<table style="border-collapse:collapse;font-size:14px;margin:0">${linhas.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5a6070">${e(k)}</td><td style="padding:4px 0">${e(v)}</td></tr>`).join("")}</table>`,
+      false,
+    ),
+  };
+}
+
 /** Aviso ao comercial (2026-11-27): alguém entrou no Nexo Demo, ou chegou ao fim dele. Interno, sem moldura de marca. */
 export function emailAvisoNexoDemo(lead: { nome: string; email: string; empresa: string; celular: string; linkedin: string }, momento: "entrou" | "concluiu") {
   const e = escapeHtml;

@@ -36,7 +36,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
   hero: {
     eyebrow: "Privacy",
     titulo: "Privacy Policy",
-    atualizado: "Last updated November 27, 2026",
+    atualizado: "Last updated December 3, 2026",
     lead: "This is a translation; the Portuguese version prevails. This page explains which data IAgentics collects, why, who we share it with, and how you can ask us to delete it. It is written in plain language, without unnecessary legalese.",
   },
   secoes: [
@@ -83,6 +83,11 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
           termo: "Nexo Demo",
           texto:
             "Name, email, company, mobile number and the LinkedIn profile you provide to enter the Nexo demonstration, the date of your acknowledgment and the furthest step you reached in it (for example, whether you opened the requisition or got to the purchase order). We use them to grant access, to email you the link back and for IAgentics sales contact, and they are stored in our database. What you type and click inside the demonstration stays in your browser only: its data is fictitious.",
+        },
+        {
+          termo: "Supplier finder (Buscador de fornecedores)",
+          texto:
+            "In the search, the text you type about the item (for example, \"M8 hex bolt\"), the state, the city and the reference purchase value, without your name or email. To unlock more results, the CSV list and the RFQ, we ask for your name, corporate email, company and, if you provide them, job title and phone number, what you were searching for and the date of your authorization. They serve to run the search, unlock the tool and let IAgentics talk to you about Procurement, and the sign-ups are stored in our database. The companies shown come from the open CNPJ database published by the Federal Revenue Service, and the sanctions from the Transparency Portal and the Employers Registry: these are public data about legal entities, and the phone and email of sole proprietors and MEI are never shown.",
         },
         {
           termo: "Tax Reform calculator (Calculadora da Reforma Tributária)",
@@ -136,6 +141,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
           termo: "Asaas",
           texto: "Issues and processes the monthly subscription charges: it receives your name, email, mobile number and CPF to generate the charges, sends each month's invoice to your email, and receives the payment details you enter there.",
         },
+        { termo: "Anthropic", texto: "Claude model, used by MIA in the supplier finder: it receives only the text of the item you typed, to identify the activity of those who supply it, and the text of the quotation request you ask it to write. It does not receive your name or email." },
         { termo: "Resend", texto: "Sends the website's emails: contact form messages, Procurement Diagnostic answers, the Prova Real Challenge emails, the Case 2026 lucky numbers, the Nexo Demo access link and the Tax Reform calculator comparison." },
         { termo: "Google Analytics", texto: "Measures usage of the public pages." },
         { termo: "Metricool", texto: "Measures visits to the public pages and their origin on social media." },
@@ -145,7 +151,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
     {
       titulo: "How long we keep data",
       paragrafos: [
-        "Subscription data is kept while the subscription exists and, after cancellation, for the period the law requires for billing records. Contact form messages and Procurement Diagnostic answers stay in our mailbox for as long as the support, the diagnostic and the business relationship last. Tax Reform calculator requests are kept while the business relationship lasts, or until you ask to be removed. Nexo Demo sign-ups are kept for the same period: while the business relationship lasts, or until you ask to be removed. Prova Real Challenge applications are kept until the end of the scholarship and the voucher offer, in February 2027; after that, we keep only those of people who became subscribers or authorized sales contact. Case 2026 prize draw sign-ups are kept until the prize is delivered and, after that, only those of people who accepted IAgentics content and news. Billing records follow the legal deadlines and the payment processor's rules.",
+        "Subscription data is kept while the subscription exists and, after cancellation, for the period the law requires for billing records. Contact form messages and Procurement Diagnostic answers stay in our mailbox for as long as the support, the diagnostic and the business relationship last. Tax Reform calculator requests are kept while the business relationship lasts, or until you ask to be removed. Nexo Demo and supplier finder sign-ups are kept for the same period: while the business relationship lasts, or until you ask to be removed. Prova Real Challenge applications are kept until the end of the scholarship and the voucher offer, in February 2027; after that, we keep only those of people who became subscribers or authorized sales contact. Case 2026 prize draw sign-ups are kept until the prize is delivered and, after that, only those of people who accepted IAgentics content and news. Billing records follow the legal deadlines and the payment processor's rules.",
       ],
       itens: [],
     },

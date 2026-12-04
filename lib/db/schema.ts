@@ -303,6 +303,28 @@ export const leadsReforma = pgTable(
 );
 
 /**
+ * Cadastros do buscador de fornecedores (/preview/buscador-de-fornecedores,
+ * migração 0025, 2026-12-03): quem se cadastrou para liberar 25 resultados,
+ * os contatos e a RFQ. `contexto` guarda o que a pessoa buscava (produto, UF,
+ * município) e `demo`, se o cadastro foi feito com dados fictícios.
+ */
+export const leadsBuscador = pgTable(
+  "leads_buscador",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
+    nome: text("nome").notNull(),
+    email: text("email").notNull(),
+    empresa: text("empresa").notNull(),
+    cargo: text("cargo"),
+    telefone: text("telefone"),
+    contexto: jsonb("contexto"),
+    consentimentoEm: timestamp("consentimento_em", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("leads_buscador_email").on(sql`lower(${t.email})`)],
+);
+
+/**
  * Cadastros do sorteio no Case 2026 (/sorteio, migração 0020, 2026-11-23).
  * `numero` é o número da sorte: sequência única na tabela inteira, para a
  * página servir a outros eventos (`evento`) sem repetir número. Um cadastro
