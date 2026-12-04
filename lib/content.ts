@@ -3536,7 +3536,7 @@ export const sorteio = {
   lead: "Cadastre-se em 30 segundos e receba seu número da sorte na hora. O sorteio é no encerramento do Case 2026, em 26 de novembro.",
   premio: {
     alt: "Porta-lata azul em forma de moletom com capuz, zíper e o logo da IAgentics em relevo",
-    legenda: "1 porta-lata moletom IAgentics. Imagem ilustrativa.",
+    legenda: "1 porta-lata moletom IAgentics.",
   },
   passos: [
     { titulo: "Cadastre-se", texto: "Siga a IAgentics e preencha nome, e-mail, WhatsApp e área." },

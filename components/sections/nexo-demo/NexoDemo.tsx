@@ -272,7 +272,7 @@ function Entrada({
           ))}
         </ol>
         <p className="text-sm text-fg-muted">
-          {t.entrada.tempo} {t.entrada.aviso}
+          {t.entrada.tempo}
         </p>
       </div>
       <div className="border border-line bg-surface p-6 sm:p-8 lg:self-start">
