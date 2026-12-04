@@ -6,6 +6,9 @@ describe("normalizarRota", () => {
     expect(normalizarRota("/")).toBe("/");
     expect(normalizarRota("/nexo")).toBe("/nexo");
     expect(normalizarRota("/nexo/demo")).toBe("/nexo/demo");
+    expect(normalizarRota("/ferramentas")).toBe("/ferramentas");
+    expect(normalizarRota("/ferramentas/icms-ibs-cbs?x=1")).toBe("/ferramentas/icms-ibs-cbs");
+    expect(normalizarRota("/ferramentas/qualquer-coisa")).toBe("/ferramentas");
     expect(normalizarRota("/nexo/compras")).toBe("/nexo/compras");
     expect(normalizarRota("/nexo/demo?acesso=abc#rc")).toBe("/nexo/demo");
     expect(normalizarRota("/nexo/outra")).toBe("/nexo");

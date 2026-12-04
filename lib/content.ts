@@ -3493,6 +3493,8 @@ export const ferramentasHome = {
     { rota: "/diagnose-compras", etiqueta: "IAgentics Academy", titulo: "Diagnose de Compras", texto: "A maturidade da sua área em 7 pilares e 38 processos, com o radar no final." },
   ],
   abrir: "Abrir",
+  /** Link para o índice (2026-12-03): são seis ferramentas e a home mostra três. */
+  todas: "Ver todas as ferramentas",
 } as const;
 
 export const pacoteReforma = {
@@ -3501,6 +3503,7 @@ export const pacoteReforma = {
   itens: [
     { id: "calculadora", rota: "/reforma-tributaria-compras", titulo: "Calculadora de custo líquido", texto: "Compare cotações depois do crédito de IBS e CBS." },
     { id: "consulta", rota: "/consulta-ncm-cclasstrib", titulo: "Consulta de NCM", texto: "cClassTrib, redução e Imposto Seletivo por item." },
+    { id: "icms", rota: "/ferramentas/icms-ibs-cbs", titulo: "ICMS com IBS e CBS", texto: "Quanto muda o ICMS quando os dois entram na base." },
     { id: "guias", rota: "/artigos/fornecedor-do-simples-na-reforma-tributaria", titulo: "Guias", texto: "Fornecedor do Simples, cClassTrib, base de cálculo e split payment." },
   ],
   atual: "Você está aqui",

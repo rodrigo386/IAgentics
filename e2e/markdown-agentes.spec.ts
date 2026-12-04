@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 /* Negociação de conteúdo: a mesma URL devolve HTML para navegador e markdown
    para quem pede `Accept: text/markdown`. */
 
-const ROTAS = ["/", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade", "/artigos"];
+const ROTAS = ["/", "/nexo/compras", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/ferramentas", "/ferramentas/raio-x-do-gasto", "/ferramentas/icms-ibs-cbs", "/ferramentas/pedido-de-cotacao", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade", "/artigos"];
 const ARTIGO = "/artigos/prompts-para-compras";
 
 test("as páginas públicas respondem markdown quando pedido", async ({ request }) => {

@@ -10,16 +10,19 @@ export const ferramentas = {
   indice: {
     meta: {
       titulo: "Ferramentas gratuitas de Compras | IAgentics",
-      descricao: "Raio-x do gasto com curva ABC, calculadora de ICMS com IBS e CBS e gerador de pedido de cotação. Grátis, sem cadastro, no navegador.",
+      descricao: "Calculadora de custo líquido da Reforma Tributária, consulta de NCM, ICMS com IBS e CBS, raio-x do gasto, pedido de cotação e Diagnose de Compras. Grátis.",
     },
     kicker: "Ferramentas gratuitas",
     titulo: "Para usar hoje na sua área de Compras.",
-    lead: "Três ferramentas que rodam no seu navegador, sem cadastro e sem enviar os seus dados a ninguém.",
+    lead: "Calculadoras, consultas e modelos para a rotina de Compras. Grátis e sem cadastro. O raio-x, o ICMS e o pedido de cotação rodam inteiros no seu navegador.",
     abrir: "Abrir",
     itens: [
+      { id: "calculadora", rota: "/reforma-tributaria-compras", etiqueta: "Reforma Tributária", titulo: "Calculadora de custo líquido", texto: "Compare cotações depois do crédito de IBS e CBS, de 2027 a 2033." },
+      { id: "consulta", rota: "/consulta-ncm-cclasstrib", etiqueta: "Reforma Tributária", titulo: "Consulta de NCM", texto: "cClassTrib, redução e Imposto Seletivo por item, com a base da Receita." },
       { id: "raio-x", rota: ROTA_RAIO_X, etiqueta: "Spend", titulo: "Raio-x do gasto", texto: "Cole o relatório de compras e veja a curva ABC de fornecedores e itens, a cauda e onde consolidar." },
       { id: "icms", rota: ROTA_ICMS, etiqueta: "Reforma Tributária", titulo: "ICMS com IBS e CBS", texto: "Quanto muda o ICMS de uma compra quando IBS e CBS entram na base." },
       { id: "rfq", rota: ROTA_RFQ, etiqueta: "Cotação", titulo: "Pedido de cotação", texto: "Descreva o que precisa e receba o pedido pronto para enviar aos fornecedores." },
+      { id: "diagnose", rota: "/diagnose-compras", etiqueta: "IAgentics Academy", titulo: "Diagnose de Compras", texto: "A maturidade da sua área em 7 pilares e 38 processos, com o radar no final." },
     ],
   },
   comum: {

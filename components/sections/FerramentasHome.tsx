@@ -33,6 +33,10 @@ export function FerramentasHome() {
             </li>
           ))}
         </ul>
+        <Link href="/ferramentas" className="group mt-8 inline-flex items-center gap-2 text-base font-medium text-accent-text">
+          {t.todas}
+          <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
+        </Link>
       </div>
     </section>
   );

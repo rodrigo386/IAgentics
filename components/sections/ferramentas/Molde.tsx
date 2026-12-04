@@ -11,7 +11,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
  * Moldura das ferramentas gratuitas (2026-12-03): menu, capa, a ferramenta,
  * "como ler" e o convite ao Nexo, igual nas três páginas. Servidor, sem estado.
  */
-export function Molde({ kicker, titulo, lead, notas, children }: { kicker: string; titulo: string; lead: string; notas?: { titulo: string; itens: readonly string[] }; children: ReactNode }) {
+export function Molde({ kicker, titulo, lead, notas, privacidade = true, children }: { kicker: string; titulo: string; lead: string; notas?: { titulo: string; itens: readonly string[] }; privacidade?: boolean; children: ReactNode }) {
   const c = ferramentas.comum;
   return (
     <>
@@ -41,7 +41,7 @@ export function Molde({ kicker, titulo, lead, notas, children }: { kicker: strin
         <section className="border-b border-line py-14 sm:py-20">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
             {children}
-            <p className="mt-10 max-w-[70ch] text-sm text-fg-muted">{c.privacidade}</p>
+            {privacidade ? <p className="mt-10 max-w-[70ch] text-sm text-fg-muted">{c.privacidade}</p> : null}
           </div>
         </section>
 

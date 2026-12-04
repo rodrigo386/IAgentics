@@ -22,7 +22,7 @@ import { site, contact, privacidade } from "@/lib/content";
  * do índice por `robots: noindex` na própria página, e não por bloqueio no
  * robots.txt, senão o LinkedIn pararia de gerar a prévia ao compartilhar.
  */
-export const ROTAS_SITEMAP = ["/", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"] as const;
+export const ROTAS_SITEMAP = ["/", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/ferramentas", "/ferramentas/raio-x-do-gasto", "/ferramentas/icms-ibs-cbs", "/ferramentas/pedido-de-cotacao", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"] as const;
 
 /* `priority` e `changefreq` saíram do sitemap em 2026-11-24 (auditoria de
    SEO): o Google ignora os dois, e a conta de prioridade do inglês ainda

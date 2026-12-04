@@ -1,23 +1,35 @@
 import { test, expect } from "@playwright/test";
 
-/* Ferramentas gratuitas de Compras (prévia, 2026-12-03): uma página por
-   ferramenta, tudo no navegador, noindex e fora do sitemap. */
+/* Ferramentas gratuitas de Compras (2026-12-03): uma página por ferramenta,
+   tudo no navegador, e um índice com todas, em /ferramentas. */
 
-const BASE = "/preview/ferramentas";
+const BASE = "/ferramentas";
 
-test("o índice liga as três ferramentas e a prévia fica fora do Google", async ({ page, request }) => {
+test("o índice liga as seis ferramentas, é indexável e entra no sitemap", async ({ page, request }) => {
   await page.goto(BASE);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  for (const nome of ["Raio-x do gasto", "ICMS com IBS e CBS", "Pedido de cotação"]) {
-    await expect(page.getByRole("link", { name: new RegExp(nome) }).first()).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://iagentics.com.br/ferramentas");
+  for (const href of ["/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", `${BASE}/raio-x-do-gasto`, `${BASE}/icms-ibs-cbs`, `${BASE}/pedido-de-cotacao`, "/diagnose-compras"]) {
+    await expect(page.locator(`main a[href="${href}"]`), href).toHaveCount(1);
   }
-  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("ferramentas");
-  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /preview/");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const rota of ["", "/raio-x-do-gasto", "/icms-ibs-cbs", "/pedido-de-cotacao"]) expect(sitemap, rota).toContain(`https://iagentics.com.br/ferramentas${rota}</loc>`);
   for (const rota of ["raio-x-do-gasto", "icms-ibs-cbs", "pedido-de-cotacao"]) {
     const r = await request.get(`${BASE}/${rota}`);
     expect(r.status(), rota).toBe(200);
-    expect(await r.text(), rota).toMatch(/noindex/);
+    expect(await r.text(), rota).not.toMatch(/noindex/);
   }
+});
+
+test("o endereço da prévia redireciona para /ferramentas", async ({ request }) => {
+  const r = await request.get("/preview/ferramentas/icms-ibs-cbs", { maxRedirects: 0 });
+  expect(r.status()).toBe(307);
+  expect(r.headers().location).toContain("/ferramentas/icms-ibs-cbs");
+});
+
+test("a home leva ao índice de ferramentas", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/ferramentas"]').first()).toBeVisible();
 });
 
 test("raio-x: o exemplo vira curva ABC, une nomes parecidos e baixa o CSV", async ({ page }) => {

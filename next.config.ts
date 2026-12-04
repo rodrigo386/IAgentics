@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/planos", destination: "/cursos", permanent: true },
+      /* Ferramentas gratuitas promovidas em 2026-12-03 (a prévia ficou no ar
+         por horas): temporário, sem gravar nada no Google. */
+      { source: "/preview/ferramentas/:caminho*", destination: "/ferramentas/:caminho*", permanent: false },
       /* Nexo Demo promovido em 2026-11-30: os e-mails de acesso enviados na
          prévia levam este endereço (a query `?acesso=` segue junto). */
       { source: "/preview/nexo-demo", destination: "/nexo/demo", permanent: true },

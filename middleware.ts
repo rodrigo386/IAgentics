@@ -119,6 +119,8 @@ export const config = {
     "/academy",
     "/cursos",
     "/diagnose-compras",
+    "/ferramentas",
+    "/ferramentas/:slug",
     "/reforma-tributaria-compras",
     "/consulta-ncm-cclasstrib",
     "/bolsas",

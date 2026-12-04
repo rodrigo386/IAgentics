@@ -23,7 +23,7 @@ test("o pacote Reforma Tributária para Compras aparece nas duas, com a página 
   for (const [rota, atual] of [["/reforma-tributaria-compras", "Calculadora de custo líquido"], ["/consulta-ncm-cclasstrib", "Consulta de NCM"]]) {
     await page.goto(rota);
     const pacote = page.getByRole("navigation", { name: /Ferramentas da IAgentics para Compras/ });
-    await expect(pacote.getByRole("link")).toHaveCount(3);
+    await expect(pacote.getByRole("link")).toHaveCount(4);
     await expect(pacote.locator('[aria-current="page"]')).toContainText(atual);
   }
 });

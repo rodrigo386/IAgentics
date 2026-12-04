@@ -1,4 +1,5 @@
 import { ROTAS_EN } from "@/lib/i18n";
+import { SUBROTAS_FERRAMENTAS } from "@/lib/ferramentas/rotas";
 import { site } from "@/lib/content";
 
 /**
@@ -21,7 +22,7 @@ import { site } from "@/lib/content";
  * com "/artigos/qualquer-coisa" criaria uma linha nova por chute, e o endpoint
  * é público. Slug desconhecido cai em "/outras" como qualquer caminho estranho.
  */
-export const ROTAS_RASTREADAS = ["/", "/nexo", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
+export const ROTAS_RASTREADAS = ["/", "/nexo", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/ferramentas", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/sorteio", "/artigos", "/privacidade"] as const;
 
 export const ROTA_OUTRAS = "/outras";
 
@@ -56,6 +57,8 @@ export function normalizarRota(bruta: unknown, slugsDeArtigo: readonly string[] 
   /* O Nexo Demo (2026-11-30) é a única página de segundo nível contada à
      parte: sem isto as visitas dele somariam nas da /nexo. */
   if (primeiroSegmento === "/nexo" && partes[2] === "demo") return "/nexo/demo";
+  /* As ferramentas (2026-12-03): cada uma é rota própria, na lista fechada. */
+  if (primeiroSegmento === "/ferramentas" && (SUBROTAS_FERRAMENTAS as readonly string[]).includes(`/ferramentas/${partes[2] ?? ""}`)) return `/ferramentas/${partes[2]}`;
   /* A página do Nexo Compras (2026-12-03): a /nexo antiga redireciona para
      ela, e "/nexo" fica na lista só pelo histórico. */
   if (primeiroSegmento === "/nexo" && partes[2] === "compras") return "/nexo/compras";

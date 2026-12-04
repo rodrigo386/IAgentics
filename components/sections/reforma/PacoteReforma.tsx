@@ -12,7 +12,7 @@ export function PacoteReforma({ atual }: { atual: (typeof t.itens)[number]["id"]
     <nav aria-label={t.rotulo} className="border-b border-line bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-4 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.nome}</p>
-        <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-2">
+        <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-2">
           {t.itens.map((i) => {
             const aqui = i.id === atual;
             return (

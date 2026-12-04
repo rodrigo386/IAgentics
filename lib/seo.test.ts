@@ -15,7 +15,7 @@ describe("endereço canônico", () => {
 
 describe("rotas do sitemap", () => {
   it("lista as páginas públicas", () => {
-    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
+    expect([...ROTAS_SITEMAP]).toEqual(["/", "/nexo/compras", "/nexo/gestao-de-ativos", "/nexo/demo", "/academy", "/cursos", "/diagnose-compras", "/ferramentas", "/ferramentas/raio-x-do-gasto", "/ferramentas/icms-ibs-cbs", "/ferramentas/pedido-de-cotacao", "/reforma-tributaria-compras", "/consulta-ncm-cclasstrib", "/bolsas", "/privacidade"]);
   });
 
   it("não inclui área logada, admin nem certificados", () => {

@@ -2,20 +2,16 @@ import type { Metadata } from "next";
 import { Molde } from "@/components/sections/ferramentas/Molde";
 import { CalculadoraIcms } from "@/components/sections/ferramentas/CalculadoraIcms";
 import { ferramentas } from "@/lib/content";
+import { ROTA_ICMS } from "@/lib/ferramentas/rotas";
+import { ogDaPagina } from "@/lib/seo";
 
-/**
- * PRÉVIA (2026-12-03, pedido do Rodrigo: replicar de forma gratuita as
- * ferramentas de compras que ainda não tínhamos). As travas de toda prévia:
- * noindex, /preview/ no Disallow do robots.txt, fora do sitemap, sem link no
- * site e fora do contador de visitas. Sem canonical. Para promover, ver
- * lib/ferramentas/rotas.ts.
- */
 const t = ferramentas.icms;
 
 export const metadata: Metadata = {
   title: { absolute: t.meta.titulo },
   description: t.meta.descricao,
-  robots: { index: false, follow: false },
+  alternates: { canonical: ROTA_ICMS },
+  openGraph: ogDaPagina(ROTA_ICMS, t.meta.titulo, t.meta.descricao),
 };
 
 export default function Page() {

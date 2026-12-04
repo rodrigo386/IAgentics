@@ -21,6 +21,10 @@ A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAge
 
 ## Ferramentas
 
+- [Todas as ferramentas](https://iagentics.com.br/ferramentas): índice das ferramentas gratuitas de Compras da IAgentics.
+- [Raio-x do gasto](https://iagentics.com.br/ferramentas/raio-x-do-gasto): cola o relatório de compras (ou um CSV) e mostra a curva ABC por fornecedor e por item, a cauda de fornecedores e os itens comprados de mais de um fornecedor, com preço unitário. Roda no navegador, sem enviar dados.
+- [ICMS com IBS e CBS na base](https://iagentics.com.br/ferramentas/icms-ibs-cbs): calcula o ICMS de uma compra com e sem IBS e CBS na base, por alíquota e por ano da transição. Não afirma qual regra vale: o tema é discutido.
+- [Pedido de cotação](https://iagentics.com.br/ferramentas/pedido-de-cotacao): monta por modelo, sem IA, o pedido de cotação de um produto ou serviço, com prazos, critérios de escolha e o que a proposta deve trazer.
 - [Diagnose de Compras](https://iagentics.com.br/diagnose-compras): autoavaliação gratuita de maturidade da área de Compras, da IAgentics Academy, em 7 pilares (Gestão de Fornecedores, Categorias e Strategic Sourcing, Planejamento e Gestão da Área, Negociação, Inteligência em Compras, Tecnologia e Sistemas, IA e Dados) e 38 processos, cada um com uma régua de 1 a 5. Gestores avaliam hoje, potencial em 12 meses e impacto; o time avalia hoje. No final, a pessoa vê a média e o radar por pilar, e a equipe da Academy entra em contato com as prioridades.
 
 - [Calculadora da Reforma Tributária para Compras](https://iagentics.com.br/reforma-tributaria-compras): compara até quatro cotações pelo custo líquido de IBS e CBS (total da nota menos o crédito), de 2027 a 2033, com fornecedor no regime regular, no Simples com IBS e CBS por fora do DAS ou no Simples com tudo no DAS, e mostra quanto a nota do fornecedor do Simples precisa custar para empatar. A conta foi conferida com a calculadora oficial da Receita Federal; as alíquotas futuras são estimativas (CBS de referência de 11,3% calculada pelo TCU, IBS de 18,7% estimado pelo Comitê Gestor). Gratuita; o comparativo pode ser pedido por e-mail.
