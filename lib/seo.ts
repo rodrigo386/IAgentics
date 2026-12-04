@@ -1,5 +1,6 @@
 import { ROTAS_EN, type Lingua, type RotaComIngles } from "@/lib/i18n";
 import { site, contact, privacidade } from "@/lib/content";
+import { site as siteEn } from "@/lib/content-en/geral";
 
 /**
  * Dados estruturados (JSON-LD) e o inventário de rotas do sitemap.
@@ -64,7 +65,7 @@ export function ogDaPagina(caminho: string, title: string, description: string, 
     type: "website" as const,
     /* Declarada aqui (2026-11-24): o openGraph da página substitui o do
        layout inteiro, e só a home ganhava a imagem pela convenção de arquivo. */
-    images: [IMAGEM_OG_COMPLETA],
+    images: [imagemOg(lingua)],
   };
 }
 
@@ -80,6 +81,12 @@ export function ogDaPagina(caminho: string, title: string, description: string, 
  *  não herdava a do layout. */
 export const IMAGEM_OG = `${site.url}/opengraph-image`;
 export const IMAGEM_OG_COMPLETA = { url: IMAGEM_OG, width: 1200, height: 630, alt: `${site.name} · ${site.tagline}` };
+/** A mesma imagem, com a legenda no idioma da página. */
+export function imagemOg(lingua: Lingua = "pt") {
+  return lingua === "en"
+    ? { ...IMAGEM_OG_COMPLETA, alt: `${site.name} · ${siteEn.tagline}` }
+    : IMAGEM_OG_COMPLETA;
+}
 
 export function ogDoArtigo(caminho: string, title: string, description: string, dataISO: string, modificadoISO?: string) {
   return {

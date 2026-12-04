@@ -8,7 +8,7 @@ import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { MetricoolPixel } from "@/components/site/MetricoolPixel";
 import { PularConteudo } from "@/components/site/PularConteudo";
 import type { Lingua } from "@/lib/i18n";
-import { IMAGEM_OG_COMPLETA } from "@/lib/seo";
+import { imagemOg } from "@/lib/seo";
 import "@/app/globals.css";
 
 /**
@@ -53,9 +53,9 @@ export function metadataRaiz(lingua: Lingua): Metadata {
       siteName: site.name,
       locale: lingua === "en" ? "en_US" : "pt_BR",
       type: "website",
-      images: [IMAGEM_OG_COMPLETA],
+      images: [imagemOg(lingua)],
     },
-    twitter: { card: "summary_large_image", images: [IMAGEM_OG_COMPLETA] },
+    twitter: { card: "summary_large_image", images: [imagemOg(lingua)] },
     /* Sem `icons` aqui de propósito. O favicon era o lockup horizontal
        (1135x267, proporção 4,25:1) espremido num quadrado de 16px - ilegível na
        aba. Agora vale a convenção de arquivo do Next, app/icon.png e

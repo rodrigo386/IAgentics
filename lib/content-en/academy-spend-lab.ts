@@ -15,6 +15,8 @@ export const academy: Traducao<typeof pt.academy> = {
     cta: "See the courses (in Portuguese)",
   },
   hero: {
+    anterior: "Previous title",
+    proximo: "Next title",
     slides: [
       {
         primary: false,

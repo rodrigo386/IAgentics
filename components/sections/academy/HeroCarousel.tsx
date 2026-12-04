@@ -131,7 +131,7 @@ export function AcademyHeroCarousel() {
         <button
           type="button"
           onClick={() => ir(-1)}
-          aria-label="Título anterior"
+          aria-label={academy.hero.anterior}
           className="grid size-10 place-items-center rounded-control border border-line-strong text-fg transition-colors duration-200 hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           <CaretLeft size={16} weight="bold" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function AcademyHeroCarousel() {
         <button
           type="button"
           onClick={() => ir(1)}
-          aria-label="Próximo título"
+          aria-label={academy.hero.proximo}
           className="grid size-10 place-items-center rounded-control border border-line-strong text-fg transition-colors duration-200 hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           <CaretRight size={16} weight="bold" aria-hidden="true" />

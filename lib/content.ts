@@ -657,6 +657,8 @@ export const academy = {
    * página usa o slide marcado com `primary`.
    */
   hero: {
+    anterior: "Título anterior",
+    proximo: "Próximo título",
     /* Sem kicker: o time pediu para tirar "Trilhas em destaque". O título já diz
        o que a página é, e um kicker acima de um carrossel de três títulos era
        uma etiqueta que servia a só um deles. */
