@@ -25,6 +25,8 @@ import k02 from "./copiloto/q02.jpg";
 import k03 from "./copiloto/q03.jpg";
 import k04 from "./copiloto/q04.jpg";
 import k05 from "./copiloto/q05.jpg";
+import { FilmeCapa, type PropsCapa } from "./FilmeCapa";
+import { DURACAO_CAPA } from "@/lib/nexo-capa-tempos";
 import { FilmeMontagem, duracaoDaMontagem, type PropsMontagem } from "./FilmeMontagem";
 import rVisao from "./telas/reports-visao.jpg";
 import rCategorias from "./telas/reports-categorias.jpg";
@@ -84,9 +86,18 @@ const copiloto: PropsMontagem = {
   passo: PASSO_COPILOTO,
 };
 
+/* O filme da capa: quatro capturas reais com cursor, cliques e avisos
+   desenhados por cima. Os avisos e o texto digitado vêm do site. */
+const capa: PropsCapa = {
+  telas: { requisicao: url(c1), propostas: url(c4), mapa: url(c5), selecao: url(c6) },
+  avisos: nexoPaginas.compras.heroFilme.avisos,
+  digitado: nexoPaginas.compras.heroFilme.digitado,
+};
+
 export function RootNexoFilmes() {
   return (
     <>
+      <Composition id="nexo-capa" component={FilmeCapa} defaultProps={capa} durationInFrames={Math.round(DURACAO_CAPA * FPS)} fps={FPS} width={1600} height={900} />
       <Composition id="nexo-compras-passos" component={FilmePassos} defaultProps={compras} durationInFrames={Math.round(duracaoDoFilme(compras.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-reports" component={FilmePassos} defaultProps={reports} durationInFrames={Math.round(duracaoDoFilme(reports.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-painel" component={FilmeMontagem} defaultProps={painel} durationInFrames={Math.round(duracaoDaMontagem(painel.quadros.length) * FPS)} fps={FPS} width={1920} height={1080} />

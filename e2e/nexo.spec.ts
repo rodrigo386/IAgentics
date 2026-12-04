@@ -161,3 +161,22 @@ test("no fluxo de Compras, clicar num passo leva o vídeo ao capítulo dele", as
   await expect(fluxo.getByRole("listitem")).toHaveCount(7);
 });
 
+
+/* PRÉVIA da capa com filme (2026-12-03): duas montagens do mesmo filme, as
+   duas com as travas de prévia; a página oficial segue com as três telas. */
+test("as prévias da capa com filme são noindex e trazem o filme, a legenda e a pausa", async ({ page, request }) => {
+  for (const opcao of ["1", "3"]) {
+    await page.goto(`/preview/nexo-capa/${opcao}`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const capa = page.locator("section", { has: page.getByRole("heading", { level: 1 }) });
+    await expect(capa.getByRole("heading", { level: 1 })).toHaveText(/Peça\.\s*Compare\.\s*Aprove\./);
+    await expect(capa.locator('video[src="/nexo/nexo-capa-v1.mp4"]')).toBeAttached();
+    await expect(capa.getByText("Cursor e avisos são ilustração.")).toBeVisible();
+    await expect(capa.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toBeVisible();
+    await expect(capa.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  }
+  expect((await request.get("/preview/nexo-capa/2")).status()).toBe(404);
+  await page.goto(ROTA);
+  await expect(page.locator('video[src="/nexo/nexo-capa-v1.mp4"]')).toHaveCount(0);
+});

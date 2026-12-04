@@ -16,6 +16,7 @@ import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
 import { CapaNexo, Sinais } from "./Capas";
+import { CapaFilme } from "./CapaFilme";
 
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
    (2026-12-03). Ver lib/nexo-paginas.ts. */
@@ -35,15 +36,18 @@ function FaixaClientes() {
  *  de guerrilha, aprovada pelo Rodrigo em prévia; ordem dele do mesmo dia): capa, clientes,
  *  fluxo, sinais, perfis, calculadora, demo, ERPs, concorrência, cinco perguntas e
  *  segurança dos dados. */
-export function PaginaCompras() {
+export function PaginaCompras({ capaFilme }: { /** PRÉVIA: a capa com o filme (/preview/nexo-capa). */ capaFilme?: "janela" | "fundo" } = {}) {
   const c = t.compras;
   const g = c.guerra;
+  const botoes = (
+    <>
+      <BotaoContato principal />
+      <BotaoDemo escuro />
+    </>
+  );
   return (
     <>
-      <CapaNexo capa={c.hero}>
-        <BotaoContato principal />
-        <BotaoDemo escuro />
-      </CapaNexo>
+      {capaFilme ? <CapaFilme variante={capaFilme}>{botoes}</CapaFilme> : <CapaNexo capa={c.hero}>{botoes}</CapaNexo>}
       <FaixaClientes />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
