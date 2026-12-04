@@ -14,8 +14,17 @@ test("é página pública, com canonical, no sitemap, e mostra as quatro telas d
   const copiloto = page.locator("#copiloto");
   await expect(copiloto.getByRole("heading", { level: 2 })).toHaveText("Pergunte. O copiloto responde na sua frente.");
   await expect(copiloto.locator('video[src="/nexo/nexo-copiloto-v1.mp4"]')).toBeAttached();
-  await expect(page.locator("video")).toHaveCount(2);
-  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(2);
+  await expect(page.locator("video")).toHaveCount(3);
+  await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(3);
+  /* A capa com o filme (2026-12-03, como na de Compras): janela com o filme,
+     verbos acendendo com o ato, e a manchete inteira em pausa. */
+  const h1 = page.getByRole("heading", { level: 1 });
+  const capa = page.locator("section", { has: h1 });
+  await expect(h1).toHaveText(/Cadastre\.\s*Acompanhe\.\s*Recolha\./);
+  await expect(capa.locator('video[src="/nexo/nexo-capa-ativos-v1.mp4"]')).toBeAttached();
+  await expect(h1.locator("span.opacity-35")).toHaveCount(2);
+  await capa.getByRole("button", { name: "Pausar vídeo" }).click();
+  await expect(h1.locator("span.opacity-35")).toHaveCount(0);
   for (const fora of ["Vot.", "POG", "CMDB", "provisório"]) await expect(page.locator("main")).not.toContainText(fora);
   await expect(page.locator("#contato")).toBeAttached();
   const xml = await (await request.get("/sitemap.xml")).text();

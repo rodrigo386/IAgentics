@@ -9,13 +9,15 @@ import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo, solutions } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
+import posterCapa from "@/public/nexo/nexo-capa-v2-poster.jpg";
+import posterCapaAtivos from "@/public/nexo/nexo-capa-ativos-v1-poster.jpg";
 import posterPainel from "@/public/nexo/nexo-painel-v1-poster.jpg";
 import posterCopiloto from "@/public/nexo/nexo-copiloto-v1-poster.jpg";
 import posterReports from "@/public/nexo/nexo-reports-v2-poster.jpg";
 import posterAtivos from "@/public/nexo/nexo-ativos-passos-v2-poster.jpg";
 import { BotaoContato, BotaoDemo, FaixaContato, PorQue, Rotulo, Tela, type ChaveTela } from "./Pecas";
 import { CalculadoraTrabalho } from "./Calculadora";
-import { CapaNexo, Sinais } from "./Capas";
+import { Sinais } from "./Capas";
 import { CapaFilme } from "./CapaFilme";
 
 /* As páginas do Nexo e as soluções da home, no desenho do cenário 3
@@ -47,7 +49,7 @@ export function PaginaCompras() {
   );
   return (
     <>
-      <CapaFilme>{botoes}</CapaFilme>
+      <CapaFilme capa={c.hero} filme={c.heroFilme} poster={posterCapa}>{botoes}</CapaFilme>
       <FaixaClientes />
       <div id="fluxo-compras"><NexoFluxoCompras /></div>
       <section className="border-t border-line py-20 sm:py-24">
@@ -201,9 +203,9 @@ export function PaginaAtivos() {
   const a = t.gestaoAtivos;
   return (
     <>
-      <CapaNexo capa={a.hero}>
+      <CapaFilme capa={a.hero} filme={a.heroFilme} poster={posterCapaAtivos}>
         <BotaoContato principal />
-      </CapaNexo>
+      </CapaFilme>
       <Sinais dados={a.sinais} />
       {/* O filme do produto (remotion/nexo-filmes, 2026-12-03): mudo, em laço,
           um capítulo por tela. */}

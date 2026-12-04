@@ -1,16 +1,14 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Pause, Play } from "@phosphor-icons/react";
 import { atoDaCapa } from "@/lib/nexo-capa-tempos";
-import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { nexo } from "@/lib/content";
-import poster from "@/public/nexo/nexo-capa-v2-poster.jpg";
 import { Rotulo } from "./Pecas";
 
 /**
- * A capa do Nexo Compras (2026-12-03, opção 1 de três, escolha do Rodrigo:
+ * A capa das páginas do Nexo, Compras e Gestão de Ativos (2026-12-03, opção 1 de três, escolha do Rodrigo:
  * "opção 1, com os verbos acendendo"): o filme `nexo-capa` (telas reais com
  * cursor, cliques e avisos desenhados) numa janela inclinada, e o verbo da
  * manchete que corresponde ao ato que está passando fica aceso ("Peça.
@@ -19,9 +17,17 @@ import { Rotulo } from "./Pecas";
  * tocar. O vídeo é aria-hidden (a página diz o mesmo em texto) e o botão de
  * pausa atende a WCAG 2.2.2. Sem legenda sob o filme: pedido do Rodrigo.
  */
-export function CapaFilme({ children }: { children: React.ReactNode }) {
-  const capa = t.compras.hero;
-  const filme = t.compras.heroFilme;
+export function CapaFilme({
+  capa,
+  filme,
+  poster,
+  children,
+}: {
+  capa: { eyebrow: string; titulo: readonly string[]; texto: string };
+  filme: { src: string };
+  poster: StaticImageData;
+  children: React.ReactNode;
+}) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const pausaDoVisitante = useRef(false);
   const pausaNossa = useRef(false);

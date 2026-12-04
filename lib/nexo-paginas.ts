@@ -238,6 +238,15 @@ export const nexoPaginas = {
       avisos: ["Equipamento recolhido", "Garantia vence em 30 dias", "Linha sem uso detectada"],
       texto: "Sua empresa sabe com quem está cada equipamento? Notebook com quem já saiu da empresa, linha móvel sem uso, garantia vencida sem ninguém ver. O Nexo Gestão de Ativos mantém o inventário de TI vivo e põe agentes de IA para cobrar, alertar e recomendar.",
     },
+    /* O filme da capa (2026-12-03, pedido do Rodrigo: "faça o mesmo com
+       gestão de ativos"). `avisos` aparecem DENTRO do filme (`nexo-capa-ativos`):
+       mudou, renderize. Um por ato, na ordem dos verbos; cada um repete o
+       que a tela daquele ato mostra. */
+    heroFilme: {
+      src: "/nexo/nexo-capa-ativos-v1.mp4",
+      label: "Vídeo sem som do Nexo Gestão de Ativos em uso: o inventário por centro de custo, um contrato de leasing perto do fim e um recolhimento atrasado.",
+      avisos: ["24 termos pendentes de assinatura", "Leasing termina em 56 dias", "Recolhimento atrasado há 8 dias"],
+    },
     sinais: {
       titulo: "Por que implementar o Nexo Gestão de Ativos em sua empresa",
       itens: [

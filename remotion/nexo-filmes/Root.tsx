@@ -29,7 +29,10 @@ import h1 from "./capa/c01.jpg";
 import h4 from "./capa/c04.jpg";
 import h5 from "./capa/c05.jpg";
 import h6 from "./capa/c06.jpg";
-import { FilmeCapa, type PropsCapa } from "./FilmeCapa";
+import hCusto from "./capa/a-custo.jpg";
+import hLeasing from "./capa/a-leasing.jpg";
+import hDesligamento from "./capa/a-desligamento.jpg";
+import { FilmeCapa, roteiroAtivos, roteiroCompras } from "./FilmeCapa";
 import { DURACAO_CAPA } from "@/lib/nexo-capa-tempos";
 import { FilmeMontagem, duracaoDaMontagem, type PropsMontagem } from "./FilmeMontagem";
 import rVisao from "./telas/reports-visao.jpg";
@@ -93,16 +96,14 @@ const copiloto: PropsMontagem = {
 /* O filme da capa: quatro capturas reais com cursor, cliques e avisos
    desenhados por cima. As capturas vêm em 1x; as de `capa/` são as mesmas
    ampliadas para o dobro com nitidez, porque a câmera se aproxima. Os avisos e o texto digitado vêm do site. */
-const capa: PropsCapa = {
-  telas: { requisicao: url(h1), propostas: url(h4), mapa: url(h5), selecao: url(h6) },
-  avisos: nexoPaginas.compras.heroFilme.avisos,
-  digitado: nexoPaginas.compras.heroFilme.digitado,
-};
+const capa = { roteiro: roteiroCompras({ requisicao: url(h1), propostas: url(h4), mapa: url(h5), selecao: url(h6) }, nexoPaginas.compras.heroFilme.avisos, nexoPaginas.compras.heroFilme.digitado) };
+const capaAtivos = { roteiro: roteiroAtivos({ custo: url(hCusto), leasing: url(hLeasing), desligamento: url(hDesligamento) }, nexoPaginas.gestaoAtivos.heroFilme.avisos) };
 
 export function RootNexoFilmes() {
   return (
     <>
       <Composition id="nexo-capa" component={FilmeCapa} defaultProps={capa} durationInFrames={Math.round(DURACAO_CAPA * FPS)} fps={FPS} width={1600} height={900} />
+      <Composition id="nexo-capa-ativos" component={FilmeCapa} defaultProps={capaAtivos} durationInFrames={Math.round(DURACAO_CAPA * FPS)} fps={FPS} width={1600} height={900} />
       <Composition id="nexo-compras-passos" component={FilmePassos} defaultProps={compras} durationInFrames={Math.round(duracaoDoFilme(compras.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-reports" component={FilmePassos} defaultProps={reports} durationInFrames={Math.round(duracaoDoFilme(reports.capitulos.length) * FPS)} fps={FPS} width={1920} height={1080} />
       <Composition id="nexo-painel" component={FilmeMontagem} defaultProps={painel} durationInFrames={Math.round(duracaoDaMontagem(painel.quadros.length) * FPS)} fps={FPS} width={1920} height={1080} />
