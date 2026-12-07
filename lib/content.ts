@@ -1915,15 +1915,15 @@ export const cursos = {
     },
   },
   filmeHero: {
-    video: "/cursos-hero/misto-v7.mp4",
-    poster: "/cursos-hero/misto-v7.jpg",
+    video: "/cursos-hero/misto-v8.mp4",
+    poster: "/cursos-hero/misto-v8.jpg",
     pausar: "Pausar o filme",
     continuar: "Continuar o filme",
   },
   filmesHero: {
     tudo: {
       /* Sem ponto final nos nomes de curso (pedido do Rodrigo, 2026-10-14). */
-      destaques: ["Fundamentos de IA", "Marketing com IA", "Power BI"],
+      destaques: ["Fundamentos de IA", "Inteligência Emocional", "Power BI"],
       contagem: "+70 cursos",
       fecho: "Cancele quando quiser.",
     },
@@ -1940,7 +1940,7 @@ export const cursos = {
       momentos: [
         { hora: "7h", onde: "No café.", curso: "Inteligência Emocional", aparelho: "celular" },
         { hora: "12h", onde: "No intervalo.", curso: "Power BI na Prática", aparelho: "notebook" },
-        { hora: "22h", onde: "No sofá.", curso: "Marketing com IA", aparelho: "tablet" },
+        { hora: "22h", onde: "No sofá.", curso: "Fundamentos de IA", aparelho: "tablet" },
       ],
       fecho: "No seu ritmo.",
     },
@@ -1962,9 +1962,8 @@ export const cursos = {
           { nome: "LGPD: Lei Geral de Proteção de Dados", professor: "Prof. Gustavo Galegale", capa: "/vitrine/lgpd.jpg" },
           { nome: "Power BI na Prática", professor: "Prof. Lucas Moreira Rocha", capa: "/vitrine/power-bi-na-pratica.jpg" },
           /* A trilha "AI First" foi juntada a esta em 2026-10-19 (pedido do
-             Rodrigo: os dois títulos eram redundantes). Publicados primeiro,
-             depois os em breve. */
-          { nome: "Marketing com IA", professor: "Prof. Carol Cavalcante", capa: "/vitrine/marketing-com-ia-v2.jpg", gerada: true },
+             Rodrigo: os dois títulos eram redundantes). O Marketing com IA, da
+             Carol Cavalcante, saiu em 2026-12-07: a parceria terminou. */
           { nome: "Análise de Dados com IA Aplicada", capa: "/vitrine/analise-de-dados-com-ia-aplicada.jpg", emBreve: true, gerada: true },
           { nome: "Change Management", capa: "/vitrine/change-management.jpg", emBreve: true, gerada: true },
           { nome: "Roadmap AI First", capa: "/vitrine/roadmap-ai-first.jpg", emBreve: true, gerada: true },
@@ -2108,7 +2107,7 @@ export const cursos = {
            2026-11-25). Sem citar instituições além do Pecege (pedido do
            Pecege). */
         { pergunta: "Quem emite o certificado?", resposta: "O Pecege. Os cursos são da Solution, a plataforma online do Pecege, e o certificado digital é emitido pelo Pecege ao fim do curso." },
-        { pergunta: "Quantas horas de aula tem a assinatura?", resposta: "Mais de 300 horas de aula, em 28 cursos publicados. Outros 18 já estão anunciados e entram na mesma assinatura, sem custo a mais, quando forem lançados." },
+        { pergunta: "Quantas horas de aula tem a assinatura?", resposta: "Mais de 300 horas de aula, em 27 cursos publicados. Outros 18 já estão anunciados e entram na mesma assinatura, sem custo a mais, quando forem lançados." },
         { pergunta: "Como pago a mensalidade?", resposta: "Por cartão, Pix ou boleto. Todo mês o Asaas, que processa os pagamentos, envia a fatura para o seu e-mail, e você escolhe a forma de pagar." },
         { pergunta: "Quando recebo o acesso?", resposta: "Em até 24 horas úteis depois que o pagamento é confirmado. Você recebe um e-mail de boas-vindas assim que o pagamento é confirmado e outro com os dados de entrada quando o acesso à Solution é liberado." },
         { pergunta: "E se eu não gostar?", resposta: "Você tem 7 dias, contados do pagamento, para desistir e receber 100% do valor de volta. É só pedir pelo WhatsApp ou pelo e-mail contato@iagentics.com.br. Depois desse prazo, a assinatura pode ser cancelada quando você quiser, sem multa, e o acesso vale até o fim do mês pago." },
@@ -2194,17 +2193,6 @@ export const cursos = {
         publico: undefined as string | undefined,
         ementa: [] as string[],
       },
-      {
-        nome: "Marketing com IA",
-        professor: "Carol Cavalcante",
-        foto: "/academy/marketing-com-ia-capa.jpg",
-        enquadre: "50% 22%",
-        descricao: undefined as string | undefined,
-        cargaHoraria: undefined as string | undefined,
-        formato: undefined as string | undefined,
-        publico: undefined as string | undefined,
-        ementa: [] as string[],
-      },
     ],
   },
   hero: {
@@ -2240,7 +2228,7 @@ export const cursos = {
      *  contados da vitrine pelo teste; certificado confirmado pelo Rodrigo. */
     numeros: [
       { valor: "+300 h", rotulo: "de aula" },
-      { valor: "28", rotulo: "cursos publicados" },
+      { valor: "27", rotulo: "cursos publicados" },
       { valor: "18", rotulo: "em breve, no mesmo preço" },
       { valor: "Certificado", rotulo: "do Pecege ao concluir" },
     ],
@@ -2269,7 +2257,7 @@ export const cursos = {
         tema: "IA, dados e tecnologia",
         metaTitulo: "Cursos de IA, Dados e Tecnologia | Solution Pecege",
         intro:
-          "Para usar IA e dados no trabalho: dos fundamentos de IA aplicada aos negócios ao Power BI, à visualização de dados, à transformação digital e à LGPD. Inclui as formações da IAgentics, como Fundamentos de IA para Negócios e Marketing com IA.",
+          "Para usar IA e dados no trabalho: dos fundamentos de IA aplicada aos negócios ao Power BI, à visualização de dados, à transformação digital e à LGPD. Inclui as formações da IAgentics, como Fundamentos de IA para Negócios.",
       },
       {
         linha: "Estratégia, Inovação & Projetos",
@@ -2337,7 +2325,7 @@ export const cursos = {
       {
         nome: "Marketing e Vendas",
         texto: "Para quem cria campanhas, estuda o mercado e vende, e quer usar IA para produzir e decidir mais rápido.",
-        cursos: ["Marketing com IA", "Pesquisa de Marketing", "Inteligência de Mercado", "Pitch de Vendas"],
+        cursos: ["Pesquisa de Marketing", "Inteligência de Mercado", "Pitch de Vendas"],
       },
       {
         nome: "Compras e Supply",

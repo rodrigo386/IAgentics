@@ -57,7 +57,7 @@ test("as rotas da plataforma desligada não respondem mais", async ({ page }) =>
 test("a /cursos lista as formações e só anuncia curso que descreve", async ({ page }) => {
   await page.goto("/cursos");
   const sec = page.getByRole("region", { name: "As formações IAgentics" });
-  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Fundamentos de IA para Negócios", "Marketing com IA"]);
+  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Fundamentos de IA para Negócios"]);
   await expect(sec).not.toContainText("Carga horária");
   await expect(sec).not.toContainText("Base sólida");
   const blocos = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((j) => JSON.parse(j));
@@ -69,11 +69,11 @@ test("a /cursos lista as formações e só anuncia curso que descreve", async ({
 test("a hero da /cursos traz o filme aprovado, com pausa, e a prévia saiu", async ({ page }) => {
   await page.goto("/cursos");
   const video = page.locator("video");
-  await expect(video).toHaveAttribute("src", "/cursos-hero/misto-v7.mp4");
-  await expect(video).toHaveAttribute("poster", "/cursos-hero/misto-v7.jpg");
+  await expect(video).toHaveAttribute("src", "/cursos-hero/misto-v8.mp4");
+  await expect(video).toHaveAttribute("poster", "/cursos-hero/misto-v8.jpg");
   await expect(video).toHaveAttribute("aria-hidden", "true");
   await expect(page.getByRole("button", { name: /o filme$/ })).toBeVisible();
-  expect((await page.request.get("/cursos-hero/misto-v7.mp4")).status()).toBe(200);
+  expect((await page.request.get("/cursos-hero/misto-v8.mp4")).status()).toBe(200);
   expect((await page.request.get("/preview/cursos")).status()).toBe(404);
 });
 

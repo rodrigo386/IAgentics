@@ -151,13 +151,13 @@ function capasGeradas() {
     linha.cursos.flatMap((c) => {
       if (!("gerada" in c)) return [];
       const i = n++;
-      const formacao = cursos.formacoes.itens.find((f) => f.nome === c.nome);
+      const formacao = (cursos.formacoes.itens as readonly { nome: string; foto: string; enquadre: string }[]).find((f) => f.nome === c.nome);
       const props: PropsCapaVitrine = {
         titulo: c.nome,
         cor: CORES_DAS_CAPAS[i % CORES_DAS_CAPAS.length],
         motivo: MOTIVOS[i % MOTIVOS.length],
         emBreve: "emBreve" in c,
-        rodape: "professor" in c ? c.professor : "",
+        rodape: "professor" in c ? String(c.professor) : "",
         ...(formacao && "professor" in c ? { foto: formacao.foto, enquadre: formacao.enquadre } : {}),
       };
       return [{ id: `capa-vitrine-${c.capa.replace("/vitrine/", "").replace(".jpg", "")}`, props }];

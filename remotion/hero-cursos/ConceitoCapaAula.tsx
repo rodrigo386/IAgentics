@@ -6,7 +6,7 @@ import { aparece, Capa, COR, curso, ent, FONTE, H, mix, Preco, PUBLICADOS, TRILH
  * Conceito 2, "Da capa à aula": plano contínuo, sem corte (referência: o
  * showreel do @heyiamnick no skillry). A capa do Fundamentos abre e vira a
  * aula; a barra de progresso enche, achata o player numa linha, e a linha se
- * dobra na moldura da capa seguinte (Marketing com IA), que abre de novo. A
+ * dobra na moldura da capa seguinte (Power BI na Prática), que abre de novo. A
  * câmera recua para as trilhas correndo, tudo se recolhe num ponto violeta, e
  * o ponto se abre na frase e no preço. Termina no papel vazio.
  */
@@ -20,10 +20,10 @@ const PLAYER_Y = 300;
 
 export type Aula = { capa: string; foto: string; enquadre: string; nome: string; professor: string; ini: number };
 const fund = curso("Fundamentos de IA");
-const mkt = curso("Marketing com IA");
+const mkt = curso("Power BI na Prática");
 export const AULAS: Aula[] = [
   { capa: fund.capa, foto: "/academy/academy-convite-poster.jpg", enquadre: "50% 20%", nome: fund.nome, professor: "professor" in fund ? fund.professor : "", ini: 0.3 },
-  { capa: mkt.capa, foto: "/academy/marketing-com-ia-capa.jpg", enquadre: "50% 22%", nome: mkt.nome, professor: "professor" in mkt ? mkt.professor : "", ini: 4.4 },
+  { capa: mkt.capa, foto: mkt.capa, enquadre: "50% 50%", nome: mkt.nome, professor: "professor" in mkt ? mkt.professor : "", ini: 4.4 },
 ];
 
 /** Uma aula: capa → player → barra enche → achata em linha. Depois de `ini`. */

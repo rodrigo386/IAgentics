@@ -5,8 +5,8 @@ import { cursos } from "@/lib/content";
 /**
  * As formações da IAgentics na /cursos. Desde 2026-10-14 (pedido do Rodrigo):
  * o título leva o LOGO da IAgentics no lugar da palavra, e cada formação abre
- * com um banner do professor (Vinícius no Fundamentos, Carol Cavalcante no Marketing com
- * IA): fundo escuro, foto à direita fundindo no escuro, nome e crédito à
+ * com um banner do professor (hoje só o Vinícius, no Fundamentos; a Carol Cavalcante saiu em
+ * 2026-12-07, fim da parceria): fundo escuro, foto à direita fundindo no escuro, nome e crédito à
  * esquerda — o formato dos banners de série que o catálogo teve em outubro.
  *
  * Embaixo do banner, só o que estiver preenchido em `cursos.formacoes`

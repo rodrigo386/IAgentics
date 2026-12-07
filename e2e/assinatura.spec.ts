@@ -148,9 +148,8 @@ test.describe("fluxo completo", () => {
 });
 
 /* A vitrine "Trilhas de Conhecimento" (2026-10-14, pedido do Rodrigo): seis
-   trilhas em linhas horizontais, 28 cursos publicados e 18 em breve, todos
-   com capa servida do nosso domínio (as em breve e a do Marketing com IA,
-   geradas no Remotion). */
+   trilhas em linhas horizontais, 27 cursos publicados e 18 em breve, todos
+   com capa servida do nosso domínio (as em breve, geradas no Remotion). */
 test("a /cursos mostra a vitrine da Solution em trilhas", async ({ page }) => {
   await page.goto("/cursos");
   const sec = page.getByRole("region", { name: "Trilhas de Conhecimento" });
@@ -162,13 +161,14 @@ test("a /cursos mostra a vitrine da Solution em trilhas", async ({ page }) => {
     "Liderança & Gestão",
     "Compras, Vendas & Supply 4.0",
   ]);
-  await expect(sec.getByRole("listitem")).toHaveCount(46);
-  await expect(sec.locator("img")).toHaveCount(46);
+  await expect(sec.getByRole("listitem")).toHaveCount(45);
+  await expect(sec.locator("img")).toHaveCount(45);
   /* Desde 2026-11-25 o nome e o professor de cada capa são TEXTO embaixo
      dela, e a capa ficou decorativa (alt vazio, sem repetir a legenda). */
   await expect(sec.getByRole("listitem").filter({ hasText: /Em breve$/ })).toHaveCount(18);
-  // O Marketing com IA fecha os publicados da trilha de IA (a "AI First" foi juntada a ela em 2026-10-19).
-  await expect(page.getByRole("list", { name: "IA, Dados & Tecnologia" }).getByRole("listitem").nth(7)).toHaveText("Marketing com IAProf. Carol Cavalcante");
+  // O Marketing com IA (Carol Cavalcante) saiu em 2026-12-07: a parceria terminou.
+  await expect(sec).not.toContainText("Marketing com IA");
+  await expect(sec).not.toContainText("Carol");
   await expect(sec.getByRole("listitem").filter({ hasText: "Fundamentos de IA para Negócios" }).first()).toContainText("Prof. Vinícius Ferreira");
   await expect(sec.getByRole("listitem").filter({ hasText: "Inovação" }).first()).toContainText("Prof. Léo Recondo");
   await expect(sec).not.toContainText("Excel");

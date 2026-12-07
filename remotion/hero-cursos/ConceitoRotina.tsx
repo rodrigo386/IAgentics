@@ -14,9 +14,7 @@ import { aparece, COR, curso, ent, FONTE, H, Marcas, MONO, mix, Preco, useT, W }
 const f = cursos.filmesHero.rotina;
 
 /** Foto de tela larga quando o curso tem professor fotografado. */
-const FOTO_LARGA: Record<string, { src: string; enquadre: string }> = {
-  "Marketing com IA": { src: "/academy/marketing-com-ia-capa.jpg", enquadre: "50% 22%" },
-};
+const FOTO_LARGA: Record<string, { src: string; enquadre: string }> = {};
 
 function Tela({ nome, larga, progresso }: { nome: string; larga: boolean; progresso: number }) {
   const c = curso(nome);
