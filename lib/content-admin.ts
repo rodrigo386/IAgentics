@@ -314,6 +314,32 @@ export const admin = {
       dasVisitas: (p: string) => `${p}% das visitas`,
       desde: (dia: string) => `Medindo desde ${dia}.`,
       semDados: "A medição dentro da página começou em 29/10/2026 e ainda não há eventos neste período.",
+      /** Por campo, desde 10/12/2026 (antes só se sabia que 6 começaram e 0 enviaram). */
+      campos: {
+        nome: "Nome completo",
+        email: "E-mail",
+        cpf: "CPF",
+        telefone: "Celular",
+        consentimento: "Autorização da cobrança",
+        compartilhamento: "Ciência do compartilhamento com o Pecege",
+      } as Record<string, string>,
+      porCampo: {
+        titulo: "Onde o formulário para",
+        desde: "Medido por campo desde 10/12/2026: o que veio antes não entra nestas listas.",
+        tocou: {
+          titulo: "Campos em que a pessoa tocou",
+          nota: "Contado uma vez por visita. O último campo da lista é onde a pessoa parou.",
+        },
+        bloqueio: {
+          titulo: "Onde o navegador barrou o envio",
+          nota: "O campo obrigatório vazio ou inválido que impediu o envio, contado uma vez por tentativa. Quem é barrado aqui nunca chega ao servidor.",
+        },
+        erro: {
+          titulo: "Por que o servidor recusou",
+          nota: "O motivo da recusa, com o mesmo texto que a pessoa leu embaixo do botão.",
+        },
+        nenhum: "Nenhum.",
+      },
       nota: "Cada etapa é contada sobre as visitas, não sobre a etapa anterior: alguém pode clicar em assinar sem rolar até o fim. São ações, não pessoas, e quem marcou \"não contar\" no painel fica de fora.",
     },
     graficos: {

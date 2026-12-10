@@ -9,6 +9,14 @@
  * Os da /bolsas vão na mesma tabela (eventos_cursos, dia + evento), com o
  * prefixo "bolsas_": é ele que separa os dois painéis.
  */
+/** Campos do formulário da assinatura (/cursos) que o NAVEGADOR pode barrar e em que se
+ *  mede o primeiro toque, e motivos com que o SERVIDOR recusa (as chaves de
+ *  cursos.assinatura.formulario.erros). Medidos desde 2026-12-10: de 114 visitas em
+ *  30 dias, 6 começaram o formulário e nenhuma o enviou, e sem isto não dá para
+ *  saber em que campo a pessoa para. */
+export const CAMPOS_CURSOS = ["nome", "email", "cpf", "telefone", "consentimento", "compartilhamento"] as const;
+export const MOTIVOS_CURSOS = ["nome", "email", "cpf", "telefone", "consentimento", "compartilhamento", "muitas_tentativas", "falha"] as const;
+
 export const EVENTOS_CURSOS = [
   "rolagem_50", // rolou até a metade da página
   "rolagem_100", // chegou ao fim da página
@@ -18,6 +26,9 @@ export const EVENTOS_CURSOS = [
   "formulario_envio", // apertou "Ir para o pagamento"
   "formulario_erro", // o envio voltou com erro (campo inválido, Asaas fora, etc.)
   "formulario_ok", // foi levado para a fatura
+  ...CAMPOS_CURSOS.map((c) => `formulario_campo_${c}` as const), // tocou neste campo pela primeira vez (o último campo tocado mostra onde a pessoa parou)
+  ...CAMPOS_CURSOS.map((c) => `formulario_bloqueio_${c}` as const), // o navegador barrou o envio neste campo
+  ...MOTIVOS_CURSOS.map((m) => `formulario_erro_${m}` as const), // o servidor recusou por este motivo
 ] as const;
 
 /** Campos do formulário da /bolsas que o NAVEGADOR pode barrar (required, type=email…).

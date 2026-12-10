@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cartao } from "@/components/admin/Cartao";
 import { admin } from "@/lib/content-admin";
+import { cursos as cursosTextos } from "@/lib/content";
+import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
 import { listarAssinaturas, type Assinatura } from "@/lib/assinatura/assinaturas";
 import { ETAPAS, etapaDoCliente, prazoDeLiberacao, type Etapa } from "@/lib/assinatura/fluxo";
 import { hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
@@ -356,6 +358,38 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
             <p className="text-sm text-fg-muted">
               {t.interno.erros(interno.totais.formulario_erro ?? 0)} · {t.interno.desde(dataCompleta(interno.inicio))}
             </p>
+            <h3 className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.interno.porCampo.titulo}</h3>
+            <p className="text-sm text-fg-muted">{t.interno.porCampo.desde}</p>
+            <div className="grid gap-8 md:grid-cols-3">
+              {(
+                [
+                  [t.interno.porCampo.tocou, CAMPOS_CURSOS.map((c) => [t.interno.campos[c] ?? c, interno.totais[`formulario_campo_${c}`] ?? 0] as const), false],
+                  [t.interno.porCampo.bloqueio, CAMPOS_CURSOS.map((c) => [t.interno.campos[c] ?? c, interno.totais[`formulario_bloqueio_${c}`] ?? 0] as const), true],
+                  [t.interno.porCampo.erro, MOTIVOS_CURSOS.map((m) => [cursosTextos.assinatura.formulario.erros[m] ?? m, interno.totais[`formulario_erro_${m}`] ?? 0] as const), true],
+                ] as const
+              ).map(([bloco, itens, ordenar]) => {
+                const com = itens.filter(([, n]) => n > 0);
+                if (ordenar) com.sort((a, b) => b[1] - a[1]);
+                return (
+                  <div key={bloco.titulo} className="flex flex-col gap-2">
+                    <h4 className="text-sm font-medium text-fg">{bloco.titulo}</h4>
+                    {com.length === 0 ? (
+                      <p className="text-sm text-fg-muted">{t.interno.porCampo.nenhum}</p>
+                    ) : (
+                      <ul className="flex flex-col gap-1 text-sm">
+                        {com.map(([rotulo, n]) => (
+                          <li key={rotulo} className="flex justify-between gap-4 border-b border-line py-1">
+                            <span className="text-fg">{rotulo}</span>
+                            <span className="tabular-nums text-fg">{numero.format(n)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="text-xs text-fg-muted">{bloco.nota}</p>
+                  </div>
+                );
+              })}
+            </div>
           </>
         )}
         <p className="max-w-[80ch] text-xs text-fg-muted">{t.interno.nota}</p>

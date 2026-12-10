@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { cursos } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
+import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
 
 /**
  * Formulário da assinatura da Solution (2026-10-14). Manda nome, e-mail, CPF,
@@ -40,10 +41,36 @@ export function AssinaturaForm({
   const [erro, setErro] = useState<string | null>(null);
   // Funil por dentro (2026-10-29): "começou o formulário" conta uma vez por visita.
   const comecou = useRef(false);
-  const aoComecar = () => {
+  // Medição por campo (2026-12-10): o primeiro toque em cada campo e o campo em que o
+  // NAVEGADOR barra o envio (só o primeiro de cada tentativa). Só o nome do evento sai
+  // daqui, nunca o que foi digitado.
+  const tocados = useRef(new Set<string>());
+  const ultimoBloqueio = useRef(0);
+  const nomeDoCampo = (alvo: EventTarget): (typeof CAMPOS_CURSOS)[number] | null => {
+    const nome = (alvo as HTMLInputElement).name;
+    return (CAMPOS_CURSOS as readonly string[]).includes(nome) ? (nome as (typeof CAMPOS_CURSOS)[number]) : null;
+  };
+  const aoComecar = (e: FocusEvent<HTMLFormElement>) => {
+    const campo = nomeDoCampo(e.target);
+    if (campo && !tocados.current.has(campo)) {
+      tocados.current.add(campo);
+      registrar(`formulario_campo_${campo}`);
+    }
     if (comecou.current) return;
     comecou.current = true;
     registrar("formulario_inicio");
+  };
+  /** O navegador dispara `invalid` em cada campo barrado, de uma vez: conta o primeiro. */
+  const aoBarrar = (e: FormEvent<HTMLFormElement>) => {
+    const agora = Date.now();
+    if (agora - ultimoBloqueio.current < 1000) return;
+    ultimoBloqueio.current = agora;
+    const campo = nomeDoCampo(e.target);
+    if (campo) registrar(`formulario_bloqueio_${campo}`);
+  };
+  const recusa = (motivo: unknown) => {
+    const m = (MOTIVOS_CURSOS as readonly unknown[]).includes(motivo) ? (motivo as (typeof MOTIVOS_CURSOS)[number]) : "falha";
+    registrar(`formulario_erro_${m}`);
   };
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -73,9 +100,11 @@ export function AssinaturaForm({
         return;
       }
       registrar("formulario_erro");
+      recusa(corpo.error);
       setErro(t.erros[corpo.error] ?? t.erros.falha);
     } catch {
       registrar("formulario_erro");
+      recusa("falha");
       setErro(t.erros.falha);
     }
     setEnviando(false);
@@ -85,7 +114,7 @@ export function AssinaturaForm({
   const rotulo = "font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted";
 
   return (
-    <form onSubmit={enviar} onFocusCapture={aoComecar} className="flex flex-col gap-4">
+    <form onSubmit={enviar} onFocusCapture={aoComecar} onInvalidCapture={aoBarrar} className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5">
         <span className={rotulo}>{t.nome}</span>
         <input name="nome" required autoComplete="name" className={campo} />

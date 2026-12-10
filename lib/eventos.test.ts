@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { bolsas, reforma } from "./content";
+import { bolsas, cursos, reforma } from "./content";
 import { nexoDemo } from "./nexo-demo/textos";
 import { admin } from "./content-admin";
-import { CAMPOS_BOLSAS, CAMPOS_DEMO, EVENTOS_BOLSAS, EVENTOS_DEMO, MOTIVOS_DEMO, EVENTOS_CURSOS, EVENTOS_REFORMA, eventoValido, MOTIVOS_BOLSAS, MOTIVOS_REFORMA } from "./eventos";
+import { CAMPOS_BOLSAS, CAMPOS_CURSOS, MOTIVOS_CURSOS, CAMPOS_DEMO, EVENTOS_BOLSAS, EVENTOS_DEMO, MOTIVOS_DEMO, EVENTOS_CURSOS, EVENTOS_REFORMA, eventoValido, MOTIVOS_BOLSAS, MOTIVOS_REFORMA } from "./eventos";
 
 describe("eventoValido", () => {
   it("aceita só a lista fechada", () => {
@@ -61,5 +61,21 @@ describe("eventos do Nexo Demo (2026-12-03)", () => {
     for (const c of CAMPOS_DEMO) expect(admin.nexoDemo.dentro.bloqueios.campos[c]).toBeTruthy();
     const usados = [...admin.nexoDemo.dentro.etapas.flatMap((e) => e.eventos), ...admin.nexoDemo.dentro.outros.itens.map((x) => x.evento)];
     expect(usados.every((e) => (EVENTOS_DEMO as readonly string[]).includes(e))).toBe(true);
+  });
+});
+
+describe("eventos por campo do formulário da /cursos (2026-12-10)", () => {
+  it("são aceitos pelo endpoint e ficam na lista da /cursos", () => {
+    expect(eventoValido("formulario_campo_cpf")).toBe(true);
+    expect(eventoValido("formulario_bloqueio_consentimento")).toBe(true);
+    expect(eventoValido("formulario_erro_cpf")).toBe(true);
+    expect(eventoValido("formulario_erro_inventado")).toBe(false);
+    expect(EVENTOS_CURSOS.some((e) => e.startsWith("bolsas_") || e.startsWith("demo_") || e.startsWith("reforma_"))).toBe(false);
+  });
+  it("os motivos medidos são os motivos que o formulário sabe explicar", () => {
+    expect([...MOTIVOS_CURSOS].sort()).toEqual(Object.keys(cursos.assinatura.formulario.erros).sort());
+  });
+  it("todo campo medido tem rótulo no painel", () => {
+    for (const c of CAMPOS_CURSOS) expect(admin.cursos.interno.campos[c], c).toBeTruthy();
   });
 });
