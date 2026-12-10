@@ -101,6 +101,9 @@ test("academy, home e artigos levam para a assinatura", async ({ page }) => {
   await page.goto(artigo!);
   await expect(page.getByRole("heading", { name: "Leve isso para o seu dia a dia" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Conhecer as trilhas" })).toHaveAttribute("href", "/cursos");
+  // Divulgação do pacote de e-books no fim de todo artigo (2026-12-09).
+  await expect(page.getByRole("heading", { name: "Pacote com 3 e-books de IA em Compras" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Conhecer o pacote" })).toHaveAttribute("href", "https://rgoalves.hotmart.host/pacote-3-ebooks-ia-compras");
 });
 
 /* Item 1: os eventos da página chegam ao banco, só os da lista fechada. */

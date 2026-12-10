@@ -1398,6 +1398,17 @@ export const artigos = {
     texto: `As trilhas de IA aplicada e de Compras, Vendas & Supply 4.0 estão na assinatura da IAgentics Academy, na Solution, a plataforma online do Pecege. ${PRECO_MENSAL} por mês, com 7 dias de garantia.`,
     cta: "Conhecer as trilhas",
   },
+  /** Divulgação do pacote de e-books do Rodrigo, no fim de cada artigo
+   *  (2026-12-09, pedido dele). Link externo (Hotmart); sem preço no texto,
+   *  porque ele muda lá e aqui ficaria velho. */
+  ctaEbooks: {
+    eyebrow: "E-books",
+    titulo: "Pacote com 3 e-books de IA em Compras",
+    texto:
+      "IA generativa no dia a dia de Compras, como medir o ROI da IA e as práticas globais de Procurement, em três e-books reunidos num pacote só, do Rodrigo Costa.",
+    cta: "Conhecer o pacote",
+    href: "https://rgoalves.hotmart.host/pacote-3-ebooks-ia-compras",
+  },
   /* `meta` é o que vai para <title> e <meta description>; `hero.titulo` é o
      H1 na tela, e os dois NÃO são a mesma coisa. Na página, "Artigos" basta:
      a pessoa já sabe onde está. No resultado de busca ela não sabe, e foi por

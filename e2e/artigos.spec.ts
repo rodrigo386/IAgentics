@@ -97,7 +97,8 @@ test("o artigo do mapa de cotação traz a explicação animada com os passos em
   await expect(explicador.locator("ol li")).toHaveCount(5);
   // O corpo vem partido no marcador (antes e depois da animação), e o
   // marcador em si não vira texto em nenhuma das partes.
-  await expect(page.locator(".artigo-corpo")).toHaveCount(2);
+  // Três partes: antes da animação, entre ela e a FAQ, e depois da FAQ (o artigo ganhou FAQ em 2026-10-09).
+  await expect(page.locator(".artigo-corpo")).toHaveCount(3);
   for (const parte of await page.locator(".artigo-corpo").all()) await expect(parte).not.toContainText("explicador:");
 });
 

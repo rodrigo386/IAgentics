@@ -162,6 +162,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                   {t.ctaCursos.cta}
                 </Link>
               </aside>
+
+              {/* Divulgação do pacote de e-books (2026-12-09, pedido do Rodrigo). */}
+              <aside aria-labelledby="cta-ebooks" className="mt-6 border border-line bg-surface p-6 sm:p-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{t.ctaEbooks.eyebrow}</p>
+                <h2 id="cta-ebooks" className="mt-3 text-2xl font-medium tracking-[-0.02em] text-fg">
+                  {t.ctaEbooks.titulo}
+                </h2>
+                <p className="mt-3 max-w-[60ch] leading-relaxed text-fg-muted">{t.ctaEbooks.texto}</p>
+                <a
+                  href={t.ctaEbooks.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-6 inline-block rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors hover:border-fg"
+                >
+                  {t.ctaEbooks.cta}
+                </a>
+              </aside>
             </div>
           </div>
         </article>
