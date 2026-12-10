@@ -316,9 +316,9 @@ test("sair da demo volta ao cadastro, e o celular não ganha rolagem de lado", a
 
 test("o servidor valida o cadastro, o link de acesso e protege o painel", async ({ request }) => {
   const dados = { nome: "Ana Souza", email: `x-${Date.now()}@exemplo-teste.com`, empresa: "Empresa", celular: "11988887777", linkedin: "ana-souza", ciencia: true };
-  const semLinkedin = await request.post("/api/nexo-demo", { data: { ...dados, linkedin: "" } });
-  expect(semLinkedin.status()).toBe(422);
-  expect((await semLinkedin.json()).error).toBe("linkedin");
+  // LinkedIn opcional (2026-12-10): sem ele o cadastro entra.
+  const semLinkedin = await request.post("/api/nexo-demo", { data: { ...dados, email: `sl-${Date.now()}@exemplo-teste.com`, linkedin: "" } });
+  expect(semLinkedin.status()).toBe(200);
   expect((await (await request.post("/api/nexo-demo", { data: { ...dados, nome: "" } })).json()).error).toBe("nome");
   expect((await request.post("/api/nexo-demo", { data: { ...dados, ciencia: false } })).status()).toBe(422);
 

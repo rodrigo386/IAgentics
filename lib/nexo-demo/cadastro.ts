@@ -8,7 +8,7 @@ import { PASSO_FINAL } from "./regras";
  * valida com este código e os testes cobrem sem banco.
  */
 export type CadastroValido = { nome: string; email: string; empresa: string; celular: string; linkedin: string };
-export type Motivo = "nome" | "email" | "empresa" | "celular" | "linkedin" | "ciencia";
+export type Motivo = "nome" | "email" | "empresa" | "celular" | "ciencia";
 
 const texto = (v: unknown, max = 160) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
 
@@ -22,8 +22,10 @@ export function validarCadastro(corpo: unknown): { ok: true; dados: CadastroVali
   if (empresa.length < 2) return { ok: false, motivo: "empresa" };
   const celular = texto(c.celular, 40).replace(/\D/g, "");
   if (celular.length < 10 || celular.length > 13) return { ok: false, motivo: "celular" };
-  const linkedin = normalizarLinkedin(c.linkedin);
-  if (!linkedin) return { ok: false, motivo: "linkedin" };
+  /* Opcional desde 2026-12-10: dos 16 envios do cadastro só 2 entraram, e 10
+     foram barrados por "Confira o LinkedIn". Vazio grava ""; fora do formato
+     fica como a pessoa digitou (o painel só faz link do que é https://). */
+  const linkedin = normalizarLinkedin(c.linkedin) ?? texto(c.linkedin, 300);
   if (c.ciencia !== true) return { ok: false, motivo: "ciencia" };
   return { ok: true, dados: { nome, email, empresa, celular, linkedin } };
 }

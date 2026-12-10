@@ -71,9 +71,13 @@ export default async function AdminNexoDemo() {
                       {l.celular}
                     </td>
                     <td className="px-4 py-3 text-fg-muted">
-                      <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
-                        {l.linkedin.replace("https://www.linkedin.com/", "")}
-                      </a>
+                      {l.linkedin.startsWith("https://") ? (
+                        <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                          {l.linkedin.replace("https://www.linkedin.com/", "")}
+                        </a>
+                      ) : (
+                        l.linkedin || "—"
+                      )}
                     </td>
                     <td className={`px-4 py-3 ${l.concluiuEm ? "font-medium text-fg" : "text-fg-muted"}`}>
                       {l.passo + 1}/{PASSOS.length} · {PASSOS[l.passo] ?? PASSOS[0]}

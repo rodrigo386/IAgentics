@@ -536,7 +536,7 @@ export function emailAvisoNexoDemo(lead: { nome: string; email: string; empresa:
     ["Empresa", lead.empresa],
     ["E-mail", lead.email],
     ["Celular", lead.celular],
-    ["LinkedIn", lead.linkedin],
+    ["LinkedIn", lead.linkedin || "não informado"],
   ];
   const nota = momento === "entrou" ? "Acabou de entrar na demonstração." : "Levou o processo até a ordem de compra. Bom momento para o contato.";
   return {

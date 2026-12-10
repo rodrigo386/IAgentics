@@ -384,14 +384,16 @@ describe("Nexo Demo: cadastro", () => {
     expect(motivo({ email: "ana@" })).toBe("email");
     expect(motivo({ empresa: " " })).toBe("empresa");
     expect(motivo({ celular: "9999" })).toBe("celular");
-    expect(motivo({ linkedin: "" })).toBe("linkedin");
+    // O LinkedIn é opcional (2026-12-10): vazio ou fora do formato não barra.
+    expect(motivo({ linkedin: "" })).toBeNull();
+    expect(motivo({ linkedin: "rodrigo.costa" })).toBeNull();
     expect(motivo({ ciencia: "on" })).toBe("ciencia");
     expect(motivo({})).toBeNull();
     expect(validarCadastro(null).ok).toBe(false);
   });
 
   it("todo motivo de recusa tem mensagem no formulário", () => {
-    for (const m of ["nome", "email", "empresa", "celular", "linkedin", "ciencia", "limite", "falha"]) expect(nexoDemo.formulario.erros[m]).toBeTruthy();
+    for (const m of ["nome", "email", "empresa", "celular", "ciencia", "limite", "falha"]) expect(nexoDemo.formulario.erros[m]).toBeTruthy();
   });
 
   it("token e passo só valem no formato certo", () => {

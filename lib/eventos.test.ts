@@ -53,7 +53,9 @@ describe("eventos do Nexo Demo (2026-12-03)", () => {
     expect(EVENTOS_DEMO.every((e) => e.startsWith("demo_"))).toBe(true);
   });
   it("os motivos medidos são os motivos que o cadastro sabe explicar", () => {
-    expect([...MOTIVOS_DEMO].sort()).toEqual(Object.keys(nexoDemo.formulario.erros).sort());
+    // "linkedin" ficou na lista só pelo histórico: o campo virou opcional em 2026-12-10 e não há mais recusa por ele.
+    const medidos = [...MOTIVOS_DEMO].filter((m) => m !== "linkedin");
+    expect(medidos.sort()).toEqual(Object.keys(nexoDemo.formulario.erros).sort());
   });
   it("todo campo medido tem rótulo no painel e todo evento do painel é da demo", () => {
     for (const c of CAMPOS_DEMO) expect(admin.nexoDemo.dentro.bloqueios.campos[c]).toBeTruthy();

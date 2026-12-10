@@ -390,7 +390,6 @@ function Entrada({
               <span className={rotuloCampo}>{f.linkedin}</span>
               <input
                 name="linkedin"
-                required
                 autoComplete="off"
                 autoCapitalize="none"
                 spellCheck={false}
