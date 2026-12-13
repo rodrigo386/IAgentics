@@ -1,7 +1,7 @@
 ---
 titulo: "Saving em Compras: o que é, como calcular e como apresentar ao CFO"
-tituloSeo: "Saving em Compras: o que é e como calcular (com exemplo)"
-descricao: "Saving em compras: o que é, a fórmula de cálculo, a diferença entre saving realizado e custo evitado e como apresentar o resultado ao CFO. Com exemplo."
+tituloSeo: "Saving em compras: o que é, fórmula e hard vs soft saving"
+descricao: "Saving em compras é a redução de custo medida contra um baseline e multiplicada pelo volume comprado. Fórmula, hard e soft saving, custo evitado e como mostrar ao CFO."
 slug: "saving-em-compras-para-o-cfo"
 data: 2026-10-14
 autor: "Rodrigo Costa"

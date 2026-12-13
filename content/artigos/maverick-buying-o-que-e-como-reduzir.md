@@ -1,7 +1,7 @@
 ---
 titulo: "Maverick buying: o que é, quanto custa e como reduzir"
-tituloSeo: "Maverick buying: o que é e como reduzir | IAgentics"
-descricao: "Maverick buying é a compra feita por fora do processo aprovado. Veja por que acontece, como medir e como reduzir sem travar a operação."
+tituloSeo: "Maverick buying (maverick spend): o que é e como reduzir"
+descricao: "Maverick buying, ou maverick spend, é a compra feita por fora do processo aprovado. Veja por que acontece, como medir e como reduzir sem travar a operação."
 slug: "maverick-buying-o-que-e-como-reduzir"
 data: 2026-10-09
 autor: "Rodrigo Costa"

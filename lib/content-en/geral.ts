@@ -361,7 +361,7 @@ export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
       platform: "From maturity to results",
       scope: ["Assessment", "Consulting", "Training"],
       cta: "Explore AI Spend Lab",
-      href: "/en/spend-lab",
+      href: "/en",
       image: "/agent-spend.jpg",
       imageAlt: "Hands examining printed spend reports with a magnifying glass",
     },
