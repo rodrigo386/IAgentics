@@ -3376,7 +3376,7 @@ export const reforma = {
   nexo: {
     titulo: "Quer o custo líquido em todo mapa de cotação?",
     texto: "O Nexo compara as propostas dos fornecedores no mapa de cotação. Fale com a gente para ver o crédito de IBS e CBS entrar nessa conta.",
-    cta: "Conhecer o Nexo",
+    cta: "Conhecer o Nexo",    demo: "Testar o Nexo Demo",
   },
   email: {
     assunto: "Seu comparativo de cotações na Reforma Tributária",

@@ -220,6 +220,8 @@ As premissas internas continuam com quem conhece a operação: o custo da hora
 parada, a vida útil esperada, a taxa de desconto. E a decisão continua com o
 comprador, que assina a escolha e o motivo dela.
 
+Um dos componentes do custo que mais escapa da planilha é o prazo: veja [o que compõe o lead time e como reduzir a sua parte](/artigos/lead-time-de-fornecedores).
+
 <!-- faq -->
 
 Se as suas cotações ainda chegam por e-mail e PDF e a comparação para no preço

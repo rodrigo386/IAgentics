@@ -167,6 +167,8 @@ decisão de menos.
 
 Onde no seu processo isso acontece hoje?
 
+Se a dúvida é se o seu caso pede um agente ou só automação, leia [agente de IA em Compras não é agentic commerce](/artigos/agente-de-ia-em-compras-nao-e-agentic-commerce). Para o time aprender na prática, há o guia do [curso de IA para Compras](/artigos/curso-de-ia-para-compras).
+
 <!-- faq -->
 
 ---

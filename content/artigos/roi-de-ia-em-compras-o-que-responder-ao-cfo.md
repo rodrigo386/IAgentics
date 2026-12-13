@@ -167,6 +167,8 @@ Se o terceiro slide for forte, o CFO vai pedir pra ver mais. Se for fraco, ele
 vai dizer "ótimo trabalho, continua assim" — que é o jeito educado de dizer "não
 vou aprovar fase 2".
 
+A estrutura da apresentação pesa tanto quanto o número: [como fazer um pitch](/artigos/como-fazer-pitch-de-vendas) cobre roteiro e erros comuns, e a estrutura serve também para apresentar um piloto de IA.
+
 <!-- faq -->
 
 ---

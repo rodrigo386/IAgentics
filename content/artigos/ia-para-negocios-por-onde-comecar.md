@@ -100,6 +100,8 @@ o ganho individual em resultado para o negócio.
 - **Expectativa irreal.** O ganho aparece processo a processo, não de uma
   vez.
 
+Se a pergunta é a mudança maior em torno da IA, veja [transformação digital: o que é e por onde começar](/artigos/transformacao-digital-o-que-e-por-onde-comecar).
+
 ## Como aprender na prática
 
 A [assinatura da plataforma Solution](/cursos), do Pecege, dá acesso às

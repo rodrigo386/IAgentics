@@ -222,6 +222,8 @@ O que continua com o comprador é a parte que define a qualidade da RFP:
 escrever o escopo, escolher os critérios e os pesos, e decidir. Quanto melhor
 o documento, melhor o que qualquer ferramenta consegue fazer com as respostas.
 
+Para montar o texto do pedido sem partir da página em branco, o [gerador de pedido de cotação](/ferramentas/pedido-de-cotacao) monta escopo, prazos e critérios a partir do que você quer comprar.
+
 <!-- faq -->
 
 Se as suas cotações chegam em formatos que ninguém consegue comparar, vale

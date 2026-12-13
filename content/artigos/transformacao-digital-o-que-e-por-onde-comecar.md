@@ -95,6 +95,8 @@ Para provar o valor de um piloto, veja
 - **Esquecer as pessoas.** A experiência do funcionário é um dos domínios da
   própria transformação.
 
+Para desenhar um processo antes de digitalizá-lo, vale conhecer o [Design Thinking aplicado a processos internos](/artigos/design-thinking-o-que-e-como-aplicar).
+
 ## Cursos de tecnologia e mudança na plataforma Solution
 
 A [assinatura da plataforma Solution](/cursos), do Pecege, dá acesso às

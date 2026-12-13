@@ -135,6 +135,8 @@ Para gestores e áreas de negócio, uma ordem que funciona é esta:
 4. DAX para criar as medidas da sua área.
 5. Publicação e compartilhamento no serviço do Power BI.
 
+O que fazer com o painel depois de pronto está em [visualização de dados: boas práticas para dashboards e relatórios de gestão](/artigos/visualizacao-de-dados-boas-praticas-para-gestores).
+
 ## Cursos de Power BI e dados na plataforma Solution
 
 A [assinatura da plataforma Solution](/cursos), do Pecege, dá acesso às

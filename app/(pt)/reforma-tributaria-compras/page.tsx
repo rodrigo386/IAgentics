@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { ArrowDown, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -214,13 +215,19 @@ export default function Page() {
             <div className="flex flex-col gap-4 border border-line bg-surface p-6 sm:p-8 lg:col-span-5 lg:col-start-8">
               <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg">{nexo.titulo}</h2>
               <p className="leading-relaxed text-fg-muted">{nexo.texto}</p>
-              <div>
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/nexo/compras"
                   className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
                 >
                   <span className="whitespace-nowrap">{nexo.cta}</span>
                   <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href={ROTA_NEXO_DEMO}
+                  className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+                >
+                  <span className="whitespace-nowrap">{nexo.demo}</span>
                 </Link>
               </div>
             </div>

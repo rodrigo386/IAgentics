@@ -38,7 +38,7 @@ interface Props {
   linkNexo?: string;
 }
 
-export default function Buscador({ api, buscaInicial, linkNexo = '/nexo' }: Props) {
+export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras' }: Props) {
   const [form, setForm] = useState<BuscaInput>(buscaInicial ?? {
     produto: '', uf: '', municipio: '', valor: undefined, tipos: { fabricantes: true, distribuidores: true }, incluirMicro: false,
   });

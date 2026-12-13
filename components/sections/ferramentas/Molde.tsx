@@ -113,7 +113,7 @@ export function Molde({
               <p className="leading-relaxed text-fg-muted">{c.nexo.texto}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/nexo" className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
+              <Link href="/nexo/compras" className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
                 <span className="whitespace-nowrap">{c.nexo.cta}</span>
                 <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>

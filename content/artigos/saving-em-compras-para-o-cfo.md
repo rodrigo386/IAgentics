@@ -309,7 +309,8 @@ Antes de fechar a régua, vale saber em que ponto a sua área está:
 [avalie a maturidade da sua área de Compras](/diagnose-compras) com a Diagnose
 gratuita, em sete pilares. E se a dificuldade é registrar cotação, contrato e
 pedido no mesmo lugar, o módulo de Compras do [Nexo](/nexo/compras) cobre requisição,
-cotação, contratos, homologação e análise de gastos.
+cotação, contratos, homologação e análise de gastos. Para ver o fluxo antes de
+falar com alguém, há uma [demonstração do Nexo](/nexo/demo) com dados fictícios.
 
 Se você precisa fechar a régua de saving com a sua controladoria, ou montar o
 relatório do próximo fechamento, a IAgentics pode ajudar a desenhar o método e os

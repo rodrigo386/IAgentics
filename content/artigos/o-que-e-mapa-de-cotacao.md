@@ -127,4 +127,6 @@ Se você ainda monta o mapa à mão e quer acelerar a análise, o [prompt de map
 comparativo](/artigos/prompts-para-compras) é um começo — com a ressalva, que
 vale para qualquer prompt, de não colar ali dado que não pode sair da empresa.
 
+O mapa só compara bem se as propostas chegam no mesmo formato, e isso se decide antes, no pedido: veja [como montar uma RFP que gera propostas comparáveis](/artigos/como-montar-uma-rfp-de-compras) ou use o [gerador de pedido de cotação](/ferramentas/pedido-de-cotacao), grátis e no navegador.
+
 <!-- faq -->

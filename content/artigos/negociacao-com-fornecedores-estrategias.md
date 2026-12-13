@@ -156,6 +156,8 @@ Para ver como começar a usar IA em Compras de forma simples, leia
 - **Tratar toda categoria igual.** Gastar semanas em item não crítico e dez
   minutos num contrato estratégico.
 
+Prazo de entrega também entra na negociação: [lead time de fornecedores](/artigos/lead-time-de-fornecedores) explica o que dá para pedir e o que depende de você.
+
 ## Cursos de negociação e relacionamento na plataforma Solution
 
 A [assinatura da plataforma Solution](/cursos), do Pecege, dá acesso às
