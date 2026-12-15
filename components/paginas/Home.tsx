@@ -13,6 +13,7 @@ import { alternatesDe, faqJsonLd, organizacaoJsonLd, ogDaPagina, solucoesJsonLd,
 import { SecaoFaq } from "@/components/sections/Faq";
 import { definirLingua, textosEm } from "@/lib/textos";
 import type { Lingua } from "@/lib/i18n";
+import type { ReactNode } from "react";
 
 /* A home nos dois idiomas (/ e /en, 2026-11-06). Canonical e og:url são
    declarados PÁGINA A PÁGINA, nunca no layout: metadata do Next é herdada. */
@@ -45,7 +46,8 @@ export function faqDaHome(lingua: Lingua) {
   ];
 }
 
-export function PaginaHome({ lingua }: { lingua: Lingua }) {
+/* `hero`: a prévia /preview/hero (2026-12-15) troca só o hero e mantém o resto. */
+export function PaginaHome({ lingua, hero }: { lingua: Lingua; hero?: ReactNode }) {
   definirLingua(lingua);
   const { solutions } = textosEm(lingua);
   const faq = faqDaHome(lingua);
@@ -58,7 +60,7 @@ export function PaginaHome({ lingua }: { lingua: Lingua }) {
       {lingua === "pt" ? <JsonLd dados={websiteJsonLd()} /> : null}
       <Nav contato="#contato" />
       <main id="conteudo">
-        <Hero />
+        {hero ?? <Hero />}
         <Problema />
         {/* Três soluções em português desde 2026-12-03 (Nexo Compras, Nexo
             Gestão de Ativos e Academy). O inglês segue com os dois cartões:

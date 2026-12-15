@@ -3673,3 +3673,78 @@ export const sorteio = {
 /** Nexo Demo (2026-11-27): textos e dados fictícios em arquivo à parte, pelo tamanho. */
 export { nexoDemo } from "./nexo-demo/textos";
 export { ferramentas } from "./ferramentas/textos";
+
+/**
+ * PRÉVIA do hero da home inspirado na exa.ai (2026-12-15, pedido do Rodrigo:
+ * "na hero, quero fazer algo assim https://exa.ai/", "faça em preview").
+ * Fundo violeta de ponta a ponta, sala em perspectiva com documentos de
+ * Compras flutuando e um painel onde a pergunta ao Nexo é digitada e as
+ * respostas aparecem. Só em português enquanto for prévia: promovida, ganha o
+ * inglês em lib/content-en e passa a sair de `textos()`.
+ * Os casos usam os fornecedores e itens inventados do Nexo Demo.
+ */
+export const heroPalco = {
+  ctaDemo: "Testar o Nexo Demo",
+  painel: {
+    rotulo: "Pergunte ao Nexo",
+    subrotulo: "Agentes de IA dentro do ambiente da sua empresa",
+    lendo: "Lendo o pedido",
+    respostas: (n: number) => `${n} respostas`,
+    limpar: "Limpar",
+    enviar: "Enviar",
+    pausar: "Pausar a demonstração",
+    continuar: "Continuar a demonstração",
+    abas: [
+      {
+        id: "requisicao",
+        nome: "Requisição",
+        pergunta: "Preciso de 20 notebooks para o time comercial até o dia 20",
+        respostas: [
+          { texto: "Item reconhecido no catálogo: Notebook 14 polegadas, i7, 32 GB", rotulo: "Catálogo" },
+          { texto: "Centro de custo Comercial, entrega na unidade São Paulo", rotulo: "Requisição" },
+          { texto: "Aprovação do gestor da área, pela alçada de compra", rotulo: "Alçada" },
+          { texto: "Quatro fornecedores homologados para a categoria", rotulo: "Fornecedores" },
+          { texto: "RC-0142 pronta para seguir para aprovação", rotulo: "Status" },
+        ],
+      },
+      {
+        id: "cotacao",
+        nome: "Cotação",
+        pergunta: "Compare as propostas da RC-0142 e indique a vencedora",
+        respostas: [
+          { texto: "Alfa Suprimentos Ltda tem o melhor custo total", rotulo: "Vencedora" },
+          { texto: "Prisma Comércio e Serviços entrega no menor prazo", rotulo: "Prazo" },
+          { texto: "Distribuidora Horizonte paga em 30 dias", rotulo: "Condição" },
+          { texto: "Norte Sul Atacado ainda não respondeu, lembrete enviado", rotulo: "Portal" },
+          { texto: "Mapa comparativo pronto para a aprovação", rotulo: "Mapa" },
+        ],
+      },
+      {
+        id: "gastos",
+        nome: "Gastos",
+        pergunta: "Onde estamos comprando sem cotação neste trimestre?",
+        respostas: [
+          { texto: "Manutenção predial concentra as compras fora do processo", rotulo: "Spend" },
+          { texto: "O mesmo item de TI comprado de três fornecedores, a preços diferentes", rotulo: "Preço" },
+          { texto: "Material de escritório pedido toda semana, em pedidos pequenos", rotulo: "Frequência" },
+          { texto: "Saving realizado contra a meta, por comprador", rotulo: "Sala de Comando" },
+          { texto: "Painel montado pela MIA, pronto para salvar", rotulo: "Painel" },
+        ],
+      },
+      {
+        id: "ativos",
+        nome: "Ativos",
+        pergunta: "Quais equipamentos ainda estão com colaboradores desligados?",
+        respostas: [
+          { texto: "Recolhimento atrasado há 8 dias, dois notebooks", rotulo: "Desligamento" },
+          { texto: "24 termos de responsabilidade pendentes de assinatura", rotulo: "Termos" },
+          { texto: "Leasing de notebooks termina em 56 dias", rotulo: "Leasing" },
+          { texto: "Linhas móveis ativas sem colaborador vinculado", rotulo: "Linhas" },
+          { texto: "Custo mensal por centro de custo atualizado", rotulo: "Custo" },
+        ],
+      },
+    ],
+  },
+  /** Os documentos que flutuam na sala (decorativos, aria-hidden). */
+  documentos: ["RC", "NF-e", "OC", "Cotação", "Proposta", "Contrato", "Termo", "Mapa"],
+};
