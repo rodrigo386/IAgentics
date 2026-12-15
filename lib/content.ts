@@ -3685,12 +3685,17 @@ export { ferramentas } from "./ferramentas/textos";
  */
 export const heroPalco = {
   ctaDemo: "Testar o Nexo Demo",
+  /** O painel no desenho da MIA dentro do Nexo (2026-12-15, pedido do Rodrigo:
+      "o design do chat deve ser similar ao da MIA ... para gerar familiaridade"),
+      com um gráfico em cada resposta. Fornecedores e itens são os do Nexo Demo. */
   painel: {
-    rotulo: "Pergunte ao Nexo",
-    subrotulo: "Agentes de IA dentro do ambiente da sua empresa",
-    lendo: "Lendo o pedido",
-    respostas: (n: number) => `${n} respostas`,
-    limpar: "Limpar",
+    rotulo: "Pergunte à MIA",
+    nome: "MIA",
+    subrotulo: "A IA do Nexo, dentro do ambiente da sua empresa",
+    voce: "Você",
+    campo: "Pergunte à MIA ou digite / para ver os comandos",
+    saudacao: "Oi! Sou a MIA, a IA do Nexo. Abro e preencho requisições, comparo propostas, monto gráficos de gasto e acompanho os ativos da empresa.",
+    lendo: "A MIA está lendo o pedido",
     enviar: "Enviar",
     pausar: "Pausar a demonstração",
     continuar: "Continuar a demonstração",
@@ -3699,48 +3704,83 @@ export const heroPalco = {
         id: "requisicao",
         nome: "Requisição",
         pergunta: "Preciso de 20 notebooks para o time comercial até o dia 20",
-        respostas: [
-          { texto: "Item reconhecido no catálogo: Notebook 14 polegadas, i7, 32 GB", rotulo: "Catálogo" },
-          { texto: "Centro de custo Comercial, entrega na unidade São Paulo", rotulo: "Requisição" },
-          { texto: "Aprovação do gestor da área, pela alçada de compra", rotulo: "Alçada" },
-          { texto: "Quatro fornecedores homologados para a categoria", rotulo: "Fornecedores" },
-          { texto: "RC-0142 pronta para seguir para aprovação", rotulo: "Status" },
+        resposta: "Achei o item no catálogo e montei a RC-0142. O preço pago por ele caiu nos últimos seis meses:",
+        grafico: {
+          tipo: "colunas",
+          titulo: "Notebook 14 polegadas, preço médio pago",
+          dados: [
+            { rotulo: "jun", valor: 68, texto: "R$ 6,8 mil" },
+            { rotulo: "jul", valor: 66, texto: "R$ 6,6 mil" },
+            { rotulo: "ago", valor: 67, texto: "R$ 6,7 mil" },
+            { rotulo: "set", valor: 64, texto: "R$ 6,4 mil" },
+            { rotulo: "out", valor: 62, texto: "R$ 6,2 mil" },
+            { rotulo: "nov", valor: 61, texto: "R$ 6,1 mil", destaque: true },
+          ],
+        },
+        itens: [
+          "Centro de custo Comercial, entrega na unidade São Paulo",
+          "Aprovação do gestor da área, pela alçada de compra",
+          "Quatro fornecedores homologados para a categoria",
         ],
       },
       {
         id: "cotacao",
         nome: "Cotação",
         pergunta: "Compare as propostas da RC-0142 e indique a vencedora",
-        respostas: [
-          { texto: "Alfa Suprimentos Ltda tem o melhor custo total", rotulo: "Vencedora" },
-          { texto: "Prisma Comércio e Serviços entrega no menor prazo", rotulo: "Prazo" },
-          { texto: "Distribuidora Horizonte paga em 30 dias", rotulo: "Condição" },
-          { texto: "Norte Sul Atacado ainda não respondeu, lembrete enviado", rotulo: "Portal" },
-          { texto: "Mapa comparativo pronto para a aprovação", rotulo: "Mapa" },
+        resposta: "A Alfa Suprimentos tem o melhor custo total entre as três propostas recebidas:",
+        grafico: {
+          tipo: "barras",
+          titulo: "Custo total por proposta",
+          dados: [
+            { rotulo: "Alfa Suprimentos", valor: 1214, texto: "R$ 121,4 mil", destaque: true },
+            { rotulo: "Prisma Comércio", valor: 1279, texto: "R$ 127,9 mil" },
+            { rotulo: "Distribuidora Horizonte", valor: 1312, texto: "R$ 131,2 mil" },
+          ],
+        },
+        itens: [
+          "Prisma entrega no menor prazo, em 5 dias",
+          "Norte Sul Atacado ainda não respondeu, lembrete enviado",
+          "Mapa comparativo pronto para a aprovação",
         ],
       },
       {
         id: "gastos",
         nome: "Gastos",
         pergunta: "Onde estamos comprando sem cotação neste trimestre?",
-        respostas: [
-          { texto: "Manutenção predial concentra as compras fora do processo", rotulo: "Spend" },
-          { texto: "O mesmo item de TI comprado de três fornecedores, a preços diferentes", rotulo: "Preço" },
-          { texto: "Material de escritório pedido toda semana, em pedidos pequenos", rotulo: "Frequência" },
-          { texto: "Saving realizado contra a meta, por comprador", rotulo: "Sala de Comando" },
-          { texto: "Painel montado pela MIA, pronto para salvar", rotulo: "Painel" },
+        resposta: "18% do gasto do trimestre saiu sem cotação. Manutenção predial concentra a maior parte:",
+        grafico: {
+          tipo: "rosca",
+          titulo: "Gasto do trimestre",
+          dados: [
+            { rotulo: "Com cotação", valor: 82, texto: "82%" },
+            { rotulo: "Sem cotação", valor: 18, texto: "18%", destaque: true },
+          ],
+        },
+        itens: [
+          "O mesmo monitor comprado de três fornecedores, a preços diferentes",
+          "Material de escritório pedido toda semana, em pedidos pequenos",
+          "Painel montado pela MIA, pronto para salvar",
         ],
       },
       {
         id: "ativos",
         nome: "Ativos",
         pergunta: "Quais equipamentos ainda estão com colaboradores desligados?",
-        respostas: [
-          { texto: "Recolhimento atrasado há 8 dias, dois notebooks", rotulo: "Desligamento" },
-          { texto: "24 termos de responsabilidade pendentes de assinatura", rotulo: "Termos" },
-          { texto: "Leasing de notebooks termina em 56 dias", rotulo: "Leasing" },
-          { texto: "Linhas móveis ativas sem colaborador vinculado", rotulo: "Linhas" },
-          { texto: "Custo mensal por centro de custo atualizado", rotulo: "Custo" },
+        resposta: "Dois notebooks e um celular seguem com colaboradores desligados. A situação do parque:",
+        grafico: {
+          tipo: "barras",
+          titulo: "Equipamentos por situação",
+          dados: [
+            { rotulo: "Em uso", valor: 412, texto: "412" },
+            { rotulo: "Em estoque", valor: 63, texto: "63" },
+            { rotulo: "Em manutenção", valor: 18, texto: "18" },
+            { rotulo: "A recolher", valor: 3, texto: "3", destaque: true },
+          ],
+        },
+        itens: [
+          "Recolhimento atrasado há 8 dias",
+          "24 termos de responsabilidade pendentes de assinatura",
+          "Leasing de notebooks termina em 56 dias",
         ],
       },
     ],

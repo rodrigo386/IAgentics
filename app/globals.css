@@ -2233,4 +2233,20 @@ dialog.gaveta.gaveta-centro[open] {
   .palco-cursor { animation: palco-pisca 1s step-end infinite; }
   .palco-resposta { animation: palco-chega 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
   .palco-esqueleto { animation: palco-brilho 0.9s ease-in-out infinite; }
+  .palco-cresce-x { transform-origin: left; animation: palco-cresce-x 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .palco-cresce-y { transform-origin: bottom; animation: palco-cresce-y 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .palco-rosca { animation: palco-rosca 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+/* Os gráficos da MIA no painel do hero: barras e colunas crescem, a rosca se
+   desenha. Sem animação, ficam inteiros. */
+@keyframes palco-cresce-x {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes palco-cresce-y {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes palco-rosca {
+  from { stroke-dasharray: 0 100; }
 }

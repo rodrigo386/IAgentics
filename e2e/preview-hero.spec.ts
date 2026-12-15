@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /* Prévia do hero da home no molde da exa.ai (2026-12-15): noindex, fora do
-   sitemap, e o painel com as quatro abas que trocam a pergunta. */
+   sitemap, e o painel no desenho da MIA, com as quatro abas e um gráfico por resposta. */
 test("a prévia do hero mostra o painel do Nexo e fica fora do Google", async ({ page, request }) => {
   await page.goto("/preview/hero");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
@@ -14,6 +14,11 @@ test("a prévia do hero mostra o painel do Nexo e fica fora do Google", async ({
   /* O leitor de tela recebe a pergunta e as respostas inteiras, sem esperar a digitação. */
   await expect(page.getByRole("tabpanel")).toContainText("Quais equipamentos ainda estão com colaboradores desligados?");
   await expect(page.getByRole("tabpanel")).toContainText("24 termos de responsabilidade pendentes de assinatura");
+  /* Cada resposta traz um gráfico, e os números dele chegam em texto ao leitor de tela. */
+  await expect(page.getByRole("tabpanel")).toContainText("Equipamentos por situação");
+  await expect(page.getByRole("tabpanel")).toContainText("A recolher: 3");
+  await page.getByRole("tab", { name: "Gastos" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Sem cotação: 18%");
   await expect(page.getByRole("button", { name: /Pausar a demonstração|Continuar a demonstração/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Testar o Nexo Demo" }).first()).toHaveAttribute("href", "/nexo/demo");
   /* O resto da home continua embaixo. */
