@@ -23,7 +23,7 @@ async function preencher(page: Page, email: string) {
   await page.getByRole("checkbox", { name: /li e aceito o/ }).check();
 }
 
-test("a capa destaca a oferta (30 dias grátis, R$ 29,90 contra R$ 49,90, -40%), a exclusividade e o botão", async ({ page }) => {
+test.skip("a capa destaca a oferta (30 dias grátis, R$ 29,90 contra R$ 49,90, -40%), a exclusividade e o botão", async ({ page }) => {
   await page.goto("/bolsas");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "30 dias grátis. 50 bolsas para provar com IA um problema real do seu trabalho.",
@@ -40,7 +40,7 @@ test("a capa destaca a oferta (30 dias grátis, R$ 29,90 contra R$ 49,90, -40%),
   await expect(page.getByRole("link", { name: "regulamento", exact: true })).toHaveAttribute("href", "/bolsas/regulamento");
 });
 
-test("a ordem de chegada está na página, os critérios saíram e o perfil da Academy é só convite", async ({ page }) => {
+test.skip("a ordem de chegada está na página, os critérios saíram e o perfil da Academy é só convite", async ({ page }) => {
   await page.goto("/bolsas");
   await expect(page.getByRole("heading", { name: "As 50 primeiras inscrições levam a bolsa" })).toBeVisible();
   await expect(page.getByText(/sortead|sorteio entre/i)).toHaveCount(0);
@@ -53,7 +53,7 @@ test("a ordem de chegada está na página, os critérios saíram e o perfil da A
   await expect(page.getByText(/vídeo de entrada|60 segundos/i)).toHaveCount(0);
 });
 
-test("inscrição: só o e-mail, o E-Proc e o aceite, e confirma na tela", async ({ page }) => {
+test.skip("inscrição: só o e-mail, o E-Proc e o aceite, e confirma na tela", async ({ page }) => {
   await page.goto("/bolsas#inscricao");
   for (const antigo of ["Nome completo", "WhatsApp, com DDD (opcional)", "Perfil no Instagram"]) {
     await expect(page.getByLabel(antigo, { exact: true })).toHaveCount(0);
@@ -67,7 +67,7 @@ test("inscrição: só o e-mail, o E-Proc e o aceite, e confirma na tela", async
   await expect(page.getByRole("status")).toContainText(/A bolsa é sua|As 50 primeiras vagas já foram preenchidas/);
 });
 
-test("em Outro, o navegador pede o nome do E-Proc", async ({ page }) => {
+test.skip("em Outro, o navegador pede o nome do E-Proc", async ({ page }) => {
   await page.goto("/bolsas#inscricao");
   await page.getByLabel("Seu e-mail").fill(`outro-${Date.now()}@exemplo-teste.com`);
   await page.getByRole("radio", { name: "Outro" }).check();
@@ -104,7 +104,7 @@ test("a rota confere tudo de novo: caixa obrigatória, e-mail, isca, repetição
 
 /* Medição dentro da /bolsas (2026-11-23). O sendBeacon manda Blob, que o
    Playwright não expõe: o teste troca o sendBeacon por um gravador. */
-test("a página mede o começo do formulário e o campo em que o navegador barrou o envio", async ({ page }) => {
+test.skip("a página mede o começo do formulário e o campo em que o navegador barrou o envio", async ({ page }) => {
   await page.addInitScript(() => {
     (window as unknown as { eventos: string[] }).eventos = [];
     navigator.sendBeacon = (_url, dados) => {
@@ -126,12 +126,16 @@ test("a página mede o começo do formulário e o campo em que o navegador barro
   expect(await eventos()).not.toContain("bolsas_formulario_envio");
 });
 
-test("o regulamento abre e volta para o desafio", async ({ page }) => {
+test("a /bolsas foi desativada e leva à /cursos (307, temporário)", async ({ request }) => {
+  const r = await request.get("/bolsas", { maxRedirects: 0 });
+  expect(r.status()).toBe(307);
+  expect(r.headers()["location"]).toMatch(/\/cursos$/);
+});
+
+test("o regulamento abre", async ({ page }) => {
   await page.goto("/bolsas/regulamento");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Regulamento do Desafio Prova Real");
   await expect(page.getByRole("heading", { name: "4. Ordem de inscrição" })).toBeVisible();
-  await page.getByRole("link", { name: "Voltar para o desafio" }).click();
-  await expect(page).toHaveURL(/\/bolsas$/);
 });
 
 test("o painel e o CSV das bolsas ficam atrás da senha", async ({ request }) => {

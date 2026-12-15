@@ -26,7 +26,6 @@ const ARQUIVOS_DA_ROTA: Record<string, string[]> = {
   "/diagnose-compras": [...pt("diagnose-compras"), "components/sections/diagnose"],
   "/reforma-tributaria-compras": [...pt("reforma-tributaria-compras"), "components/sections/reforma", "lib/reforma.ts"],
   "/consulta-ncm-cclasstrib": [...pt("consulta-ncm-cclasstrib"), "components/sections/reforma/PacoteReforma.tsx", "lib/consulta-ncm.ts", "lib/receita/tabela-ncm.json"],
-  "/bolsas": [...pt("bolsas"), "components/sections/bolsas"],
   "/privacidade": [...pt("privacidade"), "components/paginas/Privacidade.tsx"],
 };
 

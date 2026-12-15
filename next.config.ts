@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
          voltar", e um 301 ficaria gravado no navegador e no Google. */
       { source: "/spend-lab", destination: "/", permanent: false },
       { source: "/en/spend-lab", destination: "/en", permanent: false },
+      /* Desafio Prova Real encerrado (2026-12-15, pedido do Rodrigo:
+         "desativar a pagina /bolsas"). 307, temporário de propósito: a
+         página fica guardada em app/(pt)/bolsas. O regulamento, o /admin/bolsas
+         e os vouchers seguem no ar: o resultado sai em 24/12. */
+      { source: "/bolsas", destination: "/cursos", permanent: false },
       /* www → apex (2026-10-09, Prompt 1 de SEO). O Cloudflare entrega o www
          na mesma origem, então o redirect pode morar aqui, sem regra no
          painel. 301 explícito, a pedido; o `permanent` do Next daria 308,

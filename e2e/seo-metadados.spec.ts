@@ -17,7 +17,6 @@ const PAGINAS = [
   "/diagnose-compras",
   "/reforma-tributaria-compras",
   "/consulta-ncm-cclasstrib",
-  "/bolsas",
   "/artigos",
   "/privacidade",
   "/artigos/prompts-para-compras",
