@@ -23,8 +23,8 @@ const BLOCO_MS = 420;
 const SEGURA_MS = 5200;
 
 type Fase = "digitando" | "lendo" | "pronto";
-type Dado = { rotulo: string; valor: number; texto: string; destaque?: boolean };
-type Grafico = { tipo: "colunas" | "barras" | "rosca" | "linha"; titulo: string; dados: Dado[] };
+type Dado = { rotulo: string; curto?: string; valor: number; texto: string; destaque?: boolean };
+type Grafico = { tipo: "colunas" | "barras" | "rosca" | "linha" | "pareto"; titulo: string; linha?: string; dados: Dado[] };
 
 function blocos(i: number) {
   /* Texto, gráfico e os pontos, um de cada vez. */
@@ -46,6 +46,50 @@ function GraficoMia({ g }: { g: Grafico }) {
             <span className="text-[10px] text-fg-muted sm:text-[11px]">{d.rotulo}</span>
           </div>
         ))}
+      </div>
+    );
+  }
+  if (g.tipo === "pareto") {
+    /* Curva ABC: colunas com a parte de cada faixa e a linha do acumulado, na
+       mesma escala de 0 a 100%; a tracejada marca os 80%. */
+    const n = g.dados.length;
+    let soma = 0;
+    const acumulado = g.dados.map((d) => (soma += d.valor));
+    const pontos = acumulado.map((a, i) => [((i + 0.5) / n) * 100, 100 - a] as const);
+    const caminho = pontos.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
+    const corte = acumulado.findIndex((a) => a >= 80 - 1e-9);
+    return (
+      <div>
+        <div className="relative h-[118px]">
+          <div className="absolute inset-0 flex items-end gap-1 sm:gap-1.5">
+            {g.dados.map((d, i) => (
+              <span
+                key={d.rotulo}
+                className={`palco-cresce-y block flex-1 rounded-t-sm ${d.destaque ? "bg-accent" : "bg-accent/25"}`}
+                style={{ height: `${Math.max(1.5, d.valor)}%`, animationDelay: `${i * 50}ms` }}
+              />
+            ))}
+          </div>
+          <span className="absolute inset-x-0 top-[20%] border-t border-dashed border-accent-text/60" />
+          <span className="absolute right-0 top-[20%] -translate-y-full pb-0.5 text-[10px] font-semibold text-accent-text sm:text-[11px]">{g.linha}</span>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="palco-linha absolute inset-0 h-full w-full overflow-visible">
+            <path d={caminho} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-accent-text" />
+          </svg>
+          {pontos.map(([x, y], i) => (
+            <span
+              key={i}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent-text ${i === corte ? "h-2.5 w-2.5 bg-accent-text" : "h-1.5 w-1.5 bg-surface"}`}
+              style={{ left: `${x}%`, top: `${y}%` }}
+            />
+          ))}
+        </div>
+        <div className="mt-1 flex gap-1 sm:gap-1.5">
+          {g.dados.map((d, i) => (
+            <span key={d.rotulo} className={`flex-1 text-center text-[9px] tabular-nums sm:text-[10px] ${i === corte ? "font-semibold text-accent-text" : "text-fg-muted"} ${i % 2 === 0 && i !== corte ? "max-sm:invisible" : ""}`}>
+              {d.curto}
+            </span>
+          ))}
+        </div>
       </div>
     );
   }
