@@ -9,10 +9,10 @@ export const site: Traducao<typeof pt.site> = {
   name: "IAgentics",
   domain: "iagentics.com.br",
   url: "https://iagentics.com.br",
-  tagline: "Intelligent Automation for Procurement and Spend Management",
+  tagline: "AI Agents for Procurement and Spend Management",
   titulo: "IAgentics · AI Agents for Procurement and Spend Management",
   description:
-    "IAgentics runs AI agents inside the platform your company already uses, across Procurement and Spend Management. Your data stays on your company's servers.",
+    "IAgentics runs AI agents across Procurement and Spend Management, integrated with the ERP your company already uses. Your data stays on your company's servers.",
 };
 
 export const cta: Traducao<typeof pt.cta> = {
@@ -211,11 +211,11 @@ export const nav: Traducao<typeof pt.nav> = {
 };
 
 export const hero: Traducao<typeof pt.hero> = {
-  headline: ["Intelligent Automation for", "Procurement & Spend Management"],
+  headline: ["AI Agents for", "Procurement & Spend Management"],
   subtext:
-    "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP, with ISO/IEC 27001 certified security and data governance.",
+    "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP and with data governance.",
   descricao:
-    "Nexo orchestrates AI agents for Procurement and Asset Management, inside the platform your company already uses. Data stays on your company's servers.",
+    "Nexo orchestrates AI agents for Procurement and Asset Management, integrated with the ERP your company already uses. Data stays on your company's servers.",
   imageAlt:
     "Corporate building lit up at night, with dozens of workstations visible through the windows",
 };
@@ -374,7 +374,7 @@ export const heroPalco: Traducao<typeof pt.heroPalco> = {
   painel: {
     rotulo: "Ask MIA",
     nome: "MIA",
-    subrotulo: "Nexo's AI, inside your company's environment",
+    subrotulo: "Nexo's AI, integrated with your company's ERP",
     voce: "You",
     campo: "Ask MIA or type / to see the commands",
     saudacao: "Hi! I'm MIA, Nexo's AI. I open and fill in requisitions, compare proposals, build spend charts and keep track of the company's assets.",

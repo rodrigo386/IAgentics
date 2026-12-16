@@ -1,6 +1,6 @@
 # IAgentics
 
-> Automações Inteligentes para Compras e Gestão de Gastos. A IAgentics coloca agentes de IA para rodar dentro da plataforma que sua empresa já usa; os dados permanecem no servidor da sua empresa. Site em português do Brasil (pt-BR).
+> Agentes de IA para Compras e Gestão de Gastos. A IAgentics coloca agentes de IA integrados ao ERP que sua empresa já usa; os dados permanecem no servidor da sua empresa. Site em português do Brasil (pt-BR).
 
 A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAgentics Academy (escola de negócios de IA). Parcerias: Microsoft AI Cloud Partner, Oracle, SAP, Desk Manager, Anthropic (Claude Partner Network) e NVIDIA Inception Program. Certificação ISO/IEC 27001.
 
@@ -39,7 +39,6 @@ A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAge
 - Os dados ficam no ERP e no servidor do cliente, não na base de um fornecedor.
 - Sem licença de plataforma.
 - Agente operando em 90 dias, contra 12 a 18 meses de implantação típicos de um SaaS de Compras.
-- Certificação ISO/IEC 27001.
 
 ## Artigos
 

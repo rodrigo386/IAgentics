@@ -41,7 +41,7 @@ export const nexoPaginas = {
     titulo: "Agentes operando dentro da sua empresa",
     itens: [
       { numero: "90 dias", texto: "até o primeiro agente operando" },
-      { numero: "ISO/IEC 27001", texto: "segurança da informação certificada" },
+      { numero: "Integrado ao ERP", texto: "que a empresa já usa, sem sistema novo para o time" },
       { numero: "Sem licença", texto: "de plataforma para começar" },
       { numero: "No seu servidor", texto: "os dados ficam no ERP e no ambiente do cliente" },
     ],
@@ -177,8 +177,8 @@ export const nexoPaginas = {
        Rodrigo: "seja agressivo na parte de concorrência e diferenciais,
        marketing de guerrilha"). Os fatos são os do comparativo que a página
        já publicava (pitch Hacktown, slide 12). Duas travas continuam: nenhum
-       concorrente pelo nome e nada de "única". A linha da ISO virou pergunta:
-       afirmar que nenhum SaaS tem a certificação seria falso. */
+       concorrente pelo nome e nada de "única". A linha da ISO saiu em 2026-12-16
+       (pedido do Rodrigo: ISO e Desk Manager só nos logos de parceiros). */
     guerra: {
       eyebrow: "Concorrência e diferenciais",
       titulo: ["Seu SaaS de Compras cobra licença", "para o seu time continuar trabalhando."],
@@ -190,7 +190,6 @@ export const nexoPaginas = {
         { criterio: "O prazo", eles: "12 a 18 meses de implantação", nos: "Agente operando em 90 dias" },
         { criterio: "Quem trabalha", eles: "Seu time, em mais um sistema para aprender", nos: "Os agentes, na plataforma que o time já usa" },
         { criterio: "O resultado", eles: "ROI não demonstrado", nos: "Horas de trabalho manual a menos" },
-        { criterio: "A segurança", eles: "Pergunte se eles têm", nos: "ISO/IEC 27001 certificada" },
       ],
       perguntas: {
         titulo: "Cinco perguntas para fazer ao seu fornecedor antes de renovar",

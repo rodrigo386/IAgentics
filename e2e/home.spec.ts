@@ -9,7 +9,7 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   await page.goto("/");
   const topo = page.locator("section#topo");
   await expect(topo).toHaveClass(/palco-branco/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Automações Inteligentes para\s+Compras e Gestão de Gastos/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Agentes de IA para\s+Compras e Gestão de Gastos/);
   /* A ordem pedida na promoção: a animação vem antes do texto. */
   expect(
     await topo.evaluate((t) => {
@@ -39,7 +39,10 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   await expect(page.getByRole("button", { name: /Pausar a demonstração|Continuar a demonstração/ })).toBeVisible();
 
   await expect(topo).toContainText("Primeira empresa brasileira");
-  await expect(topo).toContainText("integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001");
+  await expect(topo).toContainText("integradas ao seu ERP e com governança de dados");
+  /* ISO e Desk Manager só nos logos de parceiros (2026-12-16). */
+  await expect(topo).not.toContainText("ISO");
+  await expect(topo).not.toContainText("Desk Manager");
   await expect(topo.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
   await expect(topo.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   /* A faixa de parcerias saiu do hero com esta versão. */

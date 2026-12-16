@@ -20,13 +20,13 @@ export const site = {
      precisa para não dividir a autoridade entre duas versões da mesma página. */
   domain: "iagentics.com.br",
   url: "https://iagentics.com.br",
-  tagline: "Automações Inteligentes para Compras e Gestão de Gastos",
+  tagline: "Agentes de IA para Compras e Gestão de Gastos",
   /** O título da home na busca (2026-11-24, auditoria de SEO). "IAgentics ·
    *  tagline" dava 67 caracteres e era cortado perto dos 60 que o Google
    *  mostra; a tagline continua na manchete e no og. */
   titulo: "IAgentics · Agentes de IA para Compras e Gestão de Gastos",
   description:
-    "A IAgentics coloca agentes de IA para rodar dentro da plataforma que sua empresa já usa, em Compras e Gestão de Gastos. Seus dados permanecem no servidor da sua empresa.",
+    "A IAgentics coloca agentes de IA em Compras e Gestão de Gastos, integrados ao ERP que sua empresa já usa. Seus dados permanecem no servidor da sua empresa.",
 } as const;
 
 export const cta = {
@@ -306,7 +306,7 @@ export const nav = {
 
 export const hero = {
   /** Split so both lines are close in length, which keeps the hero at exactly 2 lines. */
-  headline: ["Automações Inteligentes para", "Compras e Gestão de Gastos"],
+  headline: ["Agentes de IA para", "Compras e Gestão de Gastos"],
   /* Reescrito em 2026-09-22, ditado pelo Rodrigo. Passou de 19 para 34 palavras
      e de uma afirmação de produto para uma de POSIÇÃO DE MERCADO ("primeira
      empresa brasileira"), que é uma reivindicação que alguém pode cobrar —
@@ -318,7 +318,7 @@ export const hero = {
   /* Encurtado em 2026-12-02, ditado pelo Rodrigo: saiu "dentro do ambiente
      Microsoft e do Space da Desk Manager". */
   subtext:
-    "Primeira empresa brasileira de soluções multiagênticas de IA para gestão de gastos, integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001 e governança de dados.",
+    "Primeira empresa brasileira de soluções multiagênticas de IA para gestão de gastos, integradas ao seu ERP e com governança de dados.",
   /** Description da home (title vem do layout: nome · tagline, que é o título do pitch).
    *
    *  CABE NO QUE O BUSCADOR MOSTRA. A versão anterior tinha 192 caracteres e
@@ -326,7 +326,7 @@ export const hero = {
    *  cortada nos ~160 que o Google e o Bing exibem. O selo continua na página,
    *  onde a pessoa chega; aqui fica o que a faz clicar. */
   descricao:
-    "O Nexo orquestra agentes de IA em Compras e Gestão de Ativos, dentro da plataforma que sua empresa já usa. Dados no servidor da sua empresa.",
+    "O Nexo orquestra agentes de IA em Compras e Gestão de Ativos, integrados ao ERP que sua empresa já usa. Dados no servidor da sua empresa.",
   imageAlt:
     "Edifício corporativo iluminado à noite, com dezenas de estações de trabalho visíveis pelas janelas",
   /* O "NEXO APP" sob o grafo SAIU em 2026-09-22, a pedido do Rodrigo. Com ele
@@ -1768,7 +1768,7 @@ export const nexoPage = {
       {
         pergunta: "O Nexo é mais um sistema para o time de Compras aprender?",
         resposta:
-          "Não. O Nexo roda dentro da Desk Manager que a empresa já usa, e o pedido final sai no ERP do cliente — o time trabalha nas mesmas telas de sempre.",
+          "Não. O Nexo é integrado ao ERP que a empresa já usa: o pedido final sai no próprio ERP, e o time trabalha nas mesmas telas de sempre.",
       },
       {
         pergunta: "Como uma requisição de compra é aberta no Nexo?",
@@ -1802,7 +1802,7 @@ export const nexoPage = {
       },
       {
         pergunta: "Qual IA está por trás do Nexo?",
-        resposta: "O Nexo usa o Claude, da Anthropic, e opera dentro da Desk Manager.",
+        resposta: "O Nexo usa o Claude, da Anthropic, e é integrado ao ERP da empresa.",
       },
     ],
   },
@@ -3689,7 +3689,7 @@ export const heroPalco = {
   painel: {
     rotulo: "Pergunte à MIA",
     nome: "MIA",
-    subrotulo: "A IA do Nexo, dentro do ambiente da sua empresa",
+    subrotulo: "A IA do Nexo, integrada ao ERP da sua empresa",
     voce: "Você",
     campo: "Pergunte à MIA ou digite / para ver os comandos",
     saudacao: "Oi! Sou a MIA, a IA do Nexo. Abro e preencho requisições, comparo propostas, monto gráficos de gasto e acompanho os ativos da empresa.",

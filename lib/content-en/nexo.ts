@@ -288,7 +288,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       {
         pergunta: "Is Nexo one more system for the Procurement team to learn?",
         resposta:
-          "No. Nexo runs inside the Desk Manager the company already uses, and the final order is created in the client's ERP, so the team keeps working on the same screens as always.",
+          "No. Nexo is integrated with the ERP the company already uses: the final order is created in the ERP itself, and the team keeps working on the same screens as always.",
       },
       {
         pergunta: "How is a purchase requisition opened in Nexo?",
@@ -322,7 +322,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       },
       {
         pergunta: "Which AI powers Nexo?",
-        resposta: "Nexo uses Claude, by Anthropic, and operates inside Desk Manager.",
+        resposta: "Nexo uses Claude, by Anthropic, and is integrated with the company's ERP.",
       },
     ],
   },

@@ -126,16 +126,16 @@ test("a concorrência provoca sem nomear concorrentes, e fecha com as cinco perg
   const sec = page.locator("#comparativo");
   await expect(sec.getByRole("heading", { level: 2 })).toContainText("Seu SaaS de Compras cobra licença");
   await expect(sec.getByRole("table")).toBeVisible();
-  await expect(sec.getByRole("row")).toHaveCount(7); // cabeçalho + 6 critérios
+  await expect(sec.getByRole("row")).toHaveCount(6); // cabeçalho + 5 critérios (a linha da ISO saiu em 2026-12-16)
   await expect(sec.getByText("Agente operando em 90 dias")).toBeVisible();
   /* Travas que continuam: sem nomes de concorrentes (propaganda comparativa
-     contestável), sem "única" na ISO, e o lado deles da ISO é uma pergunta
-     (dizer que nenhum SaaS tem a certificação seria falso). */
+     contestável) e sem "única". ISO e Desk Manager saíram do texto em
+     2026-12-16 (ficam só nos logos de parceiros). */
   for (const nome of ["GEP", "Coupa", "Ariba", "Nimbi", "Mercado Eletrônico", "dgenny"]) {
     await expect(sec.getByText(nome)).toHaveCount(0);
   }
   await expect(sec.getByText(/única/i)).toHaveCount(0);
-  await expect(sec.getByText("Pergunte se eles têm")).toBeVisible();
+  await expect(sec.getByText(/ISO|Desk Manager/)).toHaveCount(0);
   const perguntas = page.locator("section", { has: page.getByRole("heading", { name: "Cinco perguntas para fazer ao seu fornecedor antes de renovar" }) });
   await expect(perguntas.getByRole("listitem")).toHaveCount(5);
   await expect(perguntas.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
