@@ -3759,7 +3759,30 @@ export const heroPalco = {
         itens: [
           "O mesmo monitor comprado de três fornecedores, a preços diferentes",
           "Material de escritório pedido toda semana, em pedidos pequenos",
-          "Painel montado pela MIA, pronto para salvar",
+          "Compras pequenas, abaixo de R$ 2 mil, são a maior parte delas",
+        ],
+      },
+      {
+        id: "relatorio",
+        nome: "Relatório",
+        pergunta: "Monte o relatório de gastos do semestre para a diretoria",
+        resposta: "Montei o painel Visão executiva. O gasto do semestre fechou em R$ 2,67 milhões:",
+        grafico: {
+          tipo: "linha",
+          titulo: "Gasto por mês",
+          dados: [
+            { rotulo: "jun", valor: 425, texto: "R$ 425 mil" },
+            { rotulo: "jul", valor: 459, texto: "R$ 459 mil" },
+            { rotulo: "ago", valor: 493, texto: "R$ 493 mil", destaque: true },
+            { rotulo: "set", valor: 437, texto: "R$ 437 mil" },
+            { rotulo: "out", valor: 442, texto: "R$ 442 mil" },
+            { rotulo: "nov", valor: 415, texto: "R$ 415 mil" },
+          ],
+        },
+        itens: [
+          "Gasto por categoria e os cinco maiores fornecedores",
+          "Saving realizado contra a meta, por comprador",
+          "Painel pronto para salvar e enviar toda segunda à diretoria",
         ],
       },
       {

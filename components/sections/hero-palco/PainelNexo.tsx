@@ -24,7 +24,7 @@ const SEGURA_MS = 5200;
 
 type Fase = "digitando" | "lendo" | "pronto";
 type Dado = { rotulo: string; valor: number; texto: string; destaque?: boolean };
-type Grafico = { tipo: "colunas" | "barras" | "rosca"; titulo: string; dados: Dado[] };
+type Grafico = { tipo: "colunas" | "barras" | "rosca" | "linha"; titulo: string; dados: Dado[] };
 
 function blocos(i: number) {
   /* Texto, gráfico e os pontos, um de cada vez. */
@@ -46,6 +46,43 @@ function GraficoMia({ g }: { g: Grafico }) {
             <span className="text-[10px] text-fg-muted sm:text-[11px]">{d.rotulo}</span>
           </div>
         ))}
+      </div>
+    );
+  }
+  if (g.tipo === "linha") {
+    /* Linha com área, para a série do relatório. Escala a partir de 85% do menor valor, para a variação aparecer. */
+    const menor = Math.min(...g.dados.map((d) => d.valor)) * 0.85;
+    const n = g.dados.length;
+    const pontos = g.dados.map((d, i) => [((i + 0.5) / n) * 100, 90 - ((d.valor - menor) / (maior - menor)) * 70] as const);
+    const caminho = pontos.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
+    return (
+      <div>
+        <div className="relative h-[96px]">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="palco-linha absolute inset-0 h-full w-full overflow-visible">
+            <path d={`${caminho} L${pontos[n - 1][0]},100 L${pontos[0][0]},100 Z`} className="fill-accent/10" />
+            <path d={caminho} fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-accent" />
+          </svg>
+          {g.dados.map((d, i) => (
+            <span
+              key={d.rotulo}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center`}
+              style={{ left: `${pontos[i][0]}%`, top: `${pontos[i][1]}%` }}
+            >
+              <span className={`absolute bottom-2.5 whitespace-nowrap text-[10px] tabular-nums sm:text-[11px] ${d.destaque ? "font-semibold text-accent" : "text-fg-muted"}`}>
+                <span className="sm:hidden">{d.valor}</span>
+                <span className="hidden sm:inline">{d.texto.replace("R$ ", "")}</span>
+              </span>
+              <span className={`h-2 w-2 rounded-full border-2 border-accent ${d.destaque ? "bg-accent" : "bg-surface"}`} />
+            </span>
+          ))}
+        </div>
+        <div className="mt-1 flex">
+          {g.dados.map((d) => (
+            <span key={d.rotulo} className="flex-1 text-center text-[10px] text-fg-muted sm:text-[11px]">
+              {d.rotulo}
+            </span>
+          ))}
+        </div>
       </div>
     );
   }
@@ -98,7 +135,7 @@ function GraficoMia({ g }: { g: Grafico }) {
   );
 }
 
-export function PainelNexo() {
+export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco" }) {
   const p = heroPalco.painel;
   const [aba, setAba] = useState(0);
   const [fase, setFase] = useState<Fase>("pronto");
@@ -162,6 +199,15 @@ export function PainelNexo() {
     return () => clearTimeout(t);
   }, [animar, naTela, pausado, ciclo, fase, letras, visiveis, aba, rodizio, p.abas]);
 
+  const faixa = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const f = faixa.current;
+    const chip = f?.querySelector<HTMLElement>(`#aba-palco-${aba}`);
+    if (!f || !chip) return;
+    const alvo = chip.offsetLeft - (f.clientWidth - chip.offsetWidth) / 2;
+    f.scrollTo({ left: Math.max(0, alvo), behavior: animar ? "smooth" : "auto" });
+  }, [aba, animar]);
+
   function completa(i: number) {
     setFase("pronto");
     setLetras(p.abas[i].pergunta.length);
@@ -202,7 +248,7 @@ export function PainelNexo() {
 
   return (
     <div ref={raiz} className="palco-painel relative w-full max-w-[760px] text-left">
-      <div className="nexo-demo overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgb(19_23_35/0.6)]">
+      <div className={`nexo-demo overflow-hidden rounded-2xl ${fundo === "branco" ? "shadow-[0_30px_80px_-24px_rgb(118_7_232/0.35)] ring-1 ring-[rgb(19_23_35/0.1)]" : "shadow-[0_30px_80px_-20px_rgb(19_23_35/0.6)]"}`}>
         {/* Cabeçalho, como o da tela da MIA. */}
         <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-text text-white">
@@ -217,7 +263,7 @@ export function PainelNexo() {
         <div className="flex flex-col gap-3 p-3 sm:p-5">
           {/* Altura da conversa = a da aba mais alta (medida em 390, 768 e 1440 px): trocar de aba não empurra a página. */}
           {/* Os assuntos, no desenho dos chips de papel do Nexo. */}
-          <div role="tablist" aria-label={p.rotulo} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 sm:gap-2">
+          <div ref={faixa} role="tablist" aria-label={p.rotulo} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 sm:gap-2">
             {p.abas.map((a, i) => {
               const ativa = i === aba;
               return (
@@ -345,7 +391,7 @@ export function PainelNexo() {
           type="button"
           onClick={alternarPausa}
           aria-label={pausado ? p.continuar : p.pausar}
-          className="absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border border-brand-paper/35 text-brand-paper transition-colors hover:border-brand-paper"
+          className={`absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border transition-colors ${fundo === "branco" ? "border-brand-ink/25 text-brand-ink hover:border-brand-ink" : "border-brand-paper/35 text-brand-paper hover:border-brand-paper"}`}
         >
           {pausado ? <Play size={14} weight="fill" /> : <Pause size={14} weight="fill" />}
         </button>

@@ -36,10 +36,12 @@ const DOCUMENTOS = [
   { plano: "chao", topo: 42, dur: 28, atraso: -16 },
 ] as const;
 
-export function HeroPalco() {
+export function HeroPalco({ fundo = "violeta" }: { fundo?: "violeta" | "branco" }) {
   const nomes = heroPalco.documentos;
+  /* Versão de fundo branco (2026-12-15, /preview/hero/branco): branco nos dois temas, texto em tinta, botão cheio em violeta. */
+  const branco = fundo === "branco";
   return (
-    <section id="topo" className="palco relative isolate overflow-hidden bg-brand-violet text-brand-paper">
+    <section id="topo" className={`palco relative isolate overflow-hidden ${branco ? "palco-branco bg-white text-brand-ink" : "bg-brand-violet text-brand-paper"}`}>
       {/* A sala. */}
       <div aria-hidden className="palco-sala pointer-events-none absolute inset-0 -z-10">
         <div className="palco-caixa">
@@ -81,30 +83,30 @@ export function HeroPalco() {
           ))}
         </h1>
 
-        <p className="hero-slide mt-6 max-w-[62ch] text-[15px] leading-relaxed text-brand-paper/85 sm:text-base">{hero.subtext}</p>
+        <p className={`hero-slide mt-6 max-w-[62ch] text-[15px] leading-relaxed sm:text-base ${branco ? "text-brand-ink/75" : "text-brand-paper/85"}`}>{hero.subtext}</p>
 
         <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "300ms" }}>
           <a
             href="#contato"
-            className="group inline-flex items-center gap-2 rounded-control bg-brand-paper px-6 py-3 font-medium text-brand-ink transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.98]"
+            className={`group inline-flex items-center gap-2 rounded-control px-6 py-3 font-medium transition-[background-color,transform] duration-200 active:scale-[0.98] ${branco ? "bg-brand-violet text-brand-paper hover:bg-brand-indigo" : "bg-brand-paper text-brand-ink hover:bg-white"}`}
           >
             <span className="whitespace-nowrap">{cta.contact}</span>
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <Link
             href="/nexo/demo"
-            className="inline-flex items-center rounded-control border border-brand-paper/45 px-6 py-3 font-medium text-brand-paper transition-colors duration-200 hover:border-brand-paper active:scale-[0.98]"
+            className={`inline-flex items-center rounded-control border px-6 py-3 font-medium transition-colors duration-200 active:scale-[0.98] ${branco ? "border-brand-ink/25 text-brand-ink hover:border-brand-ink" : "border-brand-paper/45 text-brand-paper hover:border-brand-paper"}`}
           >
             <span className="whitespace-nowrap">{heroPalco.ctaDemo}</span>
           </Link>
         </div>
 
         <div className="hero-fade mt-12 flex w-full justify-center" style={{ animationDelay: "420ms" }}>
-          <PainelNexo />
+          <PainelNexo fundo={fundo} />
         </div>
 
         <div className="mt-20 w-full max-w-[900px]">
-          <p className="hero-fade mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand-paper/75" style={{ animationDelay: "500ms" }}>
+          <p className={`hero-fade mb-3 font-mono text-[11px] uppercase tracking-[0.2em] ${branco ? "text-brand-ink/60" : "text-brand-paper/75"}`} style={{ animationDelay: "500ms" }}>
             {clientes.label}
           </p>
           <ClientesRow />
