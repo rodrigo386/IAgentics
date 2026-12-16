@@ -288,6 +288,11 @@ export const solutions: Traducao<typeof pt.solutions> = {
     texto: "One platform with two fronts. The agents work inside the process your company already has, and the final decision stays with your team.",
     ctaDemo: "Try the Nexo Demo (in Portuguese)",
     ctaContato: "Let's talk",
+    academy: {
+      texto: "Also from IAgentics: the Academy, an AI business school, In Company and online.",
+      cta: "Discover the Academy",
+      href: "/en/academy",
+    },
     frentes: [
       {
         id: "compras",

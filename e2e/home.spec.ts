@@ -107,7 +107,18 @@ test("a home mostra o Nexo como um produto, com as duas frentes, e sem a Academy
   /* Nem Academy nem assinatura no corpo da home; a Academy segue no menu. */
   const main = page.locator("main");
   await expect(main.getByText(/Assinar por R\$/)).toHaveCount(0);
-  await expect(main.locator('a[href="/academy"], a[href="/cursos"]')).toHaveCount(0);
+  await expect(sec.locator('a[href="/academy"], a[href="/cursos"]')).toHaveCount(0);
+  await expect(main.locator('a[href="/cursos"]')).toHaveCount(0);
+  /* Só um link discreto para a Academy, no fim da página, depois das parcerias. */
+  const linkAcademy = main.locator('a[href="/academy"]');
+  await expect(linkAcademy).toHaveCount(1);
+  await expect(linkAcademy).toHaveText("Conhecer a Academy");
+  const ordem = await main.evaluate((m) => {
+    const parcerias = m.querySelector('section[aria-label="Parcerias"]');
+    const link = m.querySelector('a[href="/academy"]');
+    return parcerias && link ? Boolean(parcerias.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) : null;
+  });
+  expect(ordem).toBe(true);
   await expect(page.getByRole("navigation", { name: "Principal" }).locator('a[href="/academy"]').first()).toBeAttached();
   await expect(sec).not.toContainText("Spend Lab");
   /* A versão em inglês mostra o mesmo bloco. */

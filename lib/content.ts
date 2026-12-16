@@ -462,6 +462,13 @@ export const solutions = {
     texto: "Uma plataforma com duas frentes. Os agentes trabalham no processo que a sua empresa já tem, e a decisão final continua com o seu time.",
     ctaDemo: "Testar o Nexo Demo",
     ctaContato: "Vamos conversar",
+    /* Link discreto para a Academy no fim da home (2026-12-16, pedido do
+     * Rodrigo; item da reunião de revisão que tinha ficado em aberto). */
+    academy: {
+      texto: "Também da IAgentics: a Academy, escola de negócios de IA In Company e online.",
+      cta: "Conhecer a Academy",
+      href: "/academy",
+    },
     frentes: [
       {
         id: "compras",

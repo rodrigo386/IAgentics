@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { HeroPalco } from "@/components/sections/hero-palco/HeroPalco";
 import { Problema } from "@/components/sections/Problema";
@@ -72,6 +73,15 @@ export function PaginaHome({ lingua }: { lingua: Lingua }) {
         <section aria-label={partners.label} className="border-t border-line py-14">
           <p className="mx-auto mb-6 max-w-[1400px] px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted sm:px-8">{partners.label}</p>
           <PartnersRow />
+        </section>
+        {/* A Academy saiu do corpo da home; fica este link discreto no fim. */}
+        <section aria-label={solutions.nexo.academy.cta} className="border-t border-line py-8">
+          <p className="mx-auto max-w-[1400px] px-5 text-sm text-fg-muted sm:px-8">
+            {solutions.nexo.academy.texto}{" "}
+            <Link href={solutions.nexo.academy.href} className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg">
+              {solutions.nexo.academy.cta}
+            </Link>
+          </p>
         </section>
       </main>
       <Footer />
