@@ -39,7 +39,7 @@ test("raio-x: o exemplo vira curva ABC, une nomes parecidos e baixa o CSV", asyn
   const tabela = page.getByRole("table", { name: "Curva ABC por fornecedor" });
   await expect(tabela.locator("tbody tr").first().locator("th")).toHaveText("Distribuidora Alfa");
   await expect(page.getByText("1 nome foi unido a outro")).toBeVisible();
-  await expect(page.getByText("Itens comprados de mais de um fornecedor")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Itens comprados de mais de um fornecedor" })).toBeVisible();
   const [baixa] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Baixar a curva em CSV" }).first().click()]);
   expect(baixa.suggestedFilename()).toBe("curva-abc-fornecedores.csv");
 });

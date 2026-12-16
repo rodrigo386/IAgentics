@@ -56,7 +56,6 @@ export const academy: Traducao<typeof pt.academy> = {
       { name: "Desk Manager", src: "/academy/deskmanager-logo.png", w: 600, h: 253 },
       { name: "Claude Partner Network", src: "/academy/claude-partner-network.png", w: 600, h: 232 },
       { name: "Sebrae for Startups", src: "/academy/sebrae-for-startups-v2.png", w: 556, h: 178 },
-      { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
     ],
   },
 
@@ -323,7 +322,7 @@ export const academy: Traducao<typeof pt.academy> = {
       {
         pergunta: "In which formats does the training happen?",
         resposta:
-          "From executive immersions to training entire teams: in-company learning paths, hands-on workshops, an online platform and executive mentoring.",
+          "From executive immersions to training entire teams: In Company learning paths, hands-on workshops, an online platform and executive mentoring.",
       },
       {
         pergunta: "Does the program end in theory or in something applied?",
@@ -425,7 +424,6 @@ export const spendLab: Traducao<typeof pt.spendLab> = {
       { name: "Claude Partner Network", src: "/spend-lab/claude-partner-network.png", w: 600, h: 232 },
       { name: "Microsoft AI Cloud Partner", src: "/spend-lab/microsoft.png", w: 600, h: 600 },
       { name: "Oracle", src: "/spend-lab/oracle.png", w: 600, h: 78 },
-      { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
     ],
   },
 

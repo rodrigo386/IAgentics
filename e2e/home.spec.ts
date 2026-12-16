@@ -63,10 +63,10 @@ test("a hero em inglês traz o painel da MIA em inglês", async ({ page }) => {
   await expect(page.locator("section#topo")).toHaveClass(/palco-branco/);
   await expect(page.getByRole("tab")).toHaveText(["Requisition", "Quote", "Spend", "Report", "Suppliers", "Assets"]);
   await expect(page.getByRole("tabpanel")).toContainText("I need 20 laptops for the sales team by the 20th");
-  await expect(page.getByRole("link", { name: "Try the Nexo Demo (in Portuguese)" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(page.locator("#topo").getByRole("link", { name: "Try the Nexo Demo (in Portuguese)" })).toHaveAttribute("href", "/nexo/demo");
 });
 
-test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", async ({ page }) => {
+test("'O problema' traz os dois números do pitch e a fonte da McKinsey", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#problema");
   /* Um painel só desde 2026-11-30: os dois números lado a lado contando até
@@ -82,40 +82,85 @@ test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", asy
   await expect(contagens.nth(0)).toHaveText("57%");
   await expect(contagens.nth(1)).toHaveText("70%");
   await expect(sec.locator(".sr-only")).toHaveText(["57%", "70%"]);
-  /* As etiquetas e a linha da fonte saíram em 2026-12-02, a pedido do
-     Rodrigo: ficam só o número e a legenda. */
-  await expect(sec.getByText(/McKinsey/)).toHaveCount(0);
+  /* As etiquetas saíram em 2026-12-02; a fonte voltou em 2026-12-16
+     (reunião de revisão do site: "citar a McKinsey como fonte"). */
+  await expect(sec.getByText(/^Fonte: McKinsey/)).toHaveCount(2);
   await expect(sec.getByRole("listitem")).toHaveCount(0);
 });
 
-/* Três soluções desde 2026-12-03 (decisão do Rodrigo: "na página inicial,
-   incluímos os 2 + Academy na solução"): Nexo Compras, Nexo Gestão de Ativos
-   e Academy. Os dois Nexo têm página própria. */
-test("a home mostra três soluções: os dois produtos do Nexo e a Academy", async ({ page }) => {
+/* O Nexo como um produto só (2026-12-16, reunião de revisão do site): banner
+   com o nome e as duas frentes embaixo. A Academy saiu do corpo da home com o
+   botão de assinatura; segue no menu. */
+test("a home mostra o Nexo como um produto, com as duas frentes, e sem a Academy", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#solucoes");
-  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Nexo Compras", "Nexo Gestão de Ativos", "Academy"]);
-  const cartao = (nome: string) => sec.locator("ol > li").filter({ has: page.getByRole("heading", { name: nome, exact: true }) });
-  await expect(cartao("Nexo Compras").getByRole("link", { name: "Conhecer o Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
-  await expect(cartao("Nexo Compras").getByRole("link", { name: "Testar a demo" })).toHaveAttribute("href", "/nexo/demo");
-  await expect(cartao("Nexo Gestão de Ativos")).toContainText("Ciclo de Vida dos ativos da empresa, do cadastro ao descarte");
-  await expect(cartao("Nexo Gestão de Ativos").getByRole("link")).toHaveCount(2);
-  await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Conhecer o Nexo Gestão de Ativos" })).toHaveAttribute("href", "/nexo/gestao-de-ativos");
-  await expect(cartao("Nexo Gestão de Ativos").getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
-  await expect(sec).not.toContainText("provisório");
-  /* Sem a linha de plataforma nem as etiquetas (2026-12-03, pedido do Rodrigo). */
-  await expect(sec.locator("ol > li ul")).toHaveCount(0);
-  for (const fora of ["Integrado ao seu ERP", "Dentro do Desk Manager", "Escola de negócios de IA", "In Company", "Requisição"]) {
-    await expect(sec.getByText(fora, { exact: true })).toHaveCount(0);
-  }
-  const academy = cartao("Academy");
-  await expect(academy).toContainText("Escola de Negócios de IA Incompany e Online");
-  await expect(academy.getByRole("link", { name: "Conhecer a Academy" })).toHaveAttribute("href", "/academy");
-  await expect(academy.getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
-  /* No desktop os três ficam lado a lado. */
+  await expect(sec.getByRole("heading", { level: 2 })).toHaveText("Nexo");
+  await expect(sec).toContainText("Agentes de IA para Compras e Gestão de Ativos, integrados ao seu ERP.");
+  await expect(sec.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(sec.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
+  await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Nexo Compras", "Nexo Gestão de Ativos"]);
+  await expect(sec.getByRole("link", { name: "Conhecer o Nexo Compras" })).toHaveAttribute("href", "/nexo/compras");
+  await expect(sec.getByRole("link", { name: "Conhecer o Nexo Gestão de Ativos" })).toHaveAttribute("href", "/nexo/gestao-de-ativos");
+  /* No desktop as duas frentes ficam lado a lado. */
   const topos = await sec.locator("ol > li").evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(topos).size).toBe(1);
+  /* Nem Academy nem assinatura no corpo da home; a Academy segue no menu. */
+  const main = page.locator("main");
+  await expect(main.getByText(/Assinar por R\$/)).toHaveCount(0);
+  await expect(main.locator('a[href="/academy"], a[href="/cursos"]')).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Principal" }).locator('a[href="/academy"]').first()).toBeAttached();
   await expect(sec).not.toContainText("Spend Lab");
+  /* A versão em inglês mostra o mesmo bloco. */
+  await page.goto("/en");
+  await expect(page.locator("#solucoes").getByRole("heading", { level: 3 })).toHaveText(["Nexo Procurement", "Nexo Asset Management"]);
+});
+
+/* Parcerias no fim da home (2026-12-16): Microsoft, Oracle, Desk Manager e a
+   Anthropic; sem NVIDIA e sem SAP. */
+test("a home fecha com as parcerias, sem NVIDIA", async ({ page }) => {
+  await page.goto("/");
+  const faixa = page.locator('main ul[aria-label="Parcerias"]');
+  await expect(faixa.getByRole("listitem")).toHaveCount(4);
+  await faixa.scrollIntoViewIfNeeded();
+  for (const nome of ["Microsoft AI Cloud Partner", "Oracle Partner", "Desk Manager Partners"]) {
+    await expect(faixa.getByRole("img", { name: nome, exact: true })).toBeVisible();
+  }
+  await expect(faixa).toContainText("Anthropic");
+  await expect(page.locator("body")).not.toContainText(/NVIDIA/i);
+  await expect(page.locator('img[alt*="NVIDIA"], img[alt="SAP Partner"]')).toHaveCount(0);
+  /* A faixa vem depois do formulário de contato. */
+  const ordem = await page.evaluate(() => {
+    const c = document.querySelector("#contato")!;
+    const f = document.querySelector('main ul[aria-label="Parcerias"]')!;
+    return c.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING;
+  });
+  expect(ordem).toBeTruthy();
+});
+
+/* Aviso de LGPD no formulário e dados da empresa no rodapé (2026-12-16). */
+test("o formulário traz o aviso de LGPD e o rodapé traz CNPJ, endereço e e-mail", async ({ page }) => {
+  await page.goto("/");
+  const form = page.locator("#contato form");
+  await expect(form).toContainText("conforme a LGPD");
+  await expect(form.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute("href", "/privacidade");
+  const rodape = page.locator("footer");
+  await expect(rodape).toContainText("CNPJ 56.920.339/0001-60");
+  await expect(rodape).toContainText("Jundiaí/SP");
+  await expect(rodape.getByRole("link", { name: "contato@iagentics.com.br" })).toHaveAttribute("href", "mailto:contato@iagentics.com.br");
+  await page.goto("/en");
+  await expect(page.locator("#contato form").getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/en/privacy");
+});
+
+/* A legenda do selo quebrava palavra por palavra na coluna estreita do rodapé
+   (reunião de revisão do site, 2026-12-16). Em 768 px ela tem largura de frase. */
+test("a coluna de credenciais do rodapé não espreme a legenda", async ({ page }) => {
+  for (const largura of [768, 1024, 1440]) {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto("/");
+    const legenda = page.locator("footer").getByText(/Time certificado pela Anthropic/);
+    const caixa = await legenda.boundingBox();
+    expect(caixa!.width, `largura ${largura}`).toBeGreaterThan(180);
+  }
 });
 
 test("as prévias promovidas não existem mais, e a /nexo leva à página de Compras", async ({ page }) => {
@@ -180,17 +225,21 @@ test("a home mostra a FAQ e o FAQPage traz as mesmas perguntas, nos dois idiomas
   const esperado = {
     "/": [
       "O Nexo é mais um sistema para o time de Compras aprender?",
+      "Quanto tempo leva para implantar o Nexo?",
+      "Como o Nexo é cobrado?",
+      "Onde ficam os dados e como o Nexo trata a LGPD?",
+      "Com quais ERPs o Nexo se integra?",
       "A IA aprova a compra sozinha?",
       "Qual IA está por trás do Nexo?",
-      "Para quem é a IAgentics Academy?",
-      "Dá para estudar sem contratar uma trilha para a empresa?",
     ],
     "/en": [
       "Is Nexo one more system for the Procurement team to learn?",
+      "How long does it take to implement Nexo?",
+      "How is Nexo priced?",
+      "Where is the data kept, and how does Nexo handle LGPD?",
+      "Which ERPs does Nexo integrate with?",
       "Does the AI approve purchases on its own?",
       "Which AI powers Nexo?",
-      "Who is IAgentics Academy for?",
-      "Can I study without hiring a learning path for my company?",
     ],
   };
   for (const [rota, perguntas] of Object.entries(esperado)) {

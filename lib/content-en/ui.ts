@@ -30,6 +30,6 @@ export const paginas: Traducao<typeof pt.paginas> = {
     titulo: "Academy: AI training for teams and leaders",
     og: "IAgentics Academy",
     descricao:
-      "IAgentics' applied AI school: in-company learning tracks, workshops and executive mentoring for teams and leaders, with an applied project at the end of each program.",
+      "IAgentics' applied AI school: In Company learning tracks, workshops and executive mentoring for teams and leaders, with an applied project at the end of each program.",
   },
 };

@@ -85,11 +85,12 @@ async function blocosJsonLd(request: APIRequestContext, rota: string) {
 test("home com Organization e WebSite; páginas do menu com trilha; /cursos com a oferta mensal", async ({ request }) => {
   const tipos = async (rota: string) => (await blocosJsonLd(request, rota)).map((b) => b["@type"]);
   expect(await tipos("/")).toEqual(expect.arrayContaining(["Organization", "WebSite", "FAQPage", "ItemList"]));
-  /* As duas soluções (três até 2026-11-30) como Service, e o FAQPage com as MESMAS perguntas visíveis. */
+  /* As duas frentes do Nexo como Service (desde 2026-12-16, quando a home passou
+     a falar só do Nexo), e o FAQPage com as MESMAS perguntas visíveis. */
   const home = await blocosJsonLd(request, "/");
   const solucoes = home.find((b) => b["@type"] === "ItemList");
   expect(solucoes.itemListElement.map((i: { item: { "@type": string; name: string } }) => [i.item["@type"], i.item.name])).toEqual([
-    ["Service", "Nexo"], ["Service", "Academy"],
+    ["Service", "Nexo Compras"], ["Service", "Nexo Gestão de Ativos"],
   ]);
   expect(await tipos("/en")).toEqual(expect.arrayContaining(["FAQPage", "ItemList"]));
   for (const rota of ["/nexo/compras", "/academy", "/cursos"]) {

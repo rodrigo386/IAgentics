@@ -1,5 +1,5 @@
 import { Composition, staticFile } from "remotion";
-import { nexo } from "@/lib/content";
+import { nexo, solutions } from "@/lib/content";
 import { nexoPaginas } from "@/lib/nexo-paginas";
 import { FPS, FilmePassos, duracaoDoFilme, type PropsFilme } from "./FilmePassos";
 import c1 from "./telas/compras-01.jpg";
@@ -55,13 +55,13 @@ const telasAtivos: Record<string, string> = { ativosCusto: url(aCusto), ativosDe
 
 const compras: PropsFilme = {
   produto: "Nexo Compras",
-  frase: nexoPaginas.home.itens[0].promessa,
+  frase: solutions.nexo.frentes[0].promessa,
   icone: staticFile("nexo-app-icon.svg"),
   capitulos: nexo.fluxo.passos.map((p, i) => ({ nome: p.nome.replace(" — ", ": "), tela: telasCompras[i] })),
 };
 const ativos: PropsFilme = {
   produto: "Nexo Gestão de Ativos",
-  frase: nexoPaginas.home.itens[1].promessa,
+  frase: solutions.nexo.frentes[1].promessa,
   icone: staticFile("nexo-app-icon.svg"),
   capitulos: nexoPaginas.gestaoAtivos.telas.itens.map((i) => ({ nome: i.nome, tela: telasAtivos[i.tela] })),
 };

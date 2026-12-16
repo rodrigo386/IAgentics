@@ -222,6 +222,7 @@ export const hero: Traducao<typeof pt.hero> = {
 
 export const problema: Traducao<typeof pt.problema> = {
   eyebrow: "The problem",
+  rotuloFonte: "Source:",
   paineis: [
     {
       numero: "57%",
@@ -243,9 +244,7 @@ export const partners: Traducao<typeof pt.partners> = {
   logos: [
     { name: "Microsoft AI Cloud Partner", src: "/partner-microsoft-v2.png", w: 888, h: 182 },
     { name: "Oracle Partner", src: "/partner-oracle.png", w: 721, h: 233 },
-    { name: "SAP Partner", src: "/partner-sap-v2.png", w: 600, h: 595 },
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
-    { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
   ],
   anthropic: { name: "Anthropic" },
 };
@@ -282,6 +281,41 @@ export const solutions: Traducao<typeof pt.solutions> = {
   demoNexo: {
     cta: "Try the demo (in Portuguese)",
   },
+  nexo: {
+    titulo: "Nexo",
+    promessa: "AI agents for Procurement and Asset Management, integrated with your ERP.",
+    texto: "One platform with two fronts. The agents work inside the process your company already has, and the final decision stays with your team.",
+    ctaDemo: "Try the Nexo Demo (in Portuguese)",
+    ctaContato: "Let's talk",
+    frentes: [
+      {
+        id: "compras",
+        nome: "Nexo Procurement",
+        promessa: "From request to purchase order, with AI agents",
+        cta: "See Nexo Procurement (in Portuguese)",
+        href: "/nexo/compras",
+        telas: [
+          { tela: "mia", rotulo: "MIA, the assistant" },
+          { tela: "abrir", rotulo: "Purchase requisition" },
+          { tela: "cotacoes", rotulo: "Procurement hub" },
+          { tela: "spend", rotulo: "Spend analysis" },
+        ],
+      },
+      {
+        id: "ativos",
+        nome: "Nexo Asset Management",
+        promessa: "The lifecycle of company assets, from registration to disposal",
+        cta: "See Nexo Asset Management (in Portuguese)",
+        href: "/nexo/gestao-de-ativos",
+        telas: [
+          { tela: "ativosCusto", rotulo: "Cost by department" },
+          { tela: "ativosDesligamento", rotulo: "Offboarding and collection" },
+          { tela: "ativosLeasing", rotulo: "Leasing and warranties" },
+          { tela: "ativosInsights", rotulo: "AI insights" },
+        ],
+      },
+    ],
+  },
   headline: "IAgentics solutions",
   faq: {
     eyebrow: "Frequently asked questions",
@@ -306,9 +340,9 @@ export const solutions: Traducao<typeof pt.solutions> = {
       filme: "/solucoes/solucao-academy-v3.mp4",
       capa: "/solucoes/solucao-academy-v3-poster.jpg",
       name: "Academy",
-      promise: "AI business school, in-company and online",
+      promise: "AI business school, In Company and online",
       platform: "AI business school",
-      scope: ["In-Company", "Mentoring", "Online"],
+      scope: ["In Company", "Mentoring", "Online"],
       cta: "Explore Academy",
       href: "/en/academy",
       image: "/academy-formacao.jpg",
@@ -336,6 +370,10 @@ export const contact: Traducao<typeof pt.contact> = {
       helper: "The more specific you are, the more directly we can respond.",
     },
     submit: "Let's talk",
+    lgpd: {
+      texto: "We use this data only to reply to your message, in line with Brazil's data protection law (LGPD). Learn more in our",
+      link: "Privacy Policy",
+    },
     sending: "Sending",
     success: "Message received. We will get back to you within one business day.",
     errors: {
@@ -349,6 +387,12 @@ export const contact: Traducao<typeof pt.contact> = {
 
 export const footer: Traducao<typeof pt.footer> = {
   note: "AI agents for Procurement and Spend Management.",
+  empresa: {
+    razao: "IAgentics LTDA",
+    cnpj: "CNPJ (Brazilian company ID) 56.920.339/0001-60",
+    endereco: "Rua Barão de Teffé, 160, suite 505, Jardim Ana Maria, Jundiaí/SP, Brazil, ZIP 13208-760",
+    email: "contato@iagentics.com.br",
+  },
 };
 
 export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [

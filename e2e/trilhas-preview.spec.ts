@@ -9,7 +9,8 @@ test("a prévia de trilha mostra os cursos e não é indexada", async ({ page })
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cursos de IA, Dados e Tecnologia");
   const lista = page.getByRole("region", { name: "Os cursos da trilha" });
-  await expect(lista.getByRole("heading", { level: 3 })).toHaveCount(17);
+  /* 16 desde 2026-12-07: o Marketing com IA saiu com o fim da parceria. */
+  await expect(lista.getByRole("heading", { level: 3 })).toHaveCount(16);
   await expect(lista.getByRole("heading", { level: 3 }).first()).toHaveText("Fundamentos de IA para Negócios");
   await expect(lista.getByRole("listitem").first()).toContainText("Prof. Vinícius Ferreira");
   await expect(lista.getByRole("listitem").last()).toContainText("Em breve");

@@ -10,8 +10,11 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line py-16">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 sm:px-8 md:grid-cols-12">
-        <div className="md:col-span-4">
+      {/* Grade de 12 colunas só a partir de lg (2026-12-16): no md a coluna de
+          credenciais ficava com ~160 px e a legenda quebrava palavra por
+          palavra ao lado do selo. Entre sm e lg são duas colunas. */}
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <span className="block text-fg">
             <Logo className="w-[150px]" />
           </span>
@@ -27,7 +30,7 @@ export function Footer() {
             `prefetch={false}` pela razão do painel admin (armadilha 8): o
             rodapé aparece em TODA página e /cursos é force-dynamic, então
             prefetch aqui viraria consulta ao banco em cada rolagem até o fim. */}
-        <nav aria-label={ui.rodape} className="md:col-span-3">
+        <nav aria-label={ui.rodape} className="lg:col-span-3">
           <ul className="grid grid-cols-2 gap-y-3">
             {nav.links.flatMap((link) => ("filhos" in link ? link.filhos : [link])).map((link) => (
               <li key={link.href}>
@@ -43,7 +46,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <ul className="grid gap-3">
             {contact.social.map((s) => (
               <li key={s.label}>
@@ -71,13 +74,13 @@ export function Footer() {
         {/* Credenciais (2026-10-08): o selo Claude Partner em todas as páginas,
             como imagem com link para a verificação no Credly — sem o script e o
             iframe do embed oficial. Ver `credenciais` em content.ts. */}
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">{credenciais.titulo}</p>
           <a
             href={credenciais.claudePartner.href}
             target="_blank"
             rel="noreferrer noopener"
-            className="group mt-4 flex items-center gap-4"
+            className="group mt-4 flex flex-wrap items-center gap-4"
           >
             <Image
               src={credenciais.claudePartner.src}
@@ -86,7 +89,7 @@ export function Footer() {
               height={credenciais.claudePartner.h}
               className="size-20 shrink-0"
             />
-            <span className="text-sm leading-snug text-fg-muted">
+            <span className="min-w-[12rem] text-sm leading-snug text-fg-muted">
               {credenciais.claudePartner.legenda}
               <span className="mt-1 block text-fg transition-colors group-hover:text-accent-text">{credenciais.claudePartner.verificar} ↗</span>
             </span>
@@ -109,6 +112,14 @@ export function Footer() {
             {privacidade.meta.titulo}
           </Link>
         </div>
+        {/* Dados da empresa (2026-12-16, reunião de revisão do site), os mesmos
+            da Política de Privacidade. */}
+        <address className="mt-4 text-sm not-italic leading-relaxed text-fg-subtle">
+          {footer.empresa.razao} · {footer.empresa.cnpj} · {footer.empresa.endereco} ·{" "}
+          <a href={`mailto:${footer.empresa.email}`} className="transition-colors duration-200 hover:text-fg">
+            {footer.empresa.email}
+          </a>
+        </address>
       </div>
     </footer>
   );

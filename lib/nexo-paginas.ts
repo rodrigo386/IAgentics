@@ -25,9 +25,9 @@ export const nexoPaginas = {
      ambiente de homologação do Nexo no Desk Manager (2026-12-03), recortadas
      para ficar só a área de trabalho. Tudo com dados de demonstração. */
   telas: {
-    mia: { src: "/nexo/telas/compras-mia-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: a tela inicial da MIA, com as requisições e cotações em aberto, os alertas e a fila por categoria." },
+    mia: { src: "/nexo/telas/compras-mia-v2.jpg", w: 1600, h: 1000, alt: "Nexo Compras: a tela inicial da MIA, com as requisições e cotações em aberto, os alertas e a fila por categoria." },
     abrir: { src: "/nexo/telas/compras-abrir-v1.jpg", w: 1600, h: 1000, alt: "Nexo Compras: formulário de nova requisição de compra, com o resumo ao lado." },
-    cotacoes: { src: "/nexo/telas/compras-cotacoes-v2.jpg", w: 1600, h: 1000, alt: "Nexo Compras: as cotações em cartões, com a etapa, as respostas dos fornecedores, o valor estimado e o prazo de cada uma." },
+    cotacoes: { src: "/nexo/telas/compras-cotacoes-v3.jpg", w: 1600, h: 1000, alt: "Nexo Compras: as cotações em cartões, com a etapa, as respostas dos fornecedores, o valor estimado e o prazo de cada uma." },
     spend: { src: "/nexo/telas/compras-spend-v1.jpg", w: 979, h: 581, alt: "Nexo Compras: Spend Análise com o gasto total, a parte comprada sem cotação, o gasto por mês, por categoria e por unidade." },
     sala: { src: "/nexo/telas/compras-sala-v1.jpg", w: 863, h: 280, alt: "Nexo Compras: Sala de Comando com valor comprado, saving realizado, compras fora do processo e cotações dentro do prazo." },
     ativosCusto: { src: "/nexo/telas/ativos-custo-v1.jpg", w: 1076, h: 641, alt: "Nexo Gestão de Ativos: custo mensal por centro de custo, com colaboradores, equipamentos, orçamento e termos pendentes." },
@@ -157,7 +157,7 @@ export const nexoPaginas = {
         { pergunta: "Seu saving bate a meta ou só o PowerPoint?", texto: "A Sala de Comando põe valor comprado, saving realizado e compras fora do processo contra a meta." },
       ],
       video: {
-        src: "/nexo/nexo-reports-v2.mp4",
+        src: "/nexo/nexo-reports-v3.mp4",
         label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
       },
       /* O segundo filme da seção (pedido do Rodrigo: "grave o painel montando
@@ -340,44 +340,5 @@ export const nexoPaginas = {
         },
       ],
     },
-  },
-
-  home: {
-    titulo: "As soluções da IAgentics",
-    /* As telas que se revezam no cartão de cada produto (a animação da home,
-       2026-12-03), com o nome que aparece sobre cada uma. Sempre quatro: o
-       ciclo em CSS (.palco-tela) divide o tempo em quatro partes iguais. */
-    palco: {
-      compras: [
-        { tela: "mia", rotulo: "MIA, a assistente" },
-        { tela: "abrir", rotulo: "Requisição de compra" },
-        { tela: "cotacoes", rotulo: "Central de Compras" },
-        { tela: "spend", rotulo: "Spend Análise" },
-      ],
-      ativos: [
-        { tela: "ativosCusto", rotulo: "Custo por área" },
-        { tela: "ativosDesligamento", rotulo: "Desligamento e recolhimento" },
-        { tela: "ativosLeasing", rotulo: "Leasing e garantias" },
-        { tela: "ativosInsights", rotulo: "Insights da IA" },
-      ],
-    },
-    itens: [
-      {
-        id: "compras",
-        nome: "Nexo Compras",
-        promessa: "Do pedido à ordem de compra, com agentes de IA",
-        cta: "Conhecer o Nexo Compras",
-        href: "/nexo/compras",
-        segundo: { rotulo: "Testar a demo", href: "/nexo/demo" },
-      },
-      {
-        id: "ativos",
-        nome: "Nexo Gestão de Ativos",
-        promessa: "Ciclo de Vida dos ativos da empresa, do cadastro ao descarte",
-        cta: "Conhecer o Nexo Gestão de Ativos",
-        href: "/nexo/gestao-de-ativos",
-        segundo: { rotulo: "Vamos conversar", href: "#contato" },
-      },
-    ],
   },
 } as const;

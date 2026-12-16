@@ -6,7 +6,7 @@ slug: "pesquisa-de-mercado-tipos-e-como-fazer"
 data: 2026-11-27
 ordem: 3
 autor: "Rodrigo Costa"
-categoria: "ROI e business case"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

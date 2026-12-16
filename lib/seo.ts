@@ -275,7 +275,7 @@ export function websiteJsonLd() {
 }
 
 /** As soluções (duas desde 2026-11-30) como serviços da IAgentics, na home (2026-11-24): nome,
- *  promessa e endereço do MESMO `solutions.items` que o palco da home mostra. */
+ *  promessa e endereço das MESMAS frentes que a home mostra (`solutions.nexo.frentes`). */
 export function solucoesJsonLd(itens: ReadonlyArray<{ name: string; promise: string; href: string }>, lingua: Lingua) {
   return {
     "@context": "https://schema.org",

@@ -79,7 +79,7 @@ export const nexo: Traducao<typeof pt.nexo> = {
     video: {
       legenda: "Step by step · 55 s · from request to purchase order, with Nexo screens (in Portuguese)",
       irPara: "Jump to:",
-      src: "/nexo/nexo-compras-passos-v3.mp4",
+      src: "/nexo/nexo-compras-passos-v4.mp4",
       label: "Silent step-by-step video of Nexo Procurement: requisition, triage, suppliers, proposals, bid comparison, approval and purchase order.",
     },
   },
@@ -323,6 +323,26 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       {
         pergunta: "Which AI powers Nexo?",
         resposta: "Nexo uses Claude, by Anthropic, and is integrated with the company's ERP.",
+      },
+      {
+        pergunta: "How long does it take to implement Nexo?",
+        resposta:
+          "The goal is to have the first agent running within 90 days. Each company's timeline depends on the scope and the ERP integration, and is written into the proposal.",
+      },
+      {
+        pergunta: "How is Nexo priced?",
+        resposta:
+          "As a recurring subscription. The price depends on the scope, such as the modules contracted and the volume of operations, and comes in the proposal after the first conversation.",
+      },
+      {
+        pergunta: "Where is the data kept, and how does Nexo handle LGPD?",
+        resposta:
+          "Operational data stays on your company's server, and personal data is processed in line with Brazil's data protection law (LGPD, Law 13,709/2018).",
+      },
+      {
+        pergunta: "Which ERPs does Nexo integrate with?",
+        resposta:
+          "SAP, Oracle, TOTVS and Sankhya. The purchase order comes out ready for the ERP; any other system is discussed as part of the project.",
       },
     ],
   },

@@ -86,15 +86,13 @@ test("a /cursos mostra a garantia de 7 dias no topo, no preço, no botão e no F
   await expect(page.getByText("E se eu não gostar?")).toBeVisible();
 });
 
-/* Item 2: o site leva para a /cursos pela /academy, pela home e pelos artigos. */
-test("academy, home e artigos levam para a assinatura", async ({ page }) => {
+/* Item 2: o site leva para a /cursos pela /academy e pelos artigos. A home
+   deixou de levar em 2026-12-16 (a Academy saiu do corpo da home). */
+test("academy e artigos levam para a assinatura", async ({ page }) => {
   await page.goto("/academy");
   await expect(page.getByRole("link", { name: "Conhecer as trilhas" }).first()).toHaveAttribute("href", "/cursos");
   await expect(page.getByRole("link", { name: "Ver as trilhas e assinar" })).toHaveAttribute("href", "/cursos");
   await expect(page.getByText(/Em construção com o Pecege/)).toHaveCount(0);
-
-  await page.goto("/");
-  await expect(page.locator("#solucoes").getByRole("link", { name: /Assinar por R\$\s49,90 por mês/ })).toHaveAttribute("href", "/cursos");
 
   await page.goto("/artigos");
   const artigo = await page.locator('main a[href^="/artigos/"]').first().getAttribute("href");

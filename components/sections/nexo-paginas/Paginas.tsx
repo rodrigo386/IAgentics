@@ -7,7 +7,7 @@ import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
 import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
-import { nexo, solutions } from "@/lib/content";
+import { nexo } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterCapa from "@/public/nexo/nexo-capa-v2-poster.jpg";
 import posterCapaAtivos from "@/public/nexo/nexo-capa-ativos-v1-poster.jpg";
@@ -251,18 +251,19 @@ export function PaginaAtivos() {
   );
 }
 
-/** O palco do cartão: quatro telas do produto que se revezam em fade, cada
- *  uma com o nome sobre ela. CSS puro (.palco-tela, globals.css); sem
- *  movimento fica a primeira, parada. O cartão inteiro é aria-hidden: as
- *  telas são ilustração, o nome e a promessa estão escritos abaixo. */
-function PalcoTelas({ itens, defasagem = 0 }: { itens: readonly { tela: string; rotulo: string }[]; defasagem?: number }) {
+/** O palco de cada frente do Nexo na home: quatro telas do produto que se
+ *  revezam em fade, cada uma com o nome sobre ela. CSS puro (.palco-tela,
+ *  globals.css); sem movimento fica a primeira, parada. Quem usa põe o palco
+ *  dentro de um bloco aria-hidden: as telas são ilustração, o nome e a
+ *  promessa estão escritos abaixo. */
+export function PalcoTelas({ itens, defasagem = 0 }: { itens: readonly { tela: string; rotulo: string }[]; defasagem?: number }) {
   return (
     <div className="palco-telas absolute inset-0">
       {itens.map((i, n) => {
         const tela = t.telas[i.tela as ChaveTela];
         return (
           <div key={i.tela} className="palco-tela absolute inset-0" style={{ animationDelay: `${n * 3 - 0.4 + defasagem}s`, opacity: n === 0 ? 1 : 0 }}>
-            <Image src={tela.src} alt="" width={tela.w} height={tela.h} sizes="(min-width: 1024px) 33vw, 100vw" priority={n === 0} className="absolute inset-0 size-full object-cover object-left-top" />
+            <Image src={tela.src} alt="" width={tela.w} height={tela.h} sizes="(min-width: 768px) 50vw, 100vw" priority={n === 0} className="absolute inset-0 size-full object-cover object-left-top" />
             <span className="absolute bottom-3 left-3 bg-brand-ink/85 px-3 py-1.5 text-xs font-medium tracking-wide text-white">{i.rotulo}</span>
           </div>
         );
@@ -271,50 +272,3 @@ function PalcoTelas({ itens, defasagem = 0 }: { itens: readonly { tela: string; 
   );
 }
 
-/** As soluções da home com TRÊS cartões: os dois produtos do Nexo e a Academy. */
-export function SolucoesTres() {
-  const academy = solutions.items.find((i) => i.id === "academy")!;
-  const cartoes = [
-    ...t.home.itens.map((i) => ({ ...i, midia: i.id === "compras" ? <PalcoTelas itens={t.home.palco.compras} /> : <PalcoTelas itens={t.home.palco.ativos} defasagem={1.5} /> })),
-    {
-      id: academy.id,
-      nome: academy.name,
-      promessa: academy.promise,
-      cta: academy.cta,
-      href: academy.href,
-      segundo: { rotulo: solutions.assinaturaAcademy.cta, href: "/cursos" },
-      midia: <video src={academy.filme} poster={academy.capa} muted loop playsInline autoPlay preload="none" tabIndex={-1} className="absolute inset-0 size-full object-contain" />,
-    },
-  ];
-  return (
-    <section id="solucoes" className="pb-24 sm:pb-32">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Reveal>
-          <h2 className="text-3xl font-medium tracking-[-0.02em] text-fg sm:text-4xl lg:text-5xl">{t.home.titulo}</h2>
-        </Reveal>
-        <ol className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {cartoes.map((c) => (
-            <li key={c.id} className="flex flex-col border border-line-strong">
-              <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden border-b border-line bg-brand-paper">{c.midia}</div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <h3 className="text-3xl font-medium tracking-[-0.03em] text-fg">{c.nome}</h3>
-                <p className="mt-3 text-lg text-fg">{c.promessa}</p>
-                <div className="mt-auto flex flex-col items-start gap-3 pt-8">
-                  <Link href={c.href} className="group inline-flex items-center gap-2 rounded-control bg-accent px-6 py-3 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
-                    <span className="whitespace-nowrap">{c.cta}</span>
-                    <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                  {c.segundo ? (
-                    <a href={c.segundo.href} className="inline-flex items-center rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]">
-                      {c.segundo.rotulo}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}

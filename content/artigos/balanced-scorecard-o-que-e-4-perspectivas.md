@@ -6,7 +6,7 @@ slug: "balanced-scorecard-o-que-e-4-perspectivas"
 data: 2026-11-27
 ordem: 5
 autor: "Rodrigo Costa"
-categoria: "ROI e business case"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

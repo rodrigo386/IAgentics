@@ -6,7 +6,7 @@ slug: "gestao-de-projetos-com-ia-o-que-muda"
 data: 2026-11-27
 ordem: 4
 autor: "Rodrigo Costa"
-categoria: "IA e agentes em Compras"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

@@ -257,7 +257,7 @@ export const paginas = {
     titulo: "Academy: capacitação em IA para times e lideranças",
     og: "IAgentics Academy",
     descricao:
-      "A escola de IA aplicada da IAgentics: trilhas in company, workshops e mentoria executiva para times e lideranças, com projeto aplicado ao fim de cada formação.",
+      "A escola de IA aplicada da IAgentics: trilhas In Company, workshops e mentoria executiva para times e lideranças, com projeto aplicado ao fim de cada formação.",
   },
 } as const;
 
@@ -351,24 +351,30 @@ export const hero = {
  *  registro de onde o número veio, para quem perguntar. */
 export const problema = {
   eyebrow: "O problema",
+  /** A fonte voltou à tela em 2026-12-16 (reunião de revisão do site: "citar
+   *  a McKinsey como fonte dos números do problema"); tinha saído em 2026-12-02. */
+  rotuloFonte: "Fonte:",
   paineis: [
     {
       numero: "57%",
       valor: 57,
       legenda: "das horas de trabalho já podem ser automatizadas com a tecnologia atual",
-      fonte: "McKinsey Global Institute — “Agents, robots, and us” (2025)",
+      fonte: "McKinsey Global Institute, “Agents, robots, and us” (2025)",
     },
     {
       numero: "70%",
       valor: 70,
       legenda: "do custo total de uma empresa pode estar em gastos externos com fornecedores",
-      fonte: "McKinsey & Company — Procurement insights (2017, 2019)",
+      fonte: "McKinsey & Company, Procurement insights (2017, 2019)",
     },
   ],
 } as const;
 
 export const partners = {
-  /** The strip carries a single label now; the badges do the talking. */
+  /** A faixa voltou à home em 2026-12-16, no FIM da página (reunião de revisão
+   *  do site): Microsoft, Oracle, Claude (a placa da Anthropic) e Desk
+   *  Manager. Saíram o NVIDIA Inception e o SAP, que a lista não trazia.
+   *  Google só entra com contrato assinado. */
   label: "Parcerias",
   /**
    * Official partner badges supplied by the client, extracted from slide 3 of the deck.
@@ -378,12 +384,7 @@ export const partners = {
   logos: [
     { name: "Microsoft AI Cloud Partner", src: "/partner-microsoft-v2.png", w: 888, h: 182 },
     { name: "Oracle Partner", src: "/partner-oracle.png", w: 721, h: 233 },
-    { name: "SAP Partner", src: "/partner-sap-v2.png", w: 600, h: 595 },
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
-    /* Programa de startups da NVIDIA, conquistado em 2026-10 (Rodrigo,
-       2026-10-15). É programa, não revenda: o nome é o do selo, "NVIDIA
-       Inception Program", e nunca "parceira NVIDIA". */
-    { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
   ],
   /** Anthropic ships a clean single-color mark via simple-icons, so it renders as SVG. */
   anthropic: { name: "Anthropic" },
@@ -448,6 +449,47 @@ export const solutions = {
   demoNexo: {
     cta: "Testar o Nexo Demo",
   },
+  /** O Nexo como UM produto na home (2026-12-16, reunião de revisão do site:
+   *  "juntar Nexo Compras e Gestão de Ativos como um produto só, o Nexo, com
+   *  banner próprio"). As páginas de cada frente continuam. A Academy saiu do
+   *  corpo da home com o botão de assinatura; segue com página e menu. As
+   *  telas são as de `nexoPaginas.telas` (sempre QUATRO por frente: o ciclo
+   *  em CSS, .palco-tela, divide o tempo em quatro). */
+  nexo: {
+    titulo: "Nexo",
+    promessa: "Agentes de IA para Compras e Gestão de Ativos, integrados ao seu ERP.",
+    texto: "Uma plataforma com duas frentes. Os agentes trabalham no processo que a sua empresa já tem, e a decisão final continua com o seu time.",
+    ctaDemo: "Testar o Nexo Demo",
+    ctaContato: "Vamos conversar",
+    frentes: [
+      {
+        id: "compras",
+        nome: "Nexo Compras",
+        promessa: "Do pedido à ordem de compra, com agentes de IA",
+        cta: "Conhecer o Nexo Compras",
+        href: "/nexo/compras",
+        telas: [
+          { tela: "mia", rotulo: "MIA, a assistente" },
+          { tela: "abrir", rotulo: "Requisição de compra" },
+          { tela: "cotacoes", rotulo: "Central de Compras" },
+          { tela: "spend", rotulo: "Spend Análise" },
+        ],
+      },
+      {
+        id: "ativos",
+        nome: "Nexo Gestão de Ativos",
+        promessa: "Ciclo de Vida dos ativos da empresa, do cadastro ao descarte",
+        cta: "Conhecer o Nexo Gestão de Ativos",
+        href: "/nexo/gestao-de-ativos",
+        telas: [
+          { tela: "ativosCusto", rotulo: "Custo por área" },
+          { tela: "ativosDesligamento", rotulo: "Desligamento e recolhimento" },
+          { tela: "ativosLeasing", rotulo: "Leasing e garantias" },
+          { tela: "ativosInsights", rotulo: "Insights da IA" },
+        ],
+      },
+    ],
+  },
   /* Sem rótulo acima do título desde 2026-12-02 (era "Modelos de negócio",
      virou "Soluções" e saiu no mesmo dia, a pedido do Rodrigo). */
   headline: "As soluções da IAgentics",
@@ -484,7 +526,7 @@ export const solutions = {
       filme: "/solucoes/solucao-academy-v3.mp4",
       capa: "/solucoes/solucao-academy-v3-poster.jpg",
       name: "Academy",
-      promise: "Escola de Negócios de IA Incompany e Online",
+      promise: "Escola de Negócios de IA In Company e Online",
       platform: "Escola de negócios de IA",
       scope: ["In Company", "Mentorias", "Online"],
       cta: "Conhecer a Academy",
@@ -612,7 +654,7 @@ export const nexo = {
          do Nexo Demo. O antigo era narrado. */
       legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo",
       irPara: "Ver no vídeo:",
-      src: "/nexo/nexo-compras-passos-v3.mp4",
+      src: "/nexo/nexo-compras-passos-v4.mp4",
       label: "Vídeo sem som do passo a passo do Nexo Compras: abertura, triagem, fornecedores, propostas, mapa, aprovação e ordem de compra.",
     },
   },
@@ -645,7 +687,7 @@ export const nexo = {
 
 export const academy = {
   /** Faixa depois dos cursos em destaque (2026-10-29): quem rolou a página
-   *  inteira da Academy, que vende in company, e prefere estudar sozinho. */
+   *  inteira da Academy, que vende In Company, e prefere estudar sozinho. */
   assinatura: {
     titulo: "Prefere estudar no seu ritmo?",
     texto: `As formações da IAgentics Academy também estão na Solution, a plataforma online do Pecege. ${PRECO_MENSAL} por mês, sem fidelidade.`,
@@ -727,7 +769,6 @@ export const academy = {
       /* 600x215 depois de aparar: o arquivo original era 77% de margem branca, e
          sobre a placa branca isso fazia o Sebrae parecer menor que os outros. */
       { name: "Sebrae for Startups", src: "/academy/sebrae-for-startups-v2.png", w: 556, h: 178 },
-      { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
     ],
   },
 
@@ -1078,7 +1119,7 @@ export const academy = {
       {
         pergunta: "Em quais formatos a capacitação acontece?",
         resposta:
-          "Da imersão executiva à capacitação de times inteiros: trilhas in company, workshops práticos, plataforma online e mentoria executiva.",
+          "Da imersão executiva à capacitação de times inteiros: trilhas In Company, workshops práticos, plataforma online e mentoria executiva.",
       },
       {
         pergunta: "A formação termina em teoria ou em algo aplicado?",
@@ -1212,7 +1253,6 @@ export const spendLab = {
       { name: "Claude Partner Network", src: "/spend-lab/claude-partner-network.png", w: 600, h: 232 },
       { name: "Microsoft AI Cloud Partner", src: "/spend-lab/microsoft.png", w: 600, h: 600 },
       { name: "Oracle", src: "/spend-lab/oracle.png", w: 600, h: 78 },
-      { name: "NVIDIA Inception Program", src: "/partner-nvidia-inception.png", w: 451, h: 166 },
     ],
   },
 
@@ -1330,6 +1370,11 @@ export const contact = {
       helper: "Quanto mais específico, mais direto conseguimos responder.",
     },
     submit: "Vamos conversar",
+    /** Aviso de LGPD sob o botão (2026-12-16, reunião de revisão do site). */
+    lgpd: {
+      texto: "Usamos estes dados só para responder ao seu contato, conforme a LGPD. Saiba mais na",
+      link: "Política de Privacidade",
+    },
     sending: "Enviando",
     success: "Mensagem recebida. Retornamos em até um dia útil.",
     errors: {
@@ -1343,6 +1388,14 @@ export const contact = {
 
 export const footer = {
   note: "Agentes de IA para Compras e Gestão de Gastos.",
+  /** Dados da empresa no rodapé (2026-12-16, reunião de revisão do site), os
+   *  mesmos da Política de Privacidade. */
+  empresa: {
+    razao: "IAgentics LTDA",
+    cnpj: "CNPJ 56.920.339/0001-60",
+    endereco: "Rua Barão de Teffé, 160, conjunto 505, Jardim Ana Maria, Jundiaí/SP, CEP 13.208-760",
+    email: "contato@iagentics.com.br",
+  },
 } as const;
 
 /* ---------------------------------------------------------------------------
@@ -1432,7 +1485,7 @@ export const artigos = {
   },
   /** As categorias, na ordem em que aparecem na listagem. Todo artigo tem de
    *  usar uma delas (lib/artigos.test.ts confere). */
-  categorias: ["Sourcing e cotação", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case"],
+  categorias: ["Sourcing e cotação", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "Gestão e estratégia"],
   /** O bloco de artigos no pé da home, da /nexo, da /spend-lab e da /academy
    *  (2026-11-04). Existe pelo Search Console: a /artigos foi rastreada e não
    *  indexada, e artigo sem link das páginas fortes do site fica à margem. */
@@ -1788,7 +1841,7 @@ export const nexoPage = {
       {
         pergunta: "Como o Nexo compara as propostas dos fornecedores?",
         resposta:
-          "A IA lê os anexos e monta o mapa comparativo sozinha, pontuando cada fornecedor por preço, prazo e condições — e ainda sugere a próxima mensagem de negociação.",
+          "A IA lê os anexos e monta o mapa comparativo sozinha, pontuando cada fornecedor por preço, prazo e condições, e ainda sugere a próxima mensagem de negociação.",
       },
       {
         pergunta: "É preciso redigitar o pedido no ERP no fim do processo?",
@@ -1803,6 +1856,28 @@ export const nexoPage = {
       {
         pergunta: "Qual IA está por trás do Nexo?",
         resposta: "O Nexo usa o Claude, da Anthropic, e é integrado ao ERP da empresa.",
+      },
+      /* As quatro abaixo entraram em 2026-12-16 (reunião de revisão do site):
+         prazo, preço, LGPD e ERPs. O "90 dias" é o do pitch do Hacktown. */
+      {
+        pergunta: "Quanto tempo leva para implantar o Nexo?",
+        resposta:
+          "A meta é ter o primeiro agente operando em até 90 dias. O prazo de cada empresa depende do escopo e da integração com o ERP, e fica escrito na proposta.",
+      },
+      {
+        pergunta: "Como o Nexo é cobrado?",
+        resposta:
+          "Por assinatura recorrente. O valor depende do escopo, como os módulos contratados e o volume da operação, e vem na proposta depois da primeira conversa.",
+      },
+      {
+        pergunta: "Onde ficam os dados e como o Nexo trata a LGPD?",
+        resposta:
+          "Os dados da operação ficam no servidor da sua empresa, e o tratamento de dados pessoais segue a LGPD (Lei 13.709/2018).",
+      },
+      {
+        pergunta: "Com quais ERPs o Nexo se integra?",
+        resposta:
+          "SAP, Oracle, TOTVS e Sankhya. A ordem de compra sai pronta para o ERP; outro sistema entra na conversa do projeto.",
       },
     ],
   },

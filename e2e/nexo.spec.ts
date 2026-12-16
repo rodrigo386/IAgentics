@@ -79,7 +79,7 @@ test("os clientes aparecem, e a faixa da demo vem depois do fluxo de Compras", a
   /* Um vídeo só: o passo a passo novo (2026-12-03), mudo, sem botão de som.
      O comercial de 1 minuto saiu com a /nexo. */
   await expect(page.locator("video")).toHaveCount(4); // o da capa, o do processo, o dos gastos e o do painel
-  await expect(page.locator('video[src="/nexo/nexo-compras-passos-v3.mp4"]')).toBeAttached();
+  await expect(page.locator('video[src="/nexo/nexo-compras-passos-v4.mp4"]')).toBeAttached();
   await expect(page.getByRole("button", { name: "Assistir do começo com som" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(4);
 });
@@ -113,7 +113,7 @@ test("a seção de reports tem o filme e as quatro perguntas", async ({ page }) 
   const sec = page.locator("#reports");
   await expect(sec.getByRole("heading", { level: 2 })).toHaveText("Gestão de Gastos em tempo real");
   await expect(page.locator("main")).not.toContainText("Reports em tempo real");
-  await expect(sec.locator('video[src="/nexo/nexo-reports-v2.mp4"]')).toBeAttached();
+  await expect(sec.locator('video[src="/nexo/nexo-reports-v3.mp4"]')).toBeAttached();
   await expect(sec.getByRole("heading", { level: 3 })).toHaveText(["Quanto do seu gasto saiu sem cotação?", "Onde o seu dinheiro está concentrado?", "Quantos fornecedores levam 80% do gasto?", "Seu saving bate a meta ou só o PowerPoint?", "Peça o relatório. A MIA monta na sua frente."]);
   /* O segundo filme: a MIA montando o painel (2026-12-03). */
   await expect(sec.locator('video[src="/nexo/nexo-painel-v1.mp4"]')).toBeAttached();

@@ -4,7 +4,9 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle, CircleNotch } from "@phosphor-icons/react";
 import { contact as contactPt, site as sitePt } from "@/lib/content";
 import { contact as contactEn, site as siteEn } from "@/lib/content-en/geral";
+import Link from "next/link";
 import { useLingua } from "@/lib/lingua-cliente";
+import { rotaEm } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
@@ -218,6 +220,14 @@ export function Contact() {
                     />
                   )}
                 </button>
+                {/* Aviso de LGPD (2026-12-16, reunião de revisão do site). */}
+                <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-fg-muted">
+                  {contact.form.lgpd.texto}{" "}
+                  <Link href={rotaEm(lingua, "/privacidade")} prefetch={false} className="text-fg underline underline-offset-2 hover:text-accent-text">
+                    {contact.form.lgpd.link}
+                  </Link>
+                  .
+                </p>
               </div>
             </form>
           )}

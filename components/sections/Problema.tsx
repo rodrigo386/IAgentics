@@ -17,8 +17,8 @@ import { textos } from "@/lib/textos";
  * (nunca o violeta cru como texto: DESIGN.md §1).
  *
  * Em 2026-12-02, pedido do Rodrigo, saíram as três etiquetas de cada número e
- * a linha da fonte: ficam só o número e a legenda. A referência da McKinsey
- * continua registrada em `problema.paineis[].fonte` (content.ts), fora da tela.
+ * a linha da fonte. A fonte VOLTOU em 2026-12-16 (reunião de revisão do site:
+ * "citar a McKinsey como fonte dos números"), numa linha discreta sob a legenda.
  */
 export function Problema() {
   const { problema } = textos();
@@ -45,6 +45,9 @@ export function Problema() {
                 className="tnum text-7xl font-medium leading-none tracking-[-0.04em] text-accent-text sm:text-8xl lg:text-9xl"
               />
               <p className="mt-6 max-w-[34ch] text-lg leading-snug text-fg">{painel.legenda}</p>
+              <p className="mt-3 max-w-[48ch] text-xs leading-relaxed text-fg-muted">
+                {problema.rotuloFonte} {painel.fonte}
+              </p>
             </Reveal>
           ))}
         </div>
