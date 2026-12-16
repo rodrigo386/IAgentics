@@ -372,8 +372,8 @@ export const problema = {
 
 export const partners = {
   /** A faixa voltou à home em 2026-12-16, no FIM da página (reunião de revisão
-   *  do site): Microsoft, Oracle, Claude (a placa da Anthropic) e Desk
-   *  Manager. Saíram o NVIDIA Inception e o SAP, que a lista não trazia.
+   *  do site): Microsoft, Oracle, SAP, Desk Manager e Claude (a placa da
+   *  Anthropic). Saiu o NVIDIA Inception; o SAP saiu e voltou no mesmo dia.
    *  Google só entra com contrato assinado. */
   label: "Parcerias",
   /**
@@ -384,6 +384,7 @@ export const partners = {
   logos: [
     { name: "Microsoft AI Cloud Partner", src: "/partner-microsoft-v2.png", w: 888, h: 182 },
     { name: "Oracle Partner", src: "/partner-oracle.png", w: 721, h: 233 },
+    { name: "SAP Partner", src: "/partner-sap-v2.png", w: 600, h: 595 },
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
   ],
   /** Anthropic ships a clean single-color mark via simple-icons, so it renders as SVG. */

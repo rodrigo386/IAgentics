@@ -115,19 +115,19 @@ test("a home mostra o Nexo como um produto, com as duas frentes, e sem a Academy
   await expect(page.locator("#solucoes").getByRole("heading", { level: 3 })).toHaveText(["Nexo Procurement", "Nexo Asset Management"]);
 });
 
-/* Parcerias no fim da home (2026-12-16): Microsoft, Oracle, Desk Manager e a
-   Anthropic; sem NVIDIA e sem SAP. */
+/* Parcerias no fim da home (2026-12-16): Microsoft, Oracle, SAP, Desk Manager
+   e a Anthropic; sem NVIDIA. */
 test("a home fecha com as parcerias, sem NVIDIA", async ({ page }) => {
   await page.goto("/");
   const faixa = page.locator('main ul[aria-label="Parcerias"]');
-  await expect(faixa.getByRole("listitem")).toHaveCount(4);
+  await expect(faixa.getByRole("listitem")).toHaveCount(5);
   await faixa.scrollIntoViewIfNeeded();
-  for (const nome of ["Microsoft AI Cloud Partner", "Oracle Partner", "Desk Manager Partners"]) {
+  for (const nome of ["Microsoft AI Cloud Partner", "Oracle Partner", "SAP Partner", "Desk Manager Partners"]) {
     await expect(faixa.getByRole("img", { name: nome, exact: true })).toBeVisible();
   }
   await expect(faixa).toContainText("Anthropic");
   await expect(page.locator("body")).not.toContainText(/NVIDIA/i);
-  await expect(page.locator('img[alt*="NVIDIA"], img[alt="SAP Partner"]')).toHaveCount(0);
+  await expect(page.locator('img[alt*="NVIDIA"]')).toHaveCount(0);
   /* A faixa vem depois do formulário de contato. */
   const ordem = await page.evaluate(() => {
     const c = document.querySelector("#contato")!;

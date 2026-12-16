@@ -25,9 +25,9 @@ import { textos } from "@/lib/textos";
  * `faixa` é a original: largura total da página, com a calha do site. É a da
  * /nexo, e segue sendo o padrão.
  *
- * Quatro placas desde 2026-12-16 (Microsoft, Oracle, Desk Manager e a da
- * Anthropic; saíram o NVIDIA Inception e o SAP): a `faixa` fecha uma linha
- * no desktop e duas de duas no celular.
+ * Cinco placas desde 2026-12-16 (Microsoft, Oracle, SAP, Desk Manager e a da
+ * Anthropic; saiu o NVIDIA Inception): a `faixa` fecha uma linha no desktop,
+ * três em cima e duas embaixo no tablet.
  *
  * `coluna` é a da home, onde as parcerias subiram para dentro da coluna da
  * hero, logo abaixo dos CTAs. Ali não cabem cinco placas numa linha: a coluna
@@ -43,7 +43,7 @@ import { textos } from "@/lib/textos";
 const VARIANTES = {
   faixa: {
     grade:
-      "mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-3 px-5 sm:px-8 lg:grid-cols-4",
+      "mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-3 px-5 sm:grid-cols-3 sm:px-8 lg:grid-cols-5",
     placa:
       "flex h-20 items-center justify-center border border-line bg-brand-paper px-4 sm:px-6",
     largo: "max-h-10 sm:max-h-11 lg:max-h-12",

@@ -244,6 +244,7 @@ export const partners: Traducao<typeof pt.partners> = {
   logos: [
     { name: "Microsoft AI Cloud Partner", src: "/partner-microsoft-v2.png", w: 888, h: 182 },
     { name: "Oracle Partner", src: "/partner-oracle.png", w: 721, h: 233 },
+    { name: "SAP Partner", src: "/partner-sap-v2.png", w: 600, h: 595 },
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
   ],
   anthropic: { name: "Anthropic" },

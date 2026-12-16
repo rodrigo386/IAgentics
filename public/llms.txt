@@ -2,7 +2,7 @@
 
 > Agentes de IA para Compras e Gestão de Gastos. A IAgentics coloca agentes de IA integrados ao ERP que sua empresa já usa; os dados permanecem no servidor da sua empresa. Site em português do Brasil (pt-BR).
 
-A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAgentics Academy (escola de negócios de IA). Parcerias: Microsoft AI Cloud Partner, Oracle, Desk Manager e Anthropic (Claude Partner Network).
+A IAgentics tem duas soluções: Nexo (orquestrador de gestão de gastos) e IAgentics Academy (escola de negócios de IA). Parcerias: Microsoft AI Cloud Partner, Oracle, SAP, Desk Manager e Anthropic (Claude Partner Network).
 
 IAgentics LTDA, CNPJ 56.920.339/0001-60, Jundiaí/SP. Contato: contato@iagentics.com.br.
 
