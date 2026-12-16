@@ -3,40 +3,49 @@ import { test, expect } from "@playwright/test";
 /* Home alinhada ao pitch Hacktown (2026-09-04). Nasceu como /preview/home e
    virou oficial depois de aprovada. */
 
-test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async ({ page }) => {
+/* Hero no molde da exa.ai desde 2026-12-16 (prévia em /preview/hero, versão de
+   fundo branco aprovada): PRIMEIRO o painel da MIA, depois a manchete e o texto. */
+test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Compras e Gestão de Gastos");
-  /* Dois módulos desde 2026-12-02 (Compras e Gestão de Ativos; eram seis
-     desde 2026-11-30), com o nome "Nexo" escrito sob o ícone. Na /nexo também. */
-  await expect(page.locator("#topo .orq-pulse")).toHaveCount(2);
-  const grafo = page.locator("#topo .hero-graph");
-  await expect(grafo.getByRole("img", { name: /conectado a dois módulos/ })).toBeAttached();
-  await expect(grafo.locator("svg text")).toHaveText("Nexo");
-  for (const fora of ["Logístico", "Contas a Pagar", "Varejo", "Orçamento", "Contratos"]) {
-    await expect(grafo).not.toContainText(fora);
-  }
-  await expect(grafo.getByText("Gestão de Ativos")).toBeVisible();
-  // O subtexto não fala mais só de "suprimentos".
-  await expect(page.locator("#topo")).not.toContainText("suprimentos");
-  /* Subtexto reescrito em 2026-09-22: saiu "Nove módulos" e entrou a posição
-     de mercado, com os dois ambientes e a certificação. */
-  await expect(page.locator("#topo")).toContainText("Primeira empresa brasileira");
-  await expect(page.locator("#topo")).toContainText("ISO/IEC 27001");
-  /* O "NEXO APP" sob o grafo saiu no mesmo dia, e com ele o ÚNICO link da hero
-     para /nexo. Se voltar a existir um, foi decisão — não acidente. */
-  await expect(page.locator('#topo a[href="/nexo"]')).toHaveCount(0);
-  await expect(page.locator("#topo")).not.toContainText("NEXO APP");
-  /* As parcerias subiram para dentro da coluna, logo abaixo dos CTAs
-     (2026-09-22). O que importa travar é que continuem na primeira tela e com
-     as placas — no pé da seção, onde estavam, dependiam de rolar. Seis desde
-     2026-10-15, com o NVIDIA Inception Program. */
-  const parcerias = page.locator('#topo ul[aria-label="Parcerias"]');
-  await expect(parcerias.getByRole("listitem")).toHaveCount(6);
-  await expect(parcerias.getByRole("img", { name: "NVIDIA Inception Program" })).toBeVisible();
-  await expect(parcerias).toBeVisible();
+  const topo = page.locator("section#topo");
+  await expect(topo).toHaveClass(/palco-branco/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Automações Inteligentes para\s+Compras e Gestão de Gastos/);
+  /* A ordem pedida na promoção: a animação vem antes do texto. */
+  expect(
+    await topo.evaluate((t) => {
+      const painel = t.querySelector(".palco-painel")!.getBoundingClientRect();
+      const h1 = t.querySelector("h1")!.getBoundingClientRect();
+      return painel.bottom <= h1.top;
+    }),
+  ).toBe(true);
 
-  /* Os clientes ficam logo abaixo das parcerias (2026-12-02): cinco logos,
-     cada um carregado de verdade, e a frase da hero sem o trecho que saiu. */
+  const abas = page.getByRole("tab");
+  await expect(abas).toHaveText(["Requisição", "Cotação", "Gastos", "Relatório", "Fornecedores", "Ativos"]);
+  await expect(abas.first()).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("tab", { name: "Ativos" }).click();
+  await expect(page.getByRole("tab", { name: "Ativos" })).toHaveAttribute("aria-selected", "true");
+  /* O leitor de tela recebe a pergunta, a resposta e os números do gráfico inteiros. */
+  const painel = page.getByRole("tabpanel");
+  await expect(painel).toContainText("Quais equipamentos ainda estão com colaboradores desligados?");
+  await expect(painel).toContainText("24 termos de responsabilidade pendentes de assinatura");
+  await expect(painel).toContainText("A recolher: 3");
+  await page.getByRole("tab", { name: "Gastos" }).click();
+  await expect(painel).toContainText("Sem cotação: 18%");
+  await page.getByRole("tab", { name: "Relatório" }).click();
+  await expect(painel).toContainText("ago: R$ 493 mil");
+  await page.getByRole("tab", { name: "Fornecedores" }).click();
+  await expect(painel).toContainText("62 fornecedores, 20% da base, concentram 80% do gasto do ano");
+  await expect(painel).toContainText("Primeiros 10% dos fornecedores: 66% do gasto");
+  await expect(page.getByRole("button", { name: /Pausar a demonstração|Continuar a demonstração/ })).toBeVisible();
+
+  await expect(topo).toContainText("Primeira empresa brasileira");
+  await expect(topo).toContainText("integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001");
+  await expect(topo.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(topo.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
+  /* A faixa de parcerias saiu do hero com esta versão. */
+  await expect(page.locator('#topo ul[aria-label="Parcerias"]')).toHaveCount(0);
+
+  /* Os clientes fecham a seção: seis logos, cada um carregado de verdade. */
   const clientes = page.locator('#topo ul[aria-label="Empresas que utilizam soluções IAgentics"]');
   await expect(clientes.getByRole("listitem")).toHaveCount(6);
   for (const nome of ["QuintoAndar", "CTC", "Envu", "Grupo Petrópolis", "Uchem (Universal Chemical)", "Veiling Holambra"]) {
@@ -44,14 +53,14 @@ test("a hero usa o grafo do orquestrador e mantém a manchete do pitch", async (
     await expect(logo).toBeVisible();
     expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
-  expect(
-    await clientes.evaluate((c) => {
-      const p = document.querySelector('#topo ul[aria-label="Parcerias"]')!;
-      return c.getBoundingClientRect().top >= p.getBoundingClientRect().bottom;
-    }),
-  ).toBe(true);
-  await expect(page.locator("#topo")).toContainText("integradas ao seu ERP e oferecendo segurança certificada ISO/IEC 27001");
-  await expect(page.locator("#topo")).not.toContainText("Space da Desk Manager");
+});
+
+test("a hero em inglês traz o painel da MIA em inglês", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("section#topo")).toHaveClass(/palco-branco/);
+  await expect(page.getByRole("tab")).toHaveText(["Requisition", "Quote", "Spend", "Report", "Suppliers", "Assets"]);
+  await expect(page.getByRole("tabpanel")).toContainText("I need 20 laptops for the sales team by the 20th");
+  await expect(page.getByRole("link", { name: "Try the Nexo Demo (in Portuguese)" })).toHaveAttribute("href", "/nexo/demo");
 });
 
 test("'O problema' traz os dois números do pitch, sem etiquetas nem fonte", async ({ page }) => {
@@ -117,9 +126,10 @@ test("as prévias promovidas não existem mais, e a /nexo leva à página de Com
   await expect(page).toHaveURL(/\/en$/);
 });
 
-/* Selo Claude Partner (2026-10-08): no rodapé de toda página e na faixa de
-   parcerias, como imagem com link para a verificação — sem o embed do Credly. */
-test("o selo Claude Partner está no rodapé e na faixa de parcerias, sem script do Credly", async ({ page }) => {
+/* Selo Claude Partner (2026-10-08): no rodapé de toda página, como imagem com
+   link para a verificação, sem o embed do Credly. A faixa de parcerias saiu
+   com o hero novo (2026-12-16). */
+test("o selo Claude Partner está no rodapé, sem script do Credly", async ({ page }) => {
   for (const rota of ["/", "/academy", "/artigos"]) {
     await page.goto(rota);
     const rodape = page.locator("footer");
@@ -127,7 +137,6 @@ test("o selo Claude Partner está no rodapé e na faixa de parcerias, sem script
     await expect(rodape.getByRole("link", { name: /Verificar no Credly/ })).toHaveAttribute("href", /credly\.com\/badges\/a34b4c93/);
   }
   await page.goto("/");
-  await expect(page.getByRole("list", { name: "Parcerias" }).getByRole("img", { name: /Selo Claude Partner/ })).toBeVisible();
   await expect(page.locator('script[src*="credly"]')).toHaveCount(0);
 });
 

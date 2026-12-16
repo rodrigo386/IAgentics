@@ -366,3 +366,158 @@ export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
       imageAlt: "Hands examining printed spend reports with a magnifying glass",
     },
 ];
+
+/* The home hero (2026-12-16): the MIA panel inside Nexo. Suppliers and items
+   are the fictional ones from the Nexo Demo. */
+export const heroPalco: Traducao<typeof pt.heroPalco> = {
+  ctaDemo: "Try the Nexo Demo (in Portuguese)",
+  painel: {
+    rotulo: "Ask MIA",
+    nome: "MIA",
+    subrotulo: "Nexo's AI, inside your company's environment",
+    voce: "You",
+    campo: "Ask MIA or type / to see the commands",
+    saudacao: "Hi! I'm MIA, Nexo's AI. I open and fill in requisitions, compare proposals, build spend charts and keep track of the company's assets.",
+    lendo: "MIA is reading the request",
+    enviar: "Send",
+    pausar: "Pause the demo",
+    continuar: "Resume the demo",
+    abas: [
+      {
+        id: "requisicao",
+        nome: "Requisition",
+        pergunta: "I need 20 laptops for the sales team by the 20th",
+        resposta: "I found the item in the catalog and created RC-0142. The price paid for it has dropped over the last six months:",
+        grafico: {
+          tipo: "colunas",
+          titulo: "14-inch laptop, average price paid",
+          dados: [
+            { rotulo: "Jun", valor: 68, texto: "R$ 6.8k" },
+            { rotulo: "Jul", valor: 66, texto: "R$ 6.6k" },
+            { rotulo: "Aug", valor: 67, texto: "R$ 6.7k" },
+            { rotulo: "Sep", valor: 64, texto: "R$ 6.4k" },
+            { rotulo: "Oct", valor: 62, texto: "R$ 6.2k" },
+            { rotulo: "Nov", valor: 61, texto: "R$ 6.1k", destaque: true },
+          ],
+        },
+        itens: [
+          "Sales cost center, delivery to the São Paulo site",
+          "Approval by the area manager, per the purchasing authority",
+          "Four approved suppliers for the category",
+        ],
+      },
+      {
+        id: "cotacao",
+        nome: "Quote",
+        pergunta: "Compare the proposals for RC-0142 and pick the winner",
+        resposta: "Alfa Suprimentos has the lowest total cost of the three proposals received:",
+        grafico: {
+          tipo: "barras",
+          titulo: "Total cost per proposal",
+          dados: [
+            { rotulo: "Alfa Suprimentos", valor: 1214, texto: "R$ 121.4k", destaque: true },
+            { rotulo: "Prisma Comércio", valor: 1279, texto: "R$ 127.9k" },
+            { rotulo: "Distribuidora Horizonte", valor: 1312, texto: "R$ 131.2k" },
+          ],
+        },
+        itens: [
+          "Prisma delivers fastest, in 5 days",
+          "Norte Sul Atacado hasn't replied yet, reminder sent",
+          "Comparison map ready for approval",
+        ],
+      },
+      {
+        id: "gastos",
+        nome: "Spend",
+        pergunta: "Where are we buying without a quote this quarter?",
+        resposta: "18% of this quarter's spend went out without a quote. Building maintenance accounts for most of it:",
+        grafico: {
+          tipo: "rosca",
+          titulo: "Spend this quarter",
+          dados: [
+            { rotulo: "With a quote", valor: 82, texto: "82%" },
+            { rotulo: "Without a quote", valor: 18, texto: "18%", destaque: true },
+          ],
+        },
+        itens: [
+          "The same monitor bought from three suppliers, at different prices",
+          "Office supplies ordered every week, in small orders",
+          "Small purchases, under R$ 2k, make up most of it",
+        ],
+      },
+      {
+        id: "relatorio",
+        nome: "Report",
+        pergunta: "Build the half-year spend report for the board",
+        resposta: "I built the Executive view dashboard. Spend for the half closed at R$ 2.67 million:",
+        grafico: {
+          tipo: "linha",
+          titulo: "Spend per month",
+          dados: [
+            { rotulo: "Jun", valor: 425, texto: "R$ 425k" },
+            { rotulo: "Jul", valor: 459, texto: "R$ 459k" },
+            { rotulo: "Aug", valor: 493, texto: "R$ 493k", destaque: true },
+            { rotulo: "Sep", valor: 437, texto: "R$ 437k" },
+            { rotulo: "Oct", valor: 442, texto: "R$ 442k" },
+            { rotulo: "Nov", valor: 415, texto: "R$ 415k" },
+          ],
+        },
+        itens: [
+          "Spend by category and the five largest suppliers",
+          "Realized savings against target, by buyer",
+          "Dashboard ready to save and send to the board every Monday",
+        ],
+      },
+      {
+        id: "fornecedores",
+        nome: "Suppliers",
+        pergunta: "Show spend by supplier and where the 80/20 is",
+        resposta: "62 suppliers, 20% of the base, account for 80% of the year's spend:",
+        grafico: {
+          tipo: "pareto",
+          titulo: "Cumulative spend by supplier",
+          linha: "80% of spend",
+          dados: [
+            { rotulo: "Top 10% of suppliers", curto: "10%", valor: 66, texto: "66% of spend", destaque: true },
+            { rotulo: "10% to 20%", curto: "20%", valor: 14, texto: "14% of spend", destaque: true },
+            { rotulo: "20% to 30%", curto: "30%", valor: 7, texto: "7% of spend" },
+            { rotulo: "30% to 40%", curto: "40%", valor: 4.5, texto: "4.5% of spend" },
+            { rotulo: "40% to 50%", curto: "50%", valor: 3, texto: "3% of spend" },
+            { rotulo: "50% to 60%", curto: "60%", valor: 2, texto: "2% of spend" },
+            { rotulo: "60% to 70%", curto: "70%", valor: 1.5, texto: "1.5% of spend" },
+            { rotulo: "70% to 80%", curto: "80%", valor: 1, texto: "1% of spend" },
+            { rotulo: "80% to 90%", curto: "90%", valor: 0.6, texto: "0.6% of spend" },
+            { rotulo: "Bottom 10%", curto: "100%", valor: 0.4, texto: "0.4% of spend" },
+          ],
+        },
+        itens: [
+          "Alfa, Prisma, Horizonte and Norte Sul make up 59% of spend",
+          "The other 250 share 20%: the tail to consolidate",
+          "Tail items the main suppliers already sell",
+        ],
+      },
+      {
+        id: "ativos",
+        nome: "Assets",
+        pergunta: "Which devices are still with employees who have left?",
+        resposta: "Two laptops and a phone are still with employees who have left. The state of the fleet:",
+        grafico: {
+          tipo: "barras",
+          titulo: "Devices by status",
+          dados: [
+            { rotulo: "In use", valor: 412, texto: "412" },
+            { rotulo: "In stock", valor: 63, texto: "63" },
+            { rotulo: "In maintenance", valor: 18, texto: "18" },
+            { rotulo: "To collect", valor: 3, texto: "3", destaque: true },
+          ],
+        },
+        itens: [
+          "Collection overdue by 8 days",
+          "24 responsibility agreements awaiting signature",
+          "Laptop lease ends in 56 days",
+        ],
+      },
+    ],
+  },
+  documentos: ["PR", "Invoice", "PO", "Quote", "Proposal", "Contract", "Agreement", "Map"],
+};

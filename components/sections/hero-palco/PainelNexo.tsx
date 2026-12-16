@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, PaperPlaneRight, Play, Sparkle } from "@phosphor-icons/react";
-import { heroPalco } from "@/lib/content";
+import { heroPalco as heroPt } from "@/lib/content";
+import { heroPalco as heroEn } from "@/lib/content-en";
+import { useLingua } from "@/lib/lingua-cliente";
 
 /**
  * O painel do hero da prévia (2026-12-15), no desenho da MIA dentro do Nexo
@@ -26,9 +28,9 @@ type Fase = "digitando" | "lendo" | "pronto";
 type Dado = { rotulo: string; curto?: string; valor: number; texto: string; destaque?: boolean };
 type Grafico = { tipo: "colunas" | "barras" | "rosca" | "linha" | "pareto"; titulo: string; linha?: string; dados: Dado[] };
 
-function blocos(i: number) {
+function blocos(abas: readonly { readonly itens: readonly string[] }[], i: number) {
   /* Texto, gráfico e os pontos, um de cada vez. */
-  return 2 + heroPalco.painel.abas[i].itens.length;
+  return 2 + abas[i].itens.length;
 }
 
 function GraficoMia({ g }: { g: Grafico }) {
@@ -179,12 +181,12 @@ function GraficoMia({ g }: { g: Grafico }) {
   );
 }
 
-export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco" }) {
-  const p = heroPalco.painel;
+export function PainelNexo() {
+  const p = (useLingua() === "en" ? heroEn : heroPt).painel;
   const [aba, setAba] = useState(0);
   const [fase, setFase] = useState<Fase>("pronto");
   const [letras, setLetras] = useState(p.abas[0].pergunta.length);
-  const [visiveis, setVisiveis] = useState(blocos(0));
+  const [visiveis, setVisiveis] = useState(blocos(p.abas, 0));
   const [rodizio, setRodizio] = useState(true);
   const [pausado, setPausado] = useState(false);
   const [naTela, setNaTela] = useState(false);
@@ -232,7 +234,7 @@ export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco"
         setFase("pronto");
         setVisiveis(1);
       }, LENDO_MS);
-    } else if (visiveis < blocos(aba)) {
+    } else if (visiveis < blocos(p.abas, aba)) {
       t = setTimeout(() => setVisiveis((n) => n + 1), BLOCO_MS);
     } else if (rodizio) {
       t = setTimeout(() => {
@@ -255,7 +257,7 @@ export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco"
   function completa(i: number) {
     setFase("pronto");
     setLetras(p.abas[i].pergunta.length);
-    setVisiveis(blocos(i));
+    setVisiveis(blocos(p.abas, i));
   }
 
   function escolher(i: number) {
@@ -292,7 +294,7 @@ export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco"
 
   return (
     <div ref={raiz} className="palco-painel relative w-full max-w-[760px] text-left">
-      <div className={`nexo-demo overflow-hidden rounded-2xl ${fundo === "branco" ? "shadow-[0_30px_80px_-24px_rgb(118_7_232/0.35)] ring-1 ring-[rgb(19_23_35/0.1)]" : "shadow-[0_30px_80px_-20px_rgb(19_23_35/0.6)]"}`}>
+      <div className={`nexo-demo overflow-hidden rounded-2xl shadow-[0_30px_80px_-24px_rgb(118_7_232/0.35)] ring-1 ring-[rgb(19_23_35/0.1)]`}>
         {/* Cabeçalho, como o da tela da MIA. */}
         <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-text text-white">
@@ -435,7 +437,7 @@ export function PainelNexo({ fundo = "violeta" }: { fundo?: "violeta" | "branco"
           type="button"
           onClick={alternarPausa}
           aria-label={pausado ? p.continuar : p.pausar}
-          className={`absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border transition-colors ${fundo === "branco" ? "border-brand-ink/25 text-brand-ink hover:border-brand-ink" : "border-brand-paper/35 text-brand-paper hover:border-brand-paper"}`}
+          className={`absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border transition-colors border-brand-ink/25 text-brand-ink hover:border-brand-ink`}
         >
           {pausado ? <Play size={14} weight="fill" /> : <Pause size={14} weight="fill" />}
         </button>

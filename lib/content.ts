@@ -3675,12 +3675,10 @@ export { nexoDemo } from "./nexo-demo/textos";
 export { ferramentas } from "./ferramentas/textos";
 
 /**
- * PRÉVIA do hero da home inspirado na exa.ai (2026-12-15, pedido do Rodrigo:
- * "na hero, quero fazer algo assim https://exa.ai/", "faça em preview").
- * Fundo violeta de ponta a ponta, sala em perspectiva com documentos de
- * Compras flutuando e um painel onde a pergunta ao Nexo é digitada e as
- * respostas aparecem. Só em português enquanto for prévia: promovida, ganha o
- * inglês em lib/content-en e passa a sair de `textos()`.
+ * Hero da home no molde da exa.ai (prévia em 2026-12-15, versão de fundo branco
+ * promovida em 2026-12-16): sala em perspectiva com documentos de Compras
+ * flutuando e o painel da MIA, com a pergunta digitada e a resposta com
+ * gráfico. Inglês em lib/content-en/geral.ts (mudou aqui, mude lá).
  * Os casos usam os fornecedores e itens inventados do Nexo Demo.
  */
 export const heroPalco = {

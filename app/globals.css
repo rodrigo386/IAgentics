@@ -2110,7 +2110,8 @@ dialog.gaveta.gaveta-centro[open] {
 }
 
 /* ---------------------------------------------------------------------------
-   PRÉVIA: hero da home no molde da exa.ai (2026-12-15, /preview/hero).
+   Hero da home no molde da exa.ai (prévia em 2026-12-15, na home desde 2026-12-16,
+   sempre com `.palco-branco`).
    Uma sala em perspectiva: chão e duas paredes com grade fina, e documentos
    que deslizam do fundo para a frente. Coordenadas: a caixa fica 1000px atrás
    do plano da tela; cada parede tem 2800px de profundidade. Sob reduced motion

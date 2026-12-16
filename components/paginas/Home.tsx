@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/sections/Hero";
+import { HeroPalco } from "@/components/sections/hero-palco/HeroPalco";
 import { Problema } from "@/components/sections/Problema";
 import { Solutions } from "@/components/sections/Solutions";
 import { SolucoesTres } from "@/components/sections/nexo-paginas/Paginas";
@@ -13,7 +13,6 @@ import { alternatesDe, faqJsonLd, organizacaoJsonLd, ogDaPagina, solucoesJsonLd,
 import { SecaoFaq } from "@/components/sections/Faq";
 import { definirLingua, textosEm } from "@/lib/textos";
 import type { Lingua } from "@/lib/i18n";
-import type { ReactNode } from "react";
 
 /* A home nos dois idiomas (/ e /en, 2026-11-06). Canonical e og:url são
    declarados PÁGINA A PÁGINA, nunca no layout: metadata do Next é herdada. */
@@ -46,8 +45,7 @@ export function faqDaHome(lingua: Lingua) {
   ];
 }
 
-/* `hero`: a prévia /preview/hero (2026-12-15) troca só o hero e mantém o resto. */
-export function PaginaHome({ lingua, hero }: { lingua: Lingua; hero?: ReactNode }) {
+export function PaginaHome({ lingua }: { lingua: Lingua }) {
   definirLingua(lingua);
   const { solutions } = textosEm(lingua);
   const faq = faqDaHome(lingua);
@@ -60,7 +58,8 @@ export function PaginaHome({ lingua, hero }: { lingua: Lingua; hero?: ReactNode 
       {lingua === "pt" ? <JsonLd dados={websiteJsonLd()} /> : null}
       <Nav contato="#contato" />
       <main id="conteudo">
-        {hero ?? <Hero />}
+        {/* Hero no molde da exa.ai, fundo branco, desde 2026-12-16. */}
+        <HeroPalco />
         <Problema />
         {/* Três soluções em português desde 2026-12-03 (Nexo Compras, Nexo
             Gestão de Ativos e Academy). O inglês segue com os dois cartões:
