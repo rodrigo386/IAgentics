@@ -5,7 +5,7 @@ descricao: "O IBS e a CBS são separados no pagamento ao fornecedor. Como funcio
 slug: "split-payment-para-compras"
 data: 2026-11-19
 autor: "Rodrigo Costa"
-categoria: "Sourcing e cotação"
+categoria: "Reforma Tributária"
 produto: "nexo"
 status: "publicado"
 ordem: 4

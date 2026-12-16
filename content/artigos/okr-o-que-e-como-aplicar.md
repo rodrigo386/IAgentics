@@ -6,7 +6,7 @@ slug: "okr-o-que-e-como-aplicar"
 data: 2026-11-25
 ordem: 8
 autor: "Rodrigo Costa"
-categoria: "ROI e business case"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

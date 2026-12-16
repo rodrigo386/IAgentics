@@ -5,7 +5,7 @@ descricao: "Frete, seguro, desconto, ICMS e Imposto Seletivo: o que entra na bas
 slug: "base-de-calculo-ibs-cbs-nota-fiscal"
 data: 2026-11-19
 autor: "Rodrigo Costa"
-categoria: "Sourcing e cotação"
+categoria: "Reforma Tributária"
 produto: "nexo"
 status: "publicado"
 ordem: 3

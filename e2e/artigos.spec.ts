@@ -19,7 +19,7 @@ test("a listagem abre, está no menu e leva ao artigo", async ({ page }) => {
   // ordem de `artigos.categorias`, e o título de cada artigo é h3.
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("IA aplicada a Compras: artigos e guias");
   const categorias = page.locator("main").getByRole("heading", { level: 2 });
-  await expect(categorias).toHaveText(["Sourcing e cotação", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "Gestão e estratégia"]);
+  await expect(categorias).toHaveText(["Sourcing e cotação", "Reforma Tributária", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "IA nos negócios", "Dados e indicadores", "Gestão e estratégia"]);
   const titulos = page.getByRole("heading", { level: 3 });
   await expect(titulos.first()).toContainText("Negociação com fornecedores");
 

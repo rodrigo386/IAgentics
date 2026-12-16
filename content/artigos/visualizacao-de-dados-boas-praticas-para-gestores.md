@@ -6,7 +6,7 @@ slug: "visualizacao-de-dados-boas-praticas-para-gestores"
 data: 2026-11-27
 ordem: 7
 autor: "Rodrigo Costa"
-categoria: "Spend e tail spend"
+categoria: "Dados e indicadores"
 produto: "academy"
 status: "publicado"
 faq:

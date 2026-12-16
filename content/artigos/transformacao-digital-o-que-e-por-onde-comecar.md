@@ -6,7 +6,7 @@ slug: "transformacao-digital-o-que-e-por-onde-comecar"
 data: 2026-11-27
 ordem: 6
 autor: "Rodrigo Costa"
-categoria: "IA e agentes em Compras"
+categoria: "IA nos negócios"
 produto: "academy"
 status: "publicado"
 faq:

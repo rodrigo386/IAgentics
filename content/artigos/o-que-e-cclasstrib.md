@@ -5,7 +5,7 @@ descricao: "cClassTrib é o código que diz como o IBS e a CBS incidem em cada i
 slug: "o-que-e-cclasstrib"
 data: 2026-11-19
 autor: "Rodrigo Costa"
-categoria: "Sourcing e cotação"
+categoria: "Reforma Tributária"
 produto: "nexo"
 status: "publicado"
 ordem: 2

@@ -6,7 +6,7 @@ slug: "power-bi-para-gestores"
 data: 2026-11-25
 ordem: 6
 autor: "Rodrigo Costa"
-categoria: "Spend e tail spend"
+categoria: "Dados e indicadores"
 produto: "academy"
 status: "publicado"
 faq:

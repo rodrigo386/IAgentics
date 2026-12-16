@@ -6,7 +6,7 @@ slug: "ia-no-marketing"
 data: 2026-11-25
 ordem: 9
 autor: "Rodrigo Costa"
-categoria: "IA e agentes em Compras"
+categoria: "IA nos negócios"
 produto: "academy"
 status: "publicado"
 faq:

@@ -6,7 +6,7 @@ slug: "design-thinking-o-que-e-como-aplicar"
 data: 2026-11-25
 ordem: 10
 autor: "Rodrigo Costa"
-categoria: "IA e agentes em Compras"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

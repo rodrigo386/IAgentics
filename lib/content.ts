@@ -1493,7 +1493,7 @@ export const artigos = {
   },
   /** As categorias, na ordem em que aparecem na listagem. Todo artigo tem de
    *  usar uma delas (lib/artigos.test.ts confere). */
-  categorias: ["Sourcing e cotação", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "Gestão e estratégia"],
+  categorias: ["Sourcing e cotação", "Reforma Tributária", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "IA nos negócios", "Dados e indicadores", "Gestão e estratégia"],
   /** O bloco de artigos no pé da home, da /nexo, da /spend-lab e da /academy
    *  (2026-11-04). Existe pelo Search Console: a /artigos foi rastreada e não
    *  indexada, e artigo sem link das páginas fortes do site fica à margem. */

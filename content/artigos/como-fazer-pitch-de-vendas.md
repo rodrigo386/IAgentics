@@ -6,7 +6,7 @@ slug: "como-fazer-pitch-de-vendas"
 data: 2026-11-27
 ordem: 8
 autor: "Rodrigo Costa"
-categoria: "ROI e business case"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

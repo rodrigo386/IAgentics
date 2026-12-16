@@ -6,7 +6,7 @@ slug: "lgpd-dados-de-clientes-e-fornecedores"
 data: 2026-11-25
 ordem: 7
 autor: "Rodrigo Costa"
-categoria: "Sourcing e cotação"
+categoria: "Gestão e estratégia"
 produto: "academy"
 status: "publicado"
 faq:

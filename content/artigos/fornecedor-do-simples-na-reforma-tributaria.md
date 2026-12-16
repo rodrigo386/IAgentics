@@ -5,7 +5,7 @@ descricao: "Com IBS e CBS, o fornecedor do Simples passa menos crédito. Veja co
 slug: "fornecedor-do-simples-na-reforma-tributaria"
 data: 2026-11-19
 autor: "Rodrigo Costa"
-categoria: "Sourcing e cotação"
+categoria: "Reforma Tributária"
 produto: "nexo"
 status: "publicado"
 ordem: 1
