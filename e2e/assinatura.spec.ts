@@ -82,6 +82,25 @@ test("mesmo CPF não cria um segundo cliente no Asaas", async ({ request }) => {
   expect((await estado(request)).clientes.length).toBe(antes);
 });
 
+test("CPF inválido é barrado no navegador, no campo, sem ir ao servidor", async ({ page }) => {
+  let chamadas = 0;
+  await page.route("**/cursos/assinar", (r) => {
+    chamadas++;
+    return r.abort();
+  });
+  await page.goto("/cursos");
+  await page.getByLabel("Nome completo").fill("Pessoa do Teste");
+  await page.getByLabel("E-mail", { exact: true }).fill("cpf-errado@teste.invalido");
+  await page.getByLabel("CPF").fill("123.456.789-00");
+  await page.getByLabel("Celular com DDD").fill("11988887777");
+  await page.getByRole("checkbox", { name: /Autorizo a cobrança/ }).check();
+  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
+  await page.getByRole("button", { name: "Ir para o pagamento" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Confira o CPF." })).toBeVisible();
+  await expect(page.getByLabel("CPF")).toBeFocused();
+  expect(chamadas).toBe(0);
+});
+
 test("assinatura com id que não existe responde 404", async ({ page }) => {
   const r = await page.goto("/cursos/assinatura/00000000-0000-4000-8000-000000000000");
   expect(r?.status()).toBe(404);

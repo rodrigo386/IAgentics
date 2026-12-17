@@ -5,6 +5,7 @@ import Link from "next/link";
 import { cursos } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
+import { validarCpf } from "@/lib/catalogo/cpf";
 
 /**
  * Formulário da assinatura da Solution (2026-10-14). Manda nome, e-mail, CPF,
@@ -76,6 +77,14 @@ export function AssinaturaForm({
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    /* CPF conferido ANTES de enviar (2026-12-17): só o servidor o conferia, e quem
+       errava um dígito voltava sem saber o campo. Mesma regra do servidor. */
+    if (!validarCpf(String(f.get("cpf") ?? ""))) {
+      registrar("formulario_bloqueio_cpf");
+      setErro(t.erros.cpf);
+      (e.currentTarget.elements.namedItem("cpf") as HTMLInputElement | null)?.focus();
+      return;
+    }
     setEnviando(true);
     setErro(null);
     registrar("formulario_envio");
