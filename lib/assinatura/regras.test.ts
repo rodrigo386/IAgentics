@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { acaoDoAdmin, pagoAteDaFatura, transicaoAssinatura, validarAssinatura } from "./regras";
+import { acaoDoAdmin, normalizarCelular, pagoAteDaFatura, transicaoAssinatura, validarAssinatura } from "./regras";
 import { permitir } from "./limite";
 
 const ok = { nome: "Ana Silva", email: "Ana@Empresa.com.br", telefone: "(11) 98888-7777", cpf: "529.982.247-25", consentimento: true, compartilhamento: true };
@@ -16,6 +16,34 @@ describe("validarAssinatura", () => {
   });
   it("recusa CPF inválido", () => {
     expect(validarAssinatura({ ...ok, cpf: "111.111.111-11" })).toEqual({ ok: false, motivo: "cpf" });
+  });
+});
+
+describe("celular com +55 ou zero na frente (2026-12-20)", () => {
+  const fone = (telefone: string) => {
+    const r = validarAssinatura({ ...ok, telefone });
+    return r.ok ? r.dados.telefone : r.motivo;
+  };
+  it("tira o +55 e o zero, deixa DDD + número", () => {
+    expect(fone("+55 11 98888-7777")).toBe("11988887777");
+    expect(fone("+55 (11) 3333-4444")).toBe("1133334444");
+    expect(fone("5511988887777")).toBe("11988887777");
+    expect(fone("011 98888-7777")).toBe("11988887777");
+    expect(fone("0 11 3333-4444")).toBe("1133334444");
+    expect(fone("+55 011 98888-7777")).toBe("11988887777");
+  });
+  it("DDD 55 (Rio Grande do Sul) não é confundido com o código do país", () => {
+    expect(fone("(55) 99999-1234")).toBe("55999991234");
+    expect(fone("+55 55 99999-1234")).toBe("55999991234");
+    expect(normalizarCelular("55 3333-1234")).toBe("5533331234");
+  });
+  it("continua recusando número curto, longo demais e vazio", () => {
+    expect(fone("98888-7777")).toBe("telefone");
+    expect(fone("+55 98888-7777")).toBe("telefone");
+    expect(fone("+55 11 98888-77770")).toBe("telefone");
+    expect(fone("0000000000")).toBe("telefone");
+    expect(fone("")).toBe("telefone");
+    expect(validarAssinatura({ ...ok, telefone: 11988887777 })).toEqual({ ok: false, motivo: "telefone" });
   });
 });
 

@@ -17,11 +17,28 @@ export type ValidacaoAssinatura =
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Celular só com dígitos, DDD + número (10 ou 11), como o Asaas e a tabela
+ * esperam (2026-12-20). Quem copia o número do WhatsApp traz "+55" ou um "0"
+ * antes do DDD e era recusado com "Informe o celular com DDD". O "55" só sai
+ * quando sobram 12 ou 13 dígitos (ou quando vem escrito "+55" / "0055"): com
+ * 10 ou 11 e sem o "+", 55 é o DDD do Rio Grande do Sul. Nenhum DDD começa
+ * com 0, então um zero na frente é sempre sobra.
+ */
+export function normalizarCelular(bruto: unknown): string {
+  const texto = typeof bruto === "string" ? bruto : "";
+  let d = texto.replace(/\D/g, "");
+  if (/^\s*(\+|00)\s*55/.test(texto)) return d.replace(/^(00)?55/, "").replace(/^0+/, "");
+  d = d.replace(/^0+/, "");
+  if (d.startsWith("55") && (d.length === 12 || d.length === 13)) d = d.slice(2);
+  return d;
+}
+
 export function validarAssinatura(entrada: unknown): ValidacaoAssinatura {
   const { nome, email, telefone, cpf, consentimento, compartilhamento } = (entrada ?? {}) as Record<string, unknown>;
   if (typeof nome !== "string" || nome.trim().length < 2 || nome.trim().length > 200) return { ok: false, motivo: "nome" };
   if (typeof email !== "string" || email.trim().length > 254 || !EMAIL.test(email.trim())) return { ok: false, motivo: "email" };
-  const fone = typeof telefone === "string" ? telefone.replace(/\D/g, "") : "";
+  const fone = normalizarCelular(telefone);
   if (fone.length < 10 || fone.length > 11) return { ok: false, motivo: "telefone" };
   const cpfLimpo = typeof cpf === "string" ? validarCpf(cpf) : null;
   if (!cpfLimpo) return { ok: false, motivo: "cpf" };
