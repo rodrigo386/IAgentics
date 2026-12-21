@@ -2271,3 +2271,39 @@ dialog.gaveta.gaveta-centro[open] {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+
+/* Acordeão da FAQ (SecaoFaq), 2026-12-21. Transição "Accordion" do
+   transitions.dev (plano grátis), adaptada para <details> nativo: a altura
+   anima no ::details-content com interpolate-size; a resposta sai do desfoque
+   e a seta vira com scaleY. Sem suporte ao seletor, abre e fecha na hora. */
+.faq-item {
+  interpolate-size: allow-keywords;
+  --faq-tempo: 250ms;
+  --faq-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item > summary { list-style: none; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--faq-tempo) var(--faq-curva),
+    content-visibility var(--faq-tempo) allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; }
+.faq-resposta {
+  opacity: 0;
+  filter: blur(2px);
+  transition: opacity var(--faq-tempo) var(--faq-curva), filter var(--faq-tempo) var(--faq-curva);
+}
+.faq-item[open] .faq-resposta { opacity: 1; filter: blur(0); }
+.faq-seta {
+  transform: scaleY(1);
+  transform-origin: center;
+  transition: transform var(--faq-tempo) var(--faq-curva);
+}
+.faq-item[open] .faq-seta { transform: scaleY(-1); }
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content, .faq-resposta, .faq-seta { transition: none !important; }
+}

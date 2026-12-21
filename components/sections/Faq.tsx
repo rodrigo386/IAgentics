@@ -3,15 +3,21 @@ import { Reveal } from "@/components/ui/Reveal";
 export type ItemFaq = { pergunta: string; resposta: string };
 
 /**
- * O bloco de perguntas frequentes, usado por /nexo, /academy e /spend-lab.
+ * O bloco de perguntas frequentes (home, páginas do Nexo, /academy, /cursos).
  *
- * Tudo ABERTO, sem accordion: quem extrai resposta (buscador, assistente de
- * IA) pode não renderizar conteúdo escondido atrás de clique — e esconder o
- * que o comprador quer saber nunca ajudou ninguém a decidir.
+ * Acordeão desde 2026-12-21 (pedido do Rodrigo: "usa a transitions.dev no
+ * acordeão da FAQ"). Antes era tudo aberto, para quem extrai resposta
+ * (buscador, assistente de IA) não perder conteúdo escondido atrás de clique.
+ * Por isso o acordeão é `<details>` NATIVO, não um botão com estado: a resposta
+ * continua no HTML, o Google indexa, o markdown para agentes lê, a busca do
+ * navegador abre o item sozinha e, sem JavaScript, o clique funciona igual.
  *
- * Mesma gramática das outras seções: pergunta na margem, resposta na medida
- * ao lado, separadas por fio. Nada de caixa — as pranchas é que têm moldura
- * nestas páginas (ver nexo/Differentiators).
+ * O movimento é a transição "Accordion" do transitions.dev (plano grátis, uso
+ * comercial permitido pelos termos de 10/10/2026): 250 ms, a curva
+ * cubic-bezier(0.22, 1, 0.36, 1), resposta saindo do desfoque de 2 px e a seta
+ * virando com scaleY. Lá a altura anima por grid 0fr→1fr com React; aqui ela
+ * anima no `::details-content` (CSS `.faq-item` no globals.css). Navegador sem
+ * esse seletor abre e fecha na hora, sem quebrar nada.
  *
  * O conteúdo NÃO mora aqui: cada página passa o seu, de lib/content.ts, e o
  * mesmo array alimenta o JSON-LD (faqJsonLd em lib/seo.ts). É o que impede o
@@ -36,20 +42,26 @@ export function SecaoFaq({
           </h2>
         </Reveal>
 
-        <dl className="mt-16">
+        <div className="mt-16 border-b border-line-strong">
           {itens.map((item) => (
             <Reveal key={item.pergunta}>
-              <div className="grid grid-cols-1 gap-3 border-t border-line-strong py-10 lg:grid-cols-12 lg:gap-8 lg:py-12">
-                <dt className="text-xl font-medium tracking-[-0.02em] text-fg lg:col-span-5 lg:text-2xl">
-                  {item.pergunta}
-                </dt>
-                <dd className="max-w-[52ch] text-lg leading-relaxed text-fg-muted lg:col-span-6 lg:col-start-7">
-                  {item.resposta}
-                </dd>
-              </div>
+              <details className="faq-item group border-t border-line-strong">
+                <summary className="faq-pergunta flex cursor-pointer items-center justify-between gap-6 py-8 text-xl font-medium tracking-[-0.02em] text-fg lg:py-10 lg:text-2xl">
+                  <span>{item.pergunta}</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-line-strong text-fg transition-colors duration-200 group-hover:border-fg"
+                  >
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="faq-seta">
+                      <path d="M4 6.5L8 10.5L12 6.5" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="faq-resposta max-w-[62ch] pb-10 text-lg leading-relaxed text-fg-muted lg:pb-12">{item.resposta}</p>
+              </details>
             </Reveal>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

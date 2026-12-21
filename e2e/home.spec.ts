@@ -255,7 +255,7 @@ test("a home mostra a FAQ e o FAQPage traz as mesmas perguntas, nos dois idiomas
   };
   for (const [rota, perguntas] of Object.entries(esperado)) {
     await page.goto(rota);
-    await expect(page.locator("main dl dt")).toHaveText(perguntas);
+    await expect(page.locator("main details.faq-item > summary")).toHaveText(perguntas);
     const faq = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((j) => JSON.parse(j)).find((b) => b["@type"] === "FAQPage");
     expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(perguntas);
   }
@@ -277,4 +277,22 @@ test("o Spend Lab saiu do site e o endereço antigo leva à home", async ({ page
   }
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain("spend-lab");
   expect(await (await request.get("/llms.txt")).text()).not.toContain("Spend Lab");
+});
+
+/* FAQ em acordeão (2026-12-21, transição do transitions.dev): <details>
+   nativo, fechado ao chegar, abre no clique e a resposta está no HTML desde o
+   servidor (buscador e agentes leem sem clicar). */
+test("a FAQ da home é um acordeão que abre no clique, com a resposta no HTML", async ({ page, request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toContain("Quanto tempo leva para implantar o Nexo?");
+  await page.goto("/");
+  const item = page.locator("details.faq-item").filter({ hasText: "Com quais ERPs o Nexo se integra?" });
+  await expect(item).not.toHaveAttribute("open");
+  await expect(item.locator(".faq-resposta")).toBeHidden();
+  await item.locator("summary").click();
+  await expect(item).toHaveAttribute("open", "");
+  await expect(item.locator(".faq-resposta")).toBeVisible();
+  await expect(item.locator(".faq-resposta")).toContainText("SAP");
+  await item.locator("summary").click();
+  await expect(item).not.toHaveAttribute("open");
 });
