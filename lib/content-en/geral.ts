@@ -270,7 +270,7 @@ export const credenciais: Traducao<typeof pt.credenciais> = {
     src: "/selo-claude-partner-v1.png",
     w: 600,
     h: 600,
-    alt: "Claude Partner (Claude Code) badge, issued by Anthropic to Jesse Guimarães, COO of IAgentics",
+    alt: "Claude Partner (Claude Code) badge, issued by Anthropic to Jessé Guimarães, CEO of IAgentics",
     legenda: "Team certified by Anthropic · Claude Partner (Claude Code)",
     verificar: "Verify on Credly",
     href: "https://www.credly.com/badges/a34b4c93-a461-4c7e-8484-ce1b2403a2f1/public_url",

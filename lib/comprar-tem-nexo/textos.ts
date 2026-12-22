@@ -192,13 +192,14 @@ export const comprarTemNexo = {
       alt: (nomes: string) => `Os três sócios em um sofá, com almofadas da IAgentics. Da esquerda para a direita: ${nomes}.`,
     },
     /** Na ordem da foto, da esquerda para a direita (a legenda dos decks): cada
-     *  nome fica embaixo da pessoa. */
+     *  nome fica embaixo da pessoa. Nome, cargo e universidade são os do pitch
+     *  de 2026-12-18 (aprovado pelo Rodrigo em 2026-12-22). */
     pessoas: [
-      { nome: "Rodrigo Costa", papel: "Vendas", texto: "Mais de 18 anos em Procurement. Foi Diretor de Compras LATAM da Bayer." },
-      { nome: "Ronaldo Bueno", papel: "Tecnologia", texto: "Desenvolve agentes de IA e trabalha com engenharia de LLM." },
-      { nome: "Jesse Guimarães", papel: "Operações",
+      { nome: "Rodrigo Costa", papel: "VP Comercial", texto: "Mais de 18 anos em Procurement. Foi Diretor de Compras LATAM da Bayer." },
+      { nome: "Ronaldo Bueno", papel: "CTO", texto: "Desenvolve agentes de IA e trabalha com engenharia de LLM." },
+      { nome: "Jessé Guimarães", papel: "CEO",
         /* A outra empresa do currículo é concorrente no pitch, e o site não nomeia concorrente. */
-        texto: "Mais de 20 anos em TI. Professor de IA na Anhembi Morumbi, foi CTO no SBT e na Warner Bros." },
+        texto: "Mais de 20 anos em TI. Professor de IA na FAAP, foi CTO no SBT e na Warner Bros." },
     ],
     selo: "Time certificado pela Anthropic",
   },

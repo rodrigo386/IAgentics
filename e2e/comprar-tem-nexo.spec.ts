@@ -120,10 +120,10 @@ test("o pedido recusado diz o que faltou; o aceito vai do pedido à ordem de com
 
 test("a foto dos sócios carrega, e cada nome fica com a pessoa certa", async ({ page }) => {
   /* A ordem é a da foto (legenda dos decks comerciais). Trocou uma, confira a outra. */
-  const nomes = ["Rodrigo Costa", "Ronaldo Bueno", "Jesse Guimarães"];
+  const nomes = ["Rodrigo Costa", "Ronaldo Bueno", "Jessé Guimarães"];
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(ROTA);
-  const foto = page.getByRole("img", { name: /Da esquerda para a direita: Rodrigo Costa, Ronaldo Bueno e Jesse Guimarães\.$/ });
+  const foto = page.getByRole("img", { name: /Da esquerda para a direita: Rodrigo Costa, Ronaldo Bueno e Jessé Guimarães\.$/ });
   await foto.scrollIntoViewIfNeeded();
   await expect.poll(() => foto.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   for (const [width, height] of [[1440, 900], [768, 1024]]) {

@@ -415,7 +415,7 @@ export const clientes = {
 
 /**
  * Selo Claude Partner (Claude Code), emitido pela Anthropic em 2026-10-08 ao
- * Jesse Guimarães (COO), verificável no Credly. Pedido do Rodrigo: em todas as
+ * Jessé Guimarães (CEO), verificável no Credly. Pedido do Rodrigo: em todas as
  * páginas (rodapé) e na faixa de parcerias.
  *
  * O SELO É DE UMA PESSOA, NÃO DA EMPRESA — por isso a legenda diz "time
@@ -430,7 +430,7 @@ export const credenciais = {
     src: "/selo-claude-partner-v1.png",
     w: 600,
     h: 600,
-    alt: "Selo Claude Partner (Claude Code), emitido pela Anthropic a Jesse Guimarães, COO da IAgentics",
+    alt: "Selo Claude Partner (Claude Code), emitido pela Anthropic a Jessé Guimarães, CEO da IAgentics",
     legenda: "Time certificado pela Anthropic · Claude Partner (Claude Code)",
     verificar: "Verificar no Credly",
     href: "https://www.credly.com/badges/a34b4c93-a461-4c7e-8484-ce1b2403a2f1/public_url",
