@@ -109,7 +109,7 @@
   --color-brand-paper: var(--brand-paper);
   --color-brand-ink: var(--brand-ink);
 
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --radius-surface: var(--radius-surface);
@@ -133,6 +133,14 @@
     -moz-osx-font-smoothing: grayscale;
     /* Prevents horizontal bleed from the pinned sections */
     overflow-x: hidden;
+  }
+
+  /* O espaço da Manrope é estreito e os títulos têm letras mais juntas: sem este
+     respiro, as palavras encostam. Só nos títulos; no texto corrido não precisa. */
+  h1,
+  h2,
+  h3 {
+    word-spacing: 0.04em;
   }
 
   ::selection {

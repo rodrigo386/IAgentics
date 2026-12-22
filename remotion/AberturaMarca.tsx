@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { loadFont as carregarGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { loadFont as carregarManrope } from "@remotion/google-fonts/Manrope";
 import { loadFont as carregarMono } from "@remotion/google-fonts/JetBrainsMono";
 
 /**
@@ -39,7 +39,7 @@ import { loadFont as carregarMono } from "@remotion/google-fonts/JetBrainsMono";
 
 /* As fontes do site vêm do next/font, que só existe dentro do Next. No Remotion elas
    entram pelo @remotion/google-fonts - mesmas duas famílias, mesma tipografia. */
-const grotesk = carregarGrotesk("normal", {
+const manrope = carregarManrope("normal", {
   weights: ["400", "500"],
   subsets: ["latin", "latin-ext"],
 });
@@ -50,8 +50,8 @@ const mono = carregarMono("normal", {
 
 /* Segura o primeiro quadro até as duas famílias estarem prontas. Sem isto o frame 0
    sai na fonte de sistema e o vídeo abre com um salto de tipografia. */
-const espera = delayRender("Carregando Space Grotesk e JetBrains Mono");
-Promise.all([grotesk.waitUntilDone(), mono.waitUntilDone()])
+const espera = delayRender("Carregando Manrope e JetBrains Mono");
+Promise.all([manrope.waitUntilDone(), mono.waitUntilDone()])
   .then(() => continueRender(espera))
   .catch((e) => cancelRender(e));
 
@@ -145,7 +145,7 @@ export function AberturaMarca({ tagline, dominio }: PropsAbertura) {
         /* O @theme do site resolve --font-sans a partir desta variável, que no site
            é preenchida pelo next/font. Aqui ela recebe a família do Google Fonts, e
            então font-sans e font-mono funcionam iguais aos do site. */
-        ["--font-space-grotesk" as string]: grotesk.fontFamily,
+        ["--font-manrope" as string]: manrope.fontFamily,
         ["--font-jetbrains-mono" as string]: mono.fontFamily,
       }}
     >

@@ -36,7 +36,9 @@ Card com canto arredondado ou botão quadrado = quebra de sistema.
 
 ## 3. Tipografia
 
-- **Sans**: **Space Grotesk** (`--font-sans`, via `next/font`) — geométrica, fala a mesma língua do logo. Display: `tracking-[-0.03em]`, títulos `text-4xl → lg:text-6xl`.
+- **Sans**: **Manrope** (`--font-sans`, via `next/font`), a fonte entregue junto com o logo. Substituiu a Space Grotesk em 2026-12-22, a pedido do Rodrigo. Display: `tracking-[-0.03em]`, títulos `text-4xl → lg:text-6xl`. O espaço dela é estreito, por isso `h1` a `h3` levam `word-spacing: 0.04em` no `globals.css`.
+  - As letras desenhadas no logo são parecidas com a Manrope, e não idênticas (o pingo do "i" é redondo, por exemplo). Onde vai o logo, use o lockup, nunca o nome escrito com a fonte.
+  - Os filmes e as imagens prontas ainda têm texto em Space Grotesk (`remotion/nexo-kit/kit.tsx` e `remotion/hero-cursos/base.tsx`), até serem renderizados de novo.
 - **Mono**: **JetBrains Mono** (`--font-mono`) — códigos de agente, rótulos e eyebrows. Padrão de rótulo: `font-mono text-[11px] uppercase tracking-[0.16em]`.
 - Números tabulares onde algarismos se alinham: classe `.tnum`.
 - Sem serifa no projeto. Ênfase dentro de título = itálico/negrito da mesma família.

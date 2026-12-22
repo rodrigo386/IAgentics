@@ -8,6 +8,9 @@
   --risca: clamp(0, (var(--p) - 0.52) / 0.08, 1);
   --passo: clamp(0, (var(--p) - 0.6) / 0.17, 1);
   --ida: calc(var(--passo) * var(--passo) * (3 - 2 * var(--passo))); /* sai e chega devagar */
+  /* "tem Nexo" anda para o lado antes de subir: em diagonal, passaria por cima de "Comprar". */
+  --lado: clamp(0, var(--passo) * 1.5, 1);
+  --rumo: calc(var(--lado) * var(--lado) * (3 - 2 * var(--lado)));
   --porta: clamp(0, (var(--p) - 0.78) / 0.22, 1);
 
   --topo: 76px;
@@ -30,7 +33,7 @@
 .topo nav a:hover { color: var(--violeta); }
 
 /* ---------- a frase, nas duas camadas ---------- */
-.manchete, .frase { font-size: var(--f); line-height: 1; letter-spacing: -0.022em; white-space: nowrap; text-wrap: nowrap; }
+.manchete, .frase { font-size: var(--f); line-height: 1; letter-spacing: -0.022em; word-spacing: 0.05em; white-space: nowrap; text-wrap: nowrap; }
 /* "não tem nexo." e as duas janelas têm de caber na altura; a frase de dentro
    só precisa caber na largura, em uma linha. As janelas crescem com a letra, e
    abaixo do mínimo a abertura deixa de ficar presa (ver medir, no Abertura.tsx). */
@@ -43,7 +46,7 @@
   flex: 1 1 0; min-height: calc(var(--linha-1) + var(--linha-2) + var(--f) + 3 * var(--vao));
   display: flex; flex-direction: column; padding-bottom: var(--vao);
 }
-.frase { --f: min(var(--largo) / 8.76, 27svh); --ida: 1; }
+.frase { --f: min(var(--largo) / 8.9, 27svh); --ida: 1; }
 
 .linhas { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: minmax(var(--linha-1), calc(var(--f) * 2)) minmax(var(--linha-2), calc(var(--f) * 1.62)) var(--f); align-content: center; gap: var(--vao); }
 .linha { display: flex; align-items: flex-end; min-height: 0; }
@@ -52,7 +55,7 @@
 /* Assenta "Comprar" e "e" na linha de base das frases das janelas. */
 .fora .comprar, .e { margin-bottom: calc(0.1em + 3 * var(--degrau)); }
 .fora .comprar { translate: calc(var(--comprar-x, 0px) * var(--ida)) calc(var(--comprar-y, 0px) * var(--ida)); }
-.fora .tem { translate: calc(var(--tem-x, 0px) * var(--ida)) calc(var(--tem-y, 0px) * var(--ida)); }
+.fora .tem { translate: calc(var(--tem-x, 0px) * var(--rumo)) calc(var(--tem-y, 0px) * var(--ida)); }
 .fora .comprar, .fora .tem { scale: calc(1 + (var(--cresce, 1) - 1) * var(--ida)); }
 .e { opacity: calc(1 - var(--emails) * 1.3); }
 .nao { position: relative; margin-right: 0.23em; opacity: calc(1.5 - var(--passo) * 3); }
@@ -60,7 +63,7 @@
 .risco path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--risca)); opacity: calc(var(--risca) * 100); }
 
 /* n vira N quando o "não" sai. A largura acompanha as duas letras. */
-.n { display: inline-grid; justify-items: start; width: calc(0.575em + 0.13em * var(--ida)); }
+.n { display: inline-grid; justify-items: start; width: calc(0.585em + 0.091em * var(--ida)); }
 .n b { grid-area: 1 / 1; font-weight: inherit; opacity: calc(2.1 - var(--ida) * 3); }
 .n b + b { opacity: calc(var(--ida) * 3 - 1.1); }
 
@@ -88,7 +91,7 @@
   background: #fff; color: var(--tinta);
   border: 1px solid var(--contorno); border-radius: 10px;
   box-shadow: 0 10px 34px -10px rgb(19 23 35 / 0.2);
-  font: 400 16px/1.25 var(--velha); letter-spacing: 0;
+  font: 400 16px/1.25 var(--velha); letter-spacing: 0; word-spacing: 0;
 }
 /* Ao chegar, as janelas se abrem uma sobre a outra, da versão mais velha para a
    mais nova. O texto da manchete já está na tela. */
@@ -145,11 +148,12 @@
 
 /* ---------- celular: cada janela ganha a própria linha ---------- */
 @media (max-width: 899px) {
-  .palco { --topo: 60px; --pe: 250px; --degrau: 5px; }
+  .palco { --topo: 60px; --pe: 250px; --degrau: 5px; --lado: var(--passo); }
   .manchete { --f: min(var(--largo) / 7.4, 24svh); --voz: 1; --vao: 12px; --linha-1: calc(var(--f) + 104px); --linha-2: 92px; }
   /* Solta, a abertura não precisa caber na tela: as janelas crescem com a letra. */
   .secao[data-solto] .manchete { --linha-1: calc(var(--f) * 2.3 + 44px); --linha-2: calc(var(--f) * 1.3 + 36px); }
-  .frase { --f: min(var(--largo) / 4.72, 30svh); white-space: normal; }
+  .frase { --f: min(var(--largo) / 4.74, 30svh); white-space: normal; }
+  .frase .tem { margin-top: 0.04em; }
   .comprar, .tem { white-space: nowrap; }
   .topo nav a:not(:last-child) { display: none; }
   .logo { width: 124px; }

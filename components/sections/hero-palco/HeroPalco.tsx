@@ -20,7 +20,7 @@ import { PainelNexo } from "./PainelNexo";
  * parcerias saiu do hero com esta versão.
  *
  * Da exa ficaram a estrutura e o movimento. A serifa da manchete não veio: o
- * DESIGN.md não tem serifa (Space Grotesk em tudo).
+ * DESIGN.md não tem serifa (Manrope em tudo).
  */
 
 /* Onde cada documento mora (parede ou chão), a faixa em que corre e o tempo. */
@@ -81,9 +81,11 @@ export function HeroPalco() {
         <h1 className="mt-14 font-medium max-sm:mt-4 tracking-[-0.03em]">
           {hero.headline.map((linha, i) => (
             <Fragment key={linha}>
-              <span className="block overflow-hidden pb-[0.08em]">
+              {/* A folga embaixo fica na linha, e não na máscara: em `em`, ela precisa
+                  acompanhar o tamanho da letra, senão a máscara corta a perna do "g" e do "p". */}
+              <span className="block overflow-hidden">
                 <span
-                  className={`hero-line block whitespace-nowrap leading-[1.1] ${tamanho}`}
+                  className={`hero-line block whitespace-nowrap pb-[0.08em] leading-[1.1] ${tamanho}`}
                   style={{ animationDelay: `${260 + i * 80}ms` }}
                 >
                   {linha}

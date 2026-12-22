@@ -31,7 +31,7 @@ export function Footer() {
             rodapé aparece em TODA página e /cursos é force-dynamic, então
             prefetch aqui viraria consulta ao banco em cada rolagem até o fim. */}
         <nav aria-label={ui.rodape} className="lg:col-span-3">
-          <ul className="grid grid-cols-2 gap-y-3">
+          <ul className="grid grid-cols-[auto_auto] justify-start gap-x-8 gap-y-3">
             {nav.links.flatMap((link) => ("filhos" in link ? link.filhos : [link])).map((link) => (
               <li key={link.href}>
                 <Link

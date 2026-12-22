@@ -44,7 +44,7 @@ GA4 e `/llms.txt` no ar.
 - [x] JSON-LD: `Organization` na home, `EducationalOrganization` na
       /academy, `ItemList` de `Course` + `Offer` na /cursos gerado do
       catálogo real do banco.
-- [x] `opengraph-image` 1200×630 gerada no build (next/og + Space Grotesk).
+- [x] `opengraph-image` 1200×630 gerada no build (next/og + Manrope).
 - [x] **`noindex` nos certificados** — não estava no plano. Cada certificado
       estampa o nome do aluno e gera URL infinita; ficam fora do índice por
       meta (não por robots.txt, que quebraria a prévia do LinkedIn).

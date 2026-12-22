@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Manrope } from "next/font/google";
 import { site } from "@/lib/content";
 import { site as siteEn } from "@/lib/content-en/geral";
 import { Beacon } from "@/components/site/Beacon";
@@ -20,15 +20,15 @@ import "@/app/globals.css";
  * é que ir do português para o inglês recarrega a página inteira, o que só
  * acontece no seletor de idioma.
  *
- * Space Grotesk matches the geometric grotesque of the IAgentics wordmark, so the page
- * type and the logo speak the same language. JetBrains Mono carries agent codes and
- * figures only. Two families, no serif.
+ * Manrope é a fonte que veio com o logo da IAgentics (pasta "Fonte" do pacote
+ * oficial) e entrou em 2026-12-22, a pedido do Rodrigo, no lugar da Space
+ * Grotesk. É variável: um arquivo só, do 200 ao 800. JetBrains Mono fica só com
+ * códigos de agente, rótulos e números. Duas famílias, sem serifa.
  */
-const spaceGrotesk = Space_Grotesk({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-space-grotesk",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-manrope",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -90,7 +90,7 @@ export function Documento({ lingua, children }: { lingua: Lingua; children: Reac
   return (
     <html
       lang={lingua === "en" ? "en" : "pt-BR"}
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -17,7 +17,7 @@ export const comprarTemNexo = {
     titulo: "Comprar tem Nexo | IAgentics",
     descricao: "Feche a planilha e o e-mail. No Nexo, sua empresa pede, cota, compara, aprova e compra em um lugar só, com agentes de IA fazendo o trabalho repetido.",
     /** A abertura fotografada em 1200 x 630. Mudou a manchete, refaça com nome novo. */
-    imagem: { url: "/comprar-tem-nexo-og-v2.png", width: 1200, height: 630, alt: "Comprar por planilha e por e-mail não tem nexo." },
+    imagem: { url: "/comprar-tem-nexo-og-v3.png", width: 1200, height: 630, alt: "Comprar por planilha e por e-mail não tem nexo." },
   },
   pular: "Ir para o conteúdo",
   topo: {

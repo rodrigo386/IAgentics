@@ -23,7 +23,7 @@
 .barra i:hover { background: var(--tinta); }
 .barra svg { width: 16px; height: 16px; }
 .conteudo { padding: clamp(24px, 4cqw, 46px); }
-.conteudo h2 { font-size: clamp(25px, 3.1cqw, 42px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; text-wrap: pretty; }
+.conteudo h2 { font-size: clamp(25px, 3.1cqw, 42px); font-weight: 400; letter-spacing: -0.01em; word-spacing: 0; line-height: 1.2; text-wrap: pretty; }
 .conteudo > p { min-height: 1.35em; margin-top: 16px; font-size: 22px; color: var(--mudo); }
 .botoes { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; }
 .botoes button { min-width: 150px; min-height: 54px; padding-inline: 26px; border: 1px solid var(--contorno); border-radius: 99px; background: var(--barra); font-size: 21px; transition: background-color 0.2s, border-color 0.2s; }

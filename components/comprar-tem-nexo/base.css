@@ -2,8 +2,8 @@
    daqui alcança o site, e nada do site (globals.css, Tailwind) chega aqui.
 
    DOIS MUNDOS. Do lado de fora, cinza, janela e letra de planilha. Do lado de
-   dentro, as cores da marca diluídas em branco, cantos redondos e letra de
-   traço aberto. O violeta cheio fica para o que se clica.
+   dentro, as cores da marca diluídas em branco, cantos redondos e a letra que
+   veio com o logo. O violeta cheio fica para o que se clica.
 
    A CANETA (Caneta.tsx e a letra de mão) só aparece no que uma pessoa decide:
    riscar o "não", escolher a proposta e assinar. */
@@ -39,7 +39,7 @@
   --regua: rgb(19 23 35 / 0.16);
   --sombra: 0 18px 50px -18px rgb(70 20 140 / 0.28);
 
-  --nexo: var(--fonte-nexo), "Gill Sans", "Trebuchet MS", sans-serif;
+  --nexo: var(--fonte-nexo), system-ui, sans-serif;
   --velha: var(--fonte-velha), Calibri, Arial, sans-serif;
   --mao: var(--fonte-mao), "Bradley Hand", "Segoe Print", cursive;
   --borda: clamp(18px, 3.34vw, 72px);
@@ -54,7 +54,6 @@ body {
   background: var(--papel);
   color: var(--tinta);
   font: 430 20px/1.5 var(--nexo);
-  font-variation-settings: "FLAR" 100, "VOLM" 100;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
@@ -64,9 +63,10 @@ ul, ol { list-style: none; }
 a { color: inherit; }
 img, svg { display: block; }
 img { max-width: 100%; }
-button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; letter-spacing: inherit; border: 0; border-radius: 0; background: none; appearance: none; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; border: 0; border-radius: 0; background: none; appearance: none; }
 button { cursor: pointer; }
-h1, h2, h3, h4 { font-weight: 560; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+/* Peso perto do traço do logo. O espaço da letra é estreito: nos títulos, ele abre um pouco. */
+h1, h2, h3, h4 { font-weight: 520; letter-spacing: -0.02em; word-spacing: 0.04em; line-height: 1.06; text-wrap: balance; }
 
 :focus-visible { outline: 3px solid var(--violeta); outline-offset: 4px; }
 ::selection { background: var(--violeta); color: #fff; }

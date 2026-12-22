@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Carlito, Commissioner, Nothing_You_Could_Do } from "next/font/google";
+import { Carlito, Manrope, Nothing_You_Could_Do } from "next/font/google";
 import { comprarTemNexo, site } from "@/lib/content";
 import "@/components/comprar-tem-nexo/base.css";
 
 /**
  * Layout raiz só da página "Comprar tem Nexo" (2026-12-22). O Rodrigo pediu
  * para não reaproveitar nada do frontend do site, então ela não carrega o
- * globals.css, as fontes, o menu nem o rodapé: tem documento próprio.
+ * globals.css, o menu nem o rodapé: tem documento próprio.
  *
- * Três vozes. Commissioner com o traço aberto nas pontas (eixos FLAR e VOLM) é
- * o Nexo. Carlito tem as medidas da letra padrão da planilha e do e-mail de
- * escritório, e só aparece no que fica para trás. A terceira é letra de mão, e
- * só escreve o que uma PESSOA decide: a assinatura.
+ * Três vozes. Manrope, a fonte que veio com o logo da IAgentics e é a do site
+ * todo, é o Nexo. Carlito tem as medidas da letra padrão da planilha e do e-mail
+ * de escritório, e só aparece no que fica para trás. A terceira é letra de mão,
+ * e só escreve o que uma PESSOA decide: a assinatura.
  *
  * Sem contador de visitas, Analytics nem pixel, porque é prévia. Se a página
  * for promovida, entram aqui <Beacon />, <GoogleAnalytics /> e
  * <MetricoolPixel />, como em components/site/Documento.tsx.
  */
-const commissioner = Commissioner({ subsets: ["latin"], axes: ["FLAR", "VOLM"], display: "swap", variable: "--fonte-nexo" });
+const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--fonte-nexo" });
 const carlito = Carlito({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--fonte-velha" });
 const mao = Nothing_You_Could_Do({ subsets: ["latin"], weight: "400", display: "swap", preload: false, variable: "--fonte-mao" });
 
@@ -34,7 +34,7 @@ const podeMover = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)do
 
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${commissioner.variable} ${carlito.variable} ${mao.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${manrope.variable} ${carlito.variable} ${mao.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: podeMover }} />
       </head>
