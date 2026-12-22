@@ -96,8 +96,8 @@ export const EVENTOS_DEMO = [
   "demo_formulario_ok", // cadastro feito (até 2026-12-22, era a entrada; hoje é opcional, no fecho)
   ...CAMPOS_DEMO.map((c) => `demo_bloqueio_${c}` as const), // o navegador barrou o envio neste campo
   ...MOTIVOS_DEMO.map((m) => `demo_erro_${m}` as const), // o servidor recusou por este motivo
-  "demo_login_abrir", // clicou em "Já tem cadastro? Entrar com o seu e-mail"
-  "demo_login_envio", // pediu o link de acesso por e-mail
+  "demo_login_abrir", // histórico: o login por e-mail saiu da entrada em 2026-12-22
+  "demo_login_envio", // histórico, idem
   "demo_retorno", // voltou para dentro da demo (acesso guardado no navegador ou link do e-mail)
 ] as const;
 

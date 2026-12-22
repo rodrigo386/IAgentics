@@ -46,6 +46,7 @@ test("a entrada abre a demo sem pedir cadastro e é página pública, com canoni
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://iagentics.com.br/nexo/demo");
   await expect(page.getByRole("textbox")).toHaveCount(0);
+  await expect(page.getByText("Já tem cadastro?")).toHaveCount(0);
   await page.getByRole("button", { name: "Começar a demonstração" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá! Eu sou a MIA.");
 });
@@ -381,32 +382,9 @@ test("o link do e-mail leva de volta para dentro da demo e some do endereço", a
   await expect(page.getByText("Este link de acesso não vale mais.")).toBeVisible();
 });
 
-test("quem já tem cadastro pede o link pelo e-mail, e a tela não diz quem está na base", async ({ page, request }) => {
-  await page.goto(ROTA);
-  await page.getByRole("button", { name: "Entrar com o seu e-mail" }).click();
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("Já tenho cadastro");
-  await expect(page.getByRole("textbox")).toHaveCount(1);
-  const email = `ninguem-${Date.now()}@exemplo-teste.com`;
-  await page.getByLabel("E-mail do cadastro").fill(email);
-  await page.getByRole("button", { name: "Enviar o link de acesso" }).click();
-  await expect(page.getByRole("status")).toContainText(`Se ${email} tem cadastro no Nexo Demo`);
-  await page.getByRole("button", { name: "Usar outro e-mail" }).click();
-  await page.getByRole("button", { name: "Comece sem cadastro" }).click();
-  await expect(page.getByText("Passo 1 de 8")).toBeVisible();
-
-  /* Mesma resposta para e-mail com e sem cadastro; e-mail inválido é recusado. */
-  const cadastrado = `tem-${Date.now()}@exemplo-teste.com`;
-  await request.post("/api/nexo-demo", { data: { nome: "Ana Souza", email: cadastrado, empresa: "Empresa", celular: "11988887777", linkedin: "ana-souza", ciencia: true } });
-  const com = await request.post("/api/nexo-demo/login", { data: { email: cadastrado } });
-  const sem = await request.post("/api/nexo-demo/login", { data: { email } });
-  expect(await com.json()).toEqual(await sem.json());
-  expect(com.status()).toBe(200);
-  expect((await request.post("/api/nexo-demo/login", { data: { email: "ana@" } })).status()).toBe(422);
-});
-
 /* Medição da entrada (2026-12-03), como na /bolsas: o sendBeacon manda Blob,
    que o Playwright não expõe, então o teste troca o sendBeacon por um gravador. */
-test("mede o começo da demo, o login, a volta e o cadastro opcional do fim", async ({ page }) => {
+test("mede o começo da demo, a volta e o cadastro opcional do fim", async ({ page }) => {
   await page.addInitScript(() => {
     (window as unknown as { eventos: string[] }).eventos = [];
     navigator.sendBeacon = (_url, dados) => {
@@ -419,9 +397,8 @@ test("mede o começo da demo, o login, a volta e o cadastro opcional do fim", as
   });
   const eventos = () => page.evaluate(() => (window as unknown as { eventos: string[] }).eventos);
   await page.goto(ROTA);
-  await page.getByRole("button", { name: "Entrar com o seu e-mail" }).click();
-  await page.getByRole("button", { name: "Comece sem cadastro" }).click();
-  await expect.poll(eventos).toEqual(expect.arrayContaining(["demo_login_abrir", "demo_comecou"]));
+  await page.getByRole("button", { name: "Começar a demonstração" }).click();
+  await expect.poll(async () => (await eventos()).includes("demo_comecou")).toBe(true);
 
   // Recarregar com o avanço guardado conta como retorno, e a demo no fim não conta a conclusão de novo.
   await page.evaluate((estado) => localStorage.setItem("nexo-demo-v1", JSON.stringify({ acesso: { token: null, nome: "", empresa: "" }, estado })), ESTADO_NO_FIM);

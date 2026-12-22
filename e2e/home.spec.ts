@@ -45,6 +45,9 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   await expect(topo).not.toContainText("Desk Manager");
   await expect(topo.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
   await expect(topo.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
+  /* A demo é o botão principal (2026-12-22): vem primeiro e é o cheio. */
+  await expect(topo.locator('a[href="/nexo/demo"], a[href="#contato"]')).toHaveText(["Testar o Nexo Demo", "Vamos conversar"]);
+  await expect(topo.locator('a[href="/nexo/demo"]')).toHaveClass(/bg-brand-violet/);
   /* A faixa de parcerias saiu do hero com esta versão. */
   await expect(page.locator('#topo ul[aria-label="Parcerias"]')).toHaveCount(0);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { CHAVE_LOCAL, ESTADO_INICIAL, estadoGuardado, type Estado } from "@/lib/nexo-demo/regras";
@@ -143,49 +143,7 @@ function Entrada({
   comecar: () => void;
 }) {
   const f = t.formulario;
-  const l = t.login;
   const c = t.entrada.comecar;
-  const [enviando, setEnviando] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
-
-  const [modo, setModo] = useState<"comecar" | "login">("comecar");
-  const [linkPara, setLinkPara] = useState<string | null>(null);
-  const trocar = (m: "comecar" | "login") => {
-    if (m === "login") registrarEvento("demo_login_abrir");
-    setModo(m);
-    setErro(null);
-    setLinkPara(null);
-  };
-
-  /* Quem já tem cadastro: o link de acesso vai para o e-mail (sem senha). A resposta é a mesma, exista o cadastro ou não. */
-  async function pedirLink(ev: FormEvent<HTMLFormElement>) {
-    ev.preventDefault();
-    const email = String(
-      new FormData(ev.currentTarget).get("email") ?? "",
-    ).trim();
-    setEnviando(true);
-    setErro(null);
-    registrarEvento("demo_login_envio");
-    try {
-      const r = await fetch("/api/nexo-demo/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const corpo = await r.json().catch(() => ({}));
-      if (r.ok) setLinkPara(email);
-      else setErro(f.erros[corpo.error] ?? f.erros.falha);
-    } catch {
-      setErro(f.erros.falha);
-    } finally {
-      setEnviando(false);
-    }
-  }
-
-  const rotuloCampo =
-    "font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted";
-  const campoSite =
-    "w-full rounded-control border border-line bg-bg px-4 py-3 text-base text-fg outline-none focus-visible:border-fg";
   return (
     <section className="mx-auto grid max-w-[1100px] gap-6 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16">
       {/* No celular a coluna se desfaz (`contents`) e o botão de começar vem antes dos passos. */}
@@ -219,95 +177,25 @@ function Entrada({
         </p>
       </div>
       <div className="order-1 border border-line bg-surface p-6 sm:p-8 lg:order-none lg:self-start">
-        {modo === "login" ? (
-          linkPara ? (
-            <div role="status" className="flex flex-col gap-4">
-              <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
-                {l.enviadoTitulo}
-              </h2>
-              <p className="leading-relaxed text-fg-muted">
-                {l.enviado(linkPara)}
-              </p>
-              <button
-                type="button"
-                onClick={() => setLinkPara(null)}
-                className="self-start text-sm text-fg underline"
-              >
-                {l.outro}
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={pedirLink} className="flex flex-col gap-4">
-              <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
-                {l.titulo}
-              </h2>
-              <p className="text-sm leading-relaxed text-fg-muted">{l.texto}</p>
-              <label className="flex flex-col gap-1.5">
-                <span className={rotuloCampo}>{l.email}</span>
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  inputMode="email"
-                  className={campoSite}
-                />
-              </label>
-              <button
-                type="submit"
-                disabled={enviando}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-control bg-accent px-7 py-4 text-lg font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60"
-              >
-                {enviando ? l.enviando : l.botao}
-              </button>
-              {erro ? (
-                <p role="alert" className="text-sm text-fg">
-                  {erro}
-                </p>
-              ) : null}
-              <p className="border-t border-line pt-4 text-sm text-fg-muted">
-                {l.semCadastro}{" "}
-                <button
-                  type="button"
-                  onClick={comecar}
-                  className="text-fg underline"
-                >
-                  {l.semCadastroLink}
-                </button>
-              </p>
-            </form>
-          )
-        ) : (
-          <div className="flex flex-col gap-4">
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
-              {c.titulo}
-            </h2>
-            {aviso ? (
-              <p role="status" className="text-sm text-fg">
-                {f.acessoInvalido}
-              </p>
-            ) : null}
-            <p className="leading-relaxed text-fg-muted">{c.texto}</p>
-            <button
-              type="button"
-              onClick={comecar}
-              className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-accent px-5 py-4 text-base font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] sm:px-7 sm:text-lg"
-            >
-              {c.botao}
-              <ArrowRight size={18} weight="bold" aria-hidden="true" />
-            </button>
-            <p className="border-t border-line pt-4 text-sm text-fg-muted">
-              {f.jaTenho}{" "}
-              <button
-                type="button"
-                onClick={() => trocar("login")}
-                className="text-fg underline"
-              >
-                {f.jaTenhoLink}
-              </button>
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
+            {c.titulo}
+          </h2>
+          {aviso ? (
+            <p role="status" className="text-sm text-fg">
+              {f.acessoInvalido}
             </p>
-          </div>
-        )}
+          ) : null}
+          <p className="leading-relaxed text-fg-muted">{c.texto}</p>
+          <button
+            type="button"
+            onClick={comecar}
+            className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-accent px-5 py-4 text-base font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] sm:px-7 sm:text-lg"
+          >
+            {c.botao}
+            <ArrowRight size={18} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   );

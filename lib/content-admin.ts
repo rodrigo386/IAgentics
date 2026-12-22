@@ -234,8 +234,8 @@ export const admin = {
         titulo: "Quem já tinha cadastro",
         itens: [
           { rotulo: "Voltaram para dentro da demo (navegador ou link do e-mail)", evento: "demo_retorno" },
-          { rotulo: "Abriram o \"Entrar com o seu e-mail\"", evento: "demo_login_abrir" },
-          { rotulo: "Pediram o link de acesso", evento: "demo_login_envio" },
+          { rotulo: "Abriram o \"Entrar com o seu e-mail\" (até 22/12)", evento: "demo_login_abrir" },
+          { rotulo: "Pediram o link de acesso (até 22/12)", evento: "demo_login_envio" },
         ],
       },
       dasVisitas: (p: string) => `${p}% das visitas`,
