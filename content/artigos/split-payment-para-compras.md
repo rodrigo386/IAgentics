@@ -19,7 +19,7 @@ faq:
   - pergunta: "A empresa compradora pode recolher o IBS e a CBS no lugar do fornecedor?"
     resposta: "Pode, se estiver no regime regular e o meio de pagamento não permitir a separação automática: a LC 214, art. 36, permite que o adquirente pague o IBS e a CBS da operação, exclusivamente por meio do recolhimento."
   - pergunta: "Quando o split payment começa a valer?"
-    resposta: "A cobrança efetiva de CBS e IBS começa em janeiro de 2027, mas o split payment não estará disponível nessa data: segundo a Fazenda, em notícia de agosto de 2026, o sistema é complexo, o setor financeiro pediu mais prazo e o novo cronograma não foi divulgado. Confira o calendário atual na Receita Federal e no Comitê Gestor do IBS."
+    resposta: "Ainda não há data publicada. A cobrança da CBS e do IBS passou para 1º de março de 2027, por decisão do STF de 21 de dezembro de 2026, ainda sujeita à confirmação do Plenário. A primeira fase do split payment prevista pelo Comitê Gestor do IBS é opcional e só vale entre empresas. Confira o calendário na Receita Federal e no Comitê Gestor antes de planejar."
 ---
 
 Hoje o imposto sobre o consumo passa pelo caixa do fornecedor: a empresa
@@ -34,15 +34,24 @@ pagamento.
 
 ## Quando o split payment começa
 
-A cobrança efetiva da CBS e do IBS começa em janeiro de 2027, mas o split
-payment não estará pronto nessa data. Segundo a Fazenda, em notícia de
+**Atualização de 22 de dezembro de 2026:** a cobrança da CBS e das novas
+alíquotas do IBS passou de janeiro para **1º de março de 2027**. O ministro
+Dias Toffoli homologou um acordo nesse sentido em 21 de dezembro, na ADI 8053
+([íntegra da decisão](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)). A decisão já vale e ainda depende de confirmação
+do Plenário do STF. Em janeiro e fevereiro continuam as regras de PIS e Cofins,
+IPI, ICMS e ISS em vigor no fim de 2026.
+
+O split payment não começa junto. Em
 [agosto de 2026](https://convergenciadigital.com.br/governo/receita-atende-instituicoes-financeiras-e-split-payment-fica-fora-do-inicio-da-reforma-tributaria/),
-o mecanismo é uma das ferramentas de maior complexidade técnica da reforma, o
-sistema financeiro pediu mais prazo e o novo cronograma ainda não foi
-divulgado. Enquanto o split não existe, o recolhimento segue por outras
-modalidades previstas na regulamentação, inclusive o recolhimento pelo próprio
-comprador (art. 36, abaixo). Confira o calendário atual na Receita Federal e no
-Comitê Gestor do IBS antes de planejar o fluxo de pagamentos.
+a Fazenda informou que o mecanismo ficaria fora do início da reforma, porque é
+complexo e o sistema financeiro pediu mais prazo. O
+[manual de operações do Comitê Gestor do IBS](https://www.cgibs.gov.br/upload/arquivos/202609/24101007-split-payment-manual-de-operacoes-v1-0-1.pdf)
+descreve a primeira fase como opcional e restrita a operações entre empresas, e
+não traz data de início.
+
+Enquanto o split não existe, o recolhimento segue por outras modalidades
+previstas na regulamentação, inclusive o recolhimento pelo próprio comprador
+(art. 36, abaixo).
 
 ## Como funciona, pela lei
 

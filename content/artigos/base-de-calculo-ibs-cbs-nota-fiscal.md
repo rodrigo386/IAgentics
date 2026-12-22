@@ -25,6 +25,11 @@ não inclui os próprios tributos. Saber o que entra nessa base é o primeiro
 passo para conferir uma nota de fornecedor, e para comparar duas cotações que
 trazem frete, desconto e impostos de jeitos diferentes.
 
+**Atualização de 22 de dezembro de 2026:** a cobrança da CBS, das novas
+alíquotas do IBS e do Imposto Seletivo passou para **1º de março de 2027**, por
+acordo homologado no STF em 21 de dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)), ainda sujeito à
+confirmação do Plenário. A regra de base de cálculo abaixo continua a mesma.
+
 ## A regra da LC 214
 
 A [Lei Complementar 214/2025, art. 12](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm),
@@ -41,7 +46,8 @@ diz que a base de cálculo é o valor da operação, e que esse valor
 | Imposto Seletivo, quando houver | |
 
 A exclusão do ICMS, do ISS, do PIS e da Cofins vale enquanto eles existem, de
-2026 a 2032 (art. 12, § 2º, V). O Imposto Seletivo entra na base, como mostram
+2026 a 2032 (art. 12, § 2º, V). O PIS e a Cofins saem de cena antes, quando a
+CBS começa a ser cobrada. O Imposto Seletivo entra na base, como mostram
 os [exemplos da calculadora da Receita](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/blob/main/docs/exemplos.md).
 
 ## O exemplo da Receita Federal
@@ -69,9 +75,10 @@ A conta, passo a passo:
    Imposto Seletivo.
 3. Entra o Imposto Seletivo: 840 + 30 = **R$ 870,00**, a base do IBS e da CBS.
 
-O PIS e a Cofins não entram na conta porque deixam de existir em 2027: a
-calculadora da Receita avisa que esses campos "não compõem as bases para o ano
-2027". Com a CBS de 10,4% e o IBS de 0,1% de 2027 (a referência de 10,5% da
+O PIS e a Cofins não entram na conta porque acabam quando a CBS passa a ser
+cobrada, agora em 1º de março de 2027. A calculadora da Receita avisa que esses
+campos "não compõem as bases para o ano 2027". Com a CBS de 10,4% e o IBS de
+0,1% de 2027 (a referência de 10,5% da
 [Resolução do Senado nº 61/2026](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html),
 menos 0,1 ponto, mais o IBS dos arts. 344 e 347 da LC 214), a nota teria
 R$ 90,48 de CBS e R$ 0,87 de IBS.

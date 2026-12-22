@@ -26,6 +26,12 @@ código de classificação tributária. Para quem vende, é obrigação de emiss
 Para quem compra, é onde mora o crédito: se o código estiver errado, o imposto
 da nota está errado, e o crédito que a sua empresa espera recuperar também.
 
+**Atualização de 22 de dezembro de 2026:** a cobrança da CBS e das novas
+alíquotas do IBS passou para **1º de março de 2027**, por acordo homologado no
+STF em 21 de dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)), ainda sujeito à confirmação do
+Plenário. Janeiro e fevereiro servem para acertar cadastro e sistemas, então use
+o prazo para revisar a classificação dos seus itens.
+
 ## Como ler um cClassTrib
 
 O código tem duas partes. **Os três primeiros dígitos são o CST**, o código de

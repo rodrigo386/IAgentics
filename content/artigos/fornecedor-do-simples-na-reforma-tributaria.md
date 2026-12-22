@@ -15,19 +15,38 @@ faq:
   - pergunta: "O fornecedor do Simples vai ficar mais caro depois da Reforma?"
     resposta: "O preço de nota dele não sobe por causa da Reforma. O que muda é o custo líquido para quem compra no regime regular: como o crédito que ele passa é menor, a nota dele precisa ser mais baixa para empatar com a de um fornecedor do regime regular."
   - pergunta: "Como saber quanto de crédito o fornecedor do Simples passa?"
-    resposta: "Pergunte ao fornecedor e confira na nota: a partir de 2027, a nota do optante pelo Simples informa o percentual de IBS e CBS devido no regime. É esse valor que vira crédito."
+    resposta: "Pergunte ao fornecedor e confira na nota. A nota do optante pelo Simples passa a informar o percentual de IBS e CBS devido no regime, e é esse valor que vira crédito. Na nota de mercadoria, a emissão com IBS e CBS é obrigatória para o Simples a partir de 1º de março de 2027 (Ato Conjunto RFB/CGIBS nº 7/2026)."
   - pergunta: "Vale trocar fornecedor do Simples por um do regime regular?"
     resposta: "Depende do preço. Compare pelo custo líquido (nota menos crédito) e calcule quanto a nota do fornecedor do Simples precisaria custar para empatar. Muitas vezes a saída é renegociar o preço ou pedir que ele recolha IBS e CBS por fora do Simples, sem trocar de fornecedor."
 ---
 
-A partir de 2027, duas cotações com o mesmo preço podem custar diferente para a
-sua empresa. O motivo é o crédito de IBS e CBS: a empresa no regime regular
+A partir de março de 2027, duas cotações com o mesmo preço podem custar
+diferente para a sua empresa. O motivo é o crédito de IBS e CBS: a empresa no regime regular
 recupera o imposto que paga nas compras para a atividade dela, e quanto ela
 recupera depende do regime do fornecedor.
 
 O fornecedor do Simples Nacional é quem mais muda de lugar no mapa de cotação.
 Este texto explica a regra, mostra a conta com um exemplo e lista o que
 perguntar a ele antes de fechar a próxima compra.
+
+## O que mudou em dezembro de 2026
+
+A cobrança da CBS e das novas alíquotas do IBS passou de janeiro para **1º de
+março de 2027**, por acordo homologado pelo ministro Dias Toffoli em 21 de
+dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)). A decisão vale desde já e ainda passa pelo
+Plenário do STF. Para quem compra, o crédito descrito neste texto começa junto
+com a cobrança.
+
+A opção do fornecedor do Simples pelo regime regular no primeiro semestre de
+2027 já fechou. A próxima janela vai de [1º a 31 de março de 2027](https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=e595d010-1e04-4c3b-95d9-185fc58594b5),
+vale de julho a dezembro e pode ser cancelada até 31 de maio. Até a data desta
+atualização, não encontramos norma que mude esses prazos por causa do
+adiamento.
+
+Sobre a nota, o [Ato Conjunto RFB/CGIBS nº 7/2026](https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf), anterior à decisão
+do STF, marcou a emissão com IBS e CBS pelo Simples para 1º de março de 2027 na
+mercadoria e para 1º de janeiro em parte dos serviços. Confirme a data com o
+fornecedor.
 
 ## A regra em três situações
 
@@ -92,8 +111,7 @@ ou valide com a contabilidade antes de trocar de fornecedor.
 
 1. Você vai recolher IBS e CBS dentro do DAS ou por fora, no regime regular?
 2. Quanto de IBS e CBS a sua nota vai informar, em percentual?
-3. O preço que você cotou já considera a mudança de 2027, ou vai mudar em
-   janeiro?
+3. O preço que você cotou já considera a CBS, ou vai mudar em março de 2027?
 4. Se o seu regime mudar no meio do contrato, como fica o preço?
 5. A nota vai sair com a classificação tributária (cClassTrib) do item
    preenchida? Veja [o que é cClassTrib](/artigos/o-que-e-cclasstrib).

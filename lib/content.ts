@@ -3352,7 +3352,7 @@ export const reforma = {
     itens: [
       "Você vai recolher IBS e CBS dentro do DAS ou por fora, no regime regular? Por fora, o crédito é integral (LC 214, art. 41, § 3º).",
       "Quanto de IBS e CBS a sua nota vai informar, em percentual? É esse valor que vira crédito para nós (art. 47, § 9º, II).",
-      "O preço que você cotou já considera a mudança de 2027, ou vai mudar em janeiro?",
+      "O preço que você cotou já considera a CBS, ou vai mudar em março de 2027?",
       "Se o seu regime mudar no meio do contrato, como fica o preço?",
       "A nota vai sair com a classificação tributária (cClassTrib) do item preenchida? Sem ela, o crédito pode travar.",
       "O pagamento vai passar pelo split payment? O crédito depende do tributo pago (art. 47).",
@@ -3381,7 +3381,7 @@ export const reforma = {
       id: "calendario",
       titulo: "Calendário de 2027 a 2033",
       paragrafos: [
-        "Em 2026 o IBS e a CBS são cobrados em fase de teste (0,1% e 0,9%, arts. 343 e 346), compensados com PIS e Cofins. A conta muda de verdade em 2027, quando a CBS entra cheia, menos 0,1 ponto percentual (art. 347), e o IBS fica em 0,1% (art. 344). De 2029 a 2032 o IBS sobe enquanto o ICMS e o ISS saem; em 2033 os dois tributos novos estão inteiros.",
+        "Em 2026 o IBS e a CBS são cobrados em fase de teste (0,1% e 0,9%, arts. 343 e 346), compensados com PIS e Cofins. A conta muda de verdade em 1º de março de 2027 (data do acordo homologado no STF em 21/12/2026, na ADI 8053, sujeito à confirmação do Plenário), quando a CBS entra cheia, menos 0,1 ponto percentual (art. 347), e o IBS fica em 0,1% (art. 344). De 2029 a 2032 o IBS sobe enquanto o ICMS e o ISS saem; em 2033 os dois tributos novos estão inteiros.",
       ],
     },
     {
@@ -3515,7 +3515,7 @@ export const consultaNcm = {
     fundamento: "Fundamento",
     calcular: (r: number) => `Comparar cotações com ${r}% de redução`,
     seletivoTitulo: "Imposto Seletivo",
-    seletivoSim: "Este NCM está na lista do Imposto Seletivo, que incide além do IBS e da CBS, a partir de 2027. A base do IBS e da CBS inclui o Imposto Seletivo.",
+    seletivoSim: "Este NCM está na lista do Imposto Seletivo, que incide além do IBS e da CBS, a partir de 1º de março de 2027. A base do IBS e da CBS inclui o Imposto Seletivo.",
     seletivoNao: "Este NCM não está na lista do Imposto Seletivo.",
     naoEncontrado: "Esse NCM não existe na tabela vigente. Confira os oito dígitos ou busque pelo nome do produto.",
   },
