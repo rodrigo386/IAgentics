@@ -16,6 +16,8 @@ export const site: Traducao<typeof pt.site> = {
 };
 
 export const cta: Traducao<typeof pt.cta> = {
+  demo: "Try the demo",
+  demoNome: "Try the demo of Nexo (in Portuguese)",
   contact: "Let's talk",
   solutions: "See the solutions",
 };

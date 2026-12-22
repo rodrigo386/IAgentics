@@ -313,3 +313,27 @@ test("a FAQ da home é um acordeão que abre no clique, com a resposta no HTML",
   await item.locator("summary").click();
   await expect(item).not.toHaveAttribute("open");
 });
+
+/* A demo no menu (2026-12-22): botão de contorno no computador, dentro do menu no celular. */
+test("o menu do topo leva à demo em toda página e cabe em uma linha", async ({ page }) => {
+  for (const [rota, menu, nome] of [["/", "Principal", "Testar a demo do Nexo"], ["/en", "Main", "Try the demo of Nexo (in Portuguese)"], ["/artigos", "Principal", "Testar a demo do Nexo"]]) {
+    for (const largura of [1024, 1280]) {
+      await page.setViewportSize({ width: largura, height: 800 });
+      await page.goto(rota);
+      const nav = page.getByRole("navigation", { name: menu, exact: true });
+      await expect(nav.getByRole("link", { name: nome })).toBeVisible();
+      await expect(nav.getByRole("link", { name: nome })).toHaveAttribute("href", "/nexo/demo");
+      const cabe = await nav.evaluate((n) => {
+        const r = [...n.querySelectorAll("a, button")].filter((e) => e.checkVisibility({ visibilityProperty: true })).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+        return n.scrollWidth <= n.clientWidth && r.every((x, i) => i === 0 || x.left >= r[i - 1].right);
+      });
+      expect(cabe, `${rota} em ${largura}`).toBe(true);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('[aria-controls="menu-mobile"]').click();
+    await expect(page.locator("#menu-mobile").getByRole("link", { name: nome })).toBeVisible();
+  }
+  await page.locator("#menu-mobile").getByRole("link", { name: "Testar a demo do Nexo" }).click();
+  await expect(page).toHaveURL(/\/nexo\/demo$/);
+  await expect(page.locator('header a[href="/nexo/demo"]')).toHaveCount(0);
+});

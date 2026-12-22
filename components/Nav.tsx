@@ -10,10 +10,12 @@ import { nav as navPt, cta as ctaPt, ui as uiPt } from "@/lib/content";
 import { nav as navEn, cta as ctaEn } from "@/lib/content-en/geral";
 import { ui as uiEn } from "@/lib/content-en/ui";
 import { rotaNoOutroIdioma } from "@/lib/i18n";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { useLingua } from "@/lib/lingua-cliente";
 
 /**
- * Desktop nav is a single 64px line: lockup, five links, theme control, one CTA.
+ * Desktop nav is a single 64px line: lockup, five links, theme control, the
+ * demo (outline, 2026-12-22) and one filled CTA.
  * Below lg it collapses to a sheet so nothing ever wraps to a second line.
  *
  * `contato`: para onde vai o "Vamos conversar". O padrão é o formulário da
@@ -28,6 +30,8 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
   const rota = usePathname() ?? "/";
   const contato = contatoPedido ?? (lingua === "en" ? "/en#contato" : "/#contato");
   const [nav, cta, ui] = lingua === "en" ? [navEn, ctaEn, uiEn] : [navPt, ctaPt, uiPt];
+  /* Na própria entrada da demo o botão não levaria a lugar nenhum. */
+  const mostraDemo = rota !== ROTA_NEXO_DEMO;
   const [open, setOpen] = useState(false);
 
   // Locks background scroll while the mobile sheet is open.
@@ -48,7 +52,7 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           <Logo className="w-[132px]" />
         </Link>
 
-        <ul className="ml-auto hidden items-center gap-7 lg:flex">
+        <ul className="ml-auto hidden items-center gap-5 lg:flex xl:gap-7">
           {nav.links.map((link) => {
             const filhos = "filhos" in link ? link.filhos : null;
             return (
@@ -91,6 +95,15 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           </Link>
           <ThemeToggle />
 
+          {mostraDemo ? (
+            <Link
+              href={ROTA_NEXO_DEMO}
+              aria-label={cta.demoNome}
+              className="hidden whitespace-nowrap rounded-control border border-line-strong px-4 py-2.5 text-sm font-medium text-fg transition-[border-color,transform] duration-200 hover:border-fg active:scale-[0.98] lg:inline-block"
+            >
+              {cta.demo}
+            </Link>
+          ) : null}
           <a
             href={contato}
             className="hidden whitespace-nowrap rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98] sm:inline-block"
@@ -134,6 +147,15 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
             ))}
           </ul>
           <div className="mx-auto max-w-[1400px] px-5 pb-6 pt-5 sm:px-8">
+            {mostraDemo ? (
+              <Link
+                href={ROTA_NEXO_DEMO}
+                onClick={() => setOpen(false)}
+                className="mb-3 block rounded-control border border-line-strong px-5 py-3 text-center font-medium text-fg"
+              >
+                {cta.demoNome}
+              </Link>
+            ) : null}
             <a
               href={contato}
               onClick={() => setOpen(false)}

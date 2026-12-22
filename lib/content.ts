@@ -30,6 +30,9 @@ export const site = {
 } as const;
 
 export const cta = {
+  /** O Nexo Demo no menu (2026-12-22, pedido do Rodrigo): `demo` é o que se lê; `demoNome`, o nome completo. */
+  demo: "Testar a demo",
+  demoNome: "Testar a demo do Nexo",
   contact: "Vamos conversar",
   solutions: "Ver as soluções",
 } as const;
