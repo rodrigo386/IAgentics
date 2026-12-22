@@ -51,7 +51,20 @@ type Props = { rfq: Rfq; despachar: (a: Acao) => void; leitura: boolean; hoje: D
 
 export const TOM_RFQ: Record<string, Tom> = { setup: "ambar", convites: "azul", aguardando: "ambar", propostas: "azul", aprovacao: "ambar", concluida: "verde" };
 
-const etapaDe = (e: Estado) => (e.ocGerada ? 5 : e.selecaoEnviada ? 2 : e.convitesEnviados ? 1 : 0);
+/** Como está cada aba: a segunda linha do rótulo e se aquela etapa já foi feita. */
+function andamentoDasAbas(e: Estado, numero: string): Record<Aba, { sub: string; feita: boolean }> {
+  const s = c.abasSub;
+  const n = cotacoes(e).length;
+  const ocs = e.ocGerada ? ordensDeCompra(e, numero).length : 0;
+  return {
+    fornecedores: { sub: e.convitesEnviados ? s.convidados(e.convidados.length) : s.naCaixa(e.convidados.length), feita: e.convitesEnviados },
+    propostas: { sub: e.convitesEnviados ? s.recebidas(n, e.convidados.length) : s.falta, feita: e.convitesEnviados && n > 0 },
+    mapa: { sub: e.mapaGerado ? s.ladoALado(n) : s.falta, feita: e.mapaGerado },
+    selecao: { sub: e.ocGerada ? s.selecao.aprovada : e.selecaoEnviada ? s.selecao.enviada : selecaoCompleta(e) ? s.selecao.pronta : s.selecao.fazer, feita: e.selecaoEnviada },
+    rodada: { sub: c.rodada(rodadaDe(e)), feita: e.negociados.length > 0 },
+    oc: { sub: ocs > 0 ? s.ocs(ocs) : s.falta, feita: ocs > 0 },
+  };
+}
 export const abaDaVez = (e: Estado): Aba => (e.ocGerada ? "oc" : e.selecaoEnviada ? "selecao" : e.mapaGerado ? "mapa" : e.convitesEnviados ? "propostas" : "fornecedores");
 
 export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Props & { fechar: () => void; sair: (para: "aprovacoes" | "fecho") => void }) {
@@ -61,11 +74,12 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
   const [portal, setPortal] = useState<string | null>(null);
   const rc = e.rc!;
   const status = statusDaRfq(e);
-  const etapa = etapaDe(e);
+  const andamento = andamentoDasAbas(e, rfq.numero);
+  const primeiro = itemDoCatalogo(rc.itens[0].item)!.nome;
   const props = { rfq, despachar, leitura, hoje, irPara: setAba, abrirPortal: setPortal };
   return (
     <Janela
-      titulo={codigoRfq(rfq.numero)}
+      titulo={`${codigoRfq(rfq.numero)} · ${primeiro}${rc.itens.length > 1 ? ` ${c.maisItens(rc.itens.length - 1)}` : ""}`}
       sobre={`${codigoRc(rfq.numero)} · ${c.cabecalho.requisitante}: ${rfq.solicitante} · ${c.cabecalho.comprador}: ${rfq.comprador}`}
       selos={
         <>
@@ -99,18 +113,6 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
         <Dado nome={c.cabecalho.propostas} valor={`${cotacoes(e).length} / ${e.convitesEnviados ? e.convidados.length : 0}`} />
       </dl>
 
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs" aria-label={c.status[status]}>
-        {c.etapas.map((nome, i) => (
-          <li key={nome} className="flex items-center gap-2" aria-current={i === etapa ? "step" : undefined}>
-            <span className={`flex size-5 items-center justify-center rounded-full text-[11px] font-semibold ${i < etapa ? "bg-[#0f8a4b] text-white" : i === etapa ? "bg-accent text-white" : "bg-[#e3e6f2] text-fg-muted"}`}>
-              {i < etapa ? <Check size={12} weight="bold" aria-hidden="true" /> : i + 1}
-            </span>
-            <span className={i === etapa ? "font-semibold text-fg" : "text-fg-muted"}>{nome}</span>
-            {i < c.etapas.length - 1 ? <span className={`h-px w-5 ${i < etapa ? "bg-[#0f8a4b]" : "bg-line"}`} aria-hidden="true" /> : null}
-          </li>
-        ))}
-      </ol>
-
       {portal ? (
         <Portal rfq={rfq} fornecedor={portal} despachar={despachar} fechar={() => setPortal(null)} />
       ) : (
@@ -125,9 +127,15 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
                 aria-selected={aba === id}
                 aria-controls="painel-rfq"
                 onClick={() => setAba(id)}
-                className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm ${aba === id ? "border-accent font-semibold text-accent" : "border-transparent text-fg-muted hover:text-fg"}`}
+                className={`-mb-px flex shrink-0 items-center gap-2.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-left text-sm ${aba === id ? "border-accent" : "border-transparent hover:bg-bg"}`}
               >
-                {c.abas[id]}
+                <span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${andamento[id].feita ? "bg-[#dcf5e7] text-[#0b6b3a]" : "bg-[#e3e6f2] text-fg-muted"}`} aria-hidden="true">
+                  {andamento[id].feita ? <Check size={11} weight="bold" /> : <span className="size-1.5 rounded-full bg-current" />}
+                </span>
+                <span>
+                  <span className={`block ${aba === id ? "font-semibold text-accent" : "text-fg"}`}>{c.abas[id]}</span>{" "}
+                  <span className="block text-xs text-fg-muted">{andamento[id].sub}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -740,6 +748,9 @@ function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
                           <span className="block text-xs tabular-nums text-fg-muted">
                             {c.colunas.total}: {reais(p.totalCentavos)}
                           </span>
+                          <span className="block text-xs text-fg-muted">
+                            {c.dias(x.prazoDias)} · {x.pagamento}
+                          </span>
                         </>
                       ) : (
                         <span className="text-xs text-fg-muted">{c.naoCotou}</span>
@@ -813,6 +824,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
   const completa = selecaoCompleta(e);
   const ocs = ordensDeCompra(e, rfq.numero);
   const travada = leitura || e.selecaoEnviada;
+  const m = melhores(cs, rc);
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -841,21 +853,37 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
               </p>
               <Selo tom={escolhido ? "verde" : "neutro"}>{c.alocado(Boolean(escolhido))}</Selo>
             </div>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {cs
                 .filter((x) => x.linhas[l.item])
-                .map((x) => (
-                  <li key={x.fornecedor}>
-                    <label className={`flex cursor-pointer flex-wrap items-center gap-3 rounded-lg border px-3 py-2 text-sm ${escolhido?.fornecedor === x.fornecedor ? "border-[#0f8a4b] bg-[#e9f8ef]" : "border-line"}`}>
-                      <input type="radio" name={`vencedor-${rfq.numero}-${l.item}`} checked={escolhido?.fornecedor === x.fornecedor} disabled={travada} onChange={() => despachar({ tipo: "selecionar", item: l.item, fornecedor: x.fornecedor })} className="size-4 accent-[var(--accent)]" />
-                      <span className="font-medium text-fg">{x.nome}</span>
-                      <span className="tabular-nums text-fg-muted">
-                        {reais(x.linhas[l.item]!.unitarioCentavos)}/{item.unidade.toLowerCase()} · {c.dias(x.prazoDias)} · {x.pagamento}
-                      </span>
-                      <span className="ml-auto font-semibold tabular-nums text-fg">{reais(x.linhas[l.item]!.totalCentavos)}</span>
-                    </label>
-                  </li>
-                ))}
+                .map((x) => {
+                  const marcado = escolhido?.fornecedor === x.fornecedor;
+                  const p = x.linhas[l.item]!;
+                  return (
+                    <li key={x.fornecedor}>
+                      <label className={`flex h-full flex-col gap-2 rounded-xl border-2 p-4 text-sm transition-colors ${travada ? "" : "cursor-pointer"} ${marcado ? "border-accent bg-[#f5f7ff]" : `border-line ${travada ? "" : "hover:border-line-strong"}`}`}>
+                        <span className="flex items-start justify-between gap-2">
+                          <span className="font-semibold text-fg">{x.nome}</span>
+                          <input type="radio" name={`vencedor-${rfq.numero}-${l.item}`} checked={marcado} disabled={travada} onChange={() => despachar({ tipo: "selecionar", item: l.item, fornecedor: x.fornecedor })} className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]" />
+                        </span>
+                        <span className="flex min-h-[22px] flex-wrap gap-1.5">
+                          {m.porLinha[l.item] === x.fornecedor ? <Selo tom="verde">{c.menorPreco}</Selo> : null}
+                          {m.prazo === x.fornecedor ? <Selo tom="azul">{c.maisRapida}</Selo> : null}
+                        </span>
+                        <span className="text-lg font-semibold tabular-nums text-fg">
+                          {reais(p.unitarioCentavos)} <span className="text-xs font-normal text-fg-muted">{c.porUnidade}</span>
+                        </span>
+                        <span className="flex flex-col gap-0.5 text-xs text-fg-muted">
+                          <span>{c.entregaEm(x.prazoDias)}</span>
+                          <span>{c.pagamentoEm(x.pagamento)}</span>
+                          <span>
+                            {c.totalPara(l.qtd)}: <strong className="font-semibold tabular-nums text-fg">{reais(p.totalCentavos)}</strong>
+                          </span>
+                        </span>
+                      </label>
+                    </li>
+                  );
+                })}
             </ul>
             {escolhido ? (
               <form
@@ -900,7 +928,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
         );
       })}
       {ocs.length > 1 ? <p className="rounded-lg bg-[#f4f1ff] px-4 py-2.5 text-sm text-fg">{c.dividido(ocs.length)}</p> : null}
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-bg p-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-bg p-4 sm:sticky sm:-bottom-5 sm:border sm:border-line sm:shadow-[0_-6px_20px_rgb(19_23_35/0.08)]">
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
           <Dado nome={c.totalGeral} valor={<span className="text-lg tabular-nums">{completa ? reais(total) : "—"}</span>} />
           {completa ? (

@@ -2,14 +2,19 @@
 
 import { useEffect, useReducer, useRef, useState } from "react";
 import Image from "next/image";
-import { ChatCircleDots, SignOut } from "@phosphor-icons/react";
+import { ChartBar, ChatCircleDots, CheckCircle, ClipboardText, Gauge, PaperPlaneTilt, Plus, Presentation, Robot, ShieldCheck, SignOut, Sparkle, Stack, Truck, type Icon } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { responder } from "@/lib/nexo-demo/mia";
+import { turno, type Conversa } from "@/lib/nexo-demo/conversa";
+import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
 import { FASES, FILME_PROPOSTA_MS, NUMERO, duracaoReal, cotacoes, faseDe, reduzir, type Acao, type Estado, type Tela } from "@/lib/nexo-demo/regras";
 import { MiaFlutuante, TelaMia, type Mensagem } from "./Mia";
 import { TelaAbrirRc, TelaAprovacoes, TelaMinhas, TelaRequisicoes, type Prefill } from "./TelasRequisicao";
 import { TelaCotacoes } from "./TelaCotacoes";
-import { TelaAlcada, TelaFornecedores, TelaSala, TelaSpend } from "./TelasPaineis";
+import { InicioMia } from "./InicioMia";
+import { TelaAgente } from "./TelaAgente";
+import { TelaRelatorios } from "./TelaRelatorios";
+import { TelaSpend } from "./TelaSpend";
+import { TelaAlcada, TelaFornecedores, TelaSala } from "./TelasPaineis";
 import { TelaFecho } from "./TelaFecho";
 import { Guia } from "./Guia";
 import { botao, botaoLinha } from "./pecas";
@@ -34,6 +39,12 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
   /** O que a MIA mandou preencher no formulário; a chave remonta o formulário a cada pedido. */
   const [prefill, setPrefill] = useState<{ chave: number; valor: Prefill }>({ chave: 0, valor: null });
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
+  /** A requisição que a MIA está montando pelo chat, ou nenhuma. */
+  const [conversa, setConversa] = useState<Conversa | null>(null);
+  /** O relatório que a pessoa pediu à MIA; a chave remonta a tela a cada pedido. */
+  const [relatorio, setRelatorio] = useState<{ chave: number; pedido: string | null }>({ chave: 0, pedido: null });
+  /** Cotações abre na aba do agente quando a pessoa vem de um alerta dele. */
+  const [abaAgente, setAbaAgente] = useState(false);
   const [hoje] = useState(() => new Date());
   const conteudo = useRef<HTMLDivElement>(null);
   const enviado = useRef(-1);
@@ -92,9 +103,19 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
     conteudo.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   };
-  const abrirMinhaRfq = () => {
+  const abrirRfq = (numero: string) => {
+    setAbaAgente(false);
     ir("cotacoes");
-    setRfqAberta(NUMERO);
+    setRfqAberta(numero);
+  };
+  const abrirMinhaRfq = () => abrirRfq(NUMERO);
+  const verAgente = () => {
+    setAbaAgente(true);
+    ir("cotacoes");
+  };
+  const novoChat = () => {
+    setMensagens([]);
+    setConversa(null);
   };
   /** A animação do gestor aprovando, tocada sozinha logo depois de abrir a RC (ver `despachar`). */
   const [filmeRc, setFilmeRc] = useState(false);
@@ -116,18 +137,23 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
     }
     despacharBase(a);
     if (a.tipo === "reiniciar") {
-      setMensagens([]);
+      novoChat();
+      setAbaAgente(false);
       ir("mia");
     }
     /* Aprovada a seleção, a tela de aprovações mostra a animação da alçada e só então leva ao resumo (TelaAprovacoes). */
   };
   /** Devolve se a resposta levou a pessoa a uma tela: o painel flutuante fecha para não cobrir o que a MIA fez. */
   const perguntar = (texto: string) => {
-    const r = responder(texto, e);
-    setMensagens((ms) => [...ms, { de: "voce", texto }, { de: "mia", texto: r.texto, bloco: r.bloco }]);
-    if (r.preencher) setPrefill((p) => ({ chave: p.chave + 1, valor: r.preencher! }));
+    const { resposta: r, conversa: seguinte, abrir, formulario } = turno(texto, e, conversa, hoje);
+    setConversa(seguinte);
+    setMensagens((ms) => [...ms, { de: "voce", texto }, { de: "mia", texto: r.texto, bloco: r.bloco, opcoes: r.opcoes, requisicao: r.requisicao }]);
+    const preencher = formulario ?? r.preencher;
+    if (preencher) setPrefill((p) => ({ chave: p.chave + 1, valor: preencher }));
+    if (r.relatorio !== undefined) setRelatorio((x) => ({ chave: x.chave + 1, pedido: r.relatorio! }));
     if (r.ir) ir(r.ir);
-    return Boolean(r.ir);
+    if (abrir) despachar({ tipo: "abrirRc", form: abrir });
+    return Boolean(r.ir || abrir);
   };
   /* O pedido da MIA vale uma vez: o formulário o consome ao montar, senão voltar à tela preencheria de novo. */
   const consumirPrefill = () => setPrefill((p) => (p.valor === null ? p : { chave: p.chave, valor: null }));
@@ -135,7 +161,13 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
   const g = t.guia.fases[fase];
   const noDestino = tela === g.tela && (g.tela !== "cotacoes" || rfqAberta === NUMERO);
   const props = { e, despachar, ir, nome: primeiroNome, hoje };
-  const mia = { e, mensagens, perguntar };
+  const mia = { e, mensagens, perguntar, novoChat };
+  /** Quantas pendências cada item do menu carrega. */
+  const selos: Partial<Record<Tela, number>> = { aprovacoes: e.selecaoEnviada && !e.ocGerada ? 1 : 0, agente: pendentesDoAgente(e).length };
+  const irMenu = (id: Tela) => {
+    setAbaAgente(false);
+    ir(id);
+  };
   const itens: { id: string; rotulo: string }[] = t.app.menu.flatMap((m) => [...m.itens]);
   return (
     <div className="nexo-demo flex min-h-dvh flex-col">
@@ -174,7 +206,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
             <div key={grupo.grupo} className="flex flex-col gap-0.5">
               <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-subtle">{grupo.grupo}</p>
               {grupo.itens.map((i) => (
-                <ItemMenu key={i.id} ativo={tela === i.id} rotulo={i.rotulo} onClick={() => ir(i.id as Tela)} />
+                <ItemMenu key={i.id} id={i.id as Tela} ativo={tela === i.id} rotulo={i.rotulo} selo={selos[i.id as Tela]} onClick={() => irMenu(i.id as Tela)} />
               ))}
             </div>
           ))}
@@ -189,25 +221,27 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
         </nav>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <nav aria-label={t.app.marca} className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-2 py-2 lg:hidden">
+          <nav aria-label={t.app.marca} className="relative flex gap-1 overflow-x-auto border-b border-line bg-surface px-2 py-2 lg:hidden">
             {itens.map((i) => (
-              <ItemMenu key={i.id} ativo={tela === i.id} rotulo={i.rotulo} onClick={() => ir(i.id as Tela)} compacto />
+              <ItemMenu key={i.id} id={i.id as Tela} ativo={tela === i.id} rotulo={i.rotulo} selo={selos[i.id as Tela]} onClick={() => irMenu(i.id as Tela)} compacto />
             ))}
           </nav>
 
-          <Guia e={e} noDestino={noDestino} irDestino={() => (g.tela === "cotacoes" ? abrirMinhaRfq() : ir(g.tela as Tela))} reiniciar={() => despachar({ tipo: "reiniciar" })} />
+          <Guia e={e} naMia={tela === "mia"} noDestino={noDestino} irDestino={() => (g.tela === "cotacoes" ? abrirMinhaRfq() : ir(g.tela as Tela))} reiniciar={() => despachar({ tipo: "reiniciar" })} />
 
           <main id="conteudo" ref={conteudo} tabIndex={-1} className="flex-1 px-4 pb-28 pt-6 outline-none sm:px-6 sm:pt-8">
-            <div className={`mx-auto flex flex-col gap-5 ${tela === "cotacoes" || tela === "requisicoes" ? "max-w-[1160px]" : "max-w-[980px]"}`}>
-              {tela === "mia" ? <TelaMia nome={saudacao} {...mia} /> : null}
+            <div className={`mx-auto flex flex-col gap-5 ${["cotacoes", "requisicoes", "spend", "sala", "fornecedores", "relatorios", "agente"].includes(tela) ? "max-w-[1160px]" : "max-w-[980px]"}`}>
+              {tela === "mia" ? <TelaMia nome={saudacao} {...mia} inicio={<InicioMia e={e} hoje={hoje} ir={irMenu} verAgente={verAgente} abrirRfq={abrirRfq} perguntar={perguntar} />} /> : null}
               {tela === "abrir" ? <TelaAbrirRc key={prefill.chave} {...props} prefill={prefill.valor} consumirPrefill={consumirPrefill} /> : null}
               {tela === "minhas" ? <TelaMinhas {...props} /> : null}
               {tela === "aprovacoes" ? <TelaAprovacoes {...props} abrirRfq={abrirMinhaRfq} filmeRc={filmeRc} consumirFilmeRc={() => setFilmeRc(false)} /> : null}
               {tela === "requisicoes" ? <TelaRequisicoes {...props} /> : null}
-              {tela === "cotacoes" ? <TelaCotacoes {...props} aberta={rfqAberta} abrir={setRfqAberta} /> : null}
+              {tela === "cotacoes" ? <TelaCotacoes {...props} aberta={rfqAberta} abrir={setRfqAberta} agente={abaAgente} verAgente={setAbaAgente} /> : null}
+              {tela === "agente" ? <TelaAgente {...props} verCompras={verAgente} /> : null}
+              {tela === "relatorios" ? <TelaRelatorios key={relatorio.chave} pedido={relatorio.pedido} consumirPedido={() => setRelatorio((x) => (x.pedido === null ? x : { ...x, pedido: null }))} /> : null}
               {tela === "spend" ? <TelaSpend /> : null}
               {tela === "sala" ? <TelaSala {...props} /> : null}
-              {tela === "fornecedores" ? <TelaFornecedores /> : null}
+              {tela === "fornecedores" ? <TelaFornecedores {...props} /> : null}
               {tela === "alcada" ? <TelaAlcada {...props} /> : null}
               {tela === "fecho" ? <TelaFecho {...props} acesso={acesso} cadastrou={cadastrou} /> : null}
             </div>
@@ -219,15 +253,25 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
   );
 }
 
-function ItemMenu({ ativo, rotulo, onClick, compacto = false }: { ativo: boolean; rotulo: string; onClick: () => void; compacto?: boolean }) {
+const ICONES: Record<Tela, Icon> = { mia: Sparkle, abrir: Plus, minhas: ClipboardText, aprovacoes: CheckCircle, requisicoes: Stack, cotacoes: PaperPlaneTilt, fornecedores: Truck, agente: Robot, spend: ChartBar, relatorios: Presentation, sala: Gauge, alcada: ShieldCheck, fecho: CheckCircle };
+
+function ItemMenu({ id, ativo, rotulo, selo = 0, onClick, compacto = false }: { id: Tela; ativo: boolean; rotulo: string; selo?: number; onClick: () => void; compacto?: boolean }) {
+  const Icone = ICONES[id];
   return (
     <button
       type="button"
       onClick={onClick}
       aria-current={ativo ? "page" : undefined}
-      className={`rounded-lg px-3 text-left text-sm transition-colors ${compacto ? "shrink-0 whitespace-nowrap py-1.5" : "py-1.5"} ${ativo ? "bg-[#e8ecff] font-medium text-accent" : "text-fg hover:bg-bg"}`}
+      className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${compacto ? "shrink-0 whitespace-nowrap" : ""} ${ativo ? "bg-[#e8ecff] font-medium text-accent" : "text-fg hover:bg-bg"}`}
     >
+      <Icone size={16} weight={ativo ? "fill" : "regular"} className={ativo ? "" : "text-fg-muted"} aria-hidden="true" />
       {rotulo}
+      {selo > 0 ? (
+        <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c8281f] px-1.5 text-[11px] font-semibold tabular-nums text-white">
+          <span aria-hidden="true">{selo}</span>
+          <span className="sr-only">{t.app.pendentes(selo)}</span>
+        </span>
+      ) : null}
     </button>
   );
 }

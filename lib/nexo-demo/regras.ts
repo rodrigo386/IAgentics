@@ -1,4 +1,4 @@
-import { ALCADAS, CATALOGO, CENTROS, FORNECEDORES, FORNECEDORES_IA, NOVO, PADRAO_NOVO, URGENCIAS, type Cotado, type Fornecedor, type ItemCatalogo, type Semente } from "./dados";
+import { ALCADAS, CATALOGO, CENTROS, COMPRAS_AGENTE, FORNECEDORES, FORNECEDORES_IA, NOVO, PADRAO_NOVO, URGENCIAS, type Cotado, type Fornecedor, type ItemCatalogo, type Semente } from "./dados";
 import { nexoDemo } from "./textos";
 
 /**
@@ -25,7 +25,7 @@ export const LINHAS_MAX = 3;
 /** Pedido de ajuste aceita qualquer percentual até este; o fornecedor responde com o teto dele. */
 export const AJUSTE_MAX = 100;
 
-export type Tela = "mia" | "abrir" | "minhas" | "aprovacoes" | "requisicoes" | "cotacoes" | "spend" | "sala" | "fornecedores" | "alcada" | "fecho";
+export type Tela = "mia" | "abrir" | "minhas" | "aprovacoes" | "requisicoes" | "cotacoes" | "agente" | "spend" | "relatorios" | "sala" | "fornecedores" | "alcada" | "fecho";
 
 export type Linha = { item: string; qtd: number };
 /** O que a pessoa digita: texto livre (a MIA reconhece o item) e quantidade. */
@@ -60,7 +60,10 @@ export type Estado = {
   ajustes: Record<string, number>;
   selecaoEnviada: boolean;
   ocGerada: boolean;
+  /** Decisões da pessoa nas compras do Agente Autônomo (id → decisão). Correm fora do processo da RC. */
+  agente: Record<string, DecisaoAgente>;
 };
+export type DecisaoAgente = "aprovada" | "reprovada";
 
 export const ESTADO_INICIAL: Estado = {
   rascunho: null,
@@ -80,6 +83,7 @@ export const ESTADO_INICIAL: Estado = {
   ajustes: {},
   selecaoEnviada: false,
   ocGerada: false,
+  agente: {},
 };
 
 export type Acao =
@@ -102,6 +106,7 @@ export type Acao =
   | { tipo: "ajustar"; item: string; pct: number }
   | { tipo: "concluirSelecao" }
   | { tipo: "aprovarSelecao" }
+  | { tipo: "decidirAgente"; compra: string; decisao: DecisaoAgente }
   | { tipo: "reiniciar" };
 
 /* ---------- catálogo e classificação da MIA ---------- */
@@ -347,7 +352,7 @@ export function reduzir(e: Estado, a: Acao): Estado {
         if (igual) igual.qtd = Math.min(QTD_MAX, igual.qtd + l.qtd);
         else itens.push({ item: c.item, qtd: l.qtd });
       }
-      return { ...ESTADO_INICIAL, rc: { itens, urgencia: a.form.urgencia, necessarioAte: a.form.necessarioAte, centro: a.form.centro, justificativa: a.form.justificativa.trim().slice(0, 400) } };
+      return { ...ESTADO_INICIAL, agente: e.agente, rc: { itens, urgencia: a.form.urgencia, necessarioAte: a.form.necessarioAte, centro: a.form.centro, justificativa: a.form.justificativa.trim().slice(0, 400) } };
     }
     case "verAnalise":
       return e.rc ? { ...e, analiseVista: true } : e;
@@ -418,6 +423,11 @@ export function reduzir(e: Estado, a: Acao): Estado {
       return e.mapaGerado && !e.selecaoEnviada && selecaoCompleta(e) ? { ...e, selecaoEnviada: true } : e;
     case "aprovarSelecao":
       return e.selecaoEnviada && !e.ocGerada ? { ...e, ocGerada: true } : e;
+    case "decidirAgente": {
+      const c = COMPRAS_AGENTE.find((x) => x.id === a.compra);
+      if (!c || e.agente[c.id] || (c.situacao !== "aguardando" && c.situacao !== "devolvida")) return e;
+      return { ...e, agente: { ...e.agente, [c.id]: a.decisao } };
+    }
     case "reiniciar":
       return ESTADO_INICIAL;
   }
@@ -577,6 +587,12 @@ export function estadoDaSemente(s: Semente, hoje: Date): Estado {
   return e;
 }
 
+/** Só as decisões possíveis: compra que existe e que esperava a pessoa. */
+function agenteGuardado(v: unknown): Estado["agente"] {
+  if (!v || typeof v !== "object") return {};
+  return Object.fromEntries(Object.entries(v).filter(([id, d]) => (d === "aprovada" || d === "reprovada") && COMPRAS_AGENTE.some((c) => c.id === id && (c.situacao === "aguardando" || c.situacao === "devolvida"))));
+}
+
 /**
  * Estado guardado no navegador: só volta o que tem o formato certo E é um
  * ponto possível do processo (versão antiga ou adulterada volta ao início).
@@ -585,11 +601,12 @@ export function estadoGuardado(v: unknown): Estado {
   try {
     if (!v || typeof v !== "object") return ESTADO_INICIAL;
     const e = { ...ESTADO_INICIAL, ...(v as Estado) };
+    const agente = agenteGuardado(e.agente);
     if (!e.rc) {
       const r = e.rascunho;
       const rascunho = r && Array.isArray(r.linhas) && r.linhas.length <= LINHAS_MAX && r.linhas.every((l) => typeof l?.texto === "string" && typeof l?.qtd === "number") ? r : null;
       const d = e.devolvida;
-      return { ...ESTADO_INICIAL, rascunho, devolvida: d && typeof d.descricao === "string" && (d.motivo === "vaga" || d.motivo === "fora") ? d : null };
+      return { ...ESTADO_INICIAL, agente, rascunho, devolvida: d && typeof d.descricao === "string" && (d.motivo === "vaga" || d.motivo === "fora") ? d : null };
     }
     const rcOk =
       Array.isArray(e.rc.itens) &&
@@ -599,7 +616,7 @@ export function estadoGuardado(v: unknown): Estado {
       faltasDoForm({ linhas: [{ texto: "ok", qtd: 1 }], urgencia: e.rc.urgencia, necessarioAte: e.rc.necessarioAte, centro: e.rc.centro }).length === 0;
     const listas = [e.extras, e.convidados, e.negociados].every(Array.isArray) && [e.portal, e.selecao, e.ajustes].every((o) => o && typeof o === "object");
     if (!rcOk || !listas) return ESTADO_INICIAL;
-    const limpo: Estado = { ...e, rascunho: null, devolvida: null, extras: e.extras.slice(0, NOVO.maximo), convidados: e.convidados.filter((id) => disponiveis(e).some((f) => f.id === id)) };
+    const limpo: Estado = { ...e, agente, rascunho: null, devolvida: null, extras: e.extras.slice(0, NOVO.maximo), convidados: e.convidados.filter((id) => disponiveis(e).some((f) => f.id === id)) };
     const possivel =
       (!limpo.convitesEnviados || (limpo.rcAprovada && limpo.convidados.length >= 2)) &&
       (!limpo.propostasChegaram || limpo.convitesEnviados) &&

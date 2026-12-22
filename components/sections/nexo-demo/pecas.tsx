@@ -88,16 +88,59 @@ export function Lista({ titulo, itens, alerta = false }: { titulo: string; itens
   );
 }
 
-/** Barra horizontal dos gráficos (CSS puro; o número vai escrito ao lado). */
-export function Barra({ nome, valor, fracao }: { nome: string; valor: string; fracao: number }) {
-  return (
-    <li className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-sm">
-      <span className="text-fg">{nome}</span>
+/** Barra horizontal dos gráficos (CSS puro; o número vai escrito ao lado). Com `acao`, a linha inteira é um botão que filtra. */
+export function Barra({ nome, valor, fracao, acao }: { nome: string; valor: string; fracao: number; acao?: { rotulo: string; ativa: boolean; apagada: boolean; clicar: () => void } }) {
+  const dentro = (
+    <>
+      <span className={acao?.ativa ? "font-semibold text-accent" : "text-fg"}>{nome}</span>
       <span className="tabular-nums text-fg-muted">{valor}</span>
       <span className="col-span-2 h-2 rounded-full bg-bg" aria-hidden="true">
-        <span className="block h-2 rounded-full bg-accent" style={{ width: `${Math.max(2, fracao * 100)}%` }} />
+        <span className={`block h-2 rounded-full transition-[width] duration-500 motion-reduce:transition-none ${acao?.apagada ? "bg-[#b9c6ff]" : "bg-accent"}`} style={{ width: `${Math.max(2, fracao * 100)}%` }} />
       </span>
+    </>
+  );
+  const grade = "grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 text-sm";
+  if (!acao) return <li className={grade}>{dentro}</li>;
+  return (
+    <li>
+      <button type="button" aria-pressed={acao.ativa} title={acao.rotulo} onClick={acao.clicar} className={`${grade} -mx-2 w-[calc(100%+1rem)] rounded-lg px-2 py-1 text-left hover:bg-bg`}>
+        {dentro}
+      </button>
     </li>
+  );
+}
+
+/** Colunas por mês. O valor aparece no topo a partir de `sm` e sempre para o leitor de tela. */
+export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { nome: string; valor: string; fracao: number }[]; clicar?: (nome: string) => void; ativa?: string; rotuloAcao?: (nome: string) => string }) {
+  return (
+    <ol className="grid h-48 items-end gap-1.5 sm:gap-2.5" style={{ gridTemplateColumns: `repeat(${itens.length}, minmax(0, 1fr))` }}>
+      {itens.map((i) => {
+        const dentro = (
+          <>
+            <span className="text-[10px] tabular-nums text-fg-muted max-sm:hidden" aria-hidden="true">
+              {i.valor.replace("R$", "").trim()}
+            </span>
+            <span className={`w-full rounded-t transition-[height] duration-500 motion-reduce:transition-none ${ativa && ativa !== i.nome ? "bg-[#b9c6ff]" : "bg-accent"}`} style={{ height: `${Math.max(1, i.fracao * 76)}%` }} aria-hidden="true" />
+            <span className={`text-[11px] ${ativa === i.nome ? "font-semibold text-accent" : "text-fg-muted"}`}>
+              {i.nome}
+              <span className="sr-only">: {i.valor}</span>
+            </span>
+          </>
+        );
+        const coluna = "flex h-full w-full flex-col items-center justify-end gap-1";
+        return (
+          <li key={i.nome} className="h-full">
+            {clicar ? (
+              <button type="button" aria-pressed={ativa === i.nome} title={rotuloAcao?.(i.nome)} onClick={() => clicar(i.nome)} className={`${coluna} rounded hover:bg-bg`}>
+                {dentro}
+              </button>
+            ) : (
+              <span className={coluna}>{dentro}</span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -125,7 +168,7 @@ export function Janela({ titulo, sobre, selos, fechar, children, larga = true }:
       }}
       aria-label={titulo}
       className={`m-auto flex-col overflow-hidden border border-line bg-surface p-0 text-fg shadow-[0_24px_60px_rgb(19_23_35/0.25)] backdrop:bg-[#131723]/55 open:flex ${
-        cheia ? "h-dvh max-h-none w-screen max-w-none rounded-none" : `max-h-[calc(100dvh-1.5rem)] max-w-none rounded-xl ${larga ? "w-[min(1080px,calc(100vw-1.5rem))]" : "w-[min(720px,calc(100vw-1.5rem))]"}`
+        cheia ? "h-dvh max-h-none w-screen max-w-none rounded-none" : `max-h-[calc(100dvh-1.5rem)] max-w-none rounded-xl ${larga ? "w-[min(1180px,calc(100vw-1.5rem))]" : "w-[min(720px,calc(100vw-1.5rem))]"}`
       }`}
     >
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">

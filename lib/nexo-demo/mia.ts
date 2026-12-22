@@ -1,4 +1,4 @@
-import { ALCADAS, FORNECEDORES, SALA, SEMENTES, SPEND } from "./dados";
+import { ALCADAS, COMPRAS_AGENTE, FORNECEDORES, SALA, SEMENTES, SPEND } from "./dados";
 import { nexoDemo } from "./textos";
 import { codigoRc, classificar, economiaCentavos, faseDe, itemDoCatalogo, milhoes, reais, semAcento, type Estado, type LinhaForm, type Tela } from "./regras";
 
@@ -10,7 +10,7 @@ import { codigoRc, classificar, economiaCentavos, faseDe, itemDoCatalogo, milhoe
  * escritas com palavras comuns.
  */
 export type Bloco = "ajuda" | "grafico" | "rcs" | "cotacoes" | "atrasadas" | "fornecedores" | "alcada";
-export type RespostaMia = { texto: string; bloco?: Bloco; ir?: Tela; preencher?: LinhaForm[] | "padrao" };
+export type RespostaMia = { texto: string; bloco?: Bloco; ir?: Tela; preencher?: LinhaForm[] | "padrao"; /** Pedido que o Agente de Relatórios já gera ao abrir. */ relatorio?: string };
 
 const t = nexoDemo.mia;
 
@@ -20,6 +20,8 @@ const TELAS: [string[], Tela][] = [
   [["minhas req", "minhas rc"], "minhas"],
   [["abrir rc", "nova req", "abrir"], "abrir"],
   [["requisic", "rcs"], "requisicoes"],
+  [["agente autonomo", "autonomo", "recorrente"], "agente"],
+  [["relatorio", "slides", "apresentac"], "relatorios"],
   [["spend", "gasto"], "spend"],
   [["sala", "dashboard", "visao geral", "comando"], "sala"],
   [["fornecedor", "base"], "fornecedores"],
@@ -77,6 +79,8 @@ export function responder(entrada: string, e: Estado): RespostaMia {
     const abertas = SEMENTES.filter((s) => s.ate !== "oc").length + (e.rcAprovada && !e.ocGerada ? 1 : 0);
     return { texto: t.r.cotacoes(SEMENTES.length + (e.rcAprovada ? 1 : 0), abertas, criticas), bloco: "cotacoes" };
   }
+  if (comando === "agente" || (!comando && tem("agente", "autonomo", "recorrente"))) return { texto: t.r.agente(COMPRAS_AGENTE.filter((c) => !e.agente[c.id] && (c.situacao === "aguardando" || c.situacao === "devolvida")).length), ir: "agente" };
+  if (comando === "relatorio" || (!comando && tem("relatorio", "slides", "apresentac"))) return { texto: t.r.relatorio, ir: "relatorios", relatorio: comando ? resto : entrada };
   if (comando === "saving" || (!comando && tem("saving", "economia", "economiz"))) return saving(e);
   if (comando === "spend" || (!comando && tem("grafico", "gasto", "spend", "categoria"))) return { texto: t.r.grafico, bloco: "grafico" };
   if (comando === "fornecedores" || (!comando && tem("fornecedor"))) return { texto: t.r.fornecedores(FORNECEDORES.length, SPEND.fornecedoresAtivos), bloco: "fornecedores" };

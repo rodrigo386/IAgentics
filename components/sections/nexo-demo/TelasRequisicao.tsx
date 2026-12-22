@@ -65,13 +65,14 @@ function ItensDaRc({ rc }: { rc: Pick<Requisicao, "itens"> }) {
 
 /* ---------- Abrir RC ---------- */
 
-export type Prefill = LinhaForm[] | "padrao" | null;
+export type Prefill = LinhaForm[] | Formulario | "padrao" | null;
 
 function formDoPrefill(prefill: Prefill, hoje: Date): Formulario {
   if (prefill === "padrao") {
     const p = t.preenchimentoMia;
     return { linhas: p.linhas.map((l) => ({ ...l })), urgencia: p.urgencia, centro: p.centro, necessarioAte: isoEm(hoje, p.diasAteNecessario), justificativa: p.justificativa };
   }
+  if (prefill && !Array.isArray(prefill)) return { ...prefill, linhas: prefill.linhas.length > 0 ? prefill.linhas : VAZIO.linhas };
   return prefill ? { ...VAZIO, linhas: prefill } : VAZIO;
 }
 

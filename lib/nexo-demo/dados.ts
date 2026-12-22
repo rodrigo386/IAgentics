@@ -255,15 +255,21 @@ export const RCS_NA_FILA = [
   { numero: "0139", descricao: "Material para o setor", urgencia: "Média", centro: "FAC-030 · Facilities", solicitante: "Lívia Moraes", situacao: "devolvida" },
 ] as const;
 
-/** Spend dos últimos 12 meses (centavos). */
+/** Spend dos últimos 12 meses (centavos). `semCotacao` é a fração da categoria comprada direto; somadas, dão o `maverick`. Todas as listas fecham no mesmo total (o cubo de spend.ts depende disso). */
 export const SPEND = {
   categorias: [
-    { nome: "TI e Equipamentos", centavos: 184_300_000 },
-    { nome: "Manutenção", centavos: 126_750_000 },
-    { nome: "Administrativo e Escritório", centavos: 73_420_000 },
-    { nome: "Software e Licenças", centavos: 58_900_000 },
-    { nome: "EPI e Segurança", centavos: 41_980_000 },
-    { nome: "Fretes", centavos: 28_610_000 },
+    { nome: "TI e Equipamentos", centavos: 184_300_000, semCotacao: 0.02 },
+    { nome: "Manutenção", centavos: 126_750_000, semCotacao: 0.13 },
+    { nome: "Administrativo e Escritório", centavos: 73_420_000, semCotacao: 0.03 },
+    { nome: "Software e Licenças", centavos: 58_900_000, semCotacao: 0.02 },
+    { nome: "EPI e Segurança", centavos: 41_980_000, semCotacao: 0.03 },
+    { nome: "Fretes", centavos: 28_610_000, semCotacao: 0.247 },
+  ],
+  unidades: [
+    { nome: "Matriz São Paulo", centavos: 214_600_000 },
+    { nome: "Filial Campinas", centavos: 118_300_000 },
+    { nome: "Filial Contagem", centavos: 104_760_000 },
+    { nome: "CD Jundiaí", centavos: 76_300_000 },
   ],
   meses: [
     ["dez", 38_200_000],
@@ -291,10 +297,87 @@ export const SPEND = {
   maverick: 0.062,
 } as const;
 
+/**
+ * Compras recorrentes do Agente Autônomo (2026-12-22, como no Nexo 1.8).
+ * Preços em centavos por unidade; `primeira` é a proposta antes da
+ * negociação. "devolvida" = passou do máximo e o agente parou.
+ */
+export type CompraAgente = {
+  id: string;
+  numero: string;
+  item: string;
+  qtd: number;
+  modo: "preco" | "negociar";
+  fornecedor: string;
+  combinadoCentavos: number;
+  maximoCentavos: number;
+  primeiraCentavos: number;
+  precoCentavos: number;
+  frequencia: string;
+  /** Dias até o próximo ciclo. */
+  proximoEm: number;
+  situacao: "aguardando" | "devolvida" | "andamento" | "concluida";
+  /** Linha do tempo: quando e o que o agente fez. */
+  passos: { quando: string; texto: string }[];
+};
+
+export const COMPRAS_AGENTE: CompraAgente[] = [
+  {
+    id: "toner", numero: "0219", item: "toner", qtd: 12, modo: "negociar", fornecedor: "alfa",
+    combinadoCentavos: 65_000, maximoCentavos: 67_000, primeiraCentavos: 67_800, precoCentavos: 64_400,
+    frequencia: "Mensal", proximoEm: 28, situacao: "aguardando",
+    passos: [
+      { quando: "ontem, 07:00", texto: "Abriu a requisição do mês e convidou três fornecedores liberados." },
+      { quando: "ontem, 11:20", texto: "Recebeu três propostas. A menor foi a da Alfa Suprimentos, R$ 678,00 por unidade." },
+      { quando: "ontem, 11:21", texto: "Rodada 1: pediu 5% de desconto, a meta que você definiu." },
+      { quando: "ontem, 16:05", texto: "A Alfa Suprimentos respondeu com R$ 644,00 por unidade." },
+      { quando: "hoje, 07:00", texto: "Preço dentro do máximo. Parou e pediu a sua aprovação." },
+    ],
+  },
+  {
+    id: "manutencao", numero: "0217", item: "manutencao", qtd: 3, modo: "negociar", fornecedor: "prisma",
+    combinadoCentavos: 172_000, maximoCentavos: 180_000, primeiraCentavos: 196_000, precoCentavos: 188_200,
+    frequencia: "Trimestral", proximoEm: 84, situacao: "devolvida",
+    passos: [
+      { quando: "há 3 dias, 07:00", texto: "Abriu a requisição do trimestre e convidou dois fornecedores liberados." },
+      { quando: "há 2 dias, 09:40", texto: "Menor proposta: Prisma, R$ 1.960,00 por serviço." },
+      { quando: "ontem, 14:10", texto: "Depois de duas rodadas, a Prisma chegou a R$ 1.882,00." },
+      { quando: "ontem, 14:11", texto: "Acima do máximo de R$ 1.800,00. Parou e devolveu a compra para você decidir." },
+    ],
+  },
+  {
+    id: "luva", numero: "0221", item: "luva", qtd: 300, modo: "negociar", fornecedor: "nortesul",
+    combinadoCentavos: 1_760, maximoCentavos: 1_850, primeiraCentavos: 1_809, precoCentavos: 1_809,
+    frequencia: "Quinzenal", proximoEm: 14, situacao: "andamento",
+    passos: [
+      { quando: "hoje, 07:00", texto: "Abriu a requisição da quinzena e convidou três fornecedores liberados." },
+      { quando: "hoje, 09:15", texto: "Primeira proposta: Norte Sul Atacado, R$ 18,09 o par. Aguarda as outras duas." },
+    ],
+  },
+  {
+    id: "papel", numero: "0208", item: "papel", qtd: 40, modo: "preco", fornecedor: "horizonte",
+    combinadoCentavos: 27_100, maximoCentavos: 28_500, primeiraCentavos: 27_100, precoCentavos: 27_100,
+    frequencia: "Mensal", proximoEm: 12, situacao: "concluida",
+    passos: [
+      { quando: "no dia 3, 07:00", texto: "Abriu a requisição do mês ao preço combinado com a Distribuidora Horizonte." },
+      { quando: "no dia 3, 07:01", texto: "Preço confirmado em R$ 271,00 por caixa. Pediu a aprovação." },
+      { quando: "no dia 3, 10:32", texto: "Compra aprovada por Helena Duarte. Pedido enviado ao ERP." },
+    ],
+  },
+];
+
 /** Sala de comando. */
 export const SALA = {
+  /** Indicadores com meta, variação e a série dos últimos seis meses. `bom` diz se subir é bom. */
+  metas: [
+    { id: "comprado", valor: "R$ 1,3 mi", detalhe: "26 OCs em 90 dias", variacao: 0.064, bom: true, meta: null, situacao: null, serie: [36, 41, 44, 46, 43, 48] },
+    { id: "saving", valor: "6,3%", detalhe: "sobre o estimado", variacao: 0.009, bom: true, meta: "meta ≥ 5%", situacao: "ok", serie: [4.6, 5.1, 4.9, 5.4, 5.9, 6.3] },
+    { id: "gestao", valor: "84,0%", detalhe: "OC com 2 ou mais propostas", variacao: 0.031, bom: true, meta: "meta ≥ 80%", situacao: "ok", serie: [71, 74, 76, 79, 81, 84] },
+    { id: "fora", valor: "6,2%", detalhe: "OC sem RC ou sem cotação", variacao: -0.018, bom: false, meta: "meta ≤ 10%", situacao: "ok", serie: [11, 10, 9.1, 8.4, 8, 6.2] },
+    { id: "ciclo", valor: "11 dias", detalhe: "da RC à OC, em média", variacao: -0.12, bom: false, meta: "meta ≤ 15 dias", situacao: "ok", serie: [18, 17, 15, 14, 12.5, 11] },
+    { id: "sla", valor: "86,4%", detalhe: "cotações em até 7 dias", variacao: 0.042, bom: true, meta: "meta ≥ 90%", situacao: "atencao", serie: [70, 74, 78, 80, 82, 86] },
+  ] as const,
   savingAnoCentavos: 41_230_000,
-  slaDias: 2.4,
   funil: [
     ["RCs abertas", 148],
     ["Aprovadas pelo gestor", 131],

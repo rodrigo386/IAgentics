@@ -1,20 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { PaperPlaneRight, Sparkle, X } from "@phosphor-icons/react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { PaperPlaneRight, Plus, Sparkle, X } from "@phosphor-icons/react";
 import { ALCADAS, FORNECEDORES, SEMENTES, SPEND } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import type { Bloco } from "@/lib/nexo-demo/mia";
-import { codigoRc, codigoRfq, estimadoCentavos, itemDoCatalogo, reais, type Estado } from "@/lib/nexo-demo/regras";
-import { Barra, Selo, TOM_URGENCIA, cartao, type PropsTela } from "./pecas";
+import { codigoRc, codigoRfq, estimadoCentavos, estimadoDoForm, itemDoCatalogo, reais, type Estado, type Formulario } from "@/lib/nexo-demo/regras";
+import { Barra, Dado, Selo, TOM_URGENCIA, botaoLinha, cartao, dataCurta, type PropsTela } from "./pecas";
 
 /**
  * A MIA no Nexo Demo (2026-11-27): a conversa da tela inicial e o botão roxo
  * que acompanha todas as telas, como no produto. As respostas vêm de
  * lib/nexo-demo/mia.ts (regras, no navegador); aqui é só a tela.
  */
-export type Mensagem = { de: "voce" | "mia"; texto: string; bloco?: Bloco };
-export type PropsMia = { e: Estado; mensagens: Mensagem[]; perguntar: (texto: string) => boolean };
+export type Mensagem = { de: "voce" | "mia"; texto: string; bloco?: Bloco; /** Respostas prontas para tocar; só valem na última mensagem. */ opcoes?: readonly string[]; /** A requisição que a MIA montou conversando. */ requisicao?: Formulario };
+export type PropsMia = { e: Estado; mensagens: Mensagem[]; perguntar: (texto: string) => boolean; novoChat: () => void };
 
 const m = t.mia;
 
@@ -92,8 +92,31 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
   );
 }
 
+/** A requisição montada na conversa, antes do "pode abrir". */
+function RequisicaoMontada({ f }: { f: Formulario }) {
+  const k = t.conversa.cartao;
+  return (
+    <section aria-label={k.titulo} className="flex flex-col gap-3 rounded-lg border border-[#5b21e6]/25 bg-[#f4f1ff] p-4">
+      <h3 className="text-sm font-semibold text-fg">{k.titulo}</h3>
+      <ul className="flex flex-col gap-0.5 text-sm text-fg">
+        {f.linhas.map((l) => (
+          <li key={l.texto}>
+            {l.qtd} × {l.texto}
+          </li>
+        ))}
+      </ul>
+      <dl className="grid grid-cols-2 gap-3">
+        <Dado nome={k.total} valor={<span className="tabular-nums">{reais(estimadoDoForm(f.linhas))}</span>} />
+        <Dado nome={k.urgencia} valor={f.urgencia} />
+        <Dado nome={k.data} valor={dataCurta(f.necessarioAte)} />
+        <Dado nome={k.centro} valor={f.centro} />
+      </dl>
+    </section>
+  );
+}
+
 /** A conversa: mensagens, atalhos e o campo. Usada na tela inicial e no painel flutuante. */
-export function ChatMia({ e, mensagens, perguntar, compacto = false }: PropsMia & { compacto?: boolean }) {
+export function ChatMia({ e, mensagens, perguntar, novoChat, compacto = false }: PropsMia & { compacto?: boolean }) {
   const [texto, setTexto] = useState("");
   const fim = useRef<HTMLDivElement>(null);
   const primeira = useRef(true);
@@ -109,6 +132,7 @@ export function ChatMia({ e, mensagens, perguntar, compacto = false }: PropsMia 
     perguntar(texto.trim());
     setTexto("");
   };
+  const atalhos = mensagens.at(-1)?.opcoes ?? (mensagens.length > 0 ? [] : m.atalhos.slice(0, compacto ? 3 : undefined));
   const sugestoes = texto.startsWith("/") ? m.comandos.filter((c) => c.cmd.startsWith(texto.trim().split(" ")[0])) : [];
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -117,16 +141,24 @@ export function ChatMia({ e, mensagens, perguntar, compacto = false }: PropsMia 
         {mensagens.map((msg, i) => (
           <Fala key={i} de={msg.de} texto={msg.texto}>
             {msg.bloco ? <BlocoMia bloco={msg.bloco} e={e} /> : null}
+            {msg.requisicao ? <RequisicaoMontada f={msg.requisicao} /> : null}
           </Fala>
         ))}
         <div ref={fim} />
       </div>
+      <div className={`flex flex-col gap-3 ${compacto ? "" : "sticky bottom-0 z-10 -mx-1 bg-bg px-1 pb-4 pt-2"}`}>
       <div className="flex flex-wrap gap-2">
-        {m.atalhos.map((a) => (
+        {atalhos.map((a) => (
           <button key={a} type="button" onClick={() => perguntar(a)} className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-accent-text hover:border-line-strong">
             {a}
           </button>
         ))}
+        {mensagens.length > 0 ? (
+          <button type="button" onClick={novoChat} className={`${botaoLinha} !rounded-full !px-3.5 !py-1.5`}>
+            <Plus size={12} weight="bold" aria-hidden="true" />
+            {t.conversa.novoChat}
+          </button>
+        ) : null}
       </div>
       {sugestoes.length > 0 ? (
         <ul className="flex flex-wrap gap-1.5">
@@ -146,11 +178,12 @@ export function ChatMia({ e, mensagens, perguntar, compacto = false }: PropsMia 
         </button>
       </form>
       <p className="text-xs text-fg-muted">{m.rodape}</p>
+      </div>
     </div>
   );
 }
 
-function Fala({ de, texto, children }: { de: "voce" | "mia"; texto: string; children?: React.ReactNode }) {
+function Fala({ de, texto, children }: { de: "voce" | "mia"; texto: string; children?: ReactNode }) {
   if (de === "voce") {
     return (
       <p className="max-w-[85%] self-end rounded-xl bg-accent px-4 py-2.5 text-sm text-white">
@@ -175,7 +208,8 @@ function Fala({ de, texto, children }: { de: "voce" | "mia"; texto: string; chil
   );
 }
 
-export function TelaMia({ nome, ...mia }: Pick<PropsTela, "nome"> & PropsMia) {
+/** Com a conversa vazia, `inicio` (números, alertas e quadros por papel) vem acima dela; conversando, a tela é da conversa. */
+export function TelaMia({ nome, inicio, ...mia }: Pick<PropsTela, "nome"> & PropsMia & { inicio: ReactNode }) {
   return (
     <>
       <header className="flex items-start gap-4">
@@ -187,9 +221,8 @@ export function TelaMia({ nome, ...mia }: Pick<PropsTela, "nome"> & PropsMia) {
           <p className="text-sm text-fg-muted">{m.sub}</p>
         </div>
       </header>
-      <div className="max-w-[76ch]">
-        <ChatMia {...mia} />
-      </div>
+      {mia.mensagens.length === 0 ? inicio : null}
+      <ChatMia {...mia} />
     </>
   );
 }

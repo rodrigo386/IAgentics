@@ -272,9 +272,15 @@ test("a MIA devolve a requisição vaga, e o rascunho volta para corrigir", asyn
 test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só para ler e os painéis", async ({ page }) => {
   await entrar(page);
   await page.getByRole("button", { name: "Cotações e negociação" }).click();
-  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(8);
+  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(6);
   await page.getByLabel("Todos os compradores").selectOption("Marina Prado");
-  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(2);
+  await page.getByRole("button", { name: "Limpar" }).click();
+  await page.getByRole("button", { name: /^Concluídas/ }).click();
+  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(2);
+  await page.getByRole("button", { name: "Limpar" }).click();
+  await page.getByRole("button", { name: /^Sem resposta de fornecedor/ }).click();
+  await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(2);
   await page.getByRole("button", { name: "Limpar" }).click();
   await page.getByRole("button", { name: "Kanban" }).click();
   await expect(page.getByRole("region", { name: "OC gerada" }).getByRole("listitem")).toHaveCount(2);
@@ -292,8 +298,13 @@ test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só 
   await expect(janela(page)).toContainText("Inválida — devolvida ao solicitante");
   await janela(page).getByRole("button", { name: "Fechar" }).click();
 
-  await page.getByRole("button", { name: "Spend", exact: true }).click();
+  await page.getByRole("button", { name: "Spend Análise" }).click();
   await expect(page.getByText("Tail spend")).toBeVisible();
+  await page.getByRole("button", { name: /^Manutenção/ }).click();
+  await expect(page.getByText("Filtrando por")).toBeVisible();
+  await expect(page.getByText("Tail spend")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Manutenção concentra 24,7% do gasto" })).toBeVisible();
+  await page.getByRole("button", { name: "Limpar filtros" }).click();
   /* A MIA acompanha as telas: o botão roxo abre a conversa e ela leva para outra tela. */
   await page.getByRole("button", { name: "Abrir a MIA" }).click();
   await page.getByPlaceholder(/Pergunte à MIA/).fill("quem aprova acima de 100 mil?");
@@ -314,8 +325,46 @@ test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só 
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sala de comando");
   await page.getByRole("button", { name: "Alçada de compra" }).click();
-  await page.getByRole("button", { name: "Base de fornecedores" }).click();
-  await expect(page.getByRole("heading", { name: /Alfa Suprimentos Ltda/ })).toBeVisible();
+  await page.getByRole("button", { name: "Fornecedores", exact: true }).click();
+  await expect(page.getByRole("rowheader", { name: /Alfa Suprimentos Ltda/ })).toBeVisible();
+});
+
+/* Telas do Nexo 1.8 (2026-12-22). */
+test("a MIA abre a requisição conversando: pergunta o que falta e só abre com o pode abrir", async ({ page }) => {
+  await entrar(page);
+  await expect(page.getByRole("button", { name: "Como comprador" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Preciso de 10 notebooks e 10 monitores" }).click();
+  const conversa = page.getByRole("log");
+  await expect(conversa).toContainText("Qual é a urgência?");
+  await page.getByRole("button", { name: "Alta", exact: true }).click();
+  await page.getByPlaceholder(/Pergunte à MIA/).fill("semana que vem");
+  await page.getByPlaceholder(/Pergunte à MIA/).press("Enter");
+  await page.getByRole("button", { name: "TI-001 · Tecnologia" }).click();
+  await expect(page.getByRole("region", { name: "Requisição montada pela MIA" })).toContainText("R$ 85.470,00");
+  await expect(page.getByText("Passo 1 de 8")).toBeVisible();
+  await page.getByRole("button", { name: "Pode abrir" }).click();
+  await expect(page.getByRole("region", { name: "Gestor da área aprova a requisição" })).toBeVisible();
+  await expect(page.getByText("Passo 4 de 8")).toBeVisible();
+});
+
+test("o Agente Autônomo para na decisão da pessoa, e o Agente de Relatórios monta painel e slides", async ({ page }) => {
+  await entrar(page);
+  await page.getByRole("button", { name: /2 compras do agente esperam a sua decisão/ }).click();
+  const compras = page.getByRole("list", { name: "Compras em andamento pelo agente" });
+  await expect(compras.locator('[data-compra="manutencao"]')).toContainText("acima do máximo de R$ 1.800,00");
+  await page.getByRole("button", { name: /Aprovar e gerar o pedido: Toner/ }).click();
+  await expect(compras.locator('[data-compra="toner"]')).toContainText("Pedido OC-AG-0219 gerado.");
+  await page.reload();
+  await page.getByRole("button", { name: /^Agente Autônomo/ }).click();
+  await expect(page.getByRole("row", { name: /Toner/ })).toContainText("Aprovada por você");
+
+  await page.getByRole("button", { name: "Agente de Relatórios" }).click();
+  await page.getByRole("button", { name: "Gasto de Manutenção por unidade e por mês" }).click();
+  await expect(page.getByRole("heading", { name: "Gasto em Manutenção" })).toBeVisible();
+  await page.getByRole("button", { name: "Slides", exact: true }).click();
+  await expect(page.getByText("Slide 1 de 3")).toBeVisible();
+  await page.getByRole("button", { name: "Próximo slide" }).click();
+  await expect(page.getByText("Slide 2 de 3")).toBeVisible();
 });
 
 test("sair da demo volta à entrada, e o celular não ganha rolagem de lado", async ({ page }) => {
@@ -331,8 +380,12 @@ test("sair da demo volta à entrada, e o celular não ganha rolagem de lado", as
   await janela(page).getByRole("tab", { name: "Mapa" }).click();
   expect(await semRolagem()).toBe(true);
   await janela(page).getByRole("button", { name: "Fechar" }).click();
-  await page.getByRole("button", { name: "Spend", exact: true }).click();
+  await page.getByRole("button", { name: "Spend Análise" }).click();
   expect(await semRolagem()).toBe(true);
+  for (const nome of [/^Agente Autônomo/, "Agente de Relatórios", "Visão geral e dashboards", /^Início/]) {
+    await page.getByRole("button", { name: nome }).click();
+    expect(await semRolagem()).toBe(true);
+  }
   await page.getByRole("button", { name: "Sair da demo" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teste o Nexo com as suas mãos.");
 });

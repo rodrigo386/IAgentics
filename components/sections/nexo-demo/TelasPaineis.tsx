@@ -1,93 +1,111 @@
 "use client";
 
-import { ALCADAS, CATALOGO, FORNECEDORES, SALA, SEMENTES, SPEND } from "@/lib/nexo-demo/dados";
+import { useState } from "react";
+import { ALCADAS, CATALOGO, FORNECEDORES, RCS_NA_FILA, SALA, SEMENTES } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { alcadaDe, codigoRfq, economiaCentavos, estimadoCentavos, faseDe, milhoes, porcento, reais, totalSelecionado } from "@/lib/nexo-demo/regras";
-import { Barra, Indicador, Lista, Selo, TituloTela, cartao, rotulo, type PropsTela } from "./pecas";
+import { nomeDaCompra, pedidoDaCompra, pendentesDoAgente } from "@/lib/nexo-demo/agentes";
+import { alcadaDe, codigoRc, codigoRfq, disponiveis, economiaCentavos, estimadoCentavos, itemDoCatalogo, milhoes, porcento, reais, semAcento, totalSelecionado } from "@/lib/nexo-demo/regras";
+import { Barra, Selo, TituloTela, Vazio, campo, cartao, rotulo, type PropsTela, type Tom } from "./pecas";
 
 /**
- * Spend, Sala de comando, Base de fornecedores e Alçada de compra do Nexo
- * Demo (2026-11-27). Números fictícios de lib/nexo-demo/dados.ts; a cotação
+ * Sala de comando, Fornecedores e Alçada de compra do Nexo Demo
+ * (2026-11-27; metas e "Precisa de decisão" em 2026-12-22). Números fictícios de lib/nexo-demo/dados.ts; a cotação
  * da pessoa entra onde faz sentido (economia, fila, faixa de alçada).
  * Gráficos em CSS puro, com o valor sempre escrito.
  */
 const p = t.paineis;
-const numero = new Intl.NumberFormat("pt-BR");
 
-export function TelaSpend() {
-  const s = p.spend;
-  const total = SPEND.categorias.reduce((x, c) => x + c.centavos, 0);
-  const maiorCat = Math.max(...SPEND.categorias.map((c) => c.centavos));
-  const maiorMes = Math.max(...SPEND.meses.map(([, v]) => v));
-  const maiorForn = Math.max(...SPEND.fornecedores.map((f) => f.centavos));
+const TOM_SITUACAO: Record<string, Tom> = { ok: "verde", atencao: "ambar", fora: "vermelho" };
+const BORDA: Record<string, string> = { ok: "!border-t-[#0f8a4b]", atencao: "!border-t-[#c77700]", fora: "!border-t-[#c8281f]" };
+
+/** A série dos últimos meses, sem eixo: o número e a variação já estão escritos no cartão. */
+function Tendencia({ serie }: { serie: readonly number[] }) {
+  const [menor, maior] = [Math.min(...serie), Math.max(...serie)];
+  const pontos = serie.map((v, i) => `${(i / (serie.length - 1)) * 100},${22 - ((v - menor) / (maior - menor || 1)) * 20}`).join(" ");
   return (
-    <>
-      <TituloTela titulo={s.titulo} sub={s.sub} />
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador nome={s.indicadores.total} valor={milhoes(total)} />
-        <Indicador nome={s.indicadores.fornecedores} valor={numero.format(SPEND.fornecedoresAtivos)} />
-        <Indicador nome={s.indicadores.tail} valor={porcento(SPEND.tailSpend)} />
-        <Indicador nome={s.indicadores.maverick} valor={porcento(SPEND.maverick)} alerta />
-      </dl>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section className={`${cartao} flex flex-col gap-4`}>
-          <h2 className="text-sm font-semibold text-fg">{s.porCategoria}</h2>
-          <ul className="flex flex-col gap-3">
-            {SPEND.categorias.map((c) => (
-              <Barra key={c.nome} nome={c.nome} valor={`${reais(c.centavos)} · ${porcento(c.centavos / total)}`} fracao={c.centavos / maiorCat} />
-            ))}
-          </ul>
-        </section>
-        <section className={`${cartao} flex flex-col gap-4`}>
-          <h2 className="text-sm font-semibold text-fg">{s.top}</h2>
-          <ul className="flex flex-col gap-3">
-            {SPEND.fornecedores.map((f) => (
-              <Barra key={f.nome} nome={f.nome} valor={`${milhoes(f.centavos)} · ${s.pedidos(f.pedidos)}`} fracao={f.centavos / maiorForn} />
-            ))}
-          </ul>
-        </section>
-      </div>
-      <section className={`${cartao} flex flex-col gap-4`}>
-        <h2 className="text-sm font-semibold text-fg">{s.mensal}</h2>
-        <ol className="grid h-44 grid-cols-12 items-end gap-1.5 sm:gap-3">
-          {SPEND.meses.map(([mes, v]) => (
-            <li key={mes} className="flex h-full flex-col items-center justify-end gap-1">
-              <span className="text-[10px] tabular-nums text-fg-muted max-sm:hidden">{milhoes(v).replace("R$", "").trim()}</span>
-              <span className="w-full rounded-t bg-accent" style={{ height: `${(v / maiorMes) * 78}%` }} aria-hidden="true" />
-              <span className="text-[11px] text-fg-muted">
-                {mes}
-                <span className="sr-only">: {reais(v)}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className={`${cartao} border-l-2 !border-l-accent-text`}>
-        <Lista titulo={s.oportunidades} itens={s.oportunidadesItens} />
-      </section>
-    </>
+    <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mt-auto h-7 w-full" aria-hidden="true">
+      <polyline points={pontos} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
   );
 }
 
-export function TelaSala({ e }: PropsTela) {
+function Meta({ nome, valor, detalhe, variacao, melhora, meta, situacao, serie }: { nome: string; valor: string; detalhe: string; variacao: string; melhora?: boolean; meta?: string | null; situacao?: string | null; serie?: readonly number[] }) {
+  return (
+    <div className={`${cartao} flex flex-col gap-1 !p-4 ${situacao ? `!border-t-[3px] ${BORDA[situacao]}` : ""}`}>
+      <div className="flex flex-wrap items-start justify-between gap-1.5">
+        <dt className="text-xs text-fg">{nome}</dt>
+        {situacao ? <Selo tom={TOM_SITUACAO[situacao]}>{p.sala.situacao[situacao as keyof typeof p.sala.situacao]}</Selo> : null}
+      </div>
+      <dd className="text-2xl font-semibold tabular-nums text-fg">{valor}</dd>
+      <dd className="text-xs text-fg-muted">{detalhe}</dd>
+      <dd className={`text-xs font-medium ${melhora === undefined ? "text-fg-muted" : melhora ? "text-[#0b6b3a]" : "text-[#a1201a]"}`}>{variacao}</dd>
+      {meta ? <dd className="text-xs text-fg-muted">{meta}</dd> : null}
+      {serie ? <Tendencia serie={serie} /> : null}
+    </div>
+  );
+}
+
+export function TelaSala({ e, nome }: PropsTela) {
   const s = p.sala;
   const abertas = SEMENTES.filter((x) => x.ate !== "oc");
-  const atrasadas = abertas.filter((x) => x.diasAberto > 10);
-  const criticas = abertas.filter((x) => x.urgencia === "Crítica");
   const sua = e.rc && e.rcAprovada && !e.ocGerada ? 1 : 0;
   const seuSaving = e.ocGerada ? Math.max(0, economiaCentavos(e)) : 0;
   const maiorFunil = SALA.funil[0][1];
-  const g = t.guia.fases[faseDe(e)];
+  const rcs = RCS_NA_FILA.filter((r) => r.situacao === "aguardando").length;
+  /* O que está parado hoje: a vez da pessoa, o agente, as críticas e o que passou de 7 dias. */
+  const decisoes: { tipo: keyof typeof s.decisaoTipos; tom: Tom; codigo: string; item: string; quem: string; dias: number }[] = [
+    ...(e.rc && !e.ocGerada ? [{ tipo: "sua" as const, tom: "violeta" as const, codigo: e.rcAprovada ? codigoRfq() : codigoRc(), item: itemDoCatalogo(e.rc.itens[0].item)!.nome, quem: nome, dias: 0 }] : []),
+    ...pendentesDoAgente(e).map((c) => ({ tipo: "agente" as const, tom: "violeta" as const, codigo: pedidoDaCompra(c), item: nomeDaCompra(c), quem: nome, dias: c.situacao === "devolvida" ? 3 : 1 })),
+    ...abertas
+      .filter((x) => x.urgencia === "Crítica" || x.diasAberto > 7)
+      .sort((a, b) => b.diasAberto - a.diasAberto)
+      .map((x) => ({ tipo: x.urgencia === "Crítica" ? ("critica" as const) : ("sla" as const), tom: "vermelho" as const, codigo: codigoRfq(x.numero), item: itemDoCatalogo(x.itens[0].item)!.nome, quem: x.comprador, dias: x.diasAberto })),
+  ];
   return (
     <>
       <TituloTela titulo={s.titulo} sub={s.sub} />
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador nome={s.indicadores.abertas} valor={abertas.length + sua} />
-        <Indicador nome={s.indicadores.sla} valor={s.slaDias(SALA.slaDias.toLocaleString("pt-BR"))} />
-        <Indicador nome={s.indicadores.saving} valor={milhoes(SALA.savingAnoCentavos + seuSaving)} />
-        <Indicador nome={s.indicadores.atraso} valor={atrasadas.length} alerta />
+        {SALA.metas.map((m) => (
+          <Meta key={m.id} nome={s.metas[m.id]} valor={m.valor} detalhe={m.detalhe} variacao={s.anterior(`${m.variacao > 0 ? "+" : "−"}${porcento(Math.abs(m.variacao))}`)} melhora={m.variacao > 0 === m.bom} meta={m.meta} situacao={m.situacao} serie={m.serie} />
+        ))}
+        <Meta nome={s.metas.backlog} valor={String(rcs + abertas.length + sua)} detalhe={s.backlog(rcs, abertas.length + sua)} variacao={s.hoje} />
+        <Meta nome={s.metas.economia} valor={milhoes(SALA.savingAnoCentavos + seuSaving)} detalhe={s.acumulada} variacao={seuSaving > 0 ? s.suaParte(reais(seuSaving)) : ""} melhora={seuSaving > 0 ? true : undefined} />
       </dl>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <section className={`${cartao} flex flex-col gap-3`}>
+        <div>
+          <h2 className="text-sm font-semibold text-fg">{s.decisao}</h2>
+          <p className="text-xs text-fg-muted">{s.decisaoSub(decisoes.length)}</p>
+        </div>
+        <div className="-mx-5 overflow-x-auto px-5">
+          <table className="w-full min-w-[620px] text-left text-sm">
+            <thead>
+              <tr>
+                {Object.values(s.decisaoColunas).map((c) => (
+                  <th key={c} scope="col" className={`${rotulo} px-2 py-2`}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {decisoes.map((d) => (
+                <tr key={d.codigo} className="border-t border-line">
+                  <td className="px-2 py-2.5">
+                    <Selo tom={d.tom}>{s.decisaoTipos[d.tipo]}</Selo>
+                  </td>
+                  <th scope="row" className="whitespace-nowrap px-2 py-2.5 font-medium text-fg">
+                    {d.codigo}
+                  </th>
+                  <td className="px-2 py-2.5 text-fg">{d.item}</td>
+                  <td className="whitespace-nowrap px-2 py-2.5 text-fg-muted">{d.quem}</td>
+                  <td className="px-2 py-2.5 tabular-nums text-fg">{d.dias}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div className="grid gap-5 *:min-w-0 lg:grid-cols-2">
         <section className={`${cartao} flex flex-col gap-4`}>
           <h2 className="text-sm font-semibold text-fg">{s.funil}</h2>
           <ul className="flex flex-col gap-3">
@@ -97,81 +115,106 @@ export function TelaSala({ e }: PropsTela) {
           </ul>
         </section>
         <section className={`${cartao} flex flex-col gap-3`}>
-          <h2 className="text-sm font-semibold text-fg">{s.alertas}</h2>
-          <ul className="flex flex-col gap-2 text-sm text-fg">
-            {criticas.map((x) => (
-              <li key={x.numero} className="flex gap-2">
-                <Selo tom="vermelho">{x.urgencia}</Selo> {s.alertaCritico(codigoRfq(x.numero), x.diasAberto)}
-              </li>
-            ))}
-            <li className="flex gap-2">
-              <Selo tom="ambar">{atrasadas.length}</Selo> {s.alertaAtraso(atrasadas.length)}
-            </li>
-            {e.rc ? (
-              <li className="flex gap-2">
-                <Selo tom="violeta">{t.cotacoes.voce}</Selo> {s.alertaSua(codigoRfq(), g.texto)}
-              </li>
-            ) : null}
-          </ul>
+          <h2 className="text-sm font-semibold text-fg">{s.compradores}</h2>
+          <div className="-mx-5 overflow-x-auto px-5">
+            <table className="w-full min-w-[400px] text-left text-sm">
+              <thead>
+                <tr>
+                  {Object.values(s.colunas).map((c) => (
+                    <th key={c} scope="col" className={`${rotulo} px-2 py-2`}>
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {SALA.compradores.map((c) => (
+                  <tr key={c.nome} className="border-t border-line">
+                    <th scope="row" className="px-2 py-2.5 font-medium text-fg">
+                      {c.nome}
+                    </th>
+                    <td className="px-2 py-2.5 text-fg-muted">{c.carteira}</td>
+                    <td className="px-2 py-2.5 tabular-nums text-fg">{abertas.filter((x) => x.comprador === c.nome).length}</td>
+                    <td className="px-2 py-2.5 tabular-nums text-fg">{porcento(c.saving)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
-      <section className={`${cartao} flex flex-col gap-3`}>
-        <h2 className="text-sm font-semibold text-fg">{s.compradores}</h2>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead>
+    </>
+  );
+}
+
+export function TelaFornecedores({ e }: PropsTela) {
+  const b = p.base;
+  const [busca, setBusca] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const categoriasDe = (id: string) => [...new Set(CATALOGO.filter((i) => i.fornecedores[id]).map((i) => i.categoria))];
+  /* A base e quem a pessoa trouxe na cotação dela (busca com IA ou cadastro), ainda sem homologação. */
+  const todos = [...FORNECEDORES, ...disponiveis(e).filter((f) => !f.homologado && e.convidados.includes(f.id))];
+  const n = semAcento(busca);
+  const visiveis = todos.filter((f) => (n === "" || semAcento(`${f.nome} ${f.email}`).includes(n)) && (!categoria || categoriasDe(f.id).includes(categoria)));
+  return (
+    <>
+      <TituloTela titulo={b.titulo} sub={b.sub} />
+      <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+        <input value={busca} onChange={(ev) => setBusca(ev.target.value)} placeholder={b.buscar} aria-label={b.buscar} className={campo} />
+        <select value={categoria} onChange={(ev) => setCategoria(ev.target.value)} aria-label={b.todasCategorias} className={campo}>
+          <option value="">{b.todasCategorias}</option>
+          {[...new Set(CATALOGO.map((i) => i.categoria))].map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </div>
+      <p role="status" className="text-xs text-fg-muted">
+        {b.contagem(visiveis.length, todos.length)}
+      </p>
+      <div className={`${cartao} overflow-x-auto !p-0`}>
+        {visiveis.length === 0 ? (
+          <div className="p-5">
+            <Vazio>{b.vazio}</Vazio>
+          </div>
+        ) : (
+          <table className="w-full min-w-[860px] text-left text-sm">
+            <thead className="bg-bg">
               <tr>
-                {Object.values(s.colunas).map((c) => (
-                  <th key={c} scope="col" className={`${rotulo} px-2 py-2`}>
+                {Object.values(b.colunas).map((c) => (
+                  <th key={c} scope="col" className={`${rotulo} px-4 py-3`}>
                     {c}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {SALA.compradores.map((c) => (
-                <tr key={c.nome} className="border-t border-line">
-                  <th scope="row" className="px-2 py-2.5 font-medium text-fg">
-                    {c.nome}
+              {visiveis.map((f) => (
+                <tr key={f.id} className="border-t border-line align-top">
+                  <th scope="row" className="px-4 py-3 font-semibold text-fg">
+                    {f.nome}
+                    <span className="block text-xs font-normal text-fg-muted">{f.email}</span>
                   </th>
-                  <td className="px-2 py-2.5 text-fg-muted">{c.carteira}</td>
-                  <td className="px-2 py-2.5 tabular-nums text-fg">{abertas.filter((x) => x.comprador === c.nome).length}</td>
-                  <td className="px-2 py-2.5 tabular-nums text-fg">{porcento(c.saving)}</td>
+                  <td className="px-4 py-3">
+                    <ul className="flex flex-wrap gap-1.5">
+                      {categoriasDe(f.id).map((c) => (
+                        <li key={c}>
+                          <Selo>{c}</Selo>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Selo tom={f.homologado ? "verde" : "ambar"}>{f.homologado ? b.homologadoSelo : b.semFicha}</Selo>
+                  </td>
+                  <td className="px-4 py-3">{f.homologado ? <Selo tom="verde">{b.liberado}</Selo> : <span className="text-fg-muted">{b.naoLiberado}</span>}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-fg">{f.pagamento}</td>
+                  <td className="px-4 py-3 text-fg">{f.homologado ? b.emDia : "—"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-    </>
-  );
-}
-
-export function TelaFornecedores() {
-  const b = p.base;
-  return (
-    <>
-      <TituloTela titulo={b.titulo} sub={b.sub} />
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {FORNECEDORES.map((f) => (
-          <li key={f.id} className={`${cartao} flex flex-col gap-2`}>
-            <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-fg">
-              {f.nome} <Selo tom="verde">{t.cotacoes.homologado}</Selo>
-            </h2>
-            <p className="text-xs text-fg-muted">
-              {f.email} · {b.colunas.pagamento}: {f.pagamento}
-            </p>
-            <p className={rotulo}>{b.colunas.categorias}</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {[...new Set(CATALOGO.filter((i) => i.fornecedores[f.id]).map((i) => i.categoria))].map((c) => (
-                <li key={c}>
-                  <Selo>{c}</Selo>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+        )}
+      </div>
     </>
   );
 }

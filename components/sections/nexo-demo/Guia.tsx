@@ -50,7 +50,7 @@ function Passo({ i, atual, lista = false }: { i: number; atual: number; lista?: 
   );
 }
 
-export function Guia({ e, noDestino, irDestino, reiniciar }: { e: Estado; noDestino: boolean; irDestino: () => void; reiniciar: () => void }) {
+export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar }: { e: Estado; noDestino: boolean; /** Na tela inicial, a requisição também se abre conversando. */ naMia?: boolean; irDestino: () => void; reiniciar: () => void }) {
   const fase = faseDe(e);
   const atual = FASES.indexOf(fase);
   const f = g.fases[fase];
@@ -88,7 +88,7 @@ export function Guia({ e, noDestino, irDestino, reiniciar }: { e: Estado; noDest
             <span className="text-fg-muted">· {g.faltam(faltam)}</span>
           </p>
           <p className="text-sm leading-snug text-fg">
-            <strong className="font-semibold text-accent-text">{g.agora}:</strong> {g.acoes[acao]}
+            <strong className="font-semibold text-accent-text">{g.agora}:</strong> {naMia && acao === "abrirRc" ? g.acoes.abrirRcMia : g.acoes[acao]}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
