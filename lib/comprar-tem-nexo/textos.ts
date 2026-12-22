@@ -183,12 +183,22 @@ export const comprarTemNexo = {
 
   socios: {
     titulo: "Quem constrói o Nexo veio de Compras e de tecnologia",
+    /** A foto dos decks comerciais, com uso autorizado pelo Rodrigo (2026-12-22).
+     *  Trocou a foto? Nome novo (-v2), `pessoas` na ordem dela e `rostos` medido
+     *  de novo: é a posição de cada rosto na largura da foto, em %. */
+    foto: {
+      src: "/comprar-tem-nexo-socios-v1.jpg", w: 1158, h: 606,
+      rostos: [20, 53.5, 76],
+      alt: (nomes: string) => `Os três sócios em um sofá, com almofadas da IAgentics. Da esquerda para a direita: ${nomes}.`,
+    },
+    /** Na ordem da foto, da esquerda para a direita (a legenda dos decks): cada
+     *  nome fica embaixo da pessoa. */
     pessoas: [
       { nome: "Rodrigo Costa", papel: "Vendas", texto: "Mais de 18 anos em Procurement. Foi Diretor de Compras LATAM da Bayer." },
+      { nome: "Ronaldo Bueno", papel: "Tecnologia", texto: "Desenvolve agentes de IA e trabalha com engenharia de LLM." },
       { nome: "Jesse Guimarães", papel: "Operações",
         /* A outra empresa do currículo é concorrente no pitch, e o site não nomeia concorrente. */
         texto: "Mais de 20 anos em TI. Professor de IA na Anhembi Morumbi, foi CTO no SBT e na Warner Bros." },
-      { nome: "Ronaldo Bueno", papel: "Tecnologia", texto: "Desenvolve agentes de IA e trabalha com engenharia de LLM." },
     ],
     selo: "Time certificado pela Anthropic",
   },

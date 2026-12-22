@@ -118,6 +118,29 @@ test("o pedido recusado diz o que faltou; o aceito vai do pedido à ordem de com
   await expect(comprar).toContainText("Falta a sua assinatura.");
 });
 
+test("a foto dos sócios carrega, e cada nome fica com a pessoa certa", async ({ page }) => {
+  /* A ordem é a da foto (legenda dos decks comerciais). Trocou uma, confira a outra. */
+  const nomes = ["Rodrigo Costa", "Ronaldo Bueno", "Jesse Guimarães"];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(ROTA);
+  const foto = page.getByRole("img", { name: /Da esquerda para a direita: Rodrigo Costa, Ronaldo Bueno e Jesse Guimarães\.$/ });
+  await foto.scrollIntoViewIfNeeded();
+  await expect.poll(() => foto.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  for (const [width, height] of [[1440, 900], [768, 1024]]) {
+    await page.setViewportSize({ width, height });
+    const f = (await foto.boundingBox())!;
+    for (const [i, nome] of nomes.entries()) {
+      const n = (await page.getByRole("heading", { level: 3, name: nome }).boundingBox())!;
+      expect(n.y, `${nome} abaixo da foto a ${width}px`).toBeGreaterThan(f.y + f.height);
+      expect(Math.floor(((n.x + 1 - f.x) / f.width) * 3), `coluna de ${nome} a ${width}px`).toBe(i);
+    }
+  }
+  /* No celular a lista empilha: o primeiro nome aparece embaixo de cada rosto. */
+  await page.setViewportSize({ width: 390, height: 664 });
+  const xs = await Promise.all(nomes.map(async (n) => (await page.getByText(n.split(" ")[0], { exact: true }).boundingBox())!.x));
+  expect(xs).toEqual([...xs].sort((a, b) => a - b));
+});
+
 test("salvar cria mais uma versão; não salvar limpa a mesa e leva à conversa", async ({ page }) => {
   await page.goto(ROTA);
   const janela = page.getByRole("group", { name: /Deseja salvar as alterações/ });

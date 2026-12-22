@@ -68,13 +68,21 @@ export function Mudanca() {
   );
 }
 
+/** Uma foto dos três e, embaixo de cada pessoa, o nome dela. No celular a lista
+ *  empilha, e quem liga nome e rosto é o primeiro nome logo abaixo da foto. */
 export function Socios() {
   const { claudePartner: selo } = credenciais;
+  const { foto, pessoas } = t.socios;
+  const nomes = new Intl.ListFormat("pt-BR").format(pessoas.map((p) => p.nome));
   return (
     <section className={s.socios}>
       <h2>{t.socios.titulo}</h2>
+      <div className={s.retrato}>
+        <Image src={foto.src} alt={foto.alt(nomes)} width={foto.w} height={foto.h} sizes="(max-width: 639px) 100vw, (max-width: 1099px) 94vw, 60vw" />
+        <p aria-hidden="true">{pessoas.map((p, i) => <span key={p.nome} style={{ left: `${foto.rostos[i]}%` }}>{p.nome.split(" ")[0]}</span>)}</p>
+      </div>
       <ul>
-        {t.socios.pessoas.map((p) => (
+        {pessoas.map((p) => (
           <li key={p.nome}><h3>{p.nome}</h3><b>{p.papel}</b><p>{p.texto}</p></li>
         ))}
       </ul>

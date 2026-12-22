@@ -55,14 +55,18 @@
 .mudanca li p { max-width: 29em; margin-top: 10px; color: var(--texto); text-wrap: pretty; }
 
 /* ---------- sócios ---------- */
-.socios { container-type: inline-size; background: var(--folha); }
-.socios h2 { max-width: 13em; }
-.socios ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4cqw, 72px); margin-top: clamp(40px, 8svh, 84px); }
-.socios li { border-top: 1px solid var(--regua); padding-top: 20px; }
-.socios h3 { font-size: clamp(28px, 2.7cqw, 46px); letter-spacing: -0.018em; }
+/* A lista tem a largura e a ordem da foto: cada nome fica embaixo da pessoa. A
+   foto não passa do próprio tamanho, para não perder nitidez em tela larga. */
+.socios { container-type: inline-size; display: grid; grid-template: auto 1fr / minmax(0, 1fr) min(60vw, 1158px); column-gap: clamp(28px, 4vw, 72px); background: var(--folha); }
+.socios h2 { grid-area: 1 / 1; max-width: 13em; margin-top: -0.2em; }
+.retrato { grid-area: 1 / 2; }
+.retrato img { width: 100%; height: auto; border-radius: 30px; }
+.retrato p { display: none; }
+.socios ul { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2cqw, 36px); margin-top: 26px; }
+.socios h3 { font-size: clamp(24px, 2.2cqw, 40px); letter-spacing: -0.018em; }
 .socios li b { display: block; margin-top: 8px; font-weight: 540; color: var(--violeta); }
 .socios li p { margin-top: 12px; color: var(--texto); text-wrap: pretty; }
-.selo { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(40px, 7svh, 72px); font-weight: 560; text-decoration: none; }
+.selo { grid-area: 2 / 1; place-self: end start; display: inline-flex; align-items: center; gap: 18px; font-weight: 560; text-decoration: none; }
 .selo img { width: 88px; height: 88px; }
 .selo small { display: block; font-size: 17px; font-weight: 430; color: var(--violeta); text-decoration: underline; text-underline-offset: 4px; }
 .selo:hover small { text-decoration-thickness: 2px; }
@@ -93,6 +97,13 @@
 .parceiros li { display: grid; place-items: center; height: 96px; padding: 0 20px; }
 .parceiros img { width: auto; height: auto; max-width: min(100%, 170px); max-height: 58px; }
 
+@media (max-width: 1099px) {
+  .socios { display: block; }
+  .socios h2 { margin-top: 0; }
+  .retrato { margin-top: clamp(28px, 5svh, 48px); }
+  .socios h3 { font-size: clamp(23px, 3.3cqw, 34px); }
+  .selo { margin-top: 48px; }
+}
 @media (max-width: 899px) {
   .fecho, .numeros, .mudanca, .socios, .perguntas { padding-block: 76px; }
   .fecho h2 { font-size: 10.8cqw; }
@@ -114,9 +125,17 @@
   .troca, .troca + .troca { grid-template-columns: minmax(0, 1fr); padding-block: 18px 22px; }
   .entra { grid-template-columns: minmax(0, 1fr); }
   .entra h4 { font-size: 9.6cqw; }
-  .mudanca ul, .socios ul { grid-template-columns: minmax(0, 1fr); }
+  .mudanca ul { grid-template-columns: minmax(0, 1fr); }
   .mudanca b { font-size: 14.4cqw; }
   .perguntas details > p { padding-right: 0; }
   .rodape { grid-template-columns: minmax(0, 1fr); }
   .parceiros ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 639px) {
+  .retrato { margin-inline: calc(var(--borda) * -1); }
+  .retrato img { border-radius: 0; }
+  .retrato p { position: relative; display: block; height: 34px; font-size: 16px; color: var(--mudo); }
+  .retrato span { position: absolute; top: 10px; translate: -50% 0; }
+  .socios ul { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .socios h3 { font-size: 28px; }
 }
