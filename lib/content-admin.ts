@@ -209,24 +209,26 @@ export const admin = {
   nexoDemo: {
     meta: { titulo: "Nexo Demo | Admin" },
     titulo: "Nexo Demo",
-    lead: "Quem se cadastrou para testar o Nexo e o passo mais distante que alcançou na demonstração. O e-mail não é conferido no cadastro (a pessoa entra na hora). Cadastro repetido aparece como linha nova.",
+    lead: "Quem se cadastrou para testar o Nexo e o passo mais distante que alcançou na demonstração. Desde 22/12/2026 a demonstração abre sem cadastro, e ele é opcional no fim: quem não se cadastra só aparece nos totais abaixo. O e-mail não é conferido. Cadastro repetido aparece como linha nova.",
     voltar: "← Painel",
     exportar: "Exportar CSV",
     cartoes: { cadastros: "Cadastros", abriramRc: "Abriram a requisição", concluiram: "Chegaram à ordem de compra" },
     colunas: { quando: "Cadastro", nome: "Nome", empresa: "Empresa", contato: "Contato", linkedin: "LinkedIn", passo: "Até onde foi", ultimo: "Último avanço" },
     concluiu: "concluiu",
     vazio: "Nenhum cadastro ainda.",
-    lgpd: "Dados pessoais: uso para liberar o acesso à demonstração e para contato comercial, como diz a política de privacidade. Quem pedir para sair deve ser removido.",
+    lgpd: "Dados pessoais: uso para enviar o link da demonstração e para contato comercial, como diz a política de privacidade. Quem pedir para sair deve ser removido.",
     /** Funil da entrada (2026-12-03), como o da /bolsas. */
     dentro: {
-      titulo: "Na entrada da demo, desde 03/12/2026",
+      titulo: "Da entrada ao cadastro, desde 03/12/2026",
       etapas: [
         { rotulo: "Visitas na /nexo/demo", eventos: [] as string[] },
         { rotulo: "Rolaram até a metade", eventos: ["demo_rolagem_50"] },
         { rotulo: "Rolaram até o fim", eventos: ["demo_rolagem_100"] },
+        { rotulo: "Começaram a demonstração (desde 22/12)", eventos: ["demo_comecou"] },
+        { rotulo: "Chegaram à ordem de compra (desde 22/12)", eventos: ["demo_concluiu"] },
         { rotulo: "Começaram o cadastro", eventos: ["demo_formulario_inicio"] },
         { rotulo: "Enviaram ao servidor", eventos: ["demo_formulario_envio"] },
-        { rotulo: "Cadastraram-se e entraram", eventos: ["demo_formulario_ok"] },
+        { rotulo: "Cadastraram-se", eventos: ["demo_formulario_ok"] },
       ],
       outros: {
         titulo: "Quem já tinha cadastro",
@@ -249,7 +251,7 @@ export const admin = {
         nota: "O motivo da recusa, com o mesmo texto que a pessoa leu embaixo do botão.",
       },
       nenhum: "Nenhum.",
-      nota: "Cada etapa é contada sobre as visitas, não sobre a anterior. São ações, não pessoas: quem tenta duas vezes conta duas. Quem marcou \"não contar\" no painel fica de fora. Até onde cada cadastro foi dentro da demonstração está na tabela acima.",
+      nota: "Cada etapa é contada sobre as visitas, não sobre a anterior. São ações, não pessoas: quem tenta duas vezes conta duas. Quem marcou \"não contar\" no painel fica de fora. Até 22/12/2026 o cadastro vinha antes da demonstração; desde então, vem no fim e é opcional. Até onde cada cadastro foi dentro da demonstração está na tabela acima.",
     },
   },
 

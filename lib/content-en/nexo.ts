@@ -103,7 +103,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
   demo: {
     eyebrow: "Nexo Demo",
     titulo: "Try Nexo Procurement now",
-    texto: "Take a purchase from request to purchase order, with fictional data, right in your browser. Signing up takes a minute. The demo is in Portuguese.",
+    texto: "Take a purchase from request to purchase order, with fictional data, right in your browser, with no sign-up. The demo is in Portuguese.",
     cta: "Try the Nexo Demo (in Portuguese)",
   },
   differentiators: {

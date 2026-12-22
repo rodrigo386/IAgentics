@@ -84,13 +84,16 @@ export const MOTIVOS_DEMO = ["nome", "email", "empresa", "celular", "linkedin", 
 /** O Nexo Demo (/nexo/demo), medido desde 2026-12-03 (pedido do Rodrigo, "faça a
  *  medição" como na /bolsas): 5 visitas e nenhum cadastro nos três primeiros dias
  *  depois da promoção, e sem estes eventos não dá para saber onde a pessoa para.
+ *  Desde 2026-12-22 a demo abre sem cadastro, e ele é opcional no fecho.
  *  Até onde cada cadastro foi DENTRO da demonstração já está no banco (passo). */
 export const EVENTOS_DEMO = [
   "demo_rolagem_50",
   "demo_rolagem_100",
+  "demo_comecou", // clicou em "Começar a demonstração" (sem cadastro desde 2026-12-22)
+  "demo_concluiu", // chegou à ordem de compra, com ou sem cadastro
   "demo_formulario_inicio", // tocou num campo do cadastro
   "demo_formulario_envio", // o cadastro saiu do navegador para o servidor
-  "demo_formulario_ok", // cadastro feito: entrou na demonstração
+  "demo_formulario_ok", // cadastro feito (até 2026-12-22, era a entrada; hoje é opcional, no fecho)
   ...CAMPOS_DEMO.map((c) => `demo_bloqueio_${c}` as const), // o navegador barrou o envio neste campo
   ...MOTIVOS_DEMO.map((m) => `demo_erro_${m}` as const), // o servidor recusou por este motivo
   "demo_login_abrir", // clicou em "Já tem cadastro? Entrar com o seu e-mail"

@@ -72,7 +72,7 @@ export const privacidade = {
   hero: {
     eyebrow: "Privacidade",
     titulo: "Política de Privacidade",
-    atualizado: "Atualizada em 3 de dezembro de 2026",
+    atualizado: "Atualizada em 22 de dezembro de 2026",
     lead: "Esta página explica quais dados a IAgentics coleta, por que coleta, com quem compartilha e como você pede para removê-los. Está escrita em português direto, sem juridiquês desnecessário.",
   },
   secoes: [
@@ -118,7 +118,7 @@ export const privacidade = {
         {
           termo: "Nexo Demo",
           texto:
-            "Nome, e-mail, empresa, celular e o perfil no LinkedIn que você informa para entrar na demonstração do Nexo, a data da sua ciência e o passo mais distante que você alcançou nela (por exemplo, se abriu a requisição ou chegou à ordem de compra). Servem para liberar o acesso, enviar o link de volta por e-mail e para o contato comercial da IAgentics, e ficam gravados no nosso banco de dados. O que você digita e clica dentro da demonstração fica só no seu navegador: os dados dela são fictícios.",
+            "A demonstração do Nexo abre sem cadastro. Se você preencher o cadastro opcional no fim dela, recebemos nome, e-mail, empresa, celular e, se informar, o perfil no LinkedIn, a data da sua ciência e o passo mais distante que você alcançou nela (por exemplo, se abriu a requisição ou chegou à ordem de compra). Servem para enviar o link de volta por e-mail e para o contato comercial da IAgentics, e ficam gravados no nosso banco de dados. O que você digita e clica dentro da demonstração fica só no seu navegador: os dados dela são fictícios.",
         },
         {
           termo: "Buscador de fornecedores",
@@ -148,7 +148,7 @@ export const privacidade = {
         {
           termo: "O que acontece nas páginas de cursos, do Desafio e do Nexo Demo",
           texto:
-            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e na entrada do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, pede o link de acesso ou volta para a demonstração. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
+            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração, pede o link de acesso ou volta para ela. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
         },
         {
           termo: "Google Analytics",
@@ -1567,7 +1567,7 @@ export const nexoPage = {
   demo: {
     eyebrow: "Nexo Demo",
     titulo: "Teste o Nexo Compras agora",
-    texto: "Leve uma compra do pedido à ordem de compra, com dados fictícios, direto no navegador. O cadastro leva um minuto.",
+    texto: "Leve uma compra do pedido à ordem de compra, com dados fictícios, direto no navegador e sem cadastro.",
     cta: "Testar o Nexo Demo",
   },
   differentiators: {

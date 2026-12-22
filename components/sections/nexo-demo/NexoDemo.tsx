@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import Link from "next/link";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { CHAVE_LOCAL, ESTADO_INICIAL, estadoGuardado, type Estado } from "@/lib/nexo-demo/regras";
 import { Aplicativo, type Acesso } from "./Aplicativo";
 import { MEDICAO_DEMO, MedidorPagina } from "@/components/site/MedidorPagina";
 import { registrarEvento } from "@/lib/eventos-cliente";
-import { CAMPOS_DEMO, MOTIVOS_DEMO } from "@/lib/eventos";
 
 /**
- * Nexo Demo (2026-11-27, pedido do Rodrigo): cadastro curto e, logo depois,
- * uma réplica clicável do fluxo de Compras do Nexo, com dados fictícios.
+ * Nexo Demo (2026-11-27, pedido do Rodrigo): uma réplica clicável do fluxo de
+ * Compras do Nexo, com dados fictícios. Abre SEM cadastro desde 2026-12-22
+ * ("abre a demo do Nexo sem cadastro, deixe o cadastro como opcional ao final"):
+ * de 64 visitas, 2 tinham se cadastrado. O cadastro mora em CadastroFim.
  *
  * - A demonstração inteira roda no navegador (lib/nexo-demo/regras.ts): o que
  *   a pessoa clica não vai ao servidor. Vai só o PASSO alcançado, ligado ao
@@ -30,7 +30,7 @@ function ler(): Guardado | null {
       localStorage.getItem(CHAVE_LOCAL) ?? "null",
     ) as Guardado | null;
     return g &&
-      typeof g.acesso?.token === "string" &&
+      (g.acesso?.token === null || typeof g.acesso?.token === "string") &&
       typeof g.acesso?.empresa === "string"
       ? {
           acesso: {
@@ -105,8 +105,8 @@ export function NexoDemo({
   if (acesso) {
     return (
       <Aplicativo
-        key={acesso.token}
         acesso={acesso}
+        cadastrou={setAcesso}
         inicial={inicial}
         guardar={(estado) => gravar({ acesso, estado })}
         sair={() => {
@@ -121,7 +121,14 @@ export function NexoDemo({
     <>
       {nav}
       <main id="conteudo" className="pt-16">
-        <Entrada aviso={avisoAcesso} entrar={setAcesso} />
+        <Entrada
+          aviso={avisoAcesso}
+          comecar={() => {
+            registrarEvento("demo_comecou");
+            window.scrollTo(0, 0);
+            setAcesso({ token: null, nome: "", empresa: "" });
+          }}
+        />
       </main>
       {rodape}
     </>
@@ -130,85 +137,20 @@ export function NexoDemo({
 
 function Entrada({
   aviso,
-  entrar,
+  comecar,
 }: {
   aviso: boolean;
-  entrar: (a: Acesso) => void;
+  comecar: () => void;
 }) {
   const f = t.formulario;
   const l = t.login;
+  const c = t.entrada.comecar;
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const [isca, setIsca] = useState("");
 
-  /* Medição (2026-12-03, como na /bolsas): o começo do cadastro uma vez por
-     visita, o campo em que o navegador barrou o envio (o primeiro de cada
-     tentativa) e o motivo da recusa do servidor. Nada do que foi digitado. */
-  const comecou = useRef(false);
-  const ultimoBloqueio = useRef(0);
-  function aoFocar() {
-    if (comecou.current) return;
-    comecou.current = true;
-    registrarEvento("demo_formulario_inicio");
-  }
-  function aoBarrar(ev: FormEvent<HTMLFormElement>) {
-    /* O navegador dispara `invalid` em cada campo barrado, de uma vez: conta o primeiro. */
-    const agora = Date.now();
-    if (agora - ultimoBloqueio.current < 1000) return;
-    ultimoBloqueio.current = agora;
-    const nome = (ev.target as HTMLInputElement).name;
-    const campo = CAMPOS_DEMO.find((c) => c === nome);
-    if (campo) registrarEvento(`demo_bloqueio_${campo}`);
-  }
-  function recusa(motivo: unknown) {
-    const m = MOTIVOS_DEMO.find((x) => x === motivo) ?? "falha";
-    registrarEvento(`demo_erro_${m}`);
-  }
-
-  async function enviar(ev: FormEvent<HTMLFormElement>) {
-    ev.preventDefault();
-    const d = new FormData(ev.currentTarget);
-    setEnviando(true);
-    setErro(null);
-    registrarEvento("demo_formulario_envio");
-    try {
-      const r = await fetch("/api/nexo-demo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: d.get("nome"),
-          email: d.get("email"),
-          empresa: d.get("empresa"),
-          celular: d.get("celular"),
-          linkedin: d.get("linkedin"),
-          ciencia: d.get("ciencia") === "on",
-          site: isca,
-        }),
-      });
-      const corpo = await r.json().catch(() => ({}));
-      if (r.ok && typeof corpo.token === "string") {
-        registrarEvento("demo_formulario_ok");
-        window.scrollTo(0, 0);
-        entrar({
-          token: corpo.token,
-          nome: typeof corpo.nome === "string" ? corpo.nome : "",
-          empresa: corpo.empresa,
-        });
-        return;
-      }
-      recusa(corpo.error);
-      setErro(f.erros[corpo.error] ?? f.erros.falha);
-    } catch {
-      recusa("falha");
-      setErro(f.erros.falha);
-    } finally {
-      setEnviando(false);
-    }
-  }
-
-  const [modo, setModo] = useState<"cadastro" | "login">("cadastro");
+  const [modo, setModo] = useState<"comecar" | "login">("comecar");
   const [linkPara, setLinkPara] = useState<string | null>(null);
-  const trocar = (m: "cadastro" | "login") => {
+  const trocar = (m: "comecar" | "login") => {
     if (m === "login") registrarEvento("demo_login_abrir");
     setModo(m);
     setErro(null);
@@ -228,7 +170,7 @@ function Entrada({
       const r = await fetch("/api/nexo-demo/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, site: isca }),
+        body: JSON.stringify({ email }),
       });
       const corpo = await r.json().catch(() => ({}));
       if (r.ok) setLinkPara(email);
@@ -245,9 +187,10 @@ function Entrada({
   const campoSite =
     "w-full rounded-control border border-line bg-bg px-4 py-3 text-base text-fg outline-none focus-visible:border-fg";
   return (
-    <section className="mx-auto grid max-w-[1100px] gap-10 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16">
+    <section className="mx-auto grid max-w-[1100px] gap-6 px-5 py-10 sm:px-8 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16">
+      {/* No celular a coluna se desfaz (`contents`) e o botão de começar vem antes dos passos. */}
       <MedidorPagina medicao={MEDICAO_DEMO} />
-      <div className="flex flex-col gap-6">
+      <div className="contents lg:flex lg:flex-col lg:gap-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">
           {t.entrada.eyebrow}
         </p>
@@ -257,7 +200,7 @@ function Entrada({
         <p className="max-w-[48ch] leading-relaxed text-fg-muted">
           {t.entrada.lead}
         </p>
-        <ol className="grid gap-4 sm:grid-cols-2">
+        <ol className="order-2 grid gap-4 sm:grid-cols-2 lg:order-none">
           {t.entrada.passos.map((p, i) => (
             <li
               key={p.titulo}
@@ -271,11 +214,11 @@ function Entrada({
             </li>
           ))}
         </ol>
-        <p className="text-sm text-fg-muted">
+        <p className="order-2 text-sm text-fg-muted lg:order-none">
           {t.entrada.tempo}
         </p>
       </div>
-      <div className="border border-line bg-surface p-6 sm:p-8 lg:self-start">
+      <div className="order-1 border border-line bg-surface p-6 sm:p-8 lg:order-none lg:self-start">
         {modo === "login" ? (
           linkPara ? (
             <div role="status" className="flex flex-col gap-4">
@@ -326,7 +269,7 @@ function Entrada({
                 {l.semCadastro}{" "}
                 <button
                   type="button"
-                  onClick={() => trocar("cadastro")}
+                  onClick={comecar}
                   className="text-fg underline"
                 >
                   {l.semCadastroLink}
@@ -335,120 +278,24 @@ function Entrada({
             </form>
           )
         ) : (
-          <form onSubmit={enviar} onFocus={aoFocar} onInvalidCapture={aoBarrar} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
-              {f.titulo}
+              {c.titulo}
             </h2>
             {aviso ? (
               <p role="status" className="text-sm text-fg">
                 {f.acessoInvalido}
               </p>
             ) : null}
-            <label className="flex flex-col gap-1.5">
-              <span className={rotuloCampo}>{f.nome}</span>
-              <input
-                name="nome"
-                required
-                minLength={2}
-                autoComplete="name"
-                className={campoSite}
-              />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <span className={rotuloCampo}>{f.email}</span>
-              <input
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                inputMode="email"
-                className={campoSite}
-              />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <span className={rotuloCampo}>{f.empresa}</span>
-              <input
-                name="empresa"
-                required
-                minLength={2}
-                autoComplete="organization"
-                className={campoSite}
-              />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <span className={rotuloCampo}>{f.celular}</span>
-              <input
-                name="celular"
-                type="tel"
-                required
-                autoComplete="tel"
-                inputMode="tel"
-                className={campoSite}
-              />
-            </label>
-            <label className="flex flex-col gap-1.5">
-              <span className={rotuloCampo}>{f.linkedin}</span>
-              <input
-                name="linkedin"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                aria-describedby="nexo-demo-linkedin"
-                className={campoSite}
-              />
-              <span id="nexo-demo-linkedin" className="text-xs text-fg-muted">
-                {f.linkedinExemplo}
-              </span>
-            </label>
-            {/* Isca para robôs: fora da tela e da ordem de tabulação. */}
-            <div
-              aria-hidden="true"
-              className="absolute -left-[9999px] h-px w-px overflow-hidden"
-            >
-              <label>
-                Site
-                <input
-                  name="site"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={isca}
-                  onChange={(ev) => setIsca(ev.target.value)}
-                />
-              </label>
-            </div>
-            <label className="flex items-start gap-3 text-sm leading-relaxed text-fg-muted">
-              <input
-                name="ciencia"
-                type="checkbox"
-                required
-                className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
-              />
-              <span>
-                {f.ciencia}{" "}
-                <Link
-                  href="/privacidade"
-                  className="text-fg underline"
-                  prefetch={false}
-                  target="_blank"
-                >
-                  {f.privacidade}
-                </Link>
-                .
-              </span>
-            </label>
+            <p className="leading-relaxed text-fg-muted">{c.texto}</p>
             <button
-              type="submit"
-              disabled={enviando}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-control bg-accent px-7 py-4 text-lg font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60"
+              type="button"
+              onClick={comecar}
+              className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-accent px-5 py-4 text-base font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] sm:px-7 sm:text-lg"
             >
-              {enviando ? f.enviando : f.botao}
+              {c.botao}
               <ArrowRight size={18} weight="bold" aria-hidden="true" />
             </button>
-            {erro ? (
-              <p role="alert" className="text-sm text-fg">
-                {erro}
-              </p>
-            ) : null}
             <p className="border-t border-line pt-4 text-sm text-fg-muted">
               {f.jaTenho}{" "}
               <button
@@ -459,7 +306,7 @@ function Entrada({
                 {f.jaTenhoLink}
               </button>
             </p>
-          </form>
+          </div>
         )}
       </div>
     </section>

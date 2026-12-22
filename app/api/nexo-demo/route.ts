@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { validarCadastro } from "@/lib/nexo-demo/cadastro";
+import { passoValido, validarCadastro } from "@/lib/nexo-demo/cadastro";
 import { cadastrar, marcarEmailEnviado } from "@/lib/nexo-demo/leads";
 import { emailAvisoNexoDemo, emailNexoDemo, enviarEmail } from "@/lib/email";
 import { enderecoDe, permitir } from "@/lib/assinatura/limite";
 import { site } from "@/lib/content";
+import { PASSO_FINAL } from "@/lib/nexo-demo/regras";
 import { AVISO_PADRAO, ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /**
- * Cadastro do Nexo Demo (2026-11-27). A pessoa entra NA HORA (decisão do
- * Rodrigo): a resposta já traz o token de acesso, e o e-mail leva o mesmo
- * token num link, para ela voltar depois. O e-mail não é conferido.
+ * Cadastro do Nexo Demo (2026-11-27). Desde 2026-12-22 é OPCIONAL e vem no
+ * fecho da demonstração, que abre sem ele (pedido do Rodrigo): o corpo traz o
+ * passo já alcançado, gravado junto. A resposta traz o token de acesso, e o
+ * e-mail leva o mesmo token num link. O e-mail não é conferido.
  *
  * - Grava ANTES de mandar e-mail: o contato é o que a página existe para
  *   captar. Falha de envio não derruba o cadastro.
@@ -34,9 +36,11 @@ export async function POST(request: Request) {
   const v = validarCadastro(corpo);
   if (!v.ok) return NextResponse.json({ error: v.motivo }, { status: 422 });
 
+  const informado = (corpo as { passo?: unknown }).passo;
+  const passo = passoValido(informado) ? informado : 0;
   let lead: { id: string; token: string };
   try {
-    lead = await cadastrar(v.dados);
+    lead = await cadastrar(v.dados, passo);
   } catch (erro) {
     console.error("[nexo-demo] falha ao gravar", erro instanceof Error ? erro.message.slice(0, 80) : "erro");
     return NextResponse.json({ error: "falha" }, { status: 502 });
@@ -45,9 +49,9 @@ export async function POST(request: Request) {
   const url = `${site.url}${ROTA_NEXO_DEMO}?acesso=${lead.token}`;
   const [acesso] = await Promise.all([
     enviarEmail({ para: v.dados.email, responderPara: "contato@iagentics.com.br", ...emailNexoDemo(v.dados.nome, url) }),
-    enviarEmail({ para: process.env.NEXO_DEMO_PARA ?? AVISO_PADRAO, responderPara: v.dados.email, ...emailAvisoNexoDemo(v.dados, "entrou") }),
+    enviarEmail({ para: process.env.NEXO_DEMO_PARA ?? AVISO_PADRAO, responderPara: v.dados.email, ...emailAvisoNexoDemo(v.dados, passo >= PASSO_FINAL ? "cadastrouNoFim" : "entrou") }),
   ]);
   if (acesso.ok) await marcarEmailEnviado(lead.id).catch(() => undefined);
 
-  return NextResponse.json({ token: lead.token, nome: v.dados.nome, empresa: v.dados.empresa });
+  return NextResponse.json({ token: lead.token, nome: v.dados.nome, empresa: v.dados.empresa, emailEnviado: acesso.ok });
 }

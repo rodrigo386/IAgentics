@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { NUMERO, cotacoes, economiaCentavos, estimadoCentavos, ordensDeCompra, porcento, reais, rodadaDe } from "@/lib/nexo-demo/regras";
+import type { Acesso } from "./Aplicativo";
+import { CadastroFim } from "./CadastroFim";
 import { OrdemCompra } from "./OrdemCompra";
 import { Indicador, Vazio, botao, botaoLinha, cartao, type PropsTela } from "./pecas";
 
@@ -11,10 +14,13 @@ import { Indicador, Vazio, botao, botaoLinha, cartao, type PropsTela } from "./p
  * Fecho do Nexo Demo (2026-11-27, decisão do Rodrigo: "agendar conversa"):
  * o resumo do que a pessoa fez, com os números da PRÓPRIA demonstração, a
  * ordem de compra que saiu dela e os caminhos para falar com o time
- * (WhatsApp e o formulário da home).
+ * (WhatsApp e o formulário da home). Desde 2026-12-22 também o cadastro
+ * opcional, para quem entrou sem ele.
  */
-export function TelaFecho({ e, despachar, ir, nome, hoje }: PropsTela) {
+export function TelaFecho({ e, despachar, ir, nome, hoje, acesso, cadastrou }: PropsTela & { acesso: Acesso; cadastrou: (a: Acesso) => void }) {
   const f = t.fecho;
+  /* Decidido ao montar: depois do envio o acesso já tem token, e a confirmação precisa continuar na tela. */
+  const [ofereceCadastro] = useState(!acesso.token);
   if (!e.ocGerada || !e.rc) {
     return (
       <div className={`${cartao} flex flex-col items-center gap-3`}>
@@ -46,6 +52,7 @@ export function TelaFecho({ e, despachar, ir, nome, hoje }: PropsTela) {
           <Indicador nome={economia >= 0 ? f.numeros.economia : t.cotacoes.acima} valor={<span className="text-lg">{`${reais(Math.abs(economia))} (${porcento(Math.abs(economia) / estimadoCentavos(e.rc))})`}</span>} />
         </div>
       </dl>
+      {ofereceCadastro ? <CadastroFim cadastrou={cadastrou} /> : null}
       <section className="flex flex-col gap-4 rounded-xl bg-[#1a1140] p-6 text-white sm:p-8">
         <h2 className="text-2xl font-semibold tracking-[-0.02em]">{f.ctaTitulo}</h2>
         <p className="max-w-[60ch] text-[#d9d3f5]">{f.ctaTexto}</p>

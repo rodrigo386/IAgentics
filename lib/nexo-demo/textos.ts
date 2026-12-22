@@ -19,7 +19,7 @@
 export const nexoDemo = {
   meta: {
     titulo: "Nexo Demo: teste o fluxo de Compras | IAgentics",
-    descricao: "Abra uma requisição, cote com fornecedores, compare propostas com a MIA e gere a ordem de compra em um ambiente de demonstração do Nexo, com dados fictícios.",
+    descricao: "Abra uma requisição, cote com fornecedores, compare propostas com a MIA e gere a ordem de compra em uma demonstração do Nexo, sem cadastro.",
   },
 
   entrada: {
@@ -34,30 +34,41 @@ export const nexoDemo = {
     ],
     tempo: "Leva cerca de 5 minutos. Funciona no computador e no celular.",
     aviso: "Empresas, pessoas, itens e valores da demonstração são fictícios.",
+    /** Sem cadastro para entrar desde 2026-12-22 (pedido do Rodrigo); ele é opcional, no fecho. */
+    comecar: {
+      titulo: "Comece agora, sem cadastro",
+      texto: "A demonstração abre na hora. Um guia mostra o próximo passo em cada tela, e o seu avanço fica salvo neste navegador.",
+      botao: "Começar a demonstração",
+    },
   },
 
   formulario: {
-    titulo: "Entrar no Nexo Demo",
+    /** No fecho da demonstração, opcional (2026-12-22). */
+    titulo: "Quer receber o link da demo e falar com o time?",
+    lead: "O cadastro é opcional. Enviamos por e-mail o link para voltar à demonstração, e o time da IAgentics entra em contato para mostrar o Nexo com os dados da sua empresa.",
     nome: "Nome",
     email: "E-mail corporativo",
     empresa: "Empresa",
     celular: "Celular, com DDD",
     linkedin: "LinkedIn (opcional)",
     linkedinExemplo: "linkedin.com/in/seu-nome ou só o nome de usuário",
-    ciencia: "Estou ciente de que os meus dados e o meu avanço na demonstração serão usados pela IAgentics para liberar o acesso e para contato comercial, conforme a",
+    ciencia: "Estou ciente de que os meus dados e o meu avanço na demonstração serão usados pela IAgentics para enviar o link de acesso e para contato comercial, conforme a",
     privacidade: "Política de Privacidade",
-    botao: "Entrar no Nexo Demo",
-    enviando: "Entrando...",
+    botao: "Enviar os meus dados",
+    enviando: "Enviando...",
+    prontoTitulo: "Recebemos os seus dados",
+    pronto: (email: string) => `O link para voltar à demonstração foi enviado para ${email}. O time da IAgentics entra em contato.`,
+    prontoSemEmail: "O e-mail com o link não saiu agora, mas o seu cadastro está feito. O time da IAgentics entra em contato.",
     erros: {
       nome: "Informe o seu nome.",
       email: "Confira o e-mail.",
       empresa: "Informe a empresa.",
       celular: "Confira o celular, com DDD.",
-      ciencia: "Marque a caixa de ciência para entrar.",
+      ciencia: "Marque a caixa de ciência para enviar.",
       limite: "Muitas tentativas a partir deste endereço. Tente de novo em uma hora.",
-      falha: "Não foi possível entrar agora. Tente de novo em instantes.",
+      falha: "Não foi possível enviar agora. Tente de novo em instantes.",
     } as Record<string, string>,
-    acessoInvalido: "Este link de acesso não vale mais. Faça o cadastro ou peça um link novo.",
+    acessoInvalido: "Este link de acesso não vale mais. Comece uma demonstração nova ou peça outro link.",
     jaTenho: "Já tem cadastro?",
     jaTenhoLink: "Entrar com o seu e-mail",
   },
@@ -73,7 +84,7 @@ export const nexoDemo = {
     enviado: (email: string) => `Se ${email} tem cadastro no Nexo Demo, o link de acesso acabou de ser enviado. Ele chega em instantes; confira também o spam.`,
     outro: "Usar outro e-mail",
     semCadastro: "Ainda não tem cadastro?",
-    semCadastroLink: "Cadastre-se para entrar",
+    semCadastroLink: "Comece sem cadastro",
   },
 
   /** Moldura do aplicativo. */
@@ -84,6 +95,7 @@ export const nexoDemo = {
     perfil: "Master · Sala de comando",
     sair: "Sair da demo",
     falar: "Falar com o time",
+    visitante: "Visitante",
     reiniciar: "Recomeçar",
     completa: "Na versão completa",
     miaAbrir: "Abrir a MIA",
@@ -170,7 +182,7 @@ export const nexoDemo = {
 
   mia: {
     nome: "MIA",
-    ola: (nome: string) => `Olá, ${nome}. Eu sou a MIA.`,
+    ola: (nome: string) => (nome ? `Olá, ${nome}. Eu sou a MIA.` : "Olá! Eu sou a MIA."),
     sub: "Sua assistente de IA de compras: gráficos, listas, status de RCs e cotações, spend e abertura de requisições.",
     fala: "Oi! Sou a MIA, a IA do Nexo. Posso listar RCs e cotações, mostrar o status de uma RC, montar gráficos de spend, abrir e preencher uma requisição e te levar para qualquer tela. Eu só leio os dados: nada é enviado sem você. Digite / para ver os comandos.",
     atalhos: ["Quero abrir uma requisição de compra", "Gráfico do gasto por categoria", "Liste minhas RCs em aprovação"],
@@ -677,7 +689,7 @@ export const nexoDemo = {
   email: {
     assunto: "Seu acesso ao Nexo Demo",
     ola: (nome: string) => `Olá, ${nome}.`,
-    texto: "O seu acesso ao Nexo Demo está liberado. É um ambiente de demonstração com dados fictícios: você abre uma requisição de compra e leva o processo até a ordem de compra.",
+    texto: "Este é o seu link para o Nexo Demo, um ambiente de demonstração com dados fictícios: você abre uma requisição de compra e leva o processo até a ordem de compra.",
     botao: "Abrir o Nexo Demo",
     volta: "Guarde este e-mail: o botão leva você de volta à demonstração quando quiser.",
     conversa: "Quer ver o Nexo com os dados da sua empresa? Responda este e-mail ou fale com o time:",

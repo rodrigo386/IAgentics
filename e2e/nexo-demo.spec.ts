@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { SEMENTES } from "../lib/nexo-demo/dados";
+import { estadoDaSemente } from "../lib/nexo-demo/regras";
 
 /* Nexo Demo (prévia, 2026-11-27). O e2e sobe com RESEND_API_KEY vazio e
    NEXO_DEMO_LIMITE alto (playwright.config.ts): nenhum e-mail sai. */
@@ -17,27 +19,35 @@ const cred = (() => {
   }
 })();
 
-async function entrar(page: Page, empresa: string) {
+/** A demo abre sem cadastro desde 2026-12-22. */
+async function entrar(page: Page) {
   await page.goto(ROTA);
-  await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
-  await page.getByLabel("E-mail corporativo").fill(`demo-${Date.now()}@exemplo-teste.com`);
-  await page.getByLabel("Empresa").fill(empresa);
-  await page.getByLabel("Celular, com DDD").fill("(11) 98888-7777");
-  await page.getByLabel("LinkedIn").fill("ana-souza-teste");
-  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
-  await page.getByRole("button", { name: "Entrar no Nexo Demo" }).click();
+  await page.getByRole("button", { name: "Começar a demonstração" }).click();
   await expect(page.getByText("Passo 1 de 8")).toBeVisible();
 }
 
+/** O cadastro opcional, no fecho. */
+async function preencherCadastro(page: Page, empresa: string) {
+  await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
+  await page.getByLabel("E-mail corporativo").fill(`demo-${Date.now()}@exemplo-teste.com`);
+  await page.getByLabel("Empresa", { exact: true }).fill(empresa);
+  await page.getByLabel("Celular, com DDD").fill("(11) 98888-7777");
+  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
+}
+
+/** Uma demonstração já no fim, como o navegador a guarda: a cotação de exemplo com a OC gerada. */
+const ESTADO_NO_FIM = estadoDaSemente(SEMENTES.find((x) => x.numero === "0128")!, new Date());
+
 const guia = (page: Page) => page.locator("[data-guia]");
 
-test("a entrada mostra o cadastro de cinco campos e é página pública, com canonical", async ({ page }) => {
+test("a entrada abre a demo sem pedir cadastro e é página pública, com canonical", async ({ page }) => {
   await page.goto(ROTA);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teste o Nexo com as suas mãos.");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://iagentics.com.br/nexo/demo");
-  await expect(page.getByRole("textbox")).toHaveCount(5);
-  await expect(page.getByRole("link", { name: "Política de Privacidade" }).first()).toHaveAttribute("href", "/privacidade");
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+  await page.getByRole("button", { name: "Começar a demonstração" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá! Eu sou a MIA.");
 });
 
 const janela = (page: Page) => page.getByRole("dialog");
@@ -51,8 +61,8 @@ async function abrirRcPelaMia(page: Page) {
 
 test("o processo vai da requisição às ordens de compra, lembra onde parou e aparece no painel", async ({ page, browser }) => {
   const empresa = `Empresa Demo ${Date.now()}`;
-  await entrar(page, empresa);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá, Ana. Eu sou a MIA.");
+  await entrar(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá! Eu sou a MIA.");
 
   /* Solicitante: a MIA entende o pedido escrito e preenche; depois o pedido padrão, com dois itens. */
   await page.getByPlaceholder(/Pergunte à MIA/).fill("/abrir 20 cadeiras");
@@ -80,7 +90,7 @@ test("o processo vai da requisição às ordens de compra, lembra onde parou e a
   await expect(trilha.locator("li:visible").first()).toHaveText("Requisição (feito)");
   const filmeRc = page.getByRole("region", { name: "Gestor da área aprova a requisição" });
   await expect(filmeRc.getByText("RC-0142 aguarda a sua aprovação")).toBeVisible();
-  await expect(filmeRc.getByText("por Ana, Gestor da área, hoje às", { exact: false })).toBeVisible({ timeout: 10000 });
+  await expect(filmeRc.getByText("por Visitante, Gestor da área, hoje às", { exact: false })).toBeVisible({ timeout: 10000 });
   /* No fim da animação a cotação abre sozinha: é o passo seguinte do comprador. */
   await expect(filmeRc.getByText("RC-0142 virou a cotação RFQ-0142.")).toBeVisible({ timeout: 14000 });
   await expect(janela(page).getByRole("heading", { name: "RFQ-0142" })).toBeVisible({ timeout: 14000 });
@@ -184,7 +194,19 @@ test("o processo vai da requisição às ordens de compra, lembra onde parou e a
   await expect(page.getByText("Passo 8 de 8")).toBeVisible();
   await expect(page.getByRole("article", { name: "Ordem de compra OC-0142-1" })).toBeVisible();
 
-  /* O painel mostra o cadastro com o passo final. */
+  /* O cadastro é opcional e vem no fim: feito, a demonstração continua onde estava. */
+  await expect(page.getByRole("heading", { name: "Quer receber o link da demo e falar com o time?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute("href", "/privacidade");
+  await preencherCadastro(page, empresa);
+  await page.getByRole("button", { name: "Enviar os meus dados" }).click();
+  await expect(page.getByRole("heading", { name: "Recebemos os seus dados" })).toBeVisible();
+  await expect(page.getByText("Passo 8 de 8")).toBeVisible();
+  await expect(page.getByRole("article", { name: "Ordem de compra OC-0142-1" })).toContainText("Ana");
+  await page.reload();
+  await expect(page.getByRole("article", { name: "Ordem de compra OC-0142-1" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Enviar os meus dados" })).toHaveCount(0);
+
+  /* O painel mostra o cadastro já com o passo final. */
   test.skip(!cred, "sem ADMIN_USUARIO/ADMIN_SENHA no .env.local");
   const contexto = await browser.newContext({ httpCredentials: { username: cred!.usuario, password: cred!.senha } });
   const painel = await contexto.newPage();
@@ -200,7 +222,7 @@ test("o processo vai da requisição às ordens de compra, lembra onde parou e a
 });
 
 test("serviço também se cota: a MIA reconhece o pedido e o tipo filtra o catálogo", async ({ page }) => {
-  await entrar(page, `Empresa Servico ${Date.now()}`);
+  await entrar(page);
   await page.getByPlaceholder(/Pergunte à MIA/).fill("/abrir 12 meses de limpeza predial");
   await page.getByPlaceholder(/Pergunte à MIA/).press("Enter");
   await expect(page.getByLabel("Item ou serviço 1")).toHaveValue("Limpeza e conservação predial, contrato mensal");
@@ -215,7 +237,7 @@ test("serviço também se cota: a MIA reconhece o pedido e o tipo filtra o catá
 });
 
 test("a MIA devolve a requisição vaga, e o rascunho volta para corrigir", async ({ page }) => {
-  await entrar(page, "Empresa Devolvida");
+  await entrar(page);
   await page.getByRole("button", { name: "Abrir RC" }).click();
   await page.getByLabel("Item ou serviço 1").fill("Material para o setor");
   await expect(page.getByText(/A MIA ainda não reconhece este texto/)).toBeVisible();
@@ -247,7 +269,7 @@ test("a MIA devolve a requisição vaga, e o rascunho volta para corrigir", asyn
 });
 
 test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só para ler e os painéis", async ({ page }) => {
-  await entrar(page, "Empresa Operação");
+  await entrar(page);
   await page.getByRole("button", { name: "Cotações e negociação" }).click();
   await expect(page.getByRole("list", { name: "Cotações (RFQs)" }).getByRole("listitem")).toHaveCount(8);
   await page.getByLabel("Todos os compradores").selectOption("Marina Prado");
@@ -285,7 +307,7 @@ test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só 
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sala de comando");
   for (let i = 0; i < 4; i++) await page.goBack();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá, Ana. Eu sou a MIA.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá! Eu sou a MIA.");
   for (let i = 0; i < 4; i++) await page.goForward();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sala de comando");
   await page.reload();
@@ -295,9 +317,9 @@ test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só 
   await expect(page.getByRole("heading", { name: /Alfa Suprimentos Ltda/ })).toBeVisible();
 });
 
-test("sair da demo volta ao cadastro, e o celular não ganha rolagem de lado", async ({ page }) => {
+test("sair da demo volta à entrada, e o celular não ganha rolagem de lado", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await entrar(page, "Empresa Celular");
+  await entrar(page);
   const semRolagem = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(await semRolagem()).toBe(true);
   await abrirRcPelaMia(page);
@@ -329,6 +351,12 @@ test("o servidor valida o cadastro, o link de acesso e protege o painel", async 
   const volta = await request.post("/api/nexo-demo/entrar", { data: { token } });
   expect(await volta.json()).toEqual({ nome: "Ana Souza", empresa: "Empresa", passo: 3 });
   expect((await request.post("/api/nexo-demo/entrar", { data: { token: "a".repeat(43) } })).status()).toBe(404);
+
+  /* O cadastro do fecho traz o passo já alcançado; passo inventado vira 0. */
+  for (const [passo, esperado] of [[7, 7], [99, 0]]) {
+    const r = await (await request.post("/api/nexo-demo", { data: { ...dados, passo } })).json();
+    expect((await (await request.post("/api/nexo-demo/entrar", { data: { token: r.token } })).json()).passo).toBe(esperado);
+  }
 
   expect((await request.get("/admin/nexo-demo")).status()).toBe(401);
   expect((await request.get("/admin/nexo-demo.csv")).status()).toBe(401);
@@ -363,8 +391,8 @@ test("quem já tem cadastro pede o link pelo e-mail, e a tela não diz quem est�
   await page.getByRole("button", { name: "Enviar o link de acesso" }).click();
   await expect(page.getByRole("status")).toContainText(`Se ${email} tem cadastro no Nexo Demo`);
   await page.getByRole("button", { name: "Usar outro e-mail" }).click();
-  await page.getByRole("button", { name: "Cadastre-se para entrar" }).click();
-  await expect(page.getByRole("textbox")).toHaveCount(5);
+  await page.getByRole("button", { name: "Comece sem cadastro" }).click();
+  await expect(page.getByText("Passo 1 de 8")).toBeVisible();
 
   /* Mesma resposta para e-mail com e sem cadastro; e-mail inválido é recusado. */
   const cadastrado = `tem-${Date.now()}@exemplo-teste.com`;
@@ -378,7 +406,7 @@ test("quem já tem cadastro pede o link pelo e-mail, e a tela não diz quem est�
 
 /* Medição da entrada (2026-12-03), como na /bolsas: o sendBeacon manda Blob,
    que o Playwright não expõe, então o teste troca o sendBeacon por um gravador. */
-test("a entrada mede o começo do cadastro, o campo barrado, o cadastro feito e o login", async ({ page }) => {
+test("mede o começo da demo, o login, a volta e o cadastro opcional do fim", async ({ page }) => {
   await page.addInitScript(() => {
     (window as unknown as { eventos: string[] }).eventos = [];
     navigator.sendBeacon = (_url, dados) => {
@@ -391,27 +419,23 @@ test("a entrada mede o começo do cadastro, o campo barrado, o cadastro feito e 
   });
   const eventos = () => page.evaluate(() => (window as unknown as { eventos: string[] }).eventos);
   await page.goto(ROTA);
+  await page.getByRole("button", { name: "Entrar com o seu e-mail" }).click();
+  await page.getByRole("button", { name: "Comece sem cadastro" }).click();
+  await expect.poll(eventos).toEqual(expect.arrayContaining(["demo_login_abrir", "demo_comecou"]));
+
+  // Recarregar com o avanço guardado conta como retorno, e a demo no fim não conta a conclusão de novo.
+  await page.evaluate((estado) => localStorage.setItem("nexo-demo-v1", JSON.stringify({ acesso: { token: null, nome: "", empresa: "" }, estado })), ESTADO_NO_FIM);
+  await page.goto(`${ROTA}?volta=1`);
+  await expect.poll(async () => (await eventos()).includes("demo_retorno")).toBe(true);
+  expect(await eventos()).not.toContain("demo_concluiu");
+
   await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
-  await page.getByRole("button", { name: "Entrar no Nexo Demo" }).click();
+  await page.getByRole("button", { name: "Enviar os meus dados" }).click();
   await expect.poll(async () => (await eventos()).includes("demo_formulario_inicio")).toBe(true);
   await expect.poll(async () => (await eventos()).filter((e) => e.startsWith("demo_bloqueio_"))).toEqual(["demo_bloqueio_email"]);
   expect(await eventos()).not.toContain("demo_formulario_envio");
-
-  await page.getByRole("button", { name: "Entrar com o seu e-mail" }).click();
-  await expect.poll(async () => (await eventos()).includes("demo_login_abrir")).toBe(true);
-
-  await page.goto(ROTA);
-  await page.getByLabel("Nome", { exact: true }).fill("Ana Teste Souza");
-  await page.getByLabel("E-mail corporativo").fill(`medir-${Date.now()}@exemplo-teste.com`);
-  await page.getByLabel("Empresa").fill("Medição Teste");
-  await page.getByLabel("Celular, com DDD").fill("(11) 98888-7777");
-  await page.getByLabel("LinkedIn").fill("ana-souza-teste");
-  await page.getByRole("checkbox", { name: /Estou ciente/ }).check();
-  await page.getByRole("button", { name: "Entrar no Nexo Demo" }).click();
-  await expect(page.getByText("Passo 1 de 8")).toBeVisible();
+  await preencherCadastro(page, "Medição Teste");
+  await page.getByRole("button", { name: "Enviar os meus dados" }).click();
+  await expect(page.getByRole("heading", { name: "Recebemos os seus dados" })).toBeVisible();
   await expect.poll(eventos).toEqual(expect.arrayContaining(["demo_formulario_envio", "demo_formulario_ok"]));
-
-  // Recarregar com o acesso guardado conta como retorno.
-  await page.reload();
-  await expect.poll(async () => (await eventos()).includes("demo_retorno")).toBe(true);
 });

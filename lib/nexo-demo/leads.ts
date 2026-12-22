@@ -7,10 +7,12 @@ import { PASSO_FINAL } from "./regras";
 import type { CadastroValido } from "./cadastro";
 
 /** Banco do Nexo Demo (2026-11-27). Cada cadastro é uma linha e um acesso novo (ver o schema). */
-export async function cadastrar(d: CadastroValido): Promise<{ id: string; token: string }> {
+/** `passo` é o que a pessoa já tinha alcançado sem cadastro (desde 2026-12-22 ele vem no fecho). */
+export async function cadastrar(d: CadastroValido, passo = 0): Promise<{ id: string; token: string }> {
+  const agora = new Date();
   const [linha] = await db
     .insert(nexoDemoLeads)
-    .values({ token: novoToken(), nome: d.nome, email: d.email, empresa: d.empresa, celular: d.celular, linkedin: d.linkedin, cienciaEm: new Date() })
+    .values({ token: novoToken(), nome: d.nome, email: d.email, empresa: d.empresa, celular: d.celular, linkedin: d.linkedin, cienciaEm: agora, passo, passoEm: passo > 0 ? agora : null, concluiuEm: passo >= PASSO_FINAL ? agora : null })
     .returning({ id: nexoDemoLeads.id, token: nexoDemoLeads.token });
   return linha;
 }

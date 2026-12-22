@@ -13,16 +13,18 @@ import { TelaAlcada, TelaFornecedores, TelaSala, TelaSpend } from "./TelasPainei
 import { TelaFecho } from "./TelaFecho";
 import { Guia } from "./Guia";
 import { botao, botaoLinha } from "./pecas";
+import { registrarEvento } from "@/lib/eventos-cliente";
 
 /**
  * A moldura do Nexo Demo (2026-11-27): topo, menu, guia, a MIA flutuante e a
  * tela da vez. Guarda o estado da demonstração (redutor de
  * lib/nexo-demo/regras.ts), grava o avanço no navegador e avisa o servidor
- * do passo mais distante (só o índice).
+ * do passo mais distante (só o índice) de quem tem cadastro.
  */
-export type Acesso = { token: string; nome: string; empresa: string };
+/** `token` nulo: entrou sem cadastro (o padrão desde 2026-12-22). O cadastro, no fecho, troca o acesso sem remontar a tela. */
+export type Acesso = { token: string | null; nome: string; empresa: string };
 
-export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso; inicial: Estado; sair: () => void; guardar: (e: Estado) => void }) {
+export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { acesso: Acesso; cadastrou: (a: Acesso) => void; inicial: Estado; sair: () => void; guardar: (e: Estado) => void }) {
   const [e, despacharBase] = useReducer(reduzir, inicial);
   const fase = faseDe(e);
   const [tela, setTela] = useState<Tela>(fase === "fim" ? "fecho" : fase === "inicio" ? "mia" : (t.guia.fases[fase].tela as Tela));
@@ -35,12 +37,19 @@ export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso;
   const [hoje] = useState(() => new Date());
   const conteudo = useRef<HTMLDivElement>(null);
   const enviado = useRef(-1);
-  const primeiroNome = acesso.nome.trim().split(/\s+/)[0] || acesso.empresa;
+  const saudacao = acesso.nome.trim().split(/\s+/)[0] || acesso.empresa;
+  const primeiroNome = saudacao || t.app.visitante;
+  /* Conta quem CHEGA ao fim, com ou sem cadastro; recarregar já no fim não conta de novo. */
+  const faseAnterior = useRef(fase);
+  useEffect(() => {
+    if (fase === "fim" && faseAnterior.current !== "fim") registrarEvento("demo_concluiu");
+    faseAnterior.current = fase;
+  }, [fase]);
 
   useEffect(() => {
     guardar(e);
     const passo = FASES.indexOf(fase);
-    if (passo <= enviado.current) return;
+    if (!acesso.token || passo <= enviado.current) return;
     enviado.current = passo;
     void fetch("/api/nexo-demo/passo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: acesso.token, passo }), keepalive: true }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `guardar` é recriada a cada render do pai; o que importa é o estado.
@@ -125,7 +134,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso;
 
   const g = t.guia.fases[fase];
   const noDestino = tela === g.tela && (g.tela !== "cotacoes" || rfqAberta === NUMERO);
-  const props = { e, despachar, ir, empresa: acesso.empresa, nome: primeiroNome, hoje };
+  const props = { e, despachar, ir, nome: primeiroNome, hoje };
   const mia = { e, mensagens, perguntar };
   const itens: { id: string; rotulo: string }[] = t.app.menu.flatMap((m) => [...m.itens]);
   return (
@@ -137,7 +146,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso;
         <span className="ml-2 hidden text-xs text-fg-muted md:inline">{t.app.faixa}</span>
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden text-right leading-tight sm:block">
-            <p className="max-w-[22ch] truncate text-sm font-medium text-fg">{acesso.nome || acesso.empresa}</p>
+            <p className="max-w-[22ch] truncate text-sm font-medium text-fg">{acesso.nome || acesso.empresa || t.app.visitante}</p>
             <p className="max-w-[28ch] truncate text-[11px] text-fg-muted">{acesso.nome ? acesso.empresa : t.app.perfil}</p>
           </div>
           <a href={t.fecho.whatsappHref} target="_blank" rel="noopener noreferrer" className={`${botao} !px-3 !py-2`}>
@@ -190,7 +199,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso;
 
           <main id="conteudo" ref={conteudo} tabIndex={-1} className="flex-1 px-4 pb-28 pt-6 outline-none sm:px-6 sm:pt-8">
             <div className={`mx-auto flex flex-col gap-5 ${tela === "cotacoes" || tela === "requisicoes" ? "max-w-[1160px]" : "max-w-[980px]"}`}>
-              {tela === "mia" ? <TelaMia nome={primeiroNome} {...mia} /> : null}
+              {tela === "mia" ? <TelaMia nome={saudacao} {...mia} /> : null}
               {tela === "abrir" ? <TelaAbrirRc key={prefill.chave} {...props} prefill={prefill.valor} consumirPrefill={consumirPrefill} /> : null}
               {tela === "minhas" ? <TelaMinhas {...props} /> : null}
               {tela === "aprovacoes" ? <TelaAprovacoes {...props} abrirRfq={abrirMinhaRfq} filmeRc={filmeRc} consumirFilmeRc={() => setFilmeRc(false)} /> : null}
@@ -200,7 +209,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar }: { acesso: Acesso;
               {tela === "sala" ? <TelaSala {...props} /> : null}
               {tela === "fornecedores" ? <TelaFornecedores /> : null}
               {tela === "alcada" ? <TelaAlcada {...props} /> : null}
-              {tela === "fecho" ? <TelaFecho {...props} /> : null}
+              {tela === "fecho" ? <TelaFecho {...props} acesso={acesso} cadastrou={cadastrou} /> : null}
             </div>
           </main>
         </div>

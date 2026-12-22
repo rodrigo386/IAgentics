@@ -36,7 +36,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
   hero: {
     eyebrow: "Privacy",
     titulo: "Privacy Policy",
-    atualizado: "Last updated December 3, 2026",
+    atualizado: "Last updated December 22, 2026",
     lead: "This is a translation; the Portuguese version prevails. This page explains which data IAgentics collects, why, who we share it with, and how you can ask us to delete it. It is written in plain language, without unnecessary legalese.",
   },
   secoes: [
@@ -82,7 +82,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "Nexo Demo",
           texto:
-            "Name, email, company, mobile number and the LinkedIn profile you provide to enter the Nexo demonstration, the date of your acknowledgment and the furthest step you reached in it (for example, whether you opened the requisition or got to the purchase order). We use them to grant access, to email you the link back and for IAgentics sales contact, and they are stored in our database. What you type and click inside the demonstration stays in your browser only: its data is fictitious.",
+            "The Nexo demonstration opens without signing up. If you fill in the optional form at the end of it, we receive your name, email, company, mobile number and, if you provide it, your LinkedIn profile, the date of your acknowledgment and the furthest step you reached in it (for example, whether you opened the requisition or got to the purchase order). We use them to email you the link back and for IAgentics sales contact, and they are stored in our database. What you type and click inside the demonstration stays in your browser only: its data is fictitious.",
         },
         {
           termo: "Supplier finder (Buscador de fornecedores)",
@@ -112,7 +112,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "What happens on the courses, Challenge and Nexo Demo pages",
           texto:
-            "On the courses, Prova Real Challenge and Tax Reform calculator pages, and on the Nexo Demo entry page, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice, completes the sign-up or registration, asks for the access link or returns to the demo. On the Challenge and Nexo Demo forms, we also count which required field stopped the submission and why a submission was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
+            "On the courses, Prova Real Challenge and Tax Reform calculator and Nexo Demo pages, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice, completes the sign-up or registration, starts or finishes the demo, asks for the access link or returns to it. On the Challenge and Nexo Demo forms, we also count which required field stopped the submission and why a submission was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
         },
         {
           termo: "Google Analytics",

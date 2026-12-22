@@ -528,9 +528,9 @@ export function emailAvisoBuscador(lead: { nome: string; email: string; empresa:
 }
 
 /** Aviso ao comercial (2026-11-27): alguém entrou no Nexo Demo, ou chegou ao fim dele. Interno, sem moldura de marca. */
-export function emailAvisoNexoDemo(lead: { nome: string; email: string; empresa: string; celular: string; linkedin: string }, momento: "entrou" | "concluiu") {
+export function emailAvisoNexoDemo(lead: { nome: string; email: string; empresa: string; celular: string; linkedin: string }, momento: "entrou" | "concluiu" | "cadastrouNoFim") {
   const e = escapeHtml;
-  const titulo = momento === "entrou" ? "Novo cadastro no Nexo Demo" : "Concluiu o Nexo Demo";
+  const titulo = momento === "concluiu" ? "Concluiu o Nexo Demo" : "Novo cadastro no Nexo Demo";
   const linhas: [string, string][] = [
     ["Nome", lead.nome],
     ["Empresa", lead.empresa],
@@ -538,7 +538,7 @@ export function emailAvisoNexoDemo(lead: { nome: string; email: string; empresa:
     ["Celular", lead.celular],
     ["LinkedIn", lead.linkedin || "não informado"],
   ];
-  const nota = momento === "entrou" ? "Acabou de entrar na demonstração." : "Levou o processo até a ordem de compra. Bom momento para o contato.";
+  const nota = momento === "entrou" ? "Acabou de entrar na demonstração." : momento === "cadastrouNoFim" ? "Levou o processo até a ordem de compra e deixou o contato no fim. Bom momento para falar." : "Levou o processo até a ordem de compra. Bom momento para o contato.";
   return {
     assunto: `${titulo}: ${lead.nome}, ${lead.empresa}`,
     texto: [titulo, ...linhas.map(([k, v]) => `${k}: ${v}`), nota, `Painel: ${site.url}/admin/nexo-demo`].join("\n"),
