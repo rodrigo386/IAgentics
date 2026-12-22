@@ -51,17 +51,15 @@ export function Indice() {
   );
 }
 
-/** Quatro respostas do mesmo tamanho: a largura da letra se ajusta até cada
- *  uma ocupar a coluna inteira. */
-const LARGURAS = [125, 104, 71, 72];
+/** Quatro respostas curtas para o que a empresa pergunta primeiro. */
 export function Mudanca() {
   return (
     <section className={s.mudanca}>
       <h2>{t.mudanca.titulo}</h2>
       <ul>
-        {t.mudanca.itens.map((i, n) => (
+        {t.mudanca.itens.map((i) => (
           <li key={i.forte}>
-            <b style={varia({ "--largura": `${LARGURAS[n]}%` })}>{i.forte}</b>
+            <b>{i.forte}</b>
             <p>{i.texto}</p>
           </li>
         ))}

@@ -177,7 +177,7 @@ export type Posicao = { lugar: number; forca: number };
 
 /**
  * Onde cada proposta fica num critério: `lugar` a partir de 0 e `forca` de 0
- * (a pior da mesa) a 1 (a melhor). A página desenha a força como a LARGURA do
+ * (a pior da mesa) a 1 (a melhor). A página desenha a força como o TAMANHO do
  * nome do fornecedor. No empate, ganha o menor preço.
  */
 export function posicoes(propostas: Proposta[], criterio: Criterio): Record<string, Posicao> {

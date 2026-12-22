@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { comprarTemNexo } from "@/lib/comprar-tem-nexo/textos";
 import { Xis } from "./Xis";
 import s from "./cena.module.css";
@@ -28,11 +28,11 @@ export function Cena({ id, className, chave, children }: { id?: string; classNam
 
 /**
  * O título de uma etapa e, ao lado, o arquivo ou e-mail que ela aposenta. O
- * arquivo se fecha sozinho e o título alarga: o gesto da abertura, em pequeno.
+ * arquivo se fecha sozinho e o título cresce: o gesto da abertura, em pequeno.
  */
-export function Titulo({ children, sai, ate = 100 }: { children: string; sai: string; ate?: number }) {
+export function Titulo({ children, sai }: { children: string; sai: string }) {
   return (
-    <div className={s.cabeca} style={{ "--ate": `${ate}%` } as CSSProperties}>
+    <div className={s.cabeca}>
       <h2>{children}</h2>
       <Arquivo>{sai}</Arquivo>
     </div>

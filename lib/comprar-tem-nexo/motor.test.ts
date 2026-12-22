@@ -78,7 +78,7 @@ describe("simular", () => {
   });
 });
 
-describe("posicoes: a largura do nome na comparação", () => {
+describe("posicoes: o tamanho do nome na comparação", () => {
   const { propostas } = cotar("40 notebooks");
   const frente = (c: (typeof CRITERIOS)[number]) => {
     const p = posicoes(propostas, c);

@@ -1,14 +1,14 @@
 /* ---------- a última janela ---------- */
 .mesa { position: relative; container-type: inline-size; display: grid; place-items: center; min-height: 100svh; padding: 96px var(--borda); background: var(--mesa); overflow: clip; }
-.vazia { grid-area: 1 / 1; font-size: min(15.5cqw, 34svh); font-stretch: 100%; letter-spacing: -0.05em; line-height: 0.9; outline: none; animation: abrir 0.9s var(--mola) 0.35s both; }
+.vazia { grid-area: 1 / 1; font-size: min(11.4cqw, 26svh); letter-spacing: -0.03em; line-height: 1; outline: none; animation: abrir 0.9s var(--mola) 0.35s both; }
 .vazia[hidden] { display: none; }
-@keyframes abrir { from { font-stretch: 62%; opacity: 0; } 25% { opacity: 1; } }
+@keyframes abrir { from { scale: 0.86; opacity: 0; } }
 
-.pilha { grid-area: 1 / 1; position: relative; width: min(100%, 880px); }
+.pilha { grid-area: 1 / 1; position: relative; width: min(100%, 840px); }
 .janela {
   --vao: 22px;
-  position: absolute; inset: 0; background: #fff; color: var(--tinta);
-  border: 1px solid var(--contorno); box-shadow: 0 10px 34px rgb(19 23 35 / 0.16);
+  position: absolute; inset: 0; overflow: hidden; background: #fff; color: var(--tinta);
+  border: 1px solid var(--contorno); border-radius: 14px; box-shadow: 0 22px 60px -22px rgb(19 23 35 / 0.3);
   font: 400 20px/1.35 var(--velha);
   translate: calc(var(--i) * var(--vao) * -1) calc(var(--i) * var(--vao) * -1.5);
   transform-origin: calc(100% - 24px) 20px;
@@ -16,53 +16,54 @@
 }
 .frente { --i: 0; position: relative; }
 .pilha[data-fechada] .janela { scale: 0; opacity: 0; }
-.barra { display: flex; align-items: center; height: 40px; padding-left: 14px; background: var(--barra); border-bottom: 1px solid var(--fio); font-size: 18px; white-space: nowrap; }
+.barra { display: flex; align-items: center; height: 42px; padding-inline: 16px 11px; background: var(--barra); border-bottom: 1px solid var(--fio); font-size: 18px; white-space: nowrap; }
 .barra span { overflow: hidden; text-overflow: ellipsis; }
-.barra i { flex: none; margin-left: auto; align-self: stretch; width: 48px; display: grid; place-items: center; background: var(--violeta); color: #fff; cursor: pointer; --traco: 3; }
+.barra i { position: relative; flex: none; margin-left: auto; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; cursor: pointer; }
+.barra i::after { content: ""; position: absolute; inset: -9px; }
 .barra i:hover { background: var(--tinta); }
-.barra svg { width: 20px; height: 20px; }
-.conteudo { padding: clamp(24px, 4cqw, 48px); }
-.conteudo h2 { font-size: clamp(26px, 3.5cqw, 46px); font-weight: 400; letter-spacing: -0.015em; line-height: 1.16; text-wrap: pretty; }
+.barra svg { width: 16px; height: 16px; }
+.conteudo { padding: clamp(24px, 4cqw, 46px); }
+.conteudo h2 { font-size: clamp(25px, 3.1cqw, 42px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; text-wrap: pretty; }
 .conteudo > p { min-height: 1.35em; margin-top: 16px; font-size: 22px; color: var(--mudo); }
 .botoes { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; }
-.botoes button { min-width: 150px; min-height: 54px; padding-inline: 24px; border: 1px solid var(--contorno); background: var(--barra); font-size: 21px; }
+.botoes button { min-width: 150px; min-height: 54px; padding-inline: 26px; border: 1px solid var(--contorno); border-radius: 99px; background: var(--barra); font-size: 21px; transition: background-color 0.2s, border-color 0.2s; }
 .botoes button:hover { background: var(--fio); }
 .botoes button[data-forte] { border-color: var(--violeta); background: var(--violeta); color: #fff; font-weight: 700; }
 .botoes button[data-forte]:hover { border-color: var(--tinta); background: var(--tinta); }
-.janela :focus-visible { outline-color: var(--tinta); }
 
 /* ---------- a conversa ---------- */
-.conversar { container-type: inline-size; padding: clamp(64px, 11svh, 128px) var(--borda) clamp(72px, 12svh, 136px); background: var(--violeta); color: #fff; }
-.conversar h2 { font-size: min(11.6cqw, 220px); font-stretch: 100%; letter-spacing: -0.05em; line-height: 0.92; white-space: nowrap; }
-.lado { display: flex; justify-content: space-between; gap: 16px 48px; margin-top: 24px; font-size: clamp(18px, 1.6cqw, 25px); line-height: 1.36; }
-.lado p:first-child { max-width: 28em; text-wrap: pretty; }
+.conversar { container-type: inline-size; padding: clamp(72px, 12svh, 136px) var(--borda) clamp(76px, 13svh, 144px); background: var(--lilas); }
+.conversar h2 { font-size: min(8.6cqw, 164px); letter-spacing: -0.028em; line-height: 1; white-space: nowrap; }
+.lado { display: flex; justify-content: space-between; gap: 16px 48px; margin-top: 22px; font-size: clamp(18px, 1.5cqw, 24px); line-height: 1.46; color: var(--texto); }
+.lado p:first-child { max-width: 27em; text-wrap: pretty; }
 .lado p + p { flex: none; }
-.lado a { font-weight: 750; text-underline-offset: 5px; text-decoration-thickness: 2px; white-space: nowrap; }
-.conversar form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(24px, 3cqw, 56px); margin-top: clamp(44px, 9svh, 96px); }
+.lado a { font-weight: 560; color: var(--violeta); text-underline-offset: 5px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.conversar form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(18px, 1.8cqw, 32px); margin-top: clamp(40px, 7svh, 76px); }
 .campo { display: flex; flex-direction: column; }
 .campo[data-largo] { grid-column: 1 / -1; }
-.campo label { font-size: 19px; font-weight: 600; }
-.campo input, .campo textarea { width: 100%; padding: 8px 0 10px; border-bottom: 3px solid #fff; font-size: clamp(22px, 2.1cqw, 34px); font-weight: 650; font-stretch: 94%; letter-spacing: -0.015em; line-height: 1.25; outline: none; }
-.campo textarea { resize: vertical; min-height: 2.9em; field-sizing: content; }
-.campo ::placeholder { color: rgb(255 255 255 / 0.68); font-weight: 400; opacity: 1; }
-.campo :focus { box-shadow: 0 3px 0 #fff; }
-.campo [aria-invalid="true"] { border-bottom-style: dashed; }
-.campo p { margin-top: 8px; font-size: 18px; font-weight: 650; }
-.envio { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px 32px; }
-.envio button { flex: none; min-height: 72px; padding-inline: 40px; background: #fff; color: var(--violeta); font-size: 24px; font-weight: 800; }
-.envio button:hover { background: var(--tinta); color: #fff; }
+.campo label { padding-left: 24px; font-size: 18px; font-weight: 520; }
+.campo input, .campo textarea { width: 100%; margin-top: 8px; padding: 18px 24px; border-radius: 24px; background: #fff; font-size: clamp(19px, 1.6cqw, 26px); font-weight: 480; letter-spacing: -0.008em; line-height: 1.35; outline: none; transition: box-shadow 0.2s; }
+.campo textarea { resize: vertical; min-height: 4.2em; field-sizing: content; }
+.campo ::placeholder { color: var(--mudo); font-weight: 400; opacity: 1; }
+.campo :focus { box-shadow: 0 0 0 3px var(--violeta); }
+.campo [aria-invalid="true"] { box-shadow: 0 0 0 2px var(--tinta); }
+.campo [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--violeta); }
+.campo p { margin-top: 8px; padding-left: 24px; font-size: 18px; font-weight: 560; }
+.envio { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px 32px; margin-top: 8px; }
+.envio button { flex: none; min-height: 72px; padding-inline: 42px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 23px; font-weight: 600; transition: background-color 0.2s; }
+.envio button:hover { background: var(--tinta); }
 .envio button:disabled { opacity: 0.7; cursor: progress; }
-.envio p { max-width: 34em; font-size: 17px; }
-.falhou { grid-column: 1 / -1; font-weight: 650; }
-.sucesso { margin-top: clamp(44px, 9svh, 96px); max-width: 16em; font-size: clamp(30px, 4.6cqw, 80px); font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em; line-height: 1.04; }
+.envio p { max-width: 34em; font-size: 17px; color: var(--texto); }
+.falhou { grid-column: 1 / -1; font-weight: 560; }
+.sucesso { margin-top: clamp(40px, 8svh, 84px); max-width: 17em; font-size: clamp(28px, 3.7cqw, 66px); font-weight: 520; letter-spacing: -0.02em; line-height: 1.14; }
 
 @media (max-width: 899px) {
   .mesa { min-height: 92svh; padding-block: 200px 72px; }
   .janela { translate: 0 calc(var(--i) * -32px); }
-  .barra { height: 34px; font-size: 17px; }
+  .barra { height: 38px; font-size: 17px; }
   .botoes { flex-direction: column-reverse; }
-  .conversar h2 { white-space: normal; font-size: 17cqw; }
+  .conversar h2 { white-space: normal; font-size: 14.4cqw; }
   .lado { flex-direction: column; }
-  .conversar form { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .conversar form { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .envio { flex-direction: column; align-items: stretch; }
 }

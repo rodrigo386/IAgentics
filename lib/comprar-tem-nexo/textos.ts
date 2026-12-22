@@ -17,7 +17,7 @@ export const comprarTemNexo = {
     titulo: "Comprar tem Nexo | IAgentics",
     descricao: "Feche a planilha e o e-mail. No Nexo, sua empresa pede, cota, compara, aprova e compra em um lugar só, com agentes de IA fazendo o trabalho repetido.",
     /** A abertura fotografada em 1200 x 630. Mudou a manchete, refaça com nome novo. */
-    imagem: { url: "/comprar-tem-nexo-og-v1.png", width: 1200, height: 630, alt: "Comprar por planilha e por e-mail não tem nexo." },
+    imagem: { url: "/comprar-tem-nexo-og-v2.png", width: 1200, height: 630, alt: "Comprar por planilha e por e-mail não tem nexo." },
   },
   pular: "Ir para o conteúdo",
   topo: {
@@ -37,7 +37,7 @@ export const comprarTemNexo = {
   fora: {
     titulo: "Comprar por planilha e por e-mail não tem nexo.",
     partes: { comprar: "Comprar", planilha: "por planilha", e: "e", email: "por e-mail", nao: "não", tem: "tem", ne: "ne", o: "o." },
-    texto: "O Nexo reúne pedido, cotação, comparação, aprovação e ordem de compra em um lugar só. Agentes de IA fazem o trabalho repetido, e a sua equipe decide.",
+    texto: "No Nexo, a sua equipe pede, cota, compara, aprova e compra em um lugar só. Os agentes de IA fazem o trabalho repetido, e as pessoas decidem.",
     fechar: "Fechar a planilha e o e-mail",
     planilhas: ["compras_2026_v7_FINAL (2).xlsx", "compras_2026_v6_revisado.xlsx", "compras_2026_v5_usar_esta.xlsx", "compras_2026_v4_OLD.xlsx"],
     celulas: [
@@ -52,7 +52,7 @@ export const comprarTemNexo = {
   dentro: {
     titulo: { comprar: "Comprar", tem: "tem", ne: "Ne", o: "o." },
     lido: "Comprar tem Nexo.",
-    rotulo: "O que a sua empresa precisa comprar?",
+    rotulo: "Do que você precisa?",
     botao: "Pedir",
     exemplo: "40 notebooks para o time de vendas, até dia 20",
     exemplos: ["400 pares de luva nitrílica", "Limpeza predial por 12 meses", "6 fretes de SP para MG"],
@@ -83,7 +83,7 @@ export const comprarTemNexo = {
   },
   comparar: {
     titulo: "A comparação já sai pronta.",
-    texto: "A IA lê os anexos e pontua cada proposta por preço, prazo e condições. Quanto melhor a proposta, mais largo o nome.",
+    texto: "A IA lê os anexos e pontua cada proposta por preço, prazo e condições. Quanto melhor a proposta, maior o nome.",
     sai: "mapa_comparativo_v7_FINAL (2).xlsx",
     pergunta: "Comparar por",
     criterios: { preco: "Preço", prazo: "Entrega", pagamento: "Pagamento" },

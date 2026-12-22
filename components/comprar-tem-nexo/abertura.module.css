@@ -1,78 +1,78 @@
 /* A linha do tempo inteira sai de --p (0 a 1), que o Abertura.tsx escreve no
    .palco a cada quadro de rolagem. Cada peça lê o seu trecho dela. */
-.secao { position: relative; background: var(--violeta); }
+.secao { position: relative; background: var(--lilas); }
 
-/* Também na manchete: a de dentro fixa --p em 1, e a conta tem de ser refeita
-   onde --p muda. */
-.palco, .manchete {
-  --planilhas: clamp(0, var(--p) / 0.28, 1);
-  --comprar: clamp(0, (var(--p) - 0.14) / 0.24, 1);
-  --emails: clamp(0, (var(--p) - 0.36) / 0.24, 1);
-  --linha1: clamp(0, (var(--p) - 0.2) / 0.16, 1); /* só no celular */
-  --linha2: clamp(0, (var(--p) - 0.52) / 0.15, 1);
-  --nao: clamp(0, (var(--p) - 0.58) / 0.16, 1);
-  --porta: clamp(0, (var(--p) - 0.78) / 0.22, 1);
-}
 .palco {
-  --topo: 64px;
+  --planilhas: clamp(0, var(--p) / 0.28, 1);
+  --emails: clamp(0, (var(--p) - 0.36) / 0.2, 1);
+  --risca: clamp(0, (var(--p) - 0.52) / 0.08, 1);
+  --passo: clamp(0, (var(--p) - 0.6) / 0.17, 1);
+  --ida: calc(var(--passo) * var(--passo) * (3 - 2 * var(--passo))); /* sai e chega devagar */
+  --porta: clamp(0, (var(--p) - 0.78) / 0.22, 1);
+
+  --topo: 76px;
+  --pe: 150px;
+  --largo: calc(100cqw - 2 * var(--borda));
   position: relative;
   container-type: inline-size;
   overflow: clip;
 }
 .camada { position: relative; }
 .fora { background: var(--mesa); }
-.dentro { background: var(--violeta); color: #fff; }
+.dentro { background: var(--lilas); }
 .quadro { display: flex; flex-direction: column; min-height: 100svh; padding: var(--topo) var(--borda) 0; }
-/* A linha da compra (jornada.module.css) pousa aqui embaixo. */
-.dentro .quadro { padding-bottom: 68px; }
 
 /* ---------- topo ---------- */
-.topo { position: absolute; z-index: 3; inset: 0 0 auto; height: var(--topo); padding-inline: var(--borda); display: flex; align-items: center; justify-content: space-between; color: color-mix(in srgb, #fff calc(clamp(0, (var(--porta) - 0.8) / 0.12, 1) * 100%), var(--tinta)); }
-.logo { width: 136px; height: 44px; background: currentColor; mask: url(/iagentics-lockup.png) left center / contain no-repeat; }
-.topo nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 17px; font-weight: 600; }
+.topo { position: absolute; z-index: 3; inset: 0 0 auto; height: var(--topo); padding-inline: var(--borda); display: flex; align-items: center; justify-content: space-between; }
+.logo { width: 142px; height: 44px; background: currentColor; mask: url(/iagentics-lockup.png) left center / contain no-repeat; }
+.topo nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 17px; font-weight: 520; }
 .topo nav a { padding-block: 10px; text-decoration: none; }
-.topo nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.topo nav a:hover { color: var(--violeta); }
 
-/* ---------- a manchete ---------- */
+/* ---------- a frase, nas duas camadas ---------- */
+.manchete, .frase { font-size: var(--f); line-height: 1; letter-spacing: -0.022em; white-space: nowrap; text-wrap: nowrap; }
+/* "não tem nexo." e as duas janelas têm de caber na altura; a frase de dentro
+   só precisa caber na largura, em uma linha. As janelas crescem com a letra, e
+   abaixo do mínimo a abertura deixa de ficar presa (ver medir, no Abertura.tsx). */
 .manchete {
-  /* 2,57 é a soma das alturas das três linhas em unidades de --f; --pe, o que
-     sobra embaixo para o texto e os botões. */
-  --pe: 158px;
-  --f: clamp(min(17.5cqw, 88px), (100svh - var(--topo) - var(--pe)) / 2.57, 17.5cqw);
-  flex: none;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-  text-wrap: nowrap;
+  --f: min(var(--largo) / 9.8, (100svh - var(--topo) - var(--pe)) / 3.8);
+  --voz: 0.87;
+  --vao: clamp(8px, 1.6svh, 18px);
+  --linha-1: 126px;
+  --linha-2: 112px;
+  flex: 1 1 0; min-height: calc(var(--linha-1) + var(--linha-2) + var(--f) + 3 * var(--vao));
+  display: flex; flex-direction: column; padding-bottom: var(--vao);
 }
-.linhas { display: block; }
-.linha { display: flex; align-items: stretch; }
-.l1 { font-size: var(--f); line-height: 0.86; height: 0.86em; }
-.l2 { font-size: calc(var(--f) * 0.76); line-height: 1; height: 1.02em; margin-block: 0.1em 0.14em; }
-.l3 { font-size: calc(var(--f) * 0.86); line-height: 0.9; height: 0.92em; }
-/* A linha do meio some e a de baixo sobe. Do lado de fora isso é só desenho
-   (translate), para a rolagem não refazer o layout nem contar como salto; 0,87
-   é a altura da linha 2 em unidades de --f. Do lado de dentro ela já não existe. */
-.dentro .l2 { height: 0; margin-block: 0.115em 0; }
-.fora .l3 { translate: 0 calc(var(--f) * -0.8702 * var(--linha2)); }
-.comprar { flex: none; font-stretch: calc(62% + 63% * var(--comprar)); }
-.e { flex: none; font-stretch: 74%; opacity: calc(1 - var(--emails) * 1.2); }
-.nao { flex: none; overflow-x: clip; max-width: calc(1.6em * (1 - var(--nao))); font-stretch: 74%; opacity: calc(1 - var(--nao) * 1.5); }
-.tem { flex: none; font-stretch: calc(74% + 51% * var(--nao)); }
+.frase { --f: min(var(--largo) / 8.76, 27svh); --ida: 1; }
+
+.linhas { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: minmax(var(--linha-1), calc(var(--f) * 2)) minmax(var(--linha-2), calc(var(--f) * 1.62)) var(--f); align-content: center; gap: var(--vao); }
+.linha { display: flex; align-items: flex-end; min-height: 0; }
+.comprar, .tem, .nao, .e { flex: none; display: inline-block; }
+.comprar, .tem { transform-origin: 0 0; }
+/* Assenta "Comprar" e "e" na linha de base das frases das janelas. */
+.fora .comprar, .e { margin-bottom: calc(0.1em + 3 * var(--degrau)); }
+.fora .comprar { translate: calc(var(--comprar-x, 0px) * var(--ida)) calc(var(--comprar-y, 0px) * var(--ida)); }
+.fora .tem { translate: calc(var(--tem-x, 0px) * var(--ida)) calc(var(--tem-y, 0px) * var(--ida)); }
+.fora .comprar, .fora .tem { scale: calc(1 + (var(--cresce, 1) - 1) * var(--ida)); }
+.e { opacity: calc(1 - var(--emails) * 1.3); }
+.nao { position: relative; margin-right: 0.23em; opacity: calc(1.5 - var(--passo) * 3); }
+.risco { position: absolute; left: -5%; top: 41%; width: 110%; height: 0.3em; color: var(--violeta); overflow: visible; }
+.risco path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--risca)); opacity: calc(var(--risca) * 100); }
 
 /* n vira N quando o "não" sai. A largura acompanha as duas letras. */
-.n { display: inline-grid; justify-items: start; width: calc(0.45em + 0.503em * var(--nao)); }
-.n b { grid-area: 1 / 1; font-weight: inherit; opacity: calc(1 - var(--nao) * 2); }
-.n b + b { opacity: calc(var(--nao) * 2 - 1); }
+.n { display: inline-grid; justify-items: start; width: calc(0.575em + 0.13em * var(--ida)); }
+.n b { grid-area: 1 / 1; font-weight: inherit; opacity: calc(2.1 - var(--ida) * 3); }
+.n b + b { opacity: calc(var(--ida) * 3 - 1.1); }
 
-.x { position: relative; display: inline-block; width: 0.56em; height: 0.56em; margin-inline: 0.03em 0.045em; background: var(--violeta); color: #fff; }
-.x svg { position: absolute; inset: 6%; width: 88%; height: 88%; }
-.fora .x { cursor: pointer; animation: convidar 0.6s var(--mola) 1.5s 2; }
-@keyframes convidar { 40% { scale: 1.12; } }
-.dentro .x { background: #fff; color: var(--violeta); }
+.x { display: inline-grid; place-items: center; width: 0.54em; height: 0.54em; margin-inline: 0.055em 0.05em; vertical-align: middle; border-radius: 50%; background: var(--violeta); color: #fff; }
+.x svg { width: 74%; height: 74%; }
+.fora .x { cursor: pointer; animation: convidar 0.7s var(--mola) 1.5s 2; }
+@keyframes convidar { 40% { scale: 1.14; } }
 @media (hover: hover) { .fora .x:hover { background: var(--tinta); } }
 
 /* ---------- as janelas ---------- */
-.pilha { --degrau: 9px; position: relative; flex: 1 1 0; min-width: 0; margin-left: 44px; }
+.palco { --degrau: 9px; }
+.pilha { position: relative; flex: 1 1 0; align-self: stretch; min-width: 0; margin: 0 0 calc(3 * var(--degrau)) calc(3 * var(--degrau) + 22px); }
 .planilha { --fecha: var(--planilhas); }
 .email { --fecha: var(--emails); }
 .janela {
@@ -84,23 +84,25 @@
   translate: calc(var(--i) * var(--degrau) * -1) calc(var(--i) * var(--degrau));
   scale: calc(1 - var(--vai));
   opacity: calc((1 - var(--vai)) * 3);
-  transform-origin: calc(100% - 22px) 17px;
+  transform-origin: calc(100% - 20px) 18px;
   background: #fff; color: var(--tinta);
-  border: 1px solid var(--contorno);
-  box-shadow: 0 8px 28px rgb(19 23 35 / 0.14);
+  border: 1px solid var(--contorno); border-radius: 10px;
+  box-shadow: 0 10px 34px -10px rgb(19 23 35 / 0.2);
   font: 400 16px/1.25 var(--velha); letter-spacing: 0;
 }
 /* Ao chegar, as janelas se abrem uma sobre a outra, da versão mais velha para a
    mais nova. O texto da manchete já está na tela. */
-.janela { animation: abrir 0.26s var(--mola) calc((3 - var(--i)) * 80ms + var(--espera)) backwards; }
+.janela { animation: abrir 0.3s var(--mola) calc((3 - var(--i)) * 80ms + var(--espera)) backwards; }
 .planilha { --espera: 0.15s; }
 .email { --espera: 0.5s; }
-@keyframes abrir { from { scale: 0.7; opacity: 0; } }
-.titulo { flex: none; display: flex; align-items: center; height: 34px; padding-left: 12px; background: var(--barra); border-bottom: 1px solid var(--fio); }
+@keyframes abrir { from { scale: 0.8; opacity: 0; } }
+.titulo { flex: none; display: flex; align-items: center; height: 36px; padding-inline: 14px 8px; background: var(--barra); border-bottom: 1px solid var(--fio); }
 .titulo span { overflow: hidden; text-overflow: ellipsis; }
-.titulo i { flex: none; margin-left: auto; align-self: stretch; width: 44px; display: grid; place-items: center; background: var(--violeta); color: #fff; cursor: pointer; --traco: 3; }
+.titulo i { position: relative; flex: none; margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; cursor: pointer; }
+/* O alvo do clique é maior do que o desenho. */
+.titulo i::after { content: ""; position: absolute; inset: -8px; }
 .titulo i:hover { background: var(--tinta); }
-.titulo svg { width: 18px; height: 18px; }
+.titulo svg { width: 15px; height: 15px; }
 .corpo { position: relative; flex: 1; min-height: 0; color: var(--mudo); }
 .planilha .corpo { background-image: linear-gradient(to right, transparent calc(100% - 1px), var(--fio) 0), linear-gradient(to bottom, transparent calc(100% - 1px), var(--fio) 0); background-size: 20% 28px; }
 .celulas { display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -108,84 +110,76 @@
 .conversa { position: absolute; right: 24px; top: 0; bottom: 0; width: max-content; display: flex; flex-direction: column; justify-content: center; gap: 0.35em; }
 /* Desconta o degrau da pilha: a frase de cada versão fica exatamente atrás da
    frase da frente, e continua no lugar quando a janela de cima fecha. */
-.pedaco { position: absolute; left: calc(0.1em + var(--i) * var(--degrau)); bottom: calc(0.08em + var(--i) * var(--degrau)); font-size: min(60cqh, 17cqw); line-height: 0.95; letter-spacing: -0.045em; color: var(--tinta); }
-@container (max-height: 186px) { .celulas { display: none; } }
+.pedaco { position: absolute; left: calc(0.12em + var(--i) * var(--degrau)); bottom: calc(0.06em + var(--i) * var(--degrau)); font-size: min(calc(var(--f) * var(--voz)), 62cqh, 19cqw); line-height: 1; letter-spacing: -0.035em; color: var(--tinta); }
+@container (max-height: 178px) { .celulas { display: none; } }
 @container (max-height: 142px) { .conversa { display: none; } }
 @container (max-width: 760px) { .conversa { display: none; } }
 
 /* ---------- o pé do lado de fora ---------- */
-.pe { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding-block: 12px 16px; }
-.pe p { max-width: 37em; font-size: clamp(17px, 1.5cqw, 23px); line-height: 1.36; text-wrap: pretty; }
-.acoes { flex: none; display: flex; gap: 12px; font-size: 18px; font-weight: 700; }
-.acoes > * { display: flex; align-items: center; min-height: 58px; }
-.cheio { padding-inline: 26px; background: var(--tinta); color: #fff; text-decoration: none; }
-.cheio:hover { background: var(--violeta); }
-.fecharTudo { gap: 14px; padding-right: 22px; background: #fff; text-decoration: none; }
-.fecharTudo i { align-self: stretch; width: 58px; display: grid; place-items: center; background: var(--violeta); color: #fff; --traco: 3.4; }
-.fecharTudo svg { width: 28px; height: 28px; }
+.pe { flex: none; min-height: var(--pe); display: flex; align-items: center; justify-content: space-between; gap: 24px 56px; padding-block: 12px 18px; }
+.pe p { max-width: 33em; font-size: clamp(18px, 1.5cqw, 24px); line-height: 1.44; color: var(--texto); text-wrap: pretty; }
+.acoes { flex: none; display: flex; gap: 12px; font-size: 18px; font-weight: 600; }
+.acoes > * { display: flex; align-items: center; min-height: 60px; border-radius: 99px; text-decoration: none; transition: background-color 0.2s; }
+.cheio { padding-inline: 30px; background: var(--violeta); color: #fff; }
+.cheio:hover { background: var(--tinta); }
+.fecharTudo { gap: 14px; padding-inline: 10px 26px; background: #fff; }
+.fecharTudo i { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; transition: background-color 0.2s; }
+.fecharTudo svg { width: 26px; height: 26px; }
 .fecharTudo:hover i { background: var(--tinta); }
 
 /* ---------- o pedido, do lado de dentro ---------- */
-.pedido { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 12px 24px; }
-.pedido label { font-size: clamp(18px, 1.6cqw, 24px); font-weight: 600; }
-.campo { display: flex; align-items: stretch; gap: 16px; margin-top: 10px; border-bottom: 4px solid #fff; }
-.campo textarea { flex: 1; resize: none; field-sizing: content; overflow: hidden; min-width: 0; padding: 0.12em 0; font-size: clamp(24px, 4cqw, 60px); font-weight: 700; font-stretch: 88%; letter-spacing: -0.025em; line-height: 1.2; outline: none; }
+/* A linha da compra (jornada.module.css) pousa aqui embaixo. */
+.dentro .quadro { justify-content: center; gap: clamp(20px, 6.6svh, 68px); padding-bottom: 100px; }
+.pedido label { font-size: clamp(22px, 2.4cqw, 38px); font-weight: 520; letter-spacing: -0.012em; }
+.campo { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 12px 12px clamp(20px, 2.3cqw, 36px); border-radius: 34px; background: #fff; box-shadow: var(--sombra); transition: box-shadow 0.25s; }
+.campo:focus-within { box-shadow: 0 0 0 3px var(--violeta), var(--sombra); }
+.campo textarea { flex: 1; resize: none; field-sizing: content; overflow: hidden; min-width: 0; padding: 0.3em 0; font-size: clamp(22px, 2.9cqw, 46px); font-weight: 480; letter-spacing: -0.015em; line-height: 1.24; outline: none; }
 @supports not (field-sizing: content) { .campo textarea { overflow-y: auto; } }
-.campo:focus-within { box-shadow: 0 4px 0 #fff; }
-.campo button { flex: none; min-width: 132px; padding-inline: 28px; background: #fff; color: var(--violeta); font-size: 22px; font-weight: 800; }
-.campo button:hover { background: var(--tinta); color: #fff; }
-.campo button:focus-visible { outline-offset: -8px; }
-.aviso { min-height: 1.5em; margin-top: 10px; font-weight: 600; }
-.exemplos { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; }
-.exemplos button { text-align: left; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: rgb(255 255 255 / 0.5); }
-.exemplos button:hover { text-decoration-color: #fff; }
+.campo button { flex: none; min-width: 136px; min-height: 68px; padding-inline: 34px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 22px; font-weight: 600; transition: background-color 0.2s; }
+.campo button:hover { background: var(--tinta); }
+.aviso { min-height: 1.5em; margin-top: 10px; padding-left: clamp(20px, 2.3cqw, 36px); font-weight: 560; }
+.exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 18px; }
+.exemplos span { margin-right: 8px; color: var(--texto); }
+.exemplos button { min-height: 46px; padding: 6px 20px; border-radius: 99px; background: rgb(255 255 255 / 0.62); text-align: left; font-weight: 500; line-height: 1.25; transition: background-color 0.2s; }
+.exemplos button:hover { background: #fff; }
 
 /* ---------- celular: cada janela ganha a própria linha ---------- */
 @media (max-width: 899px) {
-  .palco { --topo: 56px; }
-  .dentro .quadro { padding-bottom: 60px; }
-  .manchete { --pe: 268px; --f: clamp(min(17.5cqw, 40px), (100svh - var(--topo) - var(--pe)) / 5.2, 17.5cqw); }
-  /* Solta (ver medir, no Abertura.tsx), a manchete não depende da altura da tela. */
-  .secao[data-solto] .manchete { --f: min(17.5cqw, 104px); }
-  .dentro .manchete.manchete { --f: 17.5cqw; }
+  .palco { --topo: 60px; --pe: 250px; --degrau: 5px; }
+  .manchete { --f: min(var(--largo) / 7.4, 24svh); --voz: 1; --vao: 12px; --linha-1: calc(var(--f) + 104px); --linha-2: 92px; }
+  /* Solta, a abertura não precisa caber na tela: as janelas crescem com a letra. */
+  .secao[data-solto] .manchete { --linha-1: calc(var(--f) * 2.3 + 44px); --linha-2: calc(var(--f) * 1.3 + 36px); }
+  .frase { --f: min(var(--largo) / 4.72, 30svh); white-space: normal; }
+  .comprar, .tem { white-space: nowrap; }
   .topo nav a:not(:last-child) { display: none; }
-  .logo { width: 122px; }
-  .l1 { flex-direction: column; height: auto; }
-  .l1 .comprar { height: 0.86em; font-stretch: calc(100% + 25% * var(--comprar)); }
-  .l1 .pilha { flex: none; height: 1.52em; margin: 0.16em 0 0 18px; }
-  .l2 { height: 2em; margin-block: 0.22em 0.26em; }
-  .fora .l2 { position: relative; z-index: 5; translate: 0 calc(var(--f) * -1.68 * var(--linha1)); }
-  .fora .l3 { translate: 0 calc(var(--f) * (-1.68 * var(--linha1) - 1.7974 * var(--linha2))); }
-  .l2 .pilha { margin-left: 26px; }
-  .e { align-self: center; }
-  .pilha { --degrau: 5px; }
-  .janela { font-size: 14px; }
-  .titulo { height: 28px; padding-left: 9px; }
-  .titulo i { width: 34px; }
+  .logo { width: 124px; }
+  .linhas { grid-template-rows: minmax(var(--linha-1), calc(var(--f) * 4.2)) minmax(var(--linha-2), calc(var(--f) * 3)) var(--f); }
+  .linha:first-child { flex-direction: column; align-items: stretch; }
+  .linha:first-child .comprar { align-self: flex-start; margin-bottom: 8px; }
+  .linha:first-child .pilha { margin-left: calc(3 * var(--degrau)); }
+  .pilha { margin-left: calc(3 * var(--degrau) + 8px); }
+  .fora .comprar, .e { margin-bottom: calc(0.08em + 3 * var(--degrau)); }
+  .janela { font-size: 14px; border-radius: 9px; }
+  .titulo { height: 30px; padding-inline: 10px 6px; }
+  .titulo i { width: 20px; height: 20px; }
   .planilha .corpo { background-size: 25% 22px; }
-  .pe { flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; }
+  .pe { flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; }
   .pe p { font-size: 17px; }
-  .acoes { flex-direction: column; gap: 8px; font-size: 17px; }
-  .acoes > * { min-height: 50px; }
+  .acoes { flex-direction: column; gap: 10px; font-size: 17px; }
+  .acoes > * { min-height: 52px; }
   .cheio { justify-content: center; order: -1; }
-  .fecharTudo { padding-right: 10px; font-size: min(17px, 5cqw); white-space: nowrap; }
-  .fecharTudo i { width: 50px; }
-  .campo { flex-wrap: wrap; border: 0; gap: 12px; }
-  .campo:focus-within { box-shadow: none; }
-  .campo textarea { flex-basis: 100%; min-height: 2.65em; border-bottom: 3px solid #fff; }
-  .campo button { width: 100%; min-height: 54px; }
-  .exemplos { font-size: 17px; gap: 10px 22px; }
-  .exemplos span { flex-basis: 100%; }
-}
-
-/* Celular baixo: dois exemplos, para nenhum ficar atrás da linha da compra. */
-@media (max-width: 899px) and (max-height: 620px) {
-  .exemplos button:last-child { display: none; }
-}
-
-/* Celular deitado ou zoom alto: nada fica preso, e a manchete segue a largura. */
-@media (max-width: 899px) and (max-height: 479px) {
-  .fora .manchete { --f: min(17.5cqw, 104px); }
+  .fecharTudo { padding-inline: 8px 16px; font-size: min(17px, 5cqw); white-space: nowrap; }
+  .fecharTudo i { width: 36px; height: 36px; }
+  .dentro .quadro { padding-bottom: 84px; }
+  .campo { flex-wrap: wrap; padding: 10px; border-radius: 28px; }
+  .campo textarea { flex-basis: 100%; min-height: 2.9em; padding: 0.3em 0.5em; }
+  .campo button { width: 100%; min-height: 54px; font-size: 20px; }
+  .aviso { padding-left: 14px; }
+  /* Uma fila só, que rola de lado: três linhas de exemplos não cabem na tela. */
+  .exemplos { flex-wrap: nowrap; gap: 8px; margin-inline: calc(var(--borda) * -1); padding: 6px var(--borda); overflow-x: auto; scrollbar-width: none; font-size: 16px; }
+  .exemplos > * { flex: none; }
+  .exemplos span { margin-right: 4px; }
+  .exemplos button { min-height: 44px; padding-inline: 16px; }
 }
 
 /* ---------- palco preso: só com JavaScript, movimento e altura ---------- */
@@ -195,8 +189,8 @@
   :global([data-anima]) .secao:not([data-solto]) .camada { position: absolute; inset: 0; }
   :global([data-anima]) .secao:not([data-solto]) .quadro { height: 100svh; }
   :global([data-anima]) .secao:not([data-solto]) .dentro {
-    clip-path: inset(calc(var(--porta-t, 50%) * (1 - var(--porta))) calc(var(--porta-r, 50%) * (1 - var(--porta))) calc(var(--porta-b, 50%) * (1 - var(--porta))) calc(var(--porta-l, 50%) * (1 - var(--porta))));
-    /* Invisível até a porta começar a abrir. */
+    clip-path: circle(calc(var(--porta-de, 40px) + (var(--porta-ate, 1500px) - var(--porta-de, 40px)) * var(--porta)) at var(--porta-x, 50%) var(--porta-y, 50%));
+    /* Invisível até o círculo começar a abrir. */
     opacity: calc((var(--p) - 0.775) * 1000);
   }
 }

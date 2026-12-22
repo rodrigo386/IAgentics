@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import { alcadaDe, CRITERIOS, posicoes, reais, resumir, type Campo, type Criterio } from "@/lib/comprar-tem-nexo/motor";
 import { comprarTemNexo } from "@/lib/comprar-tem-nexo/textos";
+import { Caneta } from "./Caneta";
 import { Cena, Titulo } from "./Cena";
 import { assinar, escolher, useCompra, vencedora } from "./estado";
 import s from "./jornada.module.css";
@@ -35,7 +36,6 @@ const ORDEM: Campo[] = ["quantidade", "item", "para", "prazo"];
 function Triar() {
   const { sim } = useCompra();
   const { texto, leitura, item, quantidade } = sim;
-  const digitos = String(quantidade).length;
 
   /* A frase cortada nos trechos que a triagem reconheceu. */
   const partes: { texto: string; campo?: Campo }[] = [];
@@ -55,8 +55,8 @@ function Triar() {
   ];
 
   return (
-    <Cena id="triar" className={`${s.etapa} ${s.indigo}`} chave={texto}>
-      <Titulo sai={t.triar.sai} ate={108}>{t.triar.titulo}</Titulo>
+    <Cena id="triar" className={`${s.etapa} ${s.triar}`} chave={texto}>
+      <Titulo sai={t.triar.sai}>{t.triar.titulo}</Titulo>
       <p className={s.apoio}>{t.triar.texto}</p>
       <div className={s.triagem}>
         <p className={s.frase}>
@@ -64,7 +64,7 @@ function Triar() {
           {partes.map((p, i) => (p.campo ? <mark key={i} style={varia({ "--i": ORDEM.indexOf(p.campo) })}>{p.texto}</mark> : <span key={i}>{p.texto}</span>))}
         </p>
         <dl>
-          <div className={s.numero} style={varia({ "--i": 0, "--largura": digitos <= 2 ? "125%" : digitos === 3 ? "92%" : "66%" })}>
+          <div className={s.numero} style={varia({ "--i": 0 })}>
             <dt>{t.triar.campos.quantidade}</dt>
             <dd>{quantidade.toLocaleString("pt-BR")}</dd>
           </div>
@@ -91,8 +91,8 @@ function Cotar() {
     .sort((a, b) => (a.proposta?.prazoDias ?? 999) - (b.proposta?.prazoDias ?? 999));
 
   return (
-    <Cena id="cotar" className={`${s.etapa} ${s.azul}`} chave={sim.texto}>
-      <Titulo sai={t.cotar.sai} ate={94}>{t.cotar.titulo}</Titulo>
+    <Cena id="cotar" className={`${s.etapa} ${s.cotar}`} chave={sim.texto}>
+      <Titulo sai={t.cotar.sai}>{t.cotar.titulo}</Titulo>
       <p className={s.apoio}>{t.cotar.texto}</p>
       <table className={s.cotacao}>
         <thead>
@@ -119,7 +119,7 @@ function Cotar() {
   );
 }
 
-/* ---------- 3. a comparação: o melhor é o nome mais largo ---------- */
+/* ---------- 3. a comparação: quanto melhor a proposta, maior o nome ---------- */
 
 function Comparar() {
   const compra = useCompra();
@@ -130,8 +130,8 @@ function Comparar() {
   const frente = sim.propostas.find((p) => lugar[p.id].lugar === 0)!;
 
   return (
-    <Cena id="comparar" className={`${s.etapa} ${s.ceu}`} chave={sim.texto}>
-      <Titulo sai={t.comparar.sai} ate={112}>{t.comparar.titulo}</Titulo>
+    <Cena id="comparar" className={`${s.etapa} ${s.comparar}`} chave={sim.texto}>
+      <Titulo sai={t.comparar.sai}>{t.comparar.titulo}</Titulo>
       <p className={s.apoio}>{t.comparar.texto}</p>
       <div className={s.criterios} role="group" aria-label={t.comparar.pergunta}>
         <span aria-hidden>{t.comparar.pergunta}</span>
@@ -141,13 +141,13 @@ function Comparar() {
       <ul className={s.disputa} style={varia({ "--n": sim.propostas.length })}>
         {sim.propostas.map((p) => (
           <li key={p.id} style={varia({ "--lugar": lugar[p.id].lugar, "--forca": lugar[p.id].forca })}>
-            <span className={s.nome}>{p.curto}</span>
+            <span className={s.nome}><span>{p.curto}{p.id === compra.escolhida && <Caneta traco="volta" className={s.volta} />}</span></span>
             <span className={s.valores}>
               <span data-ativo={criterio === "preco" ? "" : undefined}>{reais(p.total)}</span>
               <span data-ativo={criterio === "prazo" ? "" : undefined}>{t.comparar.criterios.prazo} {t.cotar.dias(p.prazoDias)}</span>
               <span data-ativo={criterio === "pagamento" ? "" : undefined}>{t.comparar.criterios.pagamento} {t.cotar.dias(p.pagamentoDias)}</span>
             </span>
-            <button type="button" aria-pressed={p.id === atual.id} aria-label={t.comparar.escolher(p.nome)} onClick={() => escolher(p.id)}>
+            <button type="button" aria-pressed={p.id === atual.id} data-sua={p.id === compra.escolhida ? "" : undefined} aria-label={t.comparar.escolher(p.nome)} onClick={() => escolher(p.id)}>
               {p.id !== atual.id ? t.comparar.acao : compra.escolhida ? t.comparar.escolhida : t.comparar.sugerida}
             </button>
           </li>
@@ -166,6 +166,7 @@ function Aprovar() {
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState(false);
   const campo = useRef<HTMLInputElement>(null);
+  const escrito = assinatura?.nome ?? nome;
 
   const enviar = (e: FormEvent) => {
     e.preventDefault();
@@ -177,18 +178,23 @@ function Aprovar() {
   };
 
   return (
-    <Cena id="aprovar" className={`${s.etapa} ${s.folha}`} chave={sim.texto}>
-      <Titulo sai={t.aprovar.sai} ate={125}>{t.aprovar.titulo}</Titulo>
+    <Cena id="aprovar" className={s.etapa} chave={sim.texto}>
+      <Titulo sai={t.aprovar.sai}>{t.aprovar.titulo}</Titulo>
       <p className={s.apoio}>{t.aprovar.texto}</p>
       <form className={s.assinatura} onSubmit={enviar} noValidate data-assinado={assinatura ? "" : undefined}>
         <p className={s.decisao}><b>{t.aprovar.resumo(reais(proposta.total), proposta.nome)}</b> {t.aprovar.alcada[alcadaDe(proposta.total)]}</p>
         <label htmlFor="assinatura">{t.aprovar.rotulo}</label>
-        <div className={s.caneta}>
-          <input
-            id="assinatura" ref={campo} value={assinatura?.nome ?? nome} readOnly={assinatura !== null} maxLength={40}
-            autoComplete="name" enterKeyHint="done" placeholder={t.aprovar.exemplo} aria-invalid={erro} aria-describedby="assinatura-aviso"
-            onChange={(e) => { setNome(e.target.value); setErro(false); }}
-          />
+        <div className={s.pauta}>
+          <Caneta traco="xis" className={s.aqui} />
+          <div className={s.firma} style={varia({ "--letras": escrito.length || 1 })}>
+            <input
+              id="assinatura" ref={campo} value={escrito} readOnly={assinatura !== null} maxLength={40}
+              autoComplete="name" enterKeyHint="done" placeholder={t.aprovar.exemplo} aria-invalid={erro} aria-describedby="assinatura-aviso"
+              onChange={(e) => { setNome(e.target.value); setErro(false); }}
+            />
+            {/* O nome de novo, invisível, só para a rubrica ter a largura dele. */}
+            {assinatura && <span aria-hidden>{assinatura.nome}<Caneta traco="rubrica" className={s.rubrica} /></span>}
+          </div>
           {!assinatura && <button type="submit">{t.aprovar.botao}</button>}
         </div>
         <p id="assinatura-aviso" role="status" className={s.recibo}>
@@ -217,8 +223,8 @@ function Comprar({ erps }: { erps: readonly LogoErp[] }) {
   };
 
   return (
-    <Cena id="comprar" className={`${s.etapa} ${s.violeta}`} chave={sim.texto}>
-      <Titulo sai={t.comprar.sai} ate={98}>{t.comprar.titulo}</Titulo>
+    <Cena id="comprar" className={s.etapa} chave={sim.texto}>
+      <Titulo sai={t.comprar.sai}>{t.comprar.titulo}</Titulo>
       <p className={s.apoio}>{t.comprar.texto}</p>
       <div className={s.ordem}>
         {assinatura
@@ -233,7 +239,7 @@ function Comprar({ erps }: { erps: readonly LogoErp[] }) {
           [campos.entrega, t.cotar.dias(p.prazoDias)],
           [campos.pagamento, t.cotar.dias(p.pagamentoDias)],
           [campos.aprovacao, assinatura?.nome ?? t.linha.esperando],
-        ].map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
+        ].map(([rotulo, valor]) => <div key={rotulo}><dt>{rotulo}</dt><dd data-mao={assinatura && rotulo === campos.aprovacao ? "" : undefined}>{valor}</dd></div>)}
       </dl>
       <div className={s.erps}>
         <p>{t.comprar.erps}</p>
@@ -247,6 +253,8 @@ function Comprar({ erps }: { erps: readonly LogoErp[] }) {
 
 /** As seções que contam como etapa; antes da primeira, a pessoa está no pedido. */
 const ETAPAS = ["triar", "cotar", "comparar", "aprovar", "comprar"] as const;
+/** Lugar da aprovação na linha, onde o nome aparece com a letra de quem assinou. */
+const APROVACAO = ETAPAS.indexOf("aprovar") + 1;
 
 function Linha() {
   const compra = useCompra();
@@ -281,7 +289,7 @@ function Linha() {
       {t.linha.etapas.map((nome, i) => (
         <li key={nome} data-feita={i <= atual ? "" : undefined} aria-current={i === atual ? "step" : undefined}>
           <span>{nome}</span>
-          <b>{i <= atual ? valores[i] : ""}</b>
+          <b data-mao={i === APROVACAO && assinatura ? "" : undefined}>{i <= atual ? valores[i] : ""}</b>
         </li>
       ))}
     </ol>

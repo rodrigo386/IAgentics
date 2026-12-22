@@ -1,43 +1,60 @@
 /* A base da página "Comprar tem Nexo". Vale só para o layout raiz dela: nada
    daqui alcança o site, e nada do site (globals.css, Tailwind) chega aqui.
 
-   O PRINCÍPIO DE MOVIMENTO é um só: fechar uma coisa abre espaço, e o que fica
-   ocupa esse espaço ficando mais LARGO (o eixo de largura da Archivo). */
+   DOIS MUNDOS. Do lado de fora, cinza, janela e letra de planilha. Do lado de
+   dentro, as cores da marca diluídas em branco, cantos redondos e letra de
+   traço aberto. O violeta cheio fica para o que se clica.
+
+   A CANETA (Caneta.tsx e a letra de mão) só aparece no que uma pessoa decide:
+   riscar o "não", escolher a proposta e assinar. */
 
 /* Registradas para o navegador saber interpolar. */
 @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --forca { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* O corpo da frase da abertura: registrada, vale o mesmo dentro das janelas. */
+@property --f { syntax: "<length>"; inherits: true; initial-value: 100px; }
 
 :root {
   /* Cores oficiais da IAgentics. */
   --violeta: #7607e8;
-  --indigo: #6020ee;
-  --azul: #6693f8;
-  --ceu: #55afed;
   --tinta: #131723;
   --papel: #f8f8f8;
   --folha: #ffffff;
+  /* As mesmas cores, diluídas: violeta, periwinkle, azul e céu entre 14% e 24%. */
+  --lilas: #ebdffc;
+  --bruma: #e5e3fd;
+  --azul: #dde7fd;
+  --ceu: #d6ecfb;
+  /* Um tom acima, para o que fica SOBRE um fundo claro. */
+  --lilas-forte: #cfb6f8;
+  --azul-forte: #b0c8fb;
   /* Só do lado de fora: a mesa de trabalho e as janelas. */
-  --mesa: #e6e8ef;
-  --barra: #f3f4f8;
-  --fio: #d3d7e1;
-  --contorno: #a9b0c1;
-  --mudo: #565c6c;
+  --mesa: #eceef3;
+  --barra: #f4f5f9;
+  --fio: #dcdfe8;
+  --contorno: #c5cad8;
 
-  --nexo: var(--fonte-nexo), "Arial Black", Arial, sans-serif;
+  --texto: #3b4154;
+  --mudo: #5c6275;
+  --regua: rgb(19 23 35 / 0.16);
+  --sombra: 0 18px 50px -18px rgb(70 20 140 / 0.28);
+
+  --nexo: var(--fonte-nexo), "Gill Sans", "Trebuchet MS", sans-serif;
   --velha: var(--fonte-velha), Calibri, Arial, sans-serif;
-  --borda: clamp(16px, 3.34vw, 72px);
+  --mao: var(--fonte-mao), "Bradley Hand", "Segoe Print", cursive;
+  --borda: clamp(18px, 3.34vw, 72px);
   --mola: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto;
   /* A linha da compra fica presa embaixo: o foco do teclado para acima dela. */
-  scroll-padding-bottom: 88px; }
+  scroll-padding-bottom: 110px; }
 body {
   background: var(--papel);
   color: var(--tinta);
-  font: 450 20px/1.45 var(--nexo);
+  font: 430 20px/1.5 var(--nexo);
+  font-variation-settings: "FLAR" 100, "VOLM" 100;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
@@ -45,15 +62,16 @@ body {
 
 ul, ol { list-style: none; }
 a { color: inherit; }
-img, svg { display: block; max-width: 100%; }
-button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; border: 0; border-radius: 0; background: none; appearance: none; }
+img, svg { display: block; }
+img { max-width: 100%; }
+button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; letter-spacing: inherit; border: 0; border-radius: 0; background: none; appearance: none; }
 button { cursor: pointer; }
-h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h1, h2, h3, h4 { font-weight: 560; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
 
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--violeta); outline-offset: 4px; }
 ::selection { background: var(--violeta); color: #fff; }
 
-.pular { position: fixed; z-index: 100; left: 12px; top: 12px; padding: 14px 20px; background: var(--tinta); color: #fff; transform: translateY(-200%); }
+.pular { position: fixed; z-index: 100; left: 12px; top: 12px; padding: 14px 24px; border-radius: 99px; background: var(--tinta); color: #fff; transform: translateY(-200%); }
 .pular:focus { transform: none; }
 
 /* Só para leitor de tela. */

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Archivo, Carlito } from "next/font/google";
+import { Carlito, Commissioner, Nothing_You_Could_Do } from "next/font/google";
 import { comprarTemNexo, site } from "@/lib/content";
 import "@/components/comprar-tem-nexo/base.css";
 
@@ -9,21 +9,23 @@ import "@/components/comprar-tem-nexo/base.css";
  * para não reaproveitar nada do frontend do site, então ela não carrega o
  * globals.css, as fontes, o menu nem o rodapé: tem documento próprio.
  *
- * Duas vozes. Archivo, que estica na largura, é o Nexo. Carlito tem as medidas
- * da letra padrão da planilha e do e-mail de escritório, e só aparece no que
- * fica para trás.
+ * Três vozes. Commissioner com o traço aberto nas pontas (eixos FLAR e VOLM) é
+ * o Nexo. Carlito tem as medidas da letra padrão da planilha e do e-mail de
+ * escritório, e só aparece no que fica para trás. A terceira é letra de mão, e
+ * só escreve o que uma PESSOA decide: a assinatura.
  *
  * Sem contador de visitas, Analytics nem pixel, porque é prévia. Se a página
  * for promovida, entram aqui <Beacon />, <GoogleAnalytics /> e
  * <MetricoolPixel />, como em components/site/Documento.tsx.
  */
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--fonte-nexo" });
+const commissioner = Commissioner({ subsets: ["latin"], axes: ["FLAR", "VOLM"], display: "swap", variable: "--fonte-nexo" });
 const carlito = Carlito({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--fonte-velha" });
+const mao = Nothing_You_Could_Do({ subsets: ["latin"], weight: "400", display: "swap", preload: false, variable: "--fonte-mao" });
 
 /* Sem openGraph aqui: ele é por página, como no resto do site. */
 export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
-export const viewport: Viewport = { themeColor: "#e6e8ef", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#eceef3", colorScheme: "light" };
 
 /* Marca, antes da primeira pintura, que a página pode se mover. Sem a marca
    (sem JavaScript ou com movimento reduzido no sistema) tudo aparece pronto e
@@ -32,7 +34,7 @@ const podeMover = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)do
 
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${carlito.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${commissioner.variable} ${carlito.variable} ${mao.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: podeMover }} />
       </head>

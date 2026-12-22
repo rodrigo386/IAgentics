@@ -35,15 +35,33 @@ test("fechar a planilha e o e-mail leva para dentro do Nexo, e voltar abre tudo 
   /* O botão fecha o resto, e o cursor cai no campo do pedido. */
   await page.getByRole("link", { name: "Fechar a planilha e o e-mail" }).click();
   await expect.poll(() => aberto(page)).toBe(1);
-  await expect(page.getByLabel("O que a sua empresa precisa comprar?")).toBeFocused();
+  await expect(page.getByLabel("Do que você precisa?")).toBeFocused();
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect.poll(() => aberto(page)).toBe(0);
 });
 
+test("a frase de fora pousa em cima da de dentro, e a abertura fica presa nas telas comuns", async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [1366, 625], [1280, 720], [768, 1024], [390, 664]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(ROTA);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const secao = document.querySelector<HTMLElement>("main section")!;
+      scrollTo(0, secao.offsetHeight - (secao.firstElementChild as HTMLElement).offsetHeight);
+    });
+    await expect.poll(() => aberto(page), `presa a ${width}x${height}`).toBe(1);
+    const distancia = await page.evaluate(() => Math.max(...["comprar", "tem"].map((nome) => {
+      const [fora, dentro] = [...document.querySelectorAll(`[data-peca="${nome}"]`)].map((e) => e.getBoundingClientRect());
+      return Math.max(Math.abs(fora.left - dentro.left), Math.abs(fora.top - dentro.top), Math.abs(fora.width - dentro.width));
+    })));
+    expect(distancia, `${width}x${height}`).toBeLessThan(1.5);
+  }
+});
+
 test("o pedido recusado diz o que faltou; o aceito vai do pedido à ordem de compra", async ({ page }) => {
   await page.goto(ROTA);
-  const campo = page.getByLabel("O que a sua empresa precisa comprar?");
+  const campo = page.getByLabel("Do que você precisa?");
   const pedir = page.getByRole("button", { name: "Pedir" });
   await campo.focus();
   await campo.fill("cimento para a obra");
@@ -71,8 +89,12 @@ test("o pedido recusado diz o que faltou; o aceito vai do pedido à ordem de com
   await expect(comparar.getByRole("status")).toHaveText(/^Entrega: .+ na frente\.$/);
   const outra = comparar.getByRole("button", { name: /^Escolher / }).and(comparar.locator('[aria-pressed="false"]')).first();
   const nome = (await outra.getAttribute("aria-label"))!.replace("Escolher ", "");
+  /* A caneta só circula o que a pessoa escolheu, nunca a sugestão da IA. */
+  await expect(comparar.locator("li svg")).toHaveCount(0);
   await outra.click();
   await expect(comparar.getByRole("button", { name: `Escolher ${nome}` })).toHaveText("Sua escolha");
+  await expect(comparar.locator("li", { hasText: "Sua escolha" }).locator("svg")).toHaveCount(1);
+  await expect(comparar.locator("li svg")).toHaveCount(1);
 
   /* Aprovar: sem nome não assina, e sem assinatura não há ordem. */
   const aprovar = etapa(page, "aprovar");

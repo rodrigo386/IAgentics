@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { comprarTemNexo } from "@/lib/comprar-tem-nexo/textos";
 import { PEDIDO_MAX, type Falta } from "@/lib/comprar-tem-nexo/motor";
+import { Caneta } from "./Caneta";
 import { pedir, useCompra } from "./estado";
 import { Xis } from "./Xis";
 import s from "./abertura.module.css";
 
 const { fora, dentro, topo, cta } = comprarTemNexo;
+const { partes } = fora;
 
 /** Onde a rolagem para quando a pessoa fecha só a planilha. */
 const SO_PLANILHA = 0.36;
@@ -21,9 +23,12 @@ const suave = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
  * linha do tempo (`--p`, de 0 a 1): rolar fecha as janelas, clicar num × rola
  * sozinho até o ponto certo. Voltar abre tudo de novo.
  *
- * O "x" de Nexo é o botão de fechar. Quando as janelas somem, ele cresce até
- * cobrir a tela: a camada de dentro é a mesma manchete, já pronta, recortada a
- * partir do quadrado do x.
+ * Fechadas as janelas, a caneta risca o "não" e "tem Nexo" ocupa o lugar que
+ * era da planilha. O "x" é o botão de fechar: dele nasce o círculo claro que
+ * abre o lado de dentro.
+ *
+ * As duas camadas escrevem a frase em lugares e tamanhos diferentes. `medir`
+ * calcula quanto cada pedaço de fora anda e cresce para cair em cima do de dentro.
  *
  * Sem JavaScript, com movimento reduzido ou quando o conteúdo não cabe na
  * tela, nada fica preso: as duas camadas aparecem uma embaixo da outra.
@@ -52,15 +57,31 @@ export function Abertura() {
     const medir = () => {
       // Texto ampliado ou tela baixa: se não cabe, solta o palco.
       sec.removeAttribute("data-solto");
-      const cabe = [camadaFora.current!, camadaDentro.current!].every((c) => c.firstElementChild!.scrollHeight <= c.firstElementChild!.clientHeight + 1);
+      const cabe = preso() && [camadaFora.current!, camadaDentro.current!].every((c) => c.firstElementChild!.scrollHeight <= c.firstElementChild!.clientHeight + 1);
       sec.toggleAttribute("data-solto", !cabe);
-      // A porta: o quadrado do x na camada de dentro, que já está na posição final.
-      const x = camadaDentro.current!.querySelector("[data-porta]")!.getBoundingClientRect();
+
+      // Com --p em 0, cada pedaço está no lugar de onde sai.
+      const guardar = (nome: string, valor: number, un = "px") => pal.style.setProperty(nome, `${valor}${un}`);
+      guardar("--p", 0, "");
+      const peca = (camada: HTMLElement, nome: string) => camada.querySelector<HTMLElement>(`[data-peca="${nome}"]`)!;
+      for (const nome of ["comprar", "tem"]) {
+        const de = peca(camadaFora.current!, nome).getBoundingClientRect();
+        const ate = peca(camadaDentro.current!, nome).getBoundingClientRect();
+        guardar(`--${nome}-x`, ate.left - de.left);
+        guardar(`--${nome}-y`, ate.top - de.top);
+      }
+      const letra = (camada: HTMLElement) => parseFloat(getComputedStyle(peca(camada, "comprar")).fontSize);
+      guardar("--cresce", letra(camadaDentro.current!) / letra(camadaFora.current!), "");
+
+      // O círculo começa do tamanho do x de dentro e termina no canto mais longe.
+      const x = peca(camadaDentro.current!, "x").getBoundingClientRect();
       const base = pal.getBoundingClientRect();
-      pal.style.setProperty("--porta-t", `${x.top - base.top}px`);
-      pal.style.setProperty("--porta-l", `${x.left - base.left}px`);
-      pal.style.setProperty("--porta-r", `${base.right - x.right}px`);
-      pal.style.setProperty("--porta-b", `${base.bottom - x.bottom}px`);
+      const cx = x.left + x.width / 2 - base.left;
+      const cy = x.top + x.height / 2 - base.top;
+      guardar("--porta-x", cx);
+      guardar("--porta-y", cy);
+      guardar("--porta-de", x.width / 2);
+      guardar("--porta-ate", Math.hypot(Math.max(cx, base.width - cx), Math.max(cy, base.height - cy)));
       andar();
     };
     const rolou = () => { quadro ||= requestAnimationFrame(andar); };
@@ -129,7 +150,20 @@ export function Abertura() {
           <div className={s.quadro}>
             <h1 className={s.manchete}>
               <span className="so-leitor">{fora.titulo}</span>
-              <Linhas aoFecharPlanilha={() => irPara(SO_PLANILHA, 1000)} aoFechar={entrar} />
+              <span className={s.linhas} aria-hidden>
+                <span className={s.linha}>
+                  <span className={s.comprar} data-peca="comprar">{partes.comprar}</span>
+                  <Pilha tipo="planilha" aoFechar={() => irPara(SO_PLANILHA, 1000)} />
+                </span>
+                <span className={s.linha}>
+                  <span className={s.e}>{partes.e}</span>
+                  <Pilha tipo="email" aoFechar={entrar} />
+                </span>
+                <span className={s.linha}>
+                  <span className={s.nao}>{partes.nao}<Caneta traco="risco" className={s.risco} /></span>
+                  <TemNexo aoFechar={entrar} />
+                </span>
+              </span>
             </h1>
             <div className={s.pe}>
               <p>{fora.texto}</p>
@@ -143,9 +177,11 @@ export function Abertura() {
 
         <div className={`${s.camada} ${s.dentro}`} id="pedir" ref={camadaDentro} onFocusCapture={focar(1)}>
           <div className={s.quadro}>
-            <h2 className={s.manchete} style={{ "--p": 1 } as CSSProperties}>
+            <h2 className={s.frase}>
               <span className="so-leitor">{dentro.lido}</span>
-              <Linhas dentro />
+              <span aria-hidden>
+                <span className={s.comprar} data-peca="comprar">{partes.comprar}</span> <TemNexo />
+              </span>
             </h2>
             <Pedido campo={campo} />
           </div>
@@ -155,29 +191,16 @@ export function Abertura() {
   );
 }
 
-/** As três linhas da manchete. As duas camadas usam o mesmo desenho, para o x
- *  de uma cair exatamente em cima do x da outra. */
-function Linhas({ dentro: ehDentro, aoFecharPlanilha, aoFechar }: { dentro?: boolean; aoFecharPlanilha?: () => void; aoFechar?: () => void }) {
-  const { partes } = fora;
+/** O fim da frase, igual nas duas camadas: do lado de fora o n vira N quando o
+ *  "não" sai, e o x é o botão de fechar. */
+function TemNexo({ aoFechar }: { aoFechar?: () => void }) {
   return (
-    <span className={s.linhas} aria-hidden>
-      <span className={`${s.linha} ${s.l1}`}>
-        <span className={s.comprar}>{partes.comprar}</span>
-        {!ehDentro && <Pilha tipo="planilha" aoFechar={aoFecharPlanilha!} />}
-      </span>
-      <span className={`${s.linha} ${s.l2}`}>
-        {!ehDentro && <><span className={s.e}>{partes.e}</span><Pilha tipo="email" aoFechar={aoFechar!} /></>}
-      </span>
-      <span className={`${s.linha} ${s.l3}`}>
-        <span className={s.nao}>{partes.nao}&nbsp;</span>
-        <span className={s.tem}>
-          {partes.tem}{" "}
-          <span className={s.n}><b>{partes.ne[0]}</b><b>{dentro.titulo.ne[0]}</b></span>
-          {partes.ne[1]}
-          <span className={s.x} data-porta={ehDentro ? "" : undefined} onClick={aoFechar}><Xis /></span>
-          {partes.o}
-        </span>
-      </span>
+    <span className={s.tem} data-peca="tem">
+      {partes.tem}{" "}
+      <span className={s.n}><b>{partes.ne[0]}</b><b>{dentro.titulo.ne[0]}</b></span>
+      {partes.ne[1]}
+      <span className={s.x} data-peca="x" onClick={aoFechar}><Xis /></span>
+      {partes.o}
     </span>
   );
 }
@@ -194,7 +217,7 @@ function Pilha({ tipo, aoFechar }: { tipo: "planilha" | "email"; aoFechar: () =>
             {tipo === "planilha"
               ? <span className={s.celulas}>{fora.celulas.flat().map((c, j) => <span key={j}>{c}</span>)}</span>
               : <span className={s.conversa}>{fora.conversa.slice(i).map((l) => <span key={l}>{l}</span>)}</span>}
-            <span className={s.pedaco}>{fora.partes[tipo]}</span>
+            <span className={s.pedaco}>{partes[tipo]}</span>
           </span>
         </span>
       ))}
