@@ -13,7 +13,7 @@
  * (sai "CALCULO_SIMULADO"). O que se confere é a MECÂNICA (base, redução,
  * arredondamento, IBS estadual + municipal), não o valor das alíquotas.
  *
- * Como rodar (Java 21):
+ * Como rodar (Java 25 desde a versão 1.7.0 da Receita):
  *   git clone https://github.com/ReceitaFederal/calculadora-rtc-regime-regular rr && cd rr
  *   mkdir -p calculadora/db && ./mvnw flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf
  *   ./mvnw -DskipTests package && java -jar target/api-regime-geral.jar --spring.profiles.active=offline --server.port=8099

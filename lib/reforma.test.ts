@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ANOS,
+  CBS_REFERENCIA,
+  IBS_REFERENCIA,
   REDUCOES,
   aliquotasDoAno,
   calcular,
@@ -115,7 +117,6 @@ describe("textos da página (regras de texto do Rodrigo)", async () => {
     }
   });
   it("a FAQ cita os mesmos números que a conta usa", async () => {
-    const { CBS_REFERENCIA, IBS_REFERENCIA } = await import("./reforma");
     const f = reforma.faq.map((x) => x.resposta).join(" ");
     expect(f).toContain(`${String(CBS_REFERENCIA).replace(".", ",")}%`);
     expect(f).toContain(`${String(IBS_REFERENCIA).replace(".", ",")}%`);
@@ -138,9 +139,9 @@ describe("conferência com a calculadora da Receita Federal", async () => {
     expect(new Set(casos.map((c) => c.reducao)).size).toBe(REDUCOES.length);
   });
   it.each(casos)("$ano, redução $reducao%, base $base: crédito igual ao IBS + CBS da Receita", (c) => {
-    // Confere a MECÂNICA, com as alíquotas que foram mandadas à Receita em 2026-11-19
-    // (CBS de 11,3%, antes de o Senado fixar 10,5%). O valor vigente é testado acima.
-    const ref = { cbs: 11.3, ibs: 18.7 };
+    // Confere a MECÂNICA, com as alíquotas de referência vigentes, as mesmas que
+    // scripts/conferir-receita.ts manda à Receita (aliquotasNominais).
+    const ref = { cbs: CBS_REFERENCIA, ibs: IBS_REFERENCIA };
     expect(aliquotasDoAno(c.ano, ref.cbs, ref.ibs)).toEqual({ cbs: c.cbs, ibs: c.ibs });
     const imposto = Math.round((c.vCBS + c.vIBS) * 100) / 100;
     const { resultados } = calcular({

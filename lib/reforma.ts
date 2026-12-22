@@ -99,30 +99,44 @@ export function taxaEfetiva(c: Pick<Cenario, "ano" | "reducao" | "cbsRef" | "ibs
 }
 
 /**
- * Arredondamento como o da calculadora da Receita (ADR003 dela): a CBS e o IBS
- * da nota são arredondados ao centavo separadamente, "meio para o par" (HALF_EVEN). Contas em BigInt, com a
- * alíquota em milionésimos de ponto percentual, para não herdar erro de ponto
- * flutuante. Conferido em lib/reforma-receita.json (scripts/conferir-receita.ts).
+ * Arredondamento como o da calculadora da Receita (ADR003 dela, reescrita em
+ * 2026-11-17, versão 1.7.2): cada número publicado é arredondado uma vez e é ele
+ * que entra na conta seguinte. A alíquota efetiva (alíquota × (1 − redução)) sai
+ * com 4 casas; a CBS, o IBS estadual e o IBS municipal da nota são arredondados
+ * ao centavo cada um, "meio para o par" (HALF_EVEN), e o IBS é a soma dos dois.
+ * Contas em BigInt, com a alíquota em milionésimos de ponto percentual, para não
+ * herdar erro de ponto flutuante. Conferido em lib/reforma-receita.json
+ * (scripts/conferir-receita.ts).
  */
 const ESCALA = 1_000_000n;
-function centavosDoTributo(baseCentavos: bigint, aliquotaPct: number): bigint {
-  const num = baseCentavos * BigInt(Math.round(aliquotaPct * 1_000_000));
-  const den = 100n * ESCALA;
-  const q = num / den;
-  const resto = num - q * den;
-  if (resto * 2n > den || (resto * 2n === den && q % 2n === 1n)) return q + 1n;
+
+/** Meio para o par: n / d com d > 0. */
+function divParPar(n: bigint, d: bigint): bigint {
+  const q = n / d;
+  const resto = n - q * d;
+  if (resto * 2n > d || (resto * 2n === d && q % 2n === 1n)) return q + 1n;
   return q;
+}
+
+/** Alíquota efetiva publicada: aliquota × (100 − reducao) / 100, com 4 casas. */
+function aliquotaEfetiva(aliquotaPct: number, reducao: number): number {
+  const ppm = BigInt(Math.round(aliquotaPct * 1_000_000)) * BigInt(100 - reducao);
+  return Number(divParPar(ppm, 10_000n)) / 10_000;
+}
+function centavosDoTributo(baseCentavos: bigint, aliquotaPct: number): bigint {
+  return divParPar(baseCentavos * BigInt(Math.round(aliquotaPct * 1_000_000)), 100n * ESCALA);
 }
 
 /**
  * IBS e CBS destacados numa nota cujo TOTAL é `valor` (o comprador digita o
  * total). Acha a base que, somada aos tributos arredondados um a um, dá o
- * total; o crédito é a soma desses tributos. O IBS entra como um valor só
- * (estadual + municipal), que é o total que a Receita devolve (vIBS).
+ * total; o crédito é a soma desses tributos. O IBS é a soma do estadual e do
+ * municipal, cada um arredondado sozinho (vIBS = vIBSUF + vIBSMun na Receita);
+ * o split é metade e metade, o mesmo que scripts/conferir-receita.ts manda.
  */
 function impostoDestacado(valor: number, cbsEf: number, ibsEf: number): number {
   const total = BigInt(Math.round(valor * 100));
-  const componentes = [cbsEf, ibsEf];
+  const componentes = [cbsEf, ibsEf / 2, ibsEf / 2];
   const imposto = (b: bigint) => componentes.reduce((s, a) => s + centavosDoTributo(b, a), 0n);
   const t = (cbsEf + ibsEf) / 100;
   const chute = BigInt(Math.round(Number(total) / (1 + t)));
@@ -141,12 +155,11 @@ function impostoDestacado(valor: number, cbsEf: number, ibsEf: number): number {
 export function calcular(c: Cenario): { taxa: number; resultados: Resultado[]; diferencaAnual: number | null } {
   const taxa = taxaEfetiva(c);
   const { cbs, ibs } = aliquotasDoAno(c.ano, c.cbsRef, c.ibsRef);
-  const fator = (100 - c.reducao) / 100;
   const base = c.cotacoes.map((q) => {
     let credito = 0;
     if (c.compradorCredita) {
       if (q.regime === "simples_das") credito = (q.valor * (q.percentualSimples ?? 0)) / 100;
-      else credito = impostoDestacado(q.valor, cbs * fator, ibs * fator);
+      else credito = impostoDestacado(q.valor, aliquotaEfetiva(cbs, c.reducao), aliquotaEfetiva(ibs / 2, c.reducao) * 2);
     }
     credito = arred(credito);
     return { q, credito, liquido: arred(q.valor - credito) };
