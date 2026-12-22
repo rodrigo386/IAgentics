@@ -98,10 +98,11 @@ export const comprarTemNexo = {
     texto: "Os agentes chegam até aqui. O Nexo mostra as propostas, o histórico e o motivo de a decisão ser sua. A assinatura é de uma pessoa e fica registrada.",
     sai: "RES: pode aprovar? (3º lembrete)",
     resumo: (total: string, fornecedor: string) => `${total} na ${fornecedor}.`,
+    /* \u00a0 segura o valor junto do R$ na quebra de linha. */
     alcada: [
-      "Até R$ 10.000, decide o gestor da área. Nesta compra, é você.",
-      "De R$ 10.000 a R$ 100.000, decide a gerência de Compras. Nesta compra, é você.",
-      "Acima de R$ 100.000, decide a diretoria financeira. Nesta compra, é você.",
+      "Até R$\u00a010.000, decide o gestor da área. Nesta compra, é você.",
+      "De R$\u00a010.000 a R$\u00a0100.000, decide a gerência de Compras. Nesta compra, é você.",
+      "Acima de R$\u00a0100.000, decide a diretoria financeira. Nesta compra, é você.",
     ],
     rotulo: "Assine com o seu nome",
     exemplo: "Seu nome",
