@@ -14,7 +14,9 @@ import { PainelNexo } from "./PainelNexo";
  * onde documentos de Compras deslizam; tudo `aria-hidden`, parado sob reduced
  * motion. PRIMEIRO o painel da MIA (`PainelNexo`), depois a manchete, o texto
  * e os dois botões (ordem pedida pelo Rodrigo na promoção: "aparecer primeiro
- * a animação e depois o texto"). Os clientes fecham a seção. A faixa de
+ * a animação e depois o texto"). No CELULAR é o contrário desde 2026-12-22 (a
+ * pedido dele): manchete e botões primeiro, para a demo aparecer sem rolar; a
+ * troca é só visual (`max-sm:order-*`). Os clientes fecham a seção. A faixa de
  * parcerias saiu do hero com esta versão.
  *
  * Da exa ficaram a estrutura e o movimento. A serifa da manchete não veio: o
@@ -72,11 +74,11 @@ export function HeroPalco() {
       </div>
 
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-[1400px] flex-col items-center px-5 pb-14 pt-24 text-center sm:px-8 sm:pt-28">
-        <div className="hero-fade flex w-full justify-center" style={{ animationDelay: "60ms" }}>
+        <div className="hero-fade flex w-full justify-center max-sm:order-1 max-sm:mt-12" style={{ animationDelay: "60ms" }}>
           <PainelNexo />
         </div>
 
-        <h1 className="mt-14 font-medium tracking-[-0.03em]">
+        <h1 className="mt-14 font-medium max-sm:mt-4 tracking-[-0.03em]">
           {hero.headline.map((linha, i) => (
             <Fragment key={linha}>
               <span className="block overflow-hidden pb-[0.08em]">
@@ -114,7 +116,7 @@ export function HeroPalco() {
           </a>
         </div>
 
-        <div className="mt-16 w-full max-w-[900px]">
+        <div className="mt-16 w-full max-w-[900px] max-sm:order-2">
           <p className="hero-fade mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand-ink/60" style={{ animationDelay: "540ms" }}>
             {clientes.label}
           </p>

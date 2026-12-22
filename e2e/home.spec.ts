@@ -61,6 +61,20 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   }
 });
 
+test("no celular a manchete e o botão da demo aparecem sem rolar; no computador o painel vem primeiro", async ({ page }) => {
+  const topo = async (seletor: string) => (await page.locator(seletor).first().boundingBox())!;
+  const DEMO = '#topo a[href="/nexo/demo"]';
+  for (const rota of ["/", "/en"]) {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(rota);
+    const demo = await topo(DEMO);
+    expect(demo.y + demo.height).toBeLessThan(640);
+    expect((await topo("#topo [role=tabpanel]")).y).toBeGreaterThan(demo.y);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect((await topo("#topo [role=tabpanel]")).y).toBeLessThan((await topo("#topo h1")).y);
+  }
+});
+
 test("a hero em inglês traz o painel da MIA em inglês", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("section#topo")).toHaveClass(/palco-branco/);
