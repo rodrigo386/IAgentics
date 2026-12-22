@@ -1,0 +1,202 @@
+/* A linha do tempo inteira sai de --p (0 a 1), que o Abertura.tsx escreve no
+   .palco a cada quadro de rolagem. Cada peça lê o seu trecho dela. */
+.secao { position: relative; background: var(--violeta); }
+
+/* Também na manchete: a de dentro fixa --p em 1, e a conta tem de ser refeita
+   onde --p muda. */
+.palco, .manchete {
+  --planilhas: clamp(0, var(--p) / 0.28, 1);
+  --comprar: clamp(0, (var(--p) - 0.14) / 0.24, 1);
+  --emails: clamp(0, (var(--p) - 0.36) / 0.24, 1);
+  --linha1: clamp(0, (var(--p) - 0.2) / 0.16, 1); /* só no celular */
+  --linha2: clamp(0, (var(--p) - 0.52) / 0.15, 1);
+  --nao: clamp(0, (var(--p) - 0.58) / 0.16, 1);
+  --porta: clamp(0, (var(--p) - 0.78) / 0.22, 1);
+}
+.palco {
+  --topo: 64px;
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+}
+.camada { position: relative; }
+.fora { background: var(--mesa); }
+.dentro { background: var(--violeta); color: #fff; }
+.quadro { display: flex; flex-direction: column; min-height: 100svh; padding: var(--topo) var(--borda) 0; }
+/* A linha da compra (jornada.module.css) pousa aqui embaixo. */
+.dentro .quadro { padding-bottom: 68px; }
+
+/* ---------- topo ---------- */
+.topo { position: absolute; z-index: 3; inset: 0 0 auto; height: var(--topo); padding-inline: var(--borda); display: flex; align-items: center; justify-content: space-between; color: color-mix(in srgb, #fff calc(clamp(0, (var(--porta) - 0.8) / 0.12, 1) * 100%), var(--tinta)); }
+.logo { width: 136px; height: 44px; background: currentColor; mask: url(/iagentics-lockup.png) left center / contain no-repeat; }
+.topo nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 17px; font-weight: 600; }
+.topo nav a { padding-block: 10px; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* ---------- a manchete ---------- */
+.manchete {
+  /* 2,57 é a soma das alturas das três linhas em unidades de --f; --pe, o que
+     sobra embaixo para o texto e os botões. */
+  --pe: 158px;
+  --f: clamp(min(17.5cqw, 88px), (100svh - var(--topo) - var(--pe)) / 2.57, 17.5cqw);
+  flex: none;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.linhas { display: block; }
+.linha { display: flex; align-items: stretch; }
+.l1 { font-size: var(--f); line-height: 0.86; height: 0.86em; }
+.l2 { font-size: calc(var(--f) * 0.76); line-height: 1; height: 1.02em; margin-block: 0.1em 0.14em; }
+.l3 { font-size: calc(var(--f) * 0.86); line-height: 0.9; height: 0.92em; }
+/* A linha do meio some e a de baixo sobe. Do lado de fora isso é só desenho
+   (translate), para a rolagem não refazer o layout nem contar como salto; 0,87
+   é a altura da linha 2 em unidades de --f. Do lado de dentro ela já não existe. */
+.dentro .l2 { height: 0; margin-block: 0.115em 0; }
+.fora .l3 { translate: 0 calc(var(--f) * -0.8702 * var(--linha2)); }
+.comprar { flex: none; font-stretch: calc(62% + 63% * var(--comprar)); }
+.e { flex: none; font-stretch: 74%; opacity: calc(1 - var(--emails) * 1.2); }
+.nao { flex: none; overflow-x: clip; max-width: calc(1.6em * (1 - var(--nao))); font-stretch: 74%; opacity: calc(1 - var(--nao) * 1.5); }
+.tem { flex: none; font-stretch: calc(74% + 51% * var(--nao)); }
+
+/* n vira N quando o "não" sai. A largura acompanha as duas letras. */
+.n { display: inline-grid; justify-items: start; width: calc(0.45em + 0.503em * var(--nao)); }
+.n b { grid-area: 1 / 1; font-weight: inherit; opacity: calc(1 - var(--nao) * 2); }
+.n b + b { opacity: calc(var(--nao) * 2 - 1); }
+
+.x { position: relative; display: inline-block; width: 0.56em; height: 0.56em; margin-inline: 0.03em 0.045em; background: var(--violeta); color: #fff; }
+.x svg { position: absolute; inset: 6%; width: 88%; height: 88%; }
+.fora .x { cursor: pointer; animation: convidar 0.6s var(--mola) 1.5s 2; }
+@keyframes convidar { 40% { scale: 1.12; } }
+.dentro .x { background: #fff; color: var(--violeta); }
+@media (hover: hover) { .fora .x:hover { background: var(--tinta); } }
+
+/* ---------- as janelas ---------- */
+.pilha { --degrau: 9px; position: relative; flex: 1 1 0; min-width: 0; margin-left: 44px; }
+.planilha { --fecha: var(--planilhas); }
+.email { --fecha: var(--emails); }
+.janela {
+  /* Quatro janelas dividem o trecho: a da frente (0) fecha primeiro. */
+  --vai: clamp(0, var(--fecha) * 4 - var(--i), 1);
+  position: absolute; inset: 0; z-index: calc(4 - var(--i));
+  display: flex; flex-direction: column; overflow: hidden;
+  container-type: size;
+  translate: calc(var(--i) * var(--degrau) * -1) calc(var(--i) * var(--degrau));
+  scale: calc(1 - var(--vai));
+  opacity: calc((1 - var(--vai)) * 3);
+  transform-origin: calc(100% - 22px) 17px;
+  background: #fff; color: var(--tinta);
+  border: 1px solid var(--contorno);
+  box-shadow: 0 8px 28px rgb(19 23 35 / 0.14);
+  font: 400 16px/1.25 var(--velha); letter-spacing: 0;
+}
+/* Ao chegar, as janelas se abrem uma sobre a outra, da versão mais velha para a
+   mais nova. O texto da manchete já está na tela. */
+.janela { animation: abrir 0.26s var(--mola) calc((3 - var(--i)) * 80ms + var(--espera)) backwards; }
+.planilha { --espera: 0.15s; }
+.email { --espera: 0.5s; }
+@keyframes abrir { from { scale: 0.7; opacity: 0; } }
+.titulo { flex: none; display: flex; align-items: center; height: 34px; padding-left: 12px; background: var(--barra); border-bottom: 1px solid var(--fio); }
+.titulo span { overflow: hidden; text-overflow: ellipsis; }
+.titulo i { flex: none; margin-left: auto; align-self: stretch; width: 44px; display: grid; place-items: center; background: var(--violeta); color: #fff; cursor: pointer; --traco: 3; }
+.titulo i:hover { background: var(--tinta); }
+.titulo svg { width: 18px; height: 18px; }
+.corpo { position: relative; flex: 1; min-height: 0; color: var(--mudo); }
+.planilha .corpo { background-image: linear-gradient(to right, transparent calc(100% - 1px), var(--fio) 0), linear-gradient(to bottom, transparent calc(100% - 1px), var(--fio) 0); background-size: 20% 28px; }
+.celulas { display: grid; grid-template-columns: repeat(5, 1fr); }
+.celulas span { height: 28px; line-height: 28px; padding-inline: 8px; overflow: hidden; }
+.conversa { position: absolute; right: 24px; top: 0; bottom: 0; width: max-content; display: flex; flex-direction: column; justify-content: center; gap: 0.35em; }
+/* Desconta o degrau da pilha: a frase de cada versão fica exatamente atrás da
+   frase da frente, e continua no lugar quando a janela de cima fecha. */
+.pedaco { position: absolute; left: calc(0.1em + var(--i) * var(--degrau)); bottom: calc(0.08em + var(--i) * var(--degrau)); font-size: min(60cqh, 17cqw); line-height: 0.95; letter-spacing: -0.045em; color: var(--tinta); }
+@container (max-height: 186px) { .celulas { display: none; } }
+@container (max-height: 142px) { .conversa { display: none; } }
+@container (max-width: 760px) { .conversa { display: none; } }
+
+/* ---------- o pé do lado de fora ---------- */
+.pe { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding-block: 12px 16px; }
+.pe p { max-width: 37em; font-size: clamp(17px, 1.5cqw, 23px); line-height: 1.36; text-wrap: pretty; }
+.acoes { flex: none; display: flex; gap: 12px; font-size: 18px; font-weight: 700; }
+.acoes > * { display: flex; align-items: center; min-height: 58px; }
+.cheio { padding-inline: 26px; background: var(--tinta); color: #fff; text-decoration: none; }
+.cheio:hover { background: var(--violeta); }
+.fecharTudo { gap: 14px; padding-right: 22px; background: #fff; text-decoration: none; }
+.fecharTudo i { align-self: stretch; width: 58px; display: grid; place-items: center; background: var(--violeta); color: #fff; --traco: 3.4; }
+.fecharTudo svg { width: 28px; height: 28px; }
+.fecharTudo:hover i { background: var(--tinta); }
+
+/* ---------- o pedido, do lado de dentro ---------- */
+.pedido { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 12px 24px; }
+.pedido label { font-size: clamp(18px, 1.6cqw, 24px); font-weight: 600; }
+.campo { display: flex; align-items: stretch; gap: 16px; margin-top: 10px; border-bottom: 4px solid #fff; }
+.campo textarea { flex: 1; resize: none; field-sizing: content; overflow: hidden; min-width: 0; padding: 0.12em 0; font-size: clamp(24px, 4cqw, 60px); font-weight: 700; font-stretch: 88%; letter-spacing: -0.025em; line-height: 1.2; outline: none; }
+@supports not (field-sizing: content) { .campo textarea { overflow-y: auto; } }
+.campo:focus-within { box-shadow: 0 4px 0 #fff; }
+.campo button { flex: none; min-width: 132px; padding-inline: 28px; background: #fff; color: var(--violeta); font-size: 22px; font-weight: 800; }
+.campo button:hover { background: var(--tinta); color: #fff; }
+.campo button:focus-visible { outline-offset: -8px; }
+.aviso { min-height: 1.5em; margin-top: 10px; font-weight: 600; }
+.exemplos { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; }
+.exemplos button { text-align: left; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: rgb(255 255 255 / 0.5); }
+.exemplos button:hover { text-decoration-color: #fff; }
+
+/* ---------- celular: cada janela ganha a própria linha ---------- */
+@media (max-width: 899px) {
+  .palco { --topo: 56px; }
+  .dentro .quadro { padding-bottom: 60px; }
+  .manchete { --pe: 268px; --f: clamp(min(17.5cqw, 40px), (100svh - var(--topo) - var(--pe)) / 5.2, 17.5cqw); }
+  /* Solta (ver medir, no Abertura.tsx), a manchete não depende da altura da tela. */
+  .secao[data-solto] .manchete { --f: min(17.5cqw, 104px); }
+  .dentro .manchete.manchete { --f: 17.5cqw; }
+  .topo nav a:not(:last-child) { display: none; }
+  .logo { width: 122px; }
+  .l1 { flex-direction: column; height: auto; }
+  .l1 .comprar { height: 0.86em; font-stretch: calc(100% + 25% * var(--comprar)); }
+  .l1 .pilha { flex: none; height: 1.52em; margin: 0.16em 0 0 18px; }
+  .l2 { height: 2em; margin-block: 0.22em 0.26em; }
+  .fora .l2 { position: relative; z-index: 5; translate: 0 calc(var(--f) * -1.68 * var(--linha1)); }
+  .fora .l3 { translate: 0 calc(var(--f) * (-1.68 * var(--linha1) - 1.7974 * var(--linha2))); }
+  .l2 .pilha { margin-left: 26px; }
+  .e { align-self: center; }
+  .pilha { --degrau: 5px; }
+  .janela { font-size: 14px; }
+  .titulo { height: 28px; padding-left: 9px; }
+  .titulo i { width: 34px; }
+  .planilha .corpo { background-size: 25% 22px; }
+  .pe { flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; }
+  .pe p { font-size: 17px; }
+  .acoes { flex-direction: column; gap: 8px; font-size: 17px; }
+  .acoes > * { min-height: 50px; }
+  .cheio { justify-content: center; order: -1; }
+  .fecharTudo { padding-right: 10px; font-size: min(17px, 5cqw); white-space: nowrap; }
+  .fecharTudo i { width: 50px; }
+  .campo { flex-wrap: wrap; border: 0; gap: 12px; }
+  .campo:focus-within { box-shadow: none; }
+  .campo textarea { flex-basis: 100%; min-height: 2.65em; border-bottom: 3px solid #fff; }
+  .campo button { width: 100%; min-height: 54px; }
+  .exemplos { font-size: 17px; gap: 10px 22px; }
+  .exemplos span { flex-basis: 100%; }
+}
+
+/* Celular baixo: dois exemplos, para nenhum ficar atrás da linha da compra. */
+@media (max-width: 899px) and (max-height: 620px) {
+  .exemplos button:last-child { display: none; }
+}
+
+/* Celular deitado ou zoom alto: nada fica preso, e a manchete segue a largura. */
+@media (max-width: 899px) and (max-height: 479px) {
+  .fora .manchete { --f: min(17.5cqw, 104px); }
+}
+
+/* ---------- palco preso: só com JavaScript, movimento e altura ---------- */
+@media (min-height: 480px) {
+  :global([data-anima]) .secao:not([data-solto]) { height: calc(100lvh + 170svh); }
+  :global([data-anima]) .secao:not([data-solto]) .palco { position: sticky; top: 0; height: 100lvh; }
+  :global([data-anima]) .secao:not([data-solto]) .camada { position: absolute; inset: 0; }
+  :global([data-anima]) .secao:not([data-solto]) .quadro { height: 100svh; }
+  :global([data-anima]) .secao:not([data-solto]) .dentro {
+    clip-path: inset(calc(var(--porta-t, 50%) * (1 - var(--porta))) calc(var(--porta-r, 50%) * (1 - var(--porta))) calc(var(--porta-b, 50%) * (1 - var(--porta))) calc(var(--porta-l, 50%) * (1 - var(--porta))));
+    /* Invisível até a porta começar a abrir. */
+    opacity: calc((var(--p) - 0.775) * 1000);
+  }
+}

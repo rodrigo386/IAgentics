@@ -1,0 +1,64 @@
+/* A base da página "Comprar tem Nexo". Vale só para o layout raiz dela: nada
+   daqui alcança o site, e nada do site (globals.css, Tailwind) chega aqui.
+
+   O PRINCÍPIO DE MOVIMENTO é um só: fechar uma coisa abre espaço, e o que fica
+   ocupa esse espaço ficando mais LARGO (o eixo de largura da Archivo). */
+
+/* Registradas para o navegador saber interpolar. */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --forca { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+:root {
+  /* Cores oficiais da IAgentics. */
+  --violeta: #7607e8;
+  --indigo: #6020ee;
+  --azul: #6693f8;
+  --ceu: #55afed;
+  --tinta: #131723;
+  --papel: #f8f8f8;
+  --folha: #ffffff;
+  /* Só do lado de fora: a mesa de trabalho e as janelas. */
+  --mesa: #e6e8ef;
+  --barra: #f3f4f8;
+  --fio: #d3d7e1;
+  --contorno: #a9b0c1;
+  --mudo: #565c6c;
+
+  --nexo: var(--fonte-nexo), "Arial Black", Arial, sans-serif;
+  --velha: var(--fonte-velha), Calibri, Arial, sans-serif;
+  --borda: clamp(16px, 3.34vw, 72px);
+  --mola: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto;
+  /* A linha da compra fica presa embaixo: o foco do teclado para acima dela. */
+  scroll-padding-bottom: 88px; }
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 450 20px/1.45 var(--nexo);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+@media (max-width: 899px) { body { font-size: 18px; } }
+
+ul, ol { list-style: none; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; border: 0; border-radius: 0; background: none; appearance: none; }
+button { cursor: pointer; }
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--violeta); color: #fff; }
+
+.pular { position: fixed; z-index: 100; left: 12px; top: 12px; padding: 14px 20px; background: var(--tinta); color: #fff; transform: translateY(-200%); }
+.pular:focus { transform: none; }
+
+/* Só para leitor de tela. */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

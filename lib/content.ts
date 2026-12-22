@@ -3758,6 +3758,7 @@ export const sorteio = {
 
 /** Nexo Demo (2026-11-27): textos e dados fictícios em arquivo à parte, pelo tamanho. */
 export { nexoDemo } from "./nexo-demo/textos";
+export { comprarTemNexo } from "./comprar-tem-nexo/textos";
 export { ferramentas } from "./ferramentas/textos";
 
 /**

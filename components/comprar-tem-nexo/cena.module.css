@@ -1,0 +1,32 @@
+.cena { position: relative; container-type: inline-size; }
+
+/* ---------- título e o arquivo que sai ---------- */
+.cabeca { display: flex; align-items: center; gap: 0.5em; font-size: clamp(40px, 5.3cqw, 96px); }
+.cabeca h2 { flex: none; font-size: inherit; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; font-stretch: var(--ate); transition: font-stretch 0.8s var(--mola) 1.05s; }
+
+.arquivo {
+  position: relative; flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; height: 40px; padding-left: 12px; overflow: hidden;
+  background: #fff; color: var(--tinta); border: 1px solid var(--contorno);
+  font: 400 17px/1 var(--velha); letter-spacing: 0; white-space: nowrap;
+  transform-origin: calc(100% - 20px) 50%;
+  transition: scale 0.32s cubic-bezier(0.6, 0, 0.8, 0.4) 0.85s, opacity 0.1s linear 1.08s;
+}
+.arquivo > span:not(:global(.so-leitor)) { overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+.arquivo i { flex: none; align-self: stretch; width: 40px; display: grid; place-items: center; background: var(--violeta); color: #fff; --traco: 3; transition: background-color 0.1s linear 0.7s; }
+.arquivo svg { width: 18px; height: 18px; }
+
+/* Antes de entrar na tela: o arquivo está aberto e espreme o título. */
+:global([data-anima]) .cena:not([data-visto]) .cabeca h2 { font-stretch: 64%; }
+:global([data-anima]) .cena[data-visto] .arquivo { scale: 0; opacity: 0; }
+:global([data-anima]) .cena[data-visto] .arquivo i { background: var(--tinta); }
+/* Sem animação, o arquivo já aparece fechado: riscado, ao lado do título. */
+:global(html:not([data-anima])) .arquivo { padding-left: 0; background: transparent; border-color: transparent; color: inherit; text-decoration: line-through; text-decoration-thickness: 2px; }
+:global(html:not([data-anima])) .arquivo i { display: none; }
+
+@media (max-width: 899px) {
+  .cabeca { flex-direction: column-reverse; align-items: flex-start; gap: 12px; font-size: clamp(38px, 11.2cqw, 64px); }
+  .cabeca h2 { white-space: normal; font-stretch: 92%; }
+  :global([data-anima]) .cena:not([data-visto]) .cabeca h2 { font-stretch: 92%; }
+  .arquivo { height: 34px; font-size: 16px; max-width: 100%; }
+  .arquivo i { width: 34px; }
+}
