@@ -28,10 +28,12 @@ export const ANOS = [2027, 2028, 2029, 2030, 2031, 2032, 2033] as const;
 export type Ano = (typeof ANOS)[number];
 
 /**
- * Alíquota de referência da CBS calculada pelo TCU em 28/10/2026 (o Senado
- * fixa até 15/12/2026). Mudou? Troque aqui e o texto de `reforma.fontes`.
+ * Alíquota de referência da CBS para 2027, fixada pela Resolução do Senado
+ * nº 61/2026 (DOU de 11/12/2026). O Senado fixa uma por ano (LC 214, art. 349):
+ * de 2028 em diante, repetir a de 2027 é estimativa. Mudou? Troque aqui, o
+ * texto de `reforma` em content.ts, public/llms.txt e os artigos da Reforma.
  */
-export const CBS_REFERENCIA = 11.3;
+export const CBS_REFERENCIA = 10.5;
 /** Estimativa da alíquota de referência do IBS (Resolução CGIBS nº 14/2026). */
 export const IBS_REFERENCIA = 18.7;
 

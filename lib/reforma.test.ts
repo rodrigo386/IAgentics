@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   ANOS,
-  CBS_REFERENCIA,
-  IBS_REFERENCIA,
   REDUCOES,
   aliquotasDoAno,
   calcular,
@@ -18,13 +16,13 @@ const base: Omit<Cenario, "cotacoes"> = { ano: 2033, reducao: 0, compradorCredit
 
 describe("alíquotas da transição", () => {
   it("2027 e 2028: CBS menos 0,1 p.p. e IBS de 0,1%", () => {
-    expect(aliquotasDoAno(2027)).toEqual({ cbs: 11.2, ibs: 0.1 });
-    expect(aliquotasDoAno(2028)).toEqual({ cbs: 11.2, ibs: 0.1 });
+    expect(aliquotasDoAno(2027)).toEqual({ cbs: 10.4, ibs: 0.1 });
+    expect(aliquotasDoAno(2028)).toEqual({ cbs: 10.4, ibs: 0.1 });
   });
   it("2029 a 2032 sobem o IBS em décimos e 2033 é cheio", () => {
     expect(aliquotasDoAno(2029).ibs).toBe(1.87);
     expect(aliquotasDoAno(2032).ibs).toBe(7.48);
-    expect(aliquotasDoAno(2033)).toEqual({ cbs: 11.3, ibs: 18.7 });
+    expect(aliquotasDoAno(2033)).toEqual({ cbs: 10.5, ibs: 18.7 });
   });
   it("a redução de alíquota corta a soma", () => {
     expect(taxaEfetiva({ ...base, reducao: 60 })).toBeCloseTo(12);
@@ -140,15 +138,17 @@ describe("conferência com a calculadora da Receita Federal", async () => {
     expect(new Set(casos.map((c) => c.reducao)).size).toBe(REDUCOES.length);
   });
   it.each(casos)("$ano, redução $reducao%, base $base: crédito igual ao IBS + CBS da Receita", (c) => {
-    // As alíquotas mandadas à Receita são as da nossa tabela; mudou a tabela, gere o arquivo de novo.
-    expect(aliquotasDoAno(c.ano)).toEqual({ cbs: c.cbs, ibs: c.ibs });
+    // Confere a MECÂNICA, com as alíquotas que foram mandadas à Receita em 2026-11-19
+    // (CBS de 11,3%, antes de o Senado fixar 10,5%). O valor vigente é testado acima.
+    const ref = { cbs: 11.3, ibs: 18.7 };
+    expect(aliquotasDoAno(c.ano, ref.cbs, ref.ibs)).toEqual({ cbs: c.cbs, ibs: c.ibs });
     const imposto = Math.round((c.vCBS + c.vIBS) * 100) / 100;
     const { resultados } = calcular({
       ano: c.ano,
       reducao: c.reducao,
       compradorCredita: true,
-      cbsRef: CBS_REFERENCIA,
-      ibsRef: IBS_REFERENCIA,
+      cbsRef: ref.cbs,
+      ibsRef: ref.ibs,
       vezesPorAno: null,
       cotacoes: [{ nome: "R", regime: "regular", valor: Math.round((c.base + imposto) * 100) / 100, percentualSimples: null }],
     });

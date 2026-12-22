@@ -52,23 +52,23 @@ da nota. O número certo é o **custo líquido: o total da nota menos o crédito
 IBS e CBS que a sua empresa recupera.**
 
 Um exemplo com as alíquotas de 2033, quando IBS e CBS estão inteiros. A CBS de
-referência é a de 11,3%, [calculada pelo TCU em outubro de 2026](https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo),
-e o IBS é a estimativa de 18,7% da
+referência é a de 10,5%, [fixada pelo Senado para 2027](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html)
+e usada aqui como estimativa para 2033, e o IBS é a estimativa de 18,7% da
 [Resolução CGIBS nº 14/2026](https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf).
 Três fornecedores cotaram o mesmo item; o do Simples informa 4% de IBS e CBS
 na nota (um percentual ilustrativo):
 
 | Fornecedor | Total da nota | Crédito de IBS e CBS | Custo líquido |
 |---|---|---|---|
-| A, regime regular | R$ 10.000,00 | R$ 2.307,69 | R$ 7.692,31 |
+| A, regime regular | R$ 10.000,00 | R$ 2.260,06 | R$ 7.739,94 |
 | B, Simples com tudo no DAS | R$ 9.000,00 | R$ 360,00 | R$ 8.640,00 |
-| C, Simples com IBS e CBS por fora | R$ 9.800,00 | R$ 2.261,54 | R$ 7.538,46 |
+| C, Simples com IBS e CBS por fora | R$ 9.800,00 | R$ 2.214,86 | R$ 7.585,14 |
 
-O fornecedor B tem a nota mais barata e o maior custo líquido: R$ 1.101,54
+O fornecedor B tem a nota mais barata e o maior custo líquido: R$ 1.054,86
 acima do C, por compra. Repetida doze vezes no ano, a escolha errada custaria
-R$ 13.218,48.
+R$ 12.658,32.
 
-Para empatar com o C, a nota do B teria de ser de até R$ 7.852,56. Esse número
+Para empatar com o C, a nota do B teria de ser de até R$ 7.901,19. Esse número
 é o argumento da renegociação: ele diz ao fornecedor quanto o preço precisa
 cair, ou o convence a recolher IBS e CBS por fora do DAS.
 

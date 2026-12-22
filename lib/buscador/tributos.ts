@@ -56,7 +56,7 @@ export function calcularTributos(
     aliquotaIbs: p.aliquotaIbs,
     regimes: { regular, simples, simplesPorFora: { ...regular } },
     premissas: [
-      `CBS ${pct(p.aliquotaCbs)} + IBS ${pct(p.aliquotaIbs)} em 2027 (estimativa; alíquota oficial definida pelo Senado).`,
+      `CBS ${pct(p.aliquotaCbs)} + IBS ${pct(p.aliquotaIbs)} em 2027 (CBS de referência fixada pela Resolução do Senado nº 61/2026).`,
       'Mesmo preço total cotado pelos fornecedores, tributos incluídos.',
       `Fornecedor do Simples dentro do DAS gera crédito estimado de ${pct(p.creditoSimplesPct)} do valor (parcela de CBS/IBS no DAS).`,
       'Tributação integral: reduções de alíquota por NCM/NBS (ex.: 30% ou 60%) não estão aplicadas.',

@@ -51,7 +51,7 @@ async function main() {
         baseCalculo: 100,
         quantidade: 1,
         unidade: "UN",
-        aliquotasNominais: { cbs: 11.2, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
+        aliquotasNominais: { cbs: 10.4, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
       })),
     };
     const r = await fetch(`${API}/observabilidade/regime-geral`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });

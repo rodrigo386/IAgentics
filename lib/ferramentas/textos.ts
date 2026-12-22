@@ -161,7 +161,7 @@ export const ferramentas = {
       ano: "Ano",
       cbs: "CBS (%)",
       ibs: "IBS (%)",
-      premissas: "As alíquotas de cada ano vêm da mesma tabela da calculadora de custo líquido e são estimativas. Edite se souber as da sua operação.",
+      premissas: "As alíquotas de cada ano vêm da mesma tabela da calculadora de custo líquido: a CBS de 2027 parte da referência fixada pelo Senado, e os anos seguintes são estimativas. Edite se souber as da sua operação.",
       atalhos: "Alíquotas comuns",
       invalido: "Confira os números: o valor precisa ser maior que zero e as alíquotas, positivas e menores que 100%.",
     },
@@ -219,7 +219,7 @@ export const ferramentas = {
         {
           pergunta: "De onde vêm as alíquotas de IBS e CBS?",
           resposta:
-            "Da mesma tabela da calculadora de custo líquido. São estimativas, e você pode editar se souber as da sua operação.",
+            "Da mesma tabela da calculadora de custo líquido. A CBS de 2027 parte da referência de 10,5% fixada pelo Senado (Resolução nº 61/2026), menos 0,1 ponto percentual. Os anos seguintes são estimativas, e você pode editar se souber as da sua operação.",
         },
       ],
     },

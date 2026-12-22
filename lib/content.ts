@@ -3303,7 +3303,7 @@ export const reforma = {
     cbsRef: "CBS de referência (%)",
     ibsRef: "IBS de referência (%)",
     avancadoNota:
-      "Os valores vêm preenchidos com o número oficial mais recente. Quando o Senado fixar a CBS ou o Comitê Gestor fixar o IBS, mude aqui.",
+      "Os valores vêm preenchidos com o número oficial mais recente. A CBS de 2027 já foi fixada pelo Senado; a dos anos seguintes e o IBS ainda são estimativas. Quando saírem, mude aqui.",
     resultadoTitulo: "Resultado",
     taxa: "IBS + CBS no ano escolhido",
     colunas: { fornecedor: "Fornecedor", nota: "Total da nota", credito: "Crédito", liquido: "Custo líquido", diferenca: "Acima da melhor" },
@@ -3329,7 +3329,7 @@ export const reforma = {
     consentimento:
       "Quero receber o comparativo por e-mail e autorizo a IAgentics a falar comigo sobre Compras e Reforma Tributária. Li a",
     privacidade: "política de privacidade",
-    avisar: "Também quero um aviso quando o Senado fixar a alíquota da CBS e o Comitê Gestor fixar a do IBS",
+    avisar: "Também quero um aviso quando a alíquota de referência da CBS ou do IBS mudar",
     enviar: "Enviar para o meu e-mail",
     enviando: "Enviando",
     ok: "Pronto. O comparativo está a caminho do seu e-mail.",
@@ -3392,7 +3392,7 @@ export const reforma = {
   tabela: {
     titulo: "Alíquotas usadas na calculadora",
     colunas: { ano: "Ano", cbs: "CBS", ibs: "IBS", soma: "Soma" },
-    nota: "Estimativas. De 2029 a 2032, o IBS proporcional à saída do ICMS e do ISS. Os números finais dependem do Senado e do Comitê Gestor do IBS.",
+    nota: "Em 2027, a CBS é a de referência fixada pelo Senado (10,5%) menos 0,1 ponto percentual. De 2028 em diante, os números são estimativas: o Senado fixa a referência ano a ano. De 2029 a 2032, o IBS é proporcional à saída do ICMS e do ISS.",
   },
   leituras: {
     titulo: "Para ler antes de cotar",
@@ -3408,7 +3408,7 @@ export const reforma = {
     {
       pergunta: "Qual a alíquota de IBS e CBS?",
       resposta:
-        "A CBS de referência proposta pelo TCU para 2027 é de 11,3%, e o Senado tem até 15 de dezembro de 2026 para fixá-la. O IBS cheio só vale em 2033; o Comitê Gestor usa 18,7% como estimativa. A calculadora deixa você trocar os dois números.",
+        "A CBS de referência para 2027 é de 10,5%, fixada pelo Senado na Resolução nº 61/2026. Com a redução de 0,1 ponto percentual do art. 347 da LC 214, a CBS cobrada em 2027 é de 10,4%, mais 0,1% de IBS. A referência dos anos seguintes ainda será fixada. O IBS cheio só vale em 2033; o Comitê Gestor usa 18,7% como estimativa. A calculadora deixa você trocar os dois números.",
     },
     {
       pergunta: "Compra de fornecedor do Simples dá crédito de IBS e CBS?",
@@ -3418,7 +3418,7 @@ export const reforma = {
     {
       pergunta: "A conta é a mesma da Receita Federal?",
       resposta:
-        "A mecânica, sim: conferimos o crédito de IBS e CBS com a calculadora oficial que a Receita publicou no GitHub, em todos os anos de 2027 a 2033 e em todas as reduções de alíquota, e os valores batem ao centavo. As alíquotas futuras ainda são estimativas, porque o Senado e o Comitê Gestor não as fixaram.",
+        "A mecânica, sim: conferimos o crédito de IBS e CBS com a calculadora oficial que a Receita publicou no GitHub, em todos os anos de 2027 a 2033 e em todas as reduções de alíquota, e os valores batem ao centavo. A CBS de 2027 é a fixada pelo Senado; as alíquotas dos anos seguintes ainda são estimativas.",
     },
     {
       pergunta: "A calculadora considera ICMS e ISS?",
@@ -3436,12 +3436,12 @@ export const reforma = {
     aviso:
       "Estimativa para apoiar a decisão de compra, sem valor de parecer fiscal. Confira o seu caso com a contabilidade da empresa.",
     conferencia:
-      "A mecânica da conta (base, redução de alíquota e arredondamento ao centavo) foi conferida com a calculadora oficial da Receita Federal em todos os anos e reduções desta página. As alíquotas de 2027 em diante são as estimativas acima, porque a Receita ainda não publicou as definitivas.",
+      "A mecânica da conta (base, redução de alíquota e arredondamento ao centavo) foi conferida com a calculadora oficial da Receita Federal em todos os anos e reduções desta página. A CBS de 2027 vem da Resolução do Senado nº 61/2026; as alíquotas de 2028 em diante são estimativas.",
     itens: [
       { rotulo: "Lei Complementar nº 214/2025 (Planalto)", url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
       {
-        rotulo: "TCU calcula alíquota de referência de 11,3% para a CBS (28/10/2026)",
-        url: "https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo",
+        rotulo: "Resolução do Senado nº 61/2026: CBS de referência de 10,5% para 2027",
+        url: "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html",
       },
       {
         rotulo: "Resolução CGIBS nº 14/2026 (alíquota de referência estimada do IBS)",

@@ -57,11 +57,11 @@ redução que cada uma aplica sobre a alíquota de IBS e CBS:
 | 200035 | Produtos de higiene pessoal e limpeza (Anexo VIII) | 60% |
 | 200003 | Produtos destinados à alimentação humana (Anexo I) | 100% |
 
-A redução muda o preço que importa. Com a CBS de 11,3% e o IBS de 18,7%
-estimados para 2033, um item de base R$ 1.000,00 paga R$ 300,00 de IBS e CBS
-sem redução, R$ 210,00 com 30% e R$ 120,00 com 60%. Esses valores foram
-calculados na própria calculadora da Receita, rodando com as alíquotas
-estimadas.
+A redução muda o preço que importa. Com a CBS de 10,5%, a referência
+que o [Senado fixou para 2027](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html),
+e o IBS de 18,7% estimado para 2033, um item de base R$ 1.000,00 paga R$ 292,00
+de IBS e CBS sem redução, R$ 204,40 com 30% e R$ 116,80 com 60%. São
+estimativas: o Senado fixa a referência de cada ano.
 
 ## Por que Compras precisa conferir
 

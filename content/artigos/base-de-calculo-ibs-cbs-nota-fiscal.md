@@ -71,10 +71,10 @@ A conta, passo a passo:
 
 O PIS e a Cofins não entram na conta porque deixam de existir em 2027: a
 calculadora da Receita avisa que esses campos "não compõem as bases para o ano
-2027". Com a CBS de 11,2% e o IBS de 0,1% de 2027 (a referência de 11,3% do
-[TCU](https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo),
+2027". Com a CBS de 10,4% e o IBS de 0,1% de 2027 (a referência de 10,5% da
+[Resolução do Senado nº 61/2026](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html),
 menos 0,1 ponto, mais o IBS dos arts. 344 e 347 da LC 214), a nota teria
-R$ 97,44 de CBS e R$ 0,87 de IBS.
+R$ 90,48 de CBS e R$ 0,87 de IBS.
 
 ## O que isso muda na conferência da nota
 

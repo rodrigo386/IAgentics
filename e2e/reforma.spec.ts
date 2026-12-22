@@ -27,10 +27,10 @@ test("calcula o custo líquido e o empate do fornecedor do Simples", async ({ pa
   await valores.nth(1).fill("1100");
   await page.getByLabel("IBS + CBS do Simples na nota (%)").fill("5");
   const resultado = page.getByRole("region", { name: "Resultado" });
-  await expect(resultado).toContainText("30%");
-  await expect(resultado).toContainText("R$ 1.000,00");
+  await expect(resultado).toContainText("29,2%");
+  await expect(resultado).toContainText("R$ 1.006,19");
   await expect(resultado).toContainText("R$ 1.045,00");
-  await expect(resultado).toContainText("R$ 1.052,63");
+  await expect(resultado).toContainText("R$ 1.059,15");
   await expect(resultado.getByText("Melhor custo líquido")).toBeVisible();
 });
 
