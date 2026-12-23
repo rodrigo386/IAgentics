@@ -32,6 +32,8 @@ test("calcula o custo líquido e o empate do fornecedor do Simples", async ({ pa
   await expect(resultado).toContainText("R$ 1.045,00");
   await expect(resultado).toContainText("R$ 1.059,15");
   await expect(resultado.getByText("Melhor custo líquido")).toBeVisible();
+  // Convite ao Nexo Demo logo abaixo do resultado (2026-12-23).
+  await expect(resultado.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
 });
 
 test("pede o comparativo por e-mail e o contato aparece no /admin", async ({ page }) => {

@@ -3315,6 +3315,9 @@ export const reforma = {
     semPercentual: "Sem o percentual do Simples, o crédito ficou em zero.",
     pedirCta: "Receber este comparativo por e-mail",
     pedirNota: "Com o checklist de sete perguntas para fazer ao fornecedor do Simples antes de fechar.",
+    /** Convite sob o resultado (2026-12-23): leva a calculadora ao fluxo de compras do Nexo. */
+    demoTexto: "Quer ver uma compra andando do pedido à ordem de compra, com cotação e aprovação?",
+    demoCta: "Testar o Nexo Demo",
     anual: "Diferença entre a melhor e a pior no ano",
     preencha: "Preencha o total da nota de pelo menos uma cotação para ver o resultado.",
     avisoTransicao:

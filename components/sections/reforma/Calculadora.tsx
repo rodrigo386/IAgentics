@@ -303,6 +303,13 @@ export function Calculadora() {
                   </a>
                   <p className="text-sm leading-relaxed text-fg-muted">{t.pedirNota}</p>
                 </div>
+                <div className="flex flex-col gap-3 border-t border-line pt-5">
+                  <p className="text-sm leading-relaxed text-fg-muted">{t.demoTexto}</p>
+                  <Link href="/nexo/demo" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
+                    {t.demoCta}
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
               </>
             )}
           </section>
