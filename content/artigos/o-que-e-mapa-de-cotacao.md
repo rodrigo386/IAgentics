@@ -1,7 +1,7 @@
 ---
 titulo: "O que é mapa de cotação e por que o menor preço nem sempre ganha"
-tituloSeo: "O que é mapa de cotação e como comparar propostas"
-descricao: "Mapa de cotação é a tabela que põe lado a lado as propostas dos fornecedores. O que vai nele, como comparar quem não cotou tudo e onde ele costuma errar."
+tituloSeo: "Mapa de cotação (comparativo de preços) com exemplo"
+descricao: "Veja um mapa comparativo de preços preenchido, com três fornecedores, item não cotado e a conta que mostra por que o menor total nem sempre é o melhor."
 slug: "o-que-e-mapa-de-cotacao"
 data: 2026-10-07
 autor: "Rodrigo Costa"

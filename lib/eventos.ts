@@ -91,6 +91,7 @@ export const EVENTOS_DEMO = [
   "demo_rolagem_100",
   "demo_comecou", // clicou em "Começar a demonstração" (sem cadastro desde 2026-12-22)
   "demo_concluiu", // chegou à ordem de compra, com ou sem cadastro
+  "demo_convite_consulta", // clicou no convite para a demo na consulta de NCM
   "demo_formulario_inicio", // tocou num campo do cadastro
   "demo_formulario_envio", // o cadastro saiu do navegador para o servidor
   "demo_formulario_ok", // cadastro feito (até 2026-12-22, era a entrada; hoje é opcional, no fecho)

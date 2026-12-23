@@ -231,8 +231,9 @@ export const admin = {
         { rotulo: "Cadastraram-se", eventos: ["demo_formulario_ok"] },
       ],
       outros: {
-        titulo: "Quem já tinha cadastro",
+        titulo: "Outras ações",
         itens: [
+          { rotulo: "Clicaram no convite da consulta de NCM (desde 23/12)", evento: "demo_convite_consulta" },
           { rotulo: "Voltaram para dentro da demo (navegador ou link do e-mail)", evento: "demo_retorno" },
           { rotulo: "Abriram o \"Entrar com o seu e-mail\" (até 22/12)", evento: "demo_login_abrir" },
           { rotulo: "Pediram o link de acesso (até 22/12)", evento: "demo_login_envio" },

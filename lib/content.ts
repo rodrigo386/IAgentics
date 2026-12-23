@@ -151,7 +151,7 @@ export const privacidade = {
         {
           termo: "O que acontece nas páginas de cursos, do Desafio e do Nexo Demo",
           texto:
-            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
+            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Na consulta de NCM, contamos quantas vezes alguém clica no convite para a demonstração. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
         },
         {
           termo: "Google Analytics",
@@ -3564,6 +3564,21 @@ export const consultaNcm = {
     cta: "Abrir a calculadora",
   },
   atalho: "Já sabe a redução? Compare as cotações na calculadora",
+  /** Convite à demo no corpo da página (2026-12-23): a consulta é a página mais
+   *  visitada do site e só tinha a demo no menu e no rodapé. */
+  demo: {
+    titulo: "Teste uma compra inteira com dados fictícios",
+    texto:
+      "Classificar o item é uma parte da compra. Na demonstração do Nexo você abre a requisição, cota com fornecedores, compara as propostas e gera a ordem de compra. Leva cerca de 5 minutos, sem cadastro.",
+    cta: "Testar o Nexo Demo",
+  },
+  leituras: {
+    titulo: "Para aprofundar",
+    itens: [
+      { rota: "/artigos/base-de-calculo-ibs-cbs-nota-fiscal", titulo: "Base de cálculo do IBS e da CBS na nota fiscal" },
+      { rota: "/artigos/split-payment-para-compras", titulo: "Split payment: como funciona e quando começa" },
+    ],
+  },
 };
 
 /**

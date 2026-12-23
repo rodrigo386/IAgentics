@@ -4,11 +4,13 @@ import { ArrowLeft, ArrowRight, MagnifyingGlass } from "@phosphor-icons/react/di
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { PacoteReforma } from "@/components/sections/reforma/PacoteReforma";
 import { consultaNcm as t } from "@/lib/content";
 import { buscar, consultar, formatarNcm, VERSAO_TABELA, type Tratamento } from "@/lib/consulta-ncm";
 import { REDUCOES, ROTA_REFORMA } from "@/lib/reforma";
 import { faqJsonLd, ogDaPagina } from "@/lib/seo";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /**
  * Consulta de NCM na Reforma Tributária (2026-11-19). Renderizada no servidor
@@ -169,6 +171,19 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
           </section>
         ) : null}
 
+        <section className="border-b border-line bg-surface py-12 sm:py-14" aria-labelledby="demo-titulo">
+          <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex max-w-[65ch] flex-col gap-2">
+              <h2 id="demo-titulo" className="text-2xl font-medium tracking-[-0.03em] text-fg">{t.demo.titulo}</h2>
+              <p className="leading-relaxed text-fg-muted">{t.demo.texto}</p>
+            </div>
+            <LinkMedido href={ROTA_NEXO_DEMO} evento="demo_convite_consulta" className={`${botao} self-start lg:self-auto`}>
+              <span className="whitespace-nowrap">{t.demo.cta}</span>
+              <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </LinkMedido>
+          </div>
+        </section>
+
         <section className="border-b border-line py-16 sm:py-20">
           <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-2">
             <div className="flex flex-col gap-4">
@@ -177,6 +192,16 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
                 {t.comoLer.itens.map((i) => (
                   <li key={i} className="border-l-2 border-accent pl-4 leading-relaxed text-fg-muted">
                     {i}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-4 text-lg font-medium text-fg">{t.leituras.titulo}</h3>
+              <ul className="flex flex-col gap-2">
+                {t.leituras.itens.map((a) => (
+                  <li key={a.rota}>
+                    <Link href={a.rota} className="text-accent-text underline underline-offset-4">
+                      {a.titulo}
+                    </Link>
                   </li>
                 ))}
               </ul>

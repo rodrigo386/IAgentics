@@ -153,6 +153,13 @@ export const ferramentas = {
     },
     kicker: "Reforma Tributária",
     titulo: "O ICMS muda quando IBS e CBS entram na base.",
+    leituras: {
+      titulo: "Para aprofundar",
+      itens: [
+        { rota: "/artigos/base-de-calculo-ibs-cbs-nota-fiscal", titulo: "Base de cálculo do IBS e da CBS na nota fiscal" },
+        { rota: "/artigos/split-payment-para-compras", titulo: "Split payment: como funciona e quando começa" },
+      ],
+    },
     lead: "Informe o valor da mercadoria, a alíquota de ICMS e o ano. A calculadora mostra o ICMS com e sem IBS e CBS na base, a diferença em reais e a carga total da compra.",
     form: {
       titulo: "1. A operação",

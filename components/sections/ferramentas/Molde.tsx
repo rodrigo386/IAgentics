@@ -21,6 +21,7 @@ export function Molde({
   faq,
   seo,
   privacidade = true,
+  leituras,
   children,
 }: {
   kicker: string;
@@ -33,6 +34,8 @@ export function Molde({
    *  ferramentas (`aplicativo`), o WebApplication gratuito. Sem `seo`, nada é emitido. */
   seo?: { nome: string; descricao: string; caminho: string; aplicativo?: boolean };
   privacidade?: boolean;
+  /** Artigos ligados à ferramenta (2026-12-23). */
+  leituras?: { titulo: string; itens: ReadonlyArray<{ rota: string; titulo: string }> };
   children: ReactNode;
 }) {
   const c = ferramentas.comum;
@@ -72,6 +75,20 @@ export function Molde({
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
             {children}
             {privacidade ? <p className="mt-10 max-w-[70ch] text-sm text-fg-muted">{c.privacidade}</p> : null}
+            {leituras ? (
+              <div className="mt-10 flex flex-col gap-2">
+                <h2 className="text-lg font-medium text-fg">{leituras.titulo}</h2>
+                <ul className="flex flex-col gap-2">
+                  {leituras.itens.map((a) => (
+                    <li key={a.rota}>
+                      <Link href={a.rota} className="text-accent-text underline underline-offset-4">
+                        {a.titulo}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </section>
 

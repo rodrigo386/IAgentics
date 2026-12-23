@@ -1,7 +1,7 @@
 ---
 titulo: "Negociação com fornecedores: estratégias, etapas e como a IA ajuda"
-tituloSeo: "Negociação com fornecedores: estratégias e etapas"
-descricao: "Como negociar com fornecedores: o que preparar, BATNA, interesses e posições, etapas da negociação, estratégia por tipo de item e o que a IA faz e não faz."
+tituloSeo: "Negociação com fornecedores: como preparar em 5 etapas"
+descricao: "O que definir antes da reunião com o fornecedor, o que negociar além do preço, as cinco etapas e a postura certa para cada tipo de item de compra."
 slug: "negociacao-com-fornecedores-estrategias"
 data: 2026-11-27
 ordem: 1
