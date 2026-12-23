@@ -2,7 +2,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
-const GA_ID = "G-R26J12D835";
+const GA_ID = "G-G3SL968DW0";
 
 /**
  * Google Analytics 4 (gtag.js), só nas rotas públicas: /app e /admin ficam
