@@ -125,7 +125,7 @@ test.describe("fluxo completo", () => {
     await expect(page).toHaveURL(/127\.0\.0\.1:4010\/fatura\//);
 
     const sub = (await estado(request)).assinaturas.at(-1);
-    const id: string = sub.externalReference;
+    const id: string = sub.externalReference.split("~")[0]; // pode levar o código do Analytics junto
     const evento = (event: string) =>
       request.post("/api/asaas/webhook", {
         headers: { "asaas-access-token": tokenWebhook! },
