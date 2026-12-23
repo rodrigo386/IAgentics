@@ -60,3 +60,20 @@ test("pede o comparativo por e-mail e o contato aparece no /admin", async ({ pag
   expect(await csv.text()).toContain(email);
   await ctx.close();
 });
+
+test("quem deixa só o e-mail para o aviso entra uma vez na exportação", async ({ page, request }) => {
+  const email = `aviso-${Date.now()}@exemplo-teste.com`;
+  await page.goto("/reforma-tributaria-compras");
+  const bloco = page.getByRole("region", { name: "Avise-me quando a regra mudar" }).last();
+  await bloco.getByPlaceholder("Seu e-mail").fill(email);
+  await bloco.getByRole("button", { name: "Quero ser avisado" }).click();
+  await expect(bloco.getByRole("status")).toContainText("Anotado");
+  // E-mail repetido: mesma resposta, sem linha nova.
+  expect((await request.post("/api/reforma/aviso", { data: { email: email.toUpperCase(), origem: "pagina" } })).status()).toBe(200);
+  expect((await request.post("/api/reforma/aviso", { data: { email: "sem-arroba" } })).status()).toBe(422);
+  expect((await request.get("/admin/avisos-reforma.csv")).status()).toBe(401);
+  test.skip(!env("ADMIN_USUARIO") || !env("ADMIN_SENHA"), "sem credenciais do /admin no ambiente");
+  const auth = `Basic ${Buffer.from(`${env("ADMIN_USUARIO")}:${env("ADMIN_SENHA")}`).toString("base64")}`;
+  const csv = await (await request.get("/admin/avisos-reforma.csv", { headers: { authorization: auth } })).text();
+  expect(csv.split(email).length - 1).toBe(1);
+});

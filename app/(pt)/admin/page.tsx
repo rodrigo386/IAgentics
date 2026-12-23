@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { admin as t } from "@/lib/content-admin";
 import Link from "next/link";
-import { listarLeads } from "@/lib/reforma-leads";
+import { listarAvisos, listarLeads } from "@/lib/reforma-leads";
 import { funilInterno } from "@/lib/admin/cursos";
 import { EVENTOS_REFORMA, MOTIVOS_REFORMA } from "@/lib/eventos";
 import type { Cenario } from "@/lib/reforma";
@@ -48,7 +48,7 @@ function variacao(atual: number, anterior: number): string {
 export default async function PaginaAdmin({ searchParams }: { searchParams: Promise<{ vendas?: string }> }) {
   const modo = (await searchParams).vendas === "teste" ? "teste" : "real";
 
-  const [visitas, porDia, porRota, lista, pessoas, conv, entradas, porOrigem, porEntrada, listaVendas, somaVendas, listaAssinaturas, leads, funilReforma] =
+  const [visitas, porDia, porRota, lista, pessoas, conv, entradas, porOrigem, porEntrada, listaVendas, somaVendas, listaAssinaturas, leads, avisos, funilReforma] =
     await Promise.all([
       resumoVisitas(),
       visitasPorDia(30),
@@ -63,6 +63,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
       resumoVendas(modo),
       listarAssinaturas(),
       listarLeads(),
+      listarAvisos(),
       funilInterno({ de: "2026-11-27", ate: hojeSP() }, "/reforma-tributaria-compras", EVENTOS_REFORMA),
     ]);
 
@@ -442,6 +443,11 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
       <section className="flex flex-col gap-5 border-t border-line pt-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.reforma.titulo}</h2>
+          {avisos.length > 0 ? (
+            <a href="/admin/avisos-reforma.csv" className="text-sm font-medium text-fg underline underline-offset-4">
+              {t.reforma.exportarAvisos}
+            </a>
+          ) : null}
           {leads.length > 0 ? (
             <a
               href="/admin/leads-reforma.csv"
@@ -453,7 +459,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <Cartao rotulo={t.reforma.total} valor={numero.format(leads.length)} />
-          <Cartao rotulo={t.reforma.avisar} valor={numero.format(leads.filter((l) => l.avisarAliquotasEm).length)} />
+          <Cartao rotulo={t.reforma.pedemAviso} valor={numero.format(avisos.length)} />
           <Cartao rotulo={t.reforma.semEmail} valor={numero.format(leads.filter((l) => !l.emailEnviadoEm).length)} />
         </div>
         <div className="flex flex-col gap-3">

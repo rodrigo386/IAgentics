@@ -131,7 +131,7 @@ export const privacidade = {
         {
           termo: "Calculadora da Reforma Tributária",
           texto:
-            "Enquanto você calcula, nada sai do seu navegador. Se você pedir o comparativo por e-mail, recebemos seu nome, e-mail de trabalho, empresa e cargo (se informar), o cenário que você calculou e a data da sua autorização, e, se marcar, o pedido de aviso sobre as alíquotas. Servem para enviar o comparativo e para a IAgentics falar com você sobre Compras e Reforma Tributária, e ficam gravados no nosso banco de dados.",
+            "Enquanto você calcula, nada sai do seu navegador. Se você pedir o comparativo por e-mail, recebemos seu nome, e-mail de trabalho, empresa e cargo (se informar), o cenário que você calculou e a data da sua autorização, e, se marcar, o pedido de aviso sobre as alíquotas. Servem para enviar o comparativo e para a IAgentics falar com você sobre Compras e Reforma Tributária, e ficam gravados no nosso banco de dados. Se você pedir para ser avisado quando a regra mudar, gravamos só o seu e-mail, a data e de onde veio o pedido, para mandar esses avisos; para sair, responda o e-mail.",
         },
         {
           termo: "Lista de espera e compras avulsas anteriores",
@@ -190,7 +190,7 @@ export const privacidade = {
     {
       titulo: "Por quanto tempo guardamos",
       paragrafos: [
-        "Dados da assinatura ficam enquanto ela existir e, depois do cancelamento, pelo prazo que a lei exige para registros de cobrança. Mensagens do formulário de contato e respostas da Diagnose de Compras ficam na nossa caixa de e-mail pelo tempo do atendimento, do diagnóstico e do relacionamento comercial. Pedidos do comparativo da calculadora da Reforma Tributária ficam enquanto durar o relacionamento comercial, ou até você pedir para sair. Cadastros do Nexo Demo e do buscador de fornecedores ficam pelo mesmo prazo: enquanto durar o relacionamento comercial, ou até você pedir para sair. Inscrições no Desafio Prova Real ficam até o fim da bolsa e da oferta do voucher, em fevereiro de 2027; depois, ficam só as de quem virou assinante ou autorizou contato comercial. Cadastros do sorteio no Case 2026 ficam até a entrega do prêmio; depois, ficam só os de quem aceitou conteúdos e novidades da IAgentics. Registros de cobrança seguem os prazos legais e as regras do processador de pagamentos.",
+        "Dados da assinatura ficam enquanto ela existir e, depois do cancelamento, pelo prazo que a lei exige para registros de cobrança. Mensagens do formulário de contato e respostas da Diagnose de Compras ficam na nossa caixa de e-mail pelo tempo do atendimento, do diagnóstico e do relacionamento comercial. Pedidos do comparativo da calculadora da Reforma Tributária ficam enquanto durar o relacionamento comercial, ou até você pedir para sair. E-mails deixados para o aviso de mudança de regra ficam até você pedir para sair. Cadastros do Nexo Demo e do buscador de fornecedores ficam pelo mesmo prazo: enquanto durar o relacionamento comercial, ou até você pedir para sair. Inscrições no Desafio Prova Real ficam até o fim da bolsa e da oferta do voucher, em fevereiro de 2027; depois, ficam só as de quem virou assinante ou autorizou contato comercial. Cadastros do sorteio no Case 2026 ficam até a entrega do prêmio; depois, ficam só os de quem aceitou conteúdos e novidades da IAgentics. Registros de cobrança seguem os prazos legais e as regras do processador de pagamentos.",
       ],
       itens: [],
     },
@@ -3322,6 +3322,23 @@ export const reforma = {
     preencha: "Preencha o total da nota de pelo menos uma cotação para ver o resultado.",
     avisoTransicao:
       "Até 2032, ICMS e ISS ainda existem e ficam fora desta conta. Em compra de mercadoria, o fornecedor do regime regular também passa crédito de ICMS, e o do Simples passa pouco: nesses anos, a vantagem do regime regular tende a ser maior do que a conta mostra.",
+  },
+  /** Aviso de mudança de regra, só com o e-mail (2026-12-23). Quem envia os
+   *  avisos é o Rodrigo, a partir do CSV do /admin. */
+  aviso: {
+    titulo: "Avise-me quando a regra mudar",
+    texto: "Deixe o seu e-mail e a IAgentics avisa quando mudar uma alíquota ou uma regra da Reforma Tributária que afeta a compra.",
+    email: "Seu e-mail",
+    botao: "Quero ser avisado",
+    enviando: "Enviando",
+    ok: "Anotado. O aviso vai para o seu e-mail quando houver mudança.",
+    consentimento: "Ao enviar, você autoriza a IAgentics a mandar esses avisos. Para sair, é só responder o e-mail. Veja a",
+    privacidade: "política de privacidade",
+    erros: {
+      email: "Confira o e-mail.",
+      limite: "Muitos envios deste endereço. Tente de novo em uma hora.",
+      falha: "Não conseguimos anotar agora. Tente de novo em instantes.",
+    },
   },
   lead: {
     titulo: "Receba o comparativo e o checklist por e-mail",

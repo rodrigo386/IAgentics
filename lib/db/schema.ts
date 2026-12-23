@@ -303,6 +303,22 @@ export const leadsReforma = pgTable(
 );
 
 /**
+ * "Avise-me quando a regra mudar" da Reforma (2026-12-23, migração 0026):
+ * só o e-mail, um por pessoa. Os avisos são enviados à mão pelo Rodrigo, a
+ * partir de /admin/avisos-reforma.csv.
+ */
+export const avisosReforma = pgTable(
+  "avisos_reforma",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
+    email: text("email").notNull(),
+    origem: text("origem").notNull(),
+  },
+  (t) => [uniqueIndex("avisos_reforma_email").on(sql`lower(${t.email})`)],
+);
+
+/**
  * Cadastros do buscador de fornecedores (/preview/buscador-de-fornecedores,
  * migração 0025, 2026-12-03): quem se cadastrou para liberar 25 resultados,
  * os contatos e a RFQ. `contexto` guarda o que a pessoa buscava (produto, UF,

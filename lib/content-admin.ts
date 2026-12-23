@@ -137,6 +137,8 @@ export const admin = {
     total: "Pedidos",
     avisar: "Querem o aviso das alíquotas",
     semEmail: "Sem e-mail enviado",
+    pedemAviso: "Pediram aviso de mudança",
+    exportarAvisos: "Exportar avisos (CSV)",
     nenhum: "Ninguém pediu o comparativo ainda.",
     exportar: "Exportar CSV",
     funil: {

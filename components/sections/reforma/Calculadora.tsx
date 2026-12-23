@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { AvisoRegra } from "./AvisoRegra";
 import { ArrowDown, ArrowRight, CircleNotch, Plus, X } from "@phosphor-icons/react";
 import { consultaNcm, reforma } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
@@ -314,6 +315,9 @@ export function Calculadora() {
             )}
           </section>
           <PedirPorEmail cenario={cenario} />
+          <div className="border border-line p-6 sm:p-8">
+            <AvisoRegra origem="calculadora" />
+          </div>
         </div>
       </div>
     </div>
