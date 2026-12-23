@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { sorteio } from "@/lib/content";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * Cadastro do sorteio no Case 2026 (2026-11-23). Feito para o celular, em pé
@@ -53,6 +54,7 @@ export function SorteioForm() {
       const corpo = await r.json().catch(() => ({}));
       if (r.ok && typeof corpo.numero === "string") {
         setNumero(corpo.numero);
+        conversaoGa("sign_up", "sorteio");
         return;
       }
       if (r.ok && corpo.repetido) {

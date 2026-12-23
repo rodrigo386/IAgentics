@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { validarAssinatura, VALOR_ASSINATURA_CENTAVOS, hojeSP } from "@/lib/assinatura/regras";
 import { enderecoDe, permitir } from "@/lib/assinatura/limite";
 import { iniciarAssinatura } from "@/lib/assinatura/checkout";
+import { clienteGa } from "@/lib/ga-servidor";
 
 /**
  * Checkout da assinatura da Solution, R$ 49,90 por mês (2026-10-14).
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
 
   const r = await iniciarAssinatura({
     dados: validacao.dados,
+    gaCliente: clienteGa(request.headers.get("cookie")),
     valorCentavos: VALOR_ASSINATURA_CENTAVOS,
     primeiroVencimento: hojeSP(),
     descricao: "Assinatura mensal da plataforma Solution (IAgentics e Pecege)",

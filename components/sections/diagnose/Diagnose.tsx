@@ -18,6 +18,7 @@ import {
   type Respostas,
 } from "@/lib/diagnose";
 import { Radar } from "./Radar";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * A Diagnose de Compras (2026-10-31), trazida do `diagnose-compras.html` da
@@ -280,6 +281,7 @@ function Pilar({ s, setS, irPara }: Props & { irPara: (n: number) => void }) {
         body: JSON.stringify({ ...s.id, site: s.isca, respostas: s.r }),
       });
       if (!r.ok) throw new Error(String(r.status));
+      conversaoGa("generate_lead", "diagnose");
       setS((x) => ({ ...x, enviado: true, passo: PREVIA }));
     } catch {
       setErroEnvio(true);

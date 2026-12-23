@@ -6,6 +6,7 @@ import { cursos } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
 import { validarCpf } from "@/lib/catalogo/cpf";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * Formulário da assinatura da Solution (2026-10-14). Manda nome, e-mail, CPF,
@@ -105,6 +106,7 @@ export function AssinaturaForm({
       const corpo = await r.json().catch(() => ({}));
       if (r.ok && corpo.url) {
         registrar("formulario_ok");
+        conversaoGa("begin_checkout", "assinatura");
         window.location.href = corpo.url;
         return;
       }

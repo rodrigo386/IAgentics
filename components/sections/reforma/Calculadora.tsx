@@ -21,6 +21,7 @@ import {
   type Reducao,
   type Regime,
 } from "@/lib/reforma";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * A calculadora da Reforma Tributária (2026-11-18). A conta roda aqui, na hora,
@@ -354,6 +355,7 @@ function PedirPorEmail({ cenario }: { cenario: Cenario | null }) {
       const j = (await r.json().catch(() => ({}))) as { enviado?: boolean; error?: string };
       if (r.ok) {
         registrarEvento("reforma_formulario_ok");
+        conversaoGa("generate_lead", "reforma");
         return setEstado(j.enviado ? "ok" : "okSemEmail");
       }
       setEstado("parado");

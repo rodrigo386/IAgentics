@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { assinaturas } from "@/lib/db/schema";
 import { cancelarAssinaturaAsaas, reajustarAssinaturaAsaas } from "@/lib/asaas/cliente";
 import { emailBoasVindas, enviarEmail, RESPONDER_ASSINATURA } from "@/lib/email";
+import { enviarCompraGa, lerReferencia } from "@/lib/ga-servidor";
 import { EVENTOS_PAGO, pagoAteDaFatura, transicaoAssinatura } from "./regras";
 
 /**
@@ -87,7 +88,12 @@ export async function aplicarEventoAssinatura(evento: EventoAssinatura): Promise
     .set({ status: transicao.para })
     .where(and(eq(assinaturas.asaasAssinaturaId, idAsaas), inArray(assinaturas.status, transicao.de)))
     .returning({ id: assinaturas.id });
-  if (pago) await enviarBoasVindas(idAsaas);
+  // Boas-vindas sai uma vez por assinatura: é também o momento de contar a compra.
+  if (pago && (await enviarBoasVindas(idAsaas))) {
+    const ga = lerReferencia(evento.payment?.externalReference);
+    const a = ga ? await buscarAssinatura(ga.id).catch(() => null) : null;
+    if (ga && a) await enviarCompraGa({ cliente: ga.cliente, id: a.id, valorCentavos: a.valorCentavos });
+  }
   return linhas.length > 0 || pagoAtualizado > 0 ? "atualizado" : "sem-efeito";
 }
 

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { validarAssinatura, hojeSP } from "@/lib/assinatura/regras";
 import { enderecoDe, permitir } from "@/lib/assinatura/limite";
 import { iniciarAssinatura } from "@/lib/assinatura/checkout";
+import { clienteGa } from "@/lib/ga-servidor";
 import { agoraBolsas, VALOR_FUNDADOR_CENTAVOS } from "@/lib/bolsas/regras";
 import { devolverVoucher, usarVoucher } from "@/lib/bolsas/inscricoes";
 import { fimDoPrecoFundador } from "@/lib/bolsas/voucher";
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
   const primeiroVencimento = hojeSP();
   const r = await iniciarAssinatura({
     dados: validacao.dados,
+    gaCliente: clienteGa(request.headers.get("cookie")),
     valorCentavos: VALOR_FUNDADOR_CENTAVOS,
     primeiroVencimento,
     precoFundadorAte: fimDoPrecoFundador(primeiroVencimento),

@@ -7,6 +7,7 @@ import { contact as contactEn, site as siteEn } from "@/lib/content-en/geral";
 import Link from "next/link";
 import { useLingua } from "@/lib/lingua-cliente";
 import { rotaEm } from "@/lib/i18n";
+import { conversaoGa } from "@/lib/ga";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
@@ -58,6 +59,7 @@ export function Contact() {
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("sent");
+      conversaoGa("generate_lead", "contato");
       form.reset();
     } catch {
       setStatus("error");

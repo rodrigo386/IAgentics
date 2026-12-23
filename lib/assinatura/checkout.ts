@@ -1,5 +1,6 @@
 import "server-only";
 import { site } from "@/lib/content";
+import { referenciaComGa } from "@/lib/ga-servidor";
 import { anexarAsaas, criarLinha, marcarFalha } from "./assinaturas";
 import { clientePorCpf, criarAssinatura, primeiraFatura, redigirCpfs } from "@/lib/asaas/cliente";
 import type { DadosAssinatura } from "./regras";
@@ -21,6 +22,8 @@ export async function iniciarAssinatura(d: {
   primeiroVencimento: string;
   precoFundadorAte?: string;
   bolsaInscricaoId?: string;
+  /** Código anônimo do navegador no Google Analytics, para atribuir a compra. */
+  gaCliente?: string;
 }): Promise<{ ok: true; url: string } | { ok: false; criada: false }> {
   const { nome, email, telefone, cpf } = d.dados;
 
@@ -41,7 +44,7 @@ export async function iniciarAssinatura(d: {
       valorCentavos: d.valorCentavos,
       proximoVencimento: d.primeiroVencimento,
       descricao: d.descricao,
-      referencia: id,
+      referencia: referenciaComGa(id, d.gaCliente),
     });
     await anexarAsaas(id, { clienteId: cliente.id, assinaturaId: assinaturaAsaas.id });
     const fatura = await primeiraFatura(assinaturaAsaas.id).catch(() => null);

@@ -6,6 +6,7 @@ import { bolsas } from "@/lib/content";
 import { EPROC_OUTRO_MAX, EPROCS } from "@/lib/bolsas/regras";
 import { CAMPOS_BOLSAS, MOTIVOS_BOLSAS } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * Formulário do Desafio Prova Real. Desde 2026-11-30 as bolsas vão para as 50
@@ -78,6 +79,7 @@ export function InscricaoForm() {
       const corpo = await r.json().catch(() => ({}));
       if (r.ok) {
         registrarEvento("bolsas_formulario_ok");
+        conversaoGa("sign_up", "bolsas");
         setOk(corpo.vaga === "dentro" || corpo.vaga === "fora" ? corpo.vaga : "ok");
         return;
       }

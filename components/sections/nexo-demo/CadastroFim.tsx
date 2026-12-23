@@ -9,6 +9,7 @@ import { CAMPOS_DEMO, MOTIVOS_DEMO } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import type { Acesso } from "./Aplicativo";
 import { botao, campo, cartao, rotulo } from "./pecas";
+import { conversaoGa } from "@/lib/ga";
 
 /**
  * O cadastro do Nexo Demo, opcional e no fecho desde 2026-12-22 (pedido do
@@ -83,6 +84,7 @@ export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
       const corpo = await r.json().catch(() => ({}));
       if (r.ok && typeof corpo.token === "string") {
         registrarEvento("demo_formulario_ok");
+        conversaoGa("generate_lead", "nexo_demo");
         setPronto(corpo.emailEnviado ? f.pronto(String(d.get("email")).trim()) : f.prontoSemEmail);
         cadastrou({ token: corpo.token, nome: typeof corpo.nome === "string" ? corpo.nome : "", empresa: typeof corpo.empresa === "string" ? corpo.empresa : "" });
         return;
