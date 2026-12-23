@@ -77,15 +77,16 @@ export default function PaginaCursos() {
         <CursosEstante />
         {/* O que a pessoa leva, por área, logo depois da capa (2026-11-25). */}
         <CursosParaQuem />
+        {/* "Como funciona" e o formulário sobem para antes do catálogo (2026-12-23):
+            de 185 visitas desde 03/11, 8 clicaram em assinar e 10 começaram o
+            formulário. */}
+        <CursosComoFunciona />
+        <CursosAssinar />
         {/* As formações da IAgentics vêm antes dos cursos do Pecege (pedido do
             Rodrigo, 2026-10-14). */}
         <CursosFormacoes />
         <CursosVitrine />
         <DepoimentoAluna />
-        {/* "Como funciona" logo antes do formulário, depois do que se compra
-            (pedido do Rodrigo, 2026-10-14). */}
-        <CursosComoFunciona />
-        <CursosAssinar />
         <SecaoFaq eyebrow={t.assinatura.faq.eyebrow} titulo={t.assinatura.faq.titulo} itens={t.assinatura.faq.itens} />
         {/* Artigos no pé da página de receita; o de saving vem primeiro
             (auditoria de SEO, 2026-11-25). */}
