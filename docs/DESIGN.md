@@ -38,7 +38,8 @@ Card com canto arredondado ou botão quadrado = quebra de sistema.
 
 - **Sans**: **Manrope** (`--font-sans`, via `next/font`), a fonte entregue junto com o logo. Substituiu a Space Grotesk em 2026-12-22, a pedido do Rodrigo. Display: `tracking-[-0.03em]`, títulos `text-4xl → lg:text-6xl`. O espaço dela é estreito, por isso `h1` a `h3` levam `word-spacing: 0.04em` no `globals.css`.
   - As letras desenhadas no logo são parecidas com a Manrope, e não idênticas (o pingo do "i" é redondo, por exemplo). Onde vai o logo, use o lockup, nunca o nome escrito com a fonte.
-  - Os filmes e as imagens prontas ainda têm texto em Space Grotesk (`remotion/nexo-kit/kit.tsx` e `remotion/hero-cursos/base.tsx`), até serem renderizados de novo.
+  - Filmes e imagens prontas usam a mesma fonte desde 2026-12-22 (`remotion/nexo-kit/kit.tsx` e `remotion/hero-cursos/base.tsx`). Neles o espaço entre palavras é de `0.055em` (`remotion/style.css`), e número grande passa pelo `Numero` do kit: com algarismos de largura fixa, o "1" da Manrope fica solto no meio do vão.
+  - Continuam com outra letra a capa do Fundamentos de IA, que é a da própria plataforma Solution, e o `nexo-comercial.mp4`, que não tem código no repositório.
 - **Mono**: **JetBrains Mono** (`--font-mono`) — códigos de agente, rótulos e eyebrows. Padrão de rótulo: `font-mono text-[11px] uppercase tracking-[0.16em]`.
 - Números tabulares onde algarismos se alinham: classe `.tnum`.
 - Sem serifa no projeto. Ênfase dentro de título = itálico/negrito da mesma família.

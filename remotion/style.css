@@ -17,3 +17,13 @@
  */
 @source "../remotion";
 @source "../components";
+
+/**
+ * O espaço entre palavras da Manrope é estreito (0,200 em; na letra para a qual os
+ * filmes foram desenhados era 0,255). Com o entreletra negativo dos títulos ele quase
+ * some: "No seu ritmo" lia "No seuritmo". A regra vai em cada elemento, e não na raiz,
+ * porque `em` herdado chega pronto em pixels e não acompanha o tamanho de cada texto.
+ */
+* {
+  word-spacing: 0.055em;
+}

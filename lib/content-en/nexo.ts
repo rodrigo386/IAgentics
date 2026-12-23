@@ -79,7 +79,7 @@ export const nexo: Traducao<typeof pt.nexo> = {
     video: {
       legenda: "Step by step · 55 s · from request to purchase order, with Nexo screens (in Portuguese)",
       irPara: "Jump to:",
-      src: "/nexo/nexo-compras-passos-v4.mp4",
+      src: "/nexo/nexo-compras-passos-v5.mp4",
       label: "Silent step-by-step video of Nexo Procurement: requisition, triage, suppliers, proposals, bid comparison, approval and purchase order.",
     },
   },
@@ -235,7 +235,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
           texto: "The agent turns invoices into procurement intelligence: it consolidates suppliers, formalizes contracts and lowers process cost.",
         },
         video: {
-          src: "/nexo/nexo-spend-nf.mp4",
+          src: "/nexo/nexo-spend-nf-v2.mp4",
           label: "Invoice-Based Spend video: the invoice is read, each expense is classified, sourcing recommendations appear along with the $216k total in opportunities.",
           legenda: "Invoice-Based Spend in 22 seconds",
         },
@@ -259,7 +259,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
           texto: "The AI reads the consolidated budget and delivers insights and analytics to leadership: variances, trends and recommendations in real time.",
         },
         video: {
-          src: "/nexo/nexo-orcamento.mp4",
+          src: "/nexo/nexo-orcamento-v2.mp4",
           label: "Budgeting video: each department's spreadsheets give way to a form in the system, the budget goes through approval, arrives consolidated and Finance sees the dashboard by department with the AI alert.",
           legenda: "Budgeting in 22 seconds · illustrative figures",
         },

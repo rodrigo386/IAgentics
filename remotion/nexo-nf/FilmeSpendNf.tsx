@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, CenaProva, FONTE, Frase, MONO, Pilula, Rotulo, entrada, fmt, itemNaPratica, mola, prog, surge } from "../nexo-kit/kit";
+import { C, CenaProva, FONTE, Frase, MONO, Numero, Pilula, Rotulo, entrada, fmt, itemNaPratica, mola, prog, surge } from "../nexo-kit/kit";
 import { CENAS, b } from "../nexo-kit/cues";
 
 /**
@@ -240,7 +240,7 @@ function CenaClassifica({ t }: { t: number }) {
                   <Rotulo style={{ fontSize: 18 }}>{k.r}</Rotulo>
                   <div style={{ marginTop: 12, fontSize: 64, fontWeight: 500, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>
                     {k.pre}
-                    {fmt(n)}
+                    <Numero texto={fmt(n)} parou={entrada(prog(t, virada + 1.0 + i * 0.12, 0.35))} />
                   </div>
                   <div style={{ marginTop: 4, fontSize: 24, color: C.apagado }}>{k.sub}</div>
                 </div>

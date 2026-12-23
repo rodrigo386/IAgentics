@@ -45,7 +45,9 @@ function sorteador(texto: string) {
 
 /** O desenho da capa em breve, na metade de cima. */
 function Desenho({ motivo, titulo, cor }: { motivo: Motivo; titulo: string; cor: string }) {
-  const r = sorteador(titulo);
+  // "IA Aplicada" ganhou maiúscula depois da primeira geração: a semente fica
+  // na grafia antiga, para o desenho ser o que já está publicado.
+  const r = sorteador(titulo.replace("IA Aplicada", "IA aplicada"));
   const branco = "rgba(248,248,248,0.85)";
   if (motivo === "rede") {
     const nos = Array.from({ length: 9 }).map((_, i) => {
@@ -171,6 +173,8 @@ function Salvar() {
 }
 
 export function CapaVitrine({ titulo, cor, motivo, emBreve, rodape, foto, enquadre }: PropsCapaVitrine) {
+  // Manrope 700 tem a espessura da Space Grotesk 600 das primeiras capas, e a
+  // caixa de 564 px mantém as quebras de linha delas.
   const tamanho = titulo.length > 38 ? 54 : titulo.length > 26 ? 62 : titulo.length > 16 ? 72 : 84;
   return (
     <AbsoluteFill style={{ background: C.tinta, fontFamily: FONTE, overflow: "hidden" }}>
@@ -194,13 +198,13 @@ export function CapaVitrine({ titulo, cor, motivo, emBreve, rodape, foto, enquad
         </>
       )}
       <Salvar />
-      <div style={{ position: "absolute", left: 34, right: 34, bottom: 92, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+      <div style={{ position: "absolute", left: 24, right: 24, bottom: 92, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
         {emBreve ? (
           <div style={{ padding: "9px 24px", background: C.papel, borderRadius: 999, fontFamily: MONO, fontSize: 26, fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: C.tinta }}>
             Em breve
           </div>
         ) : null}
-        <div style={{ fontSize: tamanho, fontWeight: 600, lineHeight: 0.98, letterSpacing: "-0.03em", color: C.papel, textWrap: "balance", textTransform: "uppercase" }}>{titulo}</div>
+        <div style={{ fontSize: tamanho, fontWeight: 700, lineHeight: 0.98, letterSpacing: "-0.03em", color: C.papel, textWrap: "balance", textTransform: "uppercase" }}>{titulo}</div>
       </div>
       <div style={{ position: "absolute", bottom: 36, left: 0, right: 0, textAlign: "center", fontSize: 28, color: "rgba(248,248,248,0.9)" }}>{rodape}</div>
     </AbsoluteFill>

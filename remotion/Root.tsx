@@ -150,6 +150,9 @@ function capasGeradas() {
   return cursos.vitrine.linhas.flatMap((linha) =>
     linha.cursos.flatMap((c) => {
       if (!("gerada" in c)) return [];
+      // A vaga 2 era do Marketing com IA (saiu em 2026-12-07). Continua contada
+      // para cada curso manter a cor e o desenho com que foi publicado.
+      if (n === 2) n++;
       const i = n++;
       const formacao = (cursos.formacoes.itens as readonly { nome: string; foto: string; enquadre: string }[]).find((f) => f.nome === c.nome);
       const props: PropsCapaVitrine = {

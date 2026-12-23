@@ -133,7 +133,7 @@ export function FilmeSolucaoAcademy() {
   const largura = 380;
   const gap = 28;
 
-  // Largura de cada pílula pelo texto (Space Grotesk 500 a 32 px: ~0,56 em por letra).
+  // Largura de cada pílula pelo texto (Manrope 500 a 32 px: até 0,56 em por letra).
   const larguras = formatos.map((f) => Math.round(f.length * PILULA.fonte * 0.56) + PILULA.padX * 2);
   const total = larguras.reduce((a, b) => a + b, 0) + PILULA.gap * (formatos.length - 1);
   const x0 = (W - total) / 2;

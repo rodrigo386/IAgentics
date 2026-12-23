@@ -2,8 +2,8 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import { textos } from "@/lib/textos";
-import posterSpendNf from "@/public/nexo/nexo-spend-nf-poster.jpg";
-import posterOrcamento from "@/public/nexo/nexo-orcamento-poster.jpg";
+import posterSpendNf from "@/public/nexo/nexo-spend-nf-v2-poster.jpg";
+import posterOrcamento from "@/public/nexo/nexo-orcamento-v2-poster.jpg";
 
 /**
  * "Na prática" (pitch Hacktown, slides 8–11): um módulo por seção, no formato

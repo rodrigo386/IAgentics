@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cancelRender, continueRender, delayRender, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Logo } from "@/components/ui/Logo";
 import { LogoSolution } from "@/components/ui/LogoSolution";
-import { loadFont as carregarGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { loadFont as carregarManrope } from "@remotion/google-fonts/Manrope";
 import { loadFont as carregarMono } from "@remotion/google-fonts/JetBrainsMono";
 import { cursos } from "@/lib/content";
 import { c01, entrada } from "../nexo-kit/kit";
@@ -13,7 +13,7 @@ import { c01, entrada } from "../nexo-kit/kit";
  * lado. "Estilo Apple" aqui quer dizer uma ideia por vez, letra grande,
  * movimento lento e preciso, e o produto (as capas) como protagonista.
  *
- * Os pesos 600/700 do Space Grotesk entram só aqui: o kit dos filmes do Nexo
+ * Os pesos 600/700 da Manrope entram só aqui: o kit dos filmes do Nexo
  * carrega 400/500, e o título de comercial precisa de mais peso.
  */
 export const W = 1080;
@@ -21,14 +21,14 @@ export const H = 1350;
 export const FPS = 30;
 export const DURACAO = 18;
 
-const grotesk = carregarGrotesk("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"] });
+const manrope = carregarManrope("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"] });
 const mono = carregarMono("normal", { weights: ["500"], subsets: ["latin", "latin-ext"] });
 const espera = delayRender("Carregando fontes do filme da hero");
-Promise.all([grotesk.waitUntilDone(), mono.waitUntilDone()])
+Promise.all([manrope.waitUntilDone(), mono.waitUntilDone()])
   .then(() => continueRender(espera))
   .catch((e) => cancelRender(e));
 
-export const FONTE = '"Space Grotesk", sans-serif';
+export const FONTE = '"Manrope", sans-serif';
 export const MONO = '"JetBrains Mono", monospace';
 export const COR = {
   papel: "#f8f8f8",

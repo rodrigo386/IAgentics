@@ -534,8 +534,8 @@ export const solutions = {
     {
       id: "academy",
       /** Loop do palco da home (remotion/home-solucoes, 2026-10-07). */
-      filme: "/solucoes/solucao-academy-v3.mp4",
-      capa: "/solucoes/solucao-academy-v3-poster.jpg",
+      filme: "/solucoes/solucao-academy-v4.mp4",
+      capa: "/solucoes/solucao-academy-v4-poster.jpg",
       name: "Academy",
       promise: "Escola de Negócios de IA In Company e Online",
       platform: "Escola de negócios de IA",
@@ -556,8 +556,8 @@ export const solucoesArquivadas = [
     {
       id: "spend-lab",
       /** Loop do palco da home (remotion/home-solucoes, 2026-10-07). */
-      filme: "/solucoes/solucao-spend-lab.mp4",
-      capa: "/solucoes/solucao-spend-lab-poster.jpg",
+      filme: "/solucoes/solucao-spend-lab-v2.mp4",
+      capa: "/solucoes/solucao-spend-lab-v2-poster.jpg",
       name: "IA Spend Lab",
       promise: "Consultoria de Implementação de IA em Compras",
       platform: "Da maturidade ao resultado",
@@ -665,7 +665,7 @@ export const nexo = {
          do Nexo Demo. O antigo era narrado. */
       legenda: "Passo a passo · 55 s · do pedido à ordem de compra, com as telas do Nexo",
       irPara: "Ver no vídeo:",
-      src: "/nexo/nexo-compras-passos-v4.mp4",
+      src: "/nexo/nexo-compras-passos-v5.mp4",
       label: "Vídeo sem som do passo a passo do Nexo Compras: abertura, triagem, fornecedores, propostas, mapa, aprovação e ordem de compra.",
     },
   },
@@ -1751,7 +1751,7 @@ export const nexoPage = {
         /** Filme do módulo (remotion/nexo-nf, 2026-10-07): SUBSTITUI as duas
          *  telas abaixo na página, que ficam como registro e fonte dos dados. */
         video: {
-          src: "/nexo/nexo-spend-nf.mp4",
+          src: "/nexo/nexo-spend-nf-v2.mp4",
           label: "Vídeo do Spend via NF: a nota fiscal é lida, cada gasto é classificado, surgem as recomendações de sourcing e o total de $216k em oportunidades.",
           legenda: "Spend via NF em 22 segundos",
         },
@@ -1778,7 +1778,7 @@ export const nexoPage = {
          *  Rodrigo): o orçamento saindo do Excel para o sistema. O módulo não
          *  tem telas, então os números do filme são ilustrativos. */
         video: {
-          src: "/nexo/nexo-orcamento.mp4",
+          src: "/nexo/nexo-orcamento-v2.mp4",
           label: "Vídeo do Orçamento: as planilhas de cada área dão lugar a um formulário no sistema, o orçamento passa pela aprovação, chega consolidado e Finanças vê o painel por área com o alerta da IA.",
           legenda: "Orçamento em 22 segundos · números ilustrativos",
         },
@@ -2012,8 +2012,8 @@ export const cursos = {
     },
   },
   filmeHero: {
-    video: "/cursos-hero/misto-v8.mp4",
-    poster: "/cursos-hero/misto-v8.jpg",
+    video: "/cursos-hero/misto-v9.mp4",
+    poster: "/cursos-hero/misto-v9.jpg",
     pausar: "Pausar o filme",
     continuar: "Continuar o filme",
   },
@@ -2061,15 +2061,15 @@ export const cursos = {
           /* A trilha "AI First" foi juntada a esta em 2026-10-19 (pedido do
              Rodrigo: os dois títulos eram redundantes). O Marketing com IA, da
              Carol Cavalcante, saiu em 2026-12-07: a parceria terminou. */
-          { nome: "Análise de Dados com IA Aplicada", capa: "/vitrine/analise-de-dados-com-ia-aplicada.jpg", emBreve: true, gerada: true },
-          { nome: "Change Management", capa: "/vitrine/change-management.jpg", emBreve: true, gerada: true },
-          { nome: "Roadmap AI First", capa: "/vitrine/roadmap-ai-first.jpg", emBreve: true, gerada: true },
-          { nome: "Spend Management & Ativos", capa: "/vitrine/spend-management-ativos.jpg", emBreve: true, gerada: true },
-          { nome: "Copilot aplicado ao Microsoft 365", capa: "/vitrine/copilot-aplicado-ao-microsoft-365.jpg", emBreve: true, gerada: true },
-          { nome: "Skill para Negócios: Vendas, Compras e Supply", capa: "/vitrine/skill-para-negocios-vendas-compras-e-supply.jpg", emBreve: true, gerada: true },
-          { nome: "Lean aplicado à IA", capa: "/vitrine/lean-aplicado-a-ia.jpg", emBreve: true, gerada: true },
-          { nome: "Liderança AI First", capa: "/vitrine/lideranca-ai-first.jpg", emBreve: true, gerada: true },
-          { nome: "Gestão de Compras e Fornecedores com IA", capa: "/vitrine/gestao-de-compras-e-fornecedores-com-ia.jpg", emBreve: true, gerada: true },
+          { nome: "Análise de Dados com IA Aplicada", capa: "/vitrine/analise-de-dados-com-ia-aplicada-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Change Management", capa: "/vitrine/change-management-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Roadmap AI First", capa: "/vitrine/roadmap-ai-first-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Spend Management & Ativos", capa: "/vitrine/spend-management-ativos-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Copilot aplicado ao Microsoft 365", capa: "/vitrine/copilot-aplicado-ao-microsoft-365-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Skill para Negócios: Vendas, Compras e Supply", capa: "/vitrine/skill-para-negocios-vendas-compras-e-supply-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Lean aplicado à IA", capa: "/vitrine/lean-aplicado-a-ia-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Liderança AI First", capa: "/vitrine/lideranca-ai-first-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Gestão de Compras e Fornecedores com IA", capa: "/vitrine/gestao-de-compras-e-fornecedores-com-ia-v2.jpg", emBreve: true, gerada: true },
         ],
       },
       {
@@ -2115,15 +2115,15 @@ export const cursos = {
       {
         titulo: "Compras, Vendas & Supply 4.0",
         cursos: [
-          { nome: "Strategic Sourcing 4.0", capa: "/vitrine/strategic-sourcing-4-0.jpg", emBreve: true, gerada: true },
-          { nome: "Vendas Consultivas 4.0", capa: "/vitrine/vendas-consultivas-4-0.jpg", emBreve: true, gerada: true },
-          { nome: "Pipeline 4.0", capa: "/vitrine/pipeline-4-0.jpg", emBreve: true, gerada: true },
-          { nome: "Fundamentos de Compras", capa: "/vitrine/fundamentos-de-compras.jpg", emBreve: true, gerada: true },
-          { nome: "Fundamentos de Vendas", capa: "/vitrine/fundamentos-de-vendas.jpg", emBreve: true, gerada: true },
-          { nome: "Fundamentos de Supply Chain", capa: "/vitrine/fundamentos-de-supply-chain.jpg", emBreve: true, gerada: true },
-          { nome: "Gestão de Estoque 4.0", capa: "/vitrine/gestao-de-estoque-4-0.jpg", emBreve: true, gerada: true },
-          { nome: "Network Design Inteligente", capa: "/vitrine/network-design-inteligente.jpg", emBreve: true, gerada: true },
-          { nome: "Agentes S&OP", capa: "/vitrine/agentes-s-op.jpg", emBreve: true, gerada: true },
+          { nome: "Strategic Sourcing 4.0", capa: "/vitrine/strategic-sourcing-4-0-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Vendas Consultivas 4.0", capa: "/vitrine/vendas-consultivas-4-0-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Pipeline 4.0", capa: "/vitrine/pipeline-4-0-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Fundamentos de Compras", capa: "/vitrine/fundamentos-de-compras-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Fundamentos de Vendas", capa: "/vitrine/fundamentos-de-vendas-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Fundamentos de Supply Chain", capa: "/vitrine/fundamentos-de-supply-chain-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Gestão de Estoque 4.0", capa: "/vitrine/gestao-de-estoque-4-0-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Network Design Inteligente", capa: "/vitrine/network-design-inteligente-v2.jpg", emBreve: true, gerada: true },
+          { nome: "Agentes S&OP", capa: "/vitrine/agentes-s-op-v2.jpg", emBreve: true, gerada: true },
         ],
       },
     ],

@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, CenaProva, FONTE, Frase, MONO, Pilula, Rotulo, entrada, itemNaPratica, prog, surge } from "../nexo-kit/kit";
+import { C, CenaProva, FONTE, Frase, MONO, Numero, Pilula, Rotulo, entrada, itemNaPratica, prog, surge } from "../nexo-kit/kit";
 import { CENAS, b } from "../nexo-kit/cues";
 
 /**
@@ -227,7 +227,9 @@ function CenaFinancas({ t }: { t: number }) {
         ].map((k, i) => (
           <div key={k.r} style={{ background: C.superficie, border: `1px solid ${C.linha}`, padding: "28px 34px", ...surge(t, de + i * 0.15, ate) }}>
             <Rotulo style={{ fontSize: 18 }}>{k.r}</Rotulo>
-            <div style={{ marginTop: 10, fontSize: 56, fontWeight: 500, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>{k.v}</div>
+            <div style={{ marginTop: 10, fontSize: 56, fontWeight: 500, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>
+              <Numero texto={k.v} parou={entrada(prog(t, de + 1.3, 0.35))} />
+            </div>
             <div style={{ marginTop: 4, fontSize: 24, color: C.apagado }}>{k.sub}</div>
           </div>
         ))}

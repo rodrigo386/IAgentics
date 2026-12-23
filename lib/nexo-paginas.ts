@@ -67,7 +67,7 @@ export const nexoPaginas = {
        `avisos` e `digitado` aparecem DENTRO do filme (remotion/nexo-filmes,
        `nexo-capa`): mudou, renderize. Um aviso por ato, na ordem dos verbos. */
     heroFilme: {
-      src: "/nexo/nexo-capa-v2.mp4",
+      src: "/nexo/nexo-capa-v3.mp4",
       label: "Vídeo sem som do Nexo Compras em uso: a requisição é escrita, a proposta aparece no mapa comparativo e o vencedor segue para aprovação.",
       digitado: "Licença Microsoft 365 Business Standard",
       avisos: ["Requisição conferida", "Melhor preço no mapa comparativo", "Enviado para aprovação"],
@@ -157,7 +157,7 @@ export const nexoPaginas = {
         { pergunta: "Seu saving bate a meta ou só o PowerPoint?", texto: "A Sala de Comando põe valor comprado, saving realizado e compras fora do processo contra a meta." },
       ],
       video: {
-        src: "/nexo/nexo-reports-v3.mp4",
+        src: "/nexo/nexo-reports-v4.mp4",
         label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
       },
       /* O segundo filme da seção (pedido do Rodrigo: "grave o painel montando
@@ -169,7 +169,7 @@ export const nexoPaginas = {
         texto: "Você escolhe um modelo ou descreve o que quer ver. A MIA põe os números e os gráficos na lousa, e você ajusta métrica, agrupamento e cor.",
         frase: "Montando a visão executiva de compras",
         pronto: "Painel pronto. Sem planilha, sem esperar o mês fechar.",
-        src: "/nexo/nexo-painel-v1.mp4",
+        src: "/nexo/nexo-painel-v2.mp4",
         label: "Vídeo sem som: a assistente MIA monta um painel de gastos no Nexo, com indicadores, gasto por mês e gasto por categoria.",
       },
     },
@@ -241,7 +241,7 @@ export const nexoPaginas = {
        mudou, renderize. Um por ato, na ordem dos verbos; cada um repete o
        que a tela daquele ato mostra. */
     heroFilme: {
-      src: "/nexo/nexo-capa-ativos-v1.mp4",
+      src: "/nexo/nexo-capa-ativos-v2.mp4",
       label: "Vídeo sem som do Nexo Gestão de Ativos em uso: o inventário por centro de custo, um contrato de leasing perto do fim e um recolhimento atrasado.",
       avisos: ["24 termos pendentes de assinatura", "Leasing termina em 56 dias", "Recolhimento atrasado há 8 dias"],
     },
@@ -273,7 +273,7 @@ export const nexoPaginas = {
     video: {
       eyebrow: "Em 34 segundos",
       titulo: "O Nexo Gestão de Ativos por dentro",
-      src: "/nexo/nexo-ativos-passos-v2.mp4",
+      src: "/nexo/nexo-ativos-passos-v3.mp4",
       label: "Vídeo sem som do Nexo Gestão de Ativos: custo por área, desligamento e recolhimento, leasing e garantias, e as recomendações da IA.",
     },
     /* O segundo filme da página (2026-12-03, pedido do Rodrigo: "faça o mesmo
@@ -288,7 +288,7 @@ export const nexoPaginas = {
       texto: "Quantos notebooks estão parados no estoque? Quanto vale o que ficou com quem saiu da empresa? Quantas linhas ninguém usa? O copiloto consulta o inventário e responde na hora, dentro do que o seu papel pode ver.",
       frase: "Perguntando ao copiloto do inventário",
       pronto: "Quatro respostas. Nenhuma planilha aberta.",
-      src: "/nexo/nexo-copiloto-v1.mp4",
+      src: "/nexo/nexo-copiloto-v2.mp4",
       label: "Vídeo sem som: o copiloto do Nexo Gestão de Ativos responde quantos notebooks há em estoque, o valor em risco com desligados, as garantias vencendo e as linhas sem uso.",
     },
     telas: {

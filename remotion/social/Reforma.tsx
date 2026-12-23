@@ -12,7 +12,7 @@ import { aparece, COR, ent, FONTE, mix, MONO, useT } from "../hero-cursos/base";
  * duas soluções e discurso para o comprador"). Instagram e LinkedIn, 9:16 e
  * 4:5 (a mesma composição; tudo fica na faixa central de 1350 px, que é o que
  * a grade do perfil mostra), mudo, 30 s. Pele dos vídeos de lançamento:
- * papel, tinta, um violeta, Space Grotesk, entrada embaçada subindo.
+ * papel, tinta, um violeta, Manrope, entrada embaçada subindo.
  *
  * Nenhum número é digitado: o exemplo passa por `calcular` (lib/reforma.ts) e
  * o NCM por `consultar`/`buscar` (lib/consulta-ncm.ts), o mesmo código das

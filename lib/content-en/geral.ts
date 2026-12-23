@@ -345,8 +345,8 @@ export const solutions: Traducao<typeof pt.solutions> = {
     },
     {
       id: "academy",
-      filme: "/solucoes/solucao-academy-v3.mp4",
-      capa: "/solucoes/solucao-academy-v3-poster.jpg",
+      filme: "/solucoes/solucao-academy-v4.mp4",
+      capa: "/solucoes/solucao-academy-v4-poster.jpg",
       name: "Academy",
       promise: "AI business school, In Company and online",
       platform: "AI business school",
@@ -406,8 +406,8 @@ export const footer: Traducao<typeof pt.footer> = {
 export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
     {
       id: "spend-lab",
-      filme: "/solucoes/solucao-spend-lab.mp4",
-      capa: "/solucoes/solucao-spend-lab-poster.jpg",
+      filme: "/solucoes/solucao-spend-lab-v2.mp4",
+      capa: "/solucoes/solucao-spend-lab-v2-poster.jpg",
       name: "IA Spend Lab",
       promise: "AI Implementation Consulting for Procurement",
       platform: "From maturity to results",

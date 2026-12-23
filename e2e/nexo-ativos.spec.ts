@@ -9,11 +9,11 @@ test("é página pública, com canonical, no sitemap, e mostra as quatro telas d
   await expect(page).toHaveTitle(/Nexo Gestão de Ativos/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Colaboradores e custo", "Desligamento e recolhimento", "Leasing e garantias", "IA: insights e copiloto"]);
-  await expect(page.locator('video[src="/nexo/nexo-ativos-passos-v2.mp4"]')).toBeAttached();
+  await expect(page.locator('video[src="/nexo/nexo-ativos-passos-v3.mp4"]')).toBeAttached();
   /* O segundo filme (2026-12-03): o copiloto respondendo, depois do filme do produto. */
   const copiloto = page.locator("#copiloto");
   await expect(copiloto.getByRole("heading", { level: 2 })).toHaveText("Pergunte. O copiloto responde na sua frente.");
-  await expect(copiloto.locator('video[src="/nexo/nexo-copiloto-v1.mp4"]')).toBeAttached();
+  await expect(copiloto.locator('video[src="/nexo/nexo-copiloto-v2.mp4"]')).toBeAttached();
   await expect(page.locator("video")).toHaveCount(3);
   await expect(page.getByRole("button", { name: /Pausar vídeo|Continuar vídeo/ })).toHaveCount(3);
   /* A capa com o filme (2026-12-03, como na de Compras): janela com o filme,
@@ -21,7 +21,7 @@ test("é página pública, com canonical, no sitemap, e mostra as quatro telas d
   const h1 = page.getByRole("heading", { level: 1 });
   const capa = page.locator("section", { has: h1 });
   await expect(h1).toHaveText(/Cadastre\.\s*Acompanhe\.\s*Recolha\./);
-  await expect(capa.locator('video[src="/nexo/nexo-capa-ativos-v1.mp4"]')).toBeAttached();
+  await expect(capa.locator('video[src="/nexo/nexo-capa-ativos-v2.mp4"]')).toBeAttached();
   await expect(h1.locator("span.opacity-35")).toHaveCount(2);
   await capa.getByRole("button", { name: "Pausar vídeo" }).click();
   await expect(h1.locator("span.opacity-35")).toHaveCount(0);

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Easing, cancelRender, continueRender, delayRender } from "remotion";
-import { loadFont as carregarGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
+import { loadFont as carregarManrope } from "@remotion/google-fonts/Manrope";
 import { loadFont as carregarMono } from "@remotion/google-fonts/JetBrainsMono";
 import { nexoPage } from "@/lib/content";
 import { CENAS } from "./cues";
@@ -17,10 +17,10 @@ import { CENAS } from "./cues";
 export type ItemNaPratica = (typeof nexoPage.naPratica.itens)[number];
 export const itemNaPratica = (id: string) => nexoPage.naPratica.itens.find((i) => i.id === id)!;
 
-const grotesk = carregarGrotesk("normal", { weights: ["400", "500"], subsets: ["latin", "latin-ext"] });
+const manrope = carregarManrope("normal", { weights: ["400", "500"], subsets: ["latin", "latin-ext"] });
 const mono = carregarMono("normal", { weights: ["400", "500"], subsets: ["latin", "latin-ext"] });
-const espera = delayRender("Carregando Space Grotesk e JetBrains Mono");
-Promise.all([grotesk.waitUntilDone(), mono.waitUntilDone()])
+const espera = delayRender("Carregando Manrope e JetBrains Mono");
+Promise.all([manrope.waitUntilDone(), mono.waitUntilDone()])
   .then(() => continueRender(espera))
   .catch((e) => cancelRender(e));
 
@@ -40,7 +40,7 @@ export const C = {
   azul: "#6693f8",
   ceu: "#55afed",
 };
-export const FONTE = '"Space Grotesk", sans-serif';
+export const FONTE = '"Manrope", sans-serif';
 export const MONO = '"JetBrains Mono", monospace';
 
 /** A curva de entrada do site (bezier 0.16, 1, 0.3, 1). */
@@ -88,7 +88,7 @@ export function Frase({ t, cena, texto, destaque }: { t: number; cena: { de: num
         alignItems: "center",
         justifyContent: "center",
         gap: "0.26em",
-        // Frase longa encolhe para caber em uma linha (largura média de 0,55 em por caractere no Space Grotesk).
+        // Frase longa encolhe para caber em uma linha (0,55 em por caractere, com folga: na Manrope a média é 0,47).
         fontSize: Math.min(132, 1620 / (texto.length * 0.55)),
         fontWeight: 500,
         letterSpacing: "-0.03em",
@@ -150,6 +150,19 @@ export function Pilula({ cor, children, cheia = false, style }: { cor: string; c
   );
 }
 
+/**
+ * Número que conta. Os algarismos têm largura fixa (tabular-nums no pai) para o
+ * número não tremer enquanto conta. Na Manrope isso deixa 0,1 em de vão de cada
+ * lado do "1" ("$2 1 6k"), que se fecha quando a contagem para. `parou`: 0 a 1.
+ */
+export function Numero({ texto, parou }: { texto: string; parou: number }) {
+  return (
+    <>
+      {[...texto].map((c, i) => (c === "1" ? <span key={i} style={{ marginInline: `${-0.1 * parou}em` }}>1</span> : c))}
+    </>
+  );
+}
+
 /* ------------------------------------------------ cena 4: a prova --- */
 
 export function CenaProva({ t, item }: { t: number; item: ItemNaPratica }) {
@@ -163,7 +176,7 @@ export function CenaProva({ t, item }: { t: number; item: ItemNaPratica }) {
       <Rotulo style={{ fontSize: 24, color: C.violeta, ...surge(t, de, ate) }}>{item.prova.rotulo}</Rotulo>
       <div style={{ marginTop: 10, fontSize: 300, fontWeight: 500, letterSpacing: "-0.05em", lineHeight: 1, color: C.tinta, fontVariantNumeric: "tabular-nums", ...surge(t, de + 0.05, ate, 40) }}>
         {m[1]}
-        {Math.round(n)}
+        <Numero texto={String(Math.round(n))} parou={entrada(prog(t, de + 1.0, 0.35))} />
         {m[3]}
       </div>
       <div style={{ marginTop: 26, maxWidth: 1100, fontSize: 44, lineHeight: 1.25, color: C.apagado, ...surge(t, de + 0.7, ate) }}>{item.prova.unidade}</div>

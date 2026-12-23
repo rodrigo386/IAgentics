@@ -160,7 +160,7 @@ export function Trilhas({ t, ini }: { t: number; ini: number }) {
             inset: 0,
             display: "grid",
             placeItems: "center",
-            padding: "0 90px",
+            padding: "0 70px", // "Inovação & Projetos" cabe em uma linha
             textAlign: "center",
             fontSize: 104,
             fontWeight: 700,
