@@ -1,0 +1,17 @@
+{
+  "avisarComDias": 30,
+  "datas": [
+    { "data": "2026-12-24", "oque": "Resultado das bolsas", "acao": "Enviar o resultado por e-mail aos inscritos, em /admin/bolsas" },
+    { "data": "2027-01-02", "oque": "Começo da bolsa", "acao": "Conferir se os bolsistas receberam o acesso" },
+    { "data": "2027-01-10", "oque": "Fim do voucher de R$ 29,90 para não selecionados", "acao": "Conferir se o voucher parou de ser aceito" },
+    { "data": "2027-02-02", "oque": "Fim da bolsa; começa o voucher dos bolsistas", "acao": "Encerrar os acessos de bolsa e conferir o voucher" },
+    { "data": "2027-02-28", "oque": "Fim da guarda das inscrições das bolsas", "acao": "Apagar inscrições de quem não assinou nem autorizou contato" },
+    { "data": "2027-04-08", "oque": "Certificação Claude Partner", "acao": "Renovar ou tirar o selo do site" }
+  ],
+  "retirados": [
+    { "termo": "Carol Cavalcante|curso Marketing com IA|\\*\\*Marketing com IA\\*\\*", "motivo": "Parceria encerrada em 2026-12-07" },
+    { "termo": "NVIDIA Inception", "motivo": "Saiu do site" },
+    { "termo": "\\[VALIDAR\\]", "motivo": "Marca de rascunho em página publicada" },
+    { "termo": "iagentics-production\\.up\\.railway\\.app", "motivo": "Endereço morto" }
+  ]
+}
