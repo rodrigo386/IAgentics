@@ -110,7 +110,6 @@ fidelidade. Sobre IA e dados:
 
 - **Fundamentos de IA para Negócios**, com o Prof. Vinícius Ferreira
   (publicado).
-- **Marketing com IA**, com Prof. Carol Cavalcante (publicado).
 - **IA no Atendimento: do Zero à Escala**, com o Prof. Alexandre Garcia
   (publicado).
 - **Trabalhando com Dados: Big Data e IA Aplicada**, com o Prof. Fabiano

@@ -123,7 +123,6 @@ export const config = {
     "/ferramentas/:slug",
     "/reforma-tributaria-compras",
     "/consulta-ncm-cclasstrib",
-    "/bolsas",
     "/bolsas/regulamento",
     "/privacidade",
     "/artigos",

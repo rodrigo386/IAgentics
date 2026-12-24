@@ -2858,11 +2858,7 @@ export const diagnose = {
 export const PRECO_FUNDADOR = "R$ 29,90";
 
 export const bolsas = {
-  meta: {
-    titulo: "Desafio Prova Real | IAgentics Academy",
-    descricao:
-      "50 bolsas de 30 dias na IAgentics Academy, com chancela do Pecege, para as 50 primeiras inscrições. Inscrição gratuita em 30 segundos, de 23/11 a 05/12/2026.",
-  },
+  /* A página saiu em 2026-12-23. A capa segue aqui para o filme remotion/curso20. */
   capa: {
     kicker: "Desafio Prova Real · IAgentics Academy · Pecege",
     titulo: "50 bolsas para provar com IA um problema real do seu trabalho",
@@ -2874,114 +2870,6 @@ export const bolsas = {
     ],
     cta: "Quero minha bolsa",
     gratis: "Inscrição gratuita e sem compra.",
-  },
-  /** A contagem regressiva da capa e do formulário. */
-  contagem: {
-    abre: "As inscrições abrem em",
-    fecha: "As inscrições terminam em",
-    dias: "dias",
-    horas: "horas",
-    minutos: "min",
-  },
-  /**
-   * A oferta da capa (2026-11-03, pedido do Rodrigo: "mais destaque aos
-   * benefícios, 30 dias grátis, depois 29,90, mostrar desconto vs o preço
-   * atual, mostrar exclusividade"). O percentual de desconto é CALCULADO na
-   * página a partir dos valores do servidor, nunca escrito aqui.
-   */
-  oferta: {
-    gratis: "30 dias grátis.",
-    depois: "Depois,",
-    de: "de",
-    por: "por",
-    porMes: "por mês",
-    desconto: (pct: number) => `-${pct}%`,
-    descontoLongo: (pct: number) => `${pct}% de desconto`,
-    nota: "Preço de fundador por 12 meses, só para quem participa do desafio. Chega como voucher por e-mail, e a assinatura só começa se você usar.",
-    vagasNumero: "50",
-    vagasRotulo: "vagas. Nenhuma a mais.",
-    exclusivos: ["Só 50 vagas", "As 50 primeiras inscrições levam", "Preço de fundador só para inscritos", "Inscrições até 05/12"],
-    foto: {
-      /* Pexels, foto 8297058 de Mikhail Nilov (licença Pexels: uso comercial
-         livre, sem atribuição obrigatória). Trocou a foto? Nome novo (-v2),
-         pelo cache do Cloudflare. */
-      src: "/bolsas/capa-planilha-v1.jpg",
-      alt: "Profissional diante de uma planilha no notebook, com pastas e calculadora na mesa",
-    },
-  },
-  /**
-   * "O que a bolsa abre" (2026-11-03, pedido do Rodrigo: "use prints e vídeos
-   * do site cursos"): o filme da hero da /cursos e as capas da vitrine. Os
-   * números são CALCULADOS da vitrine na página, nunca escritos aqui.
-   */
-  plataforma: {
-    eyebrow: "A plataforma",
-    titulo: "30 dias com a plataforma inteira liberada",
-    texto: "As formações de IA aplicada da IAgentics Academy e as trilhas de cursos da Solution, a plataforma online do Pecege. No seu ritmo, no computador ou no celular.",
-    cursosNoAr: "cursos no ar",
-    trilhas: "trilhas de conhecimento",
-    chegando: "chegando na mesma plataforma",
-    faixa: { pausar: "Pausar as capas", continuar: "Continuar as capas", rotulo: "Alguns dos cursos da plataforma" },
-    filme: { pausar: "Pausar o filme", continuar: "Continuar o filme" },
-  },
-  /** O que a página diz fora da janela de inscrição. */
-  fases: {
-    antes: "As inscrições abrem em 23 de novembro de 2026.",
-    encerradas:
-      "As inscrições terminaram em 5 de dezembro. O resultado sai em 24 de dezembro, por e-mail e em post nas redes da IAgentics Academy.",
-  },
-  trocas: {
-    eyebrow: "A troca",
-    titulo: "O que você ganha e o que entrega",
-    ganha: {
-      titulo: "O bolsista ganha",
-      itens: [
-        "30 dias de acesso completo à plataforma da IAgentics Academy",
-        "Grupo exclusivo do desafio no WhatsApp",
-        `Preço de fundador, ${PRECO_FUNDADOR} por mês durante 12 meses, se quiser continuar depois da bolsa`,
-      ],
-    },
-    /** O que se entrega, em números grandes. */
-    numeros: [
-      { valor: "2", rotulo: "respostas na inscrição: o seu e-mail e o E-Proc da sua empresa" },
-      { valor: "30", rotulo: "dias usando a plataforma para resolvê-lo" },
-      { valor: "1", rotulo: "depoimento de como foi, com a sua autorização" },
-    ],
-    entrega: {
-      titulo: "O bolsista entrega",
-    },
-    naoSelecionado: `Quem se inscreve depois das 50 primeiras também recebe um voucher exclusivo: ${PRECO_FUNDADOR} por mês durante 12 meses, por e-mail até 10 de janeiro de 2027, válido por 15 dias.`,
-  },
-  quem: {
-    eyebrow: "Quem pode",
-    titulo: "Quem pode se inscrever",
-    texto: "Maiores de 18 anos que queiram resolver um problema do próprio trabalho com IA. Uma inscrição por pessoa.",
-  },
-  etapas: {
-    eyebrow: "Como funciona",
-    titulo: "Quatro etapas, da inscrição à bolsa",
-    itens: [
-      {
-        nome: "Inscrição",
-        quando: "23 de novembro a 5 de dezembro",
-        texto: "30 segundos nesta página: o seu e-mail e o E-Proc da sua empresa.",
-      },
-      {
-        nome: "Conferência",
-        quando: "depois de 5 de dezembro",
-        texto: "Conferimos as inscrições pela ordem de chegada: as 50 primeiras válidas ficam com as bolsas.",
-      },
-      {
-        nome: "Resultado",
-        quando: "24 de dezembro",
-        texto: "Por e-mail para todos os inscritos e em post nas redes da IAgentics Academy.",
-      },
-      {
-        nome: "Bolsa",
-        quando: "2 de janeiro a 2 de fevereiro de 2027",
-        texto: "30 dias com a plataforma liberada, num problema real do seu trabalho.",
-      },
-    ],
   },
   /**
    * A ordem de chegada (2026-11-30, pedido do Rodrigo: "vamos reduzir a
@@ -3000,17 +2888,6 @@ export const bolsas = {
     ],
     instagram: { rotulo: "Seguir @iagenticsacademy", handle: "@iagenticsacademy", url: "https://www.instagram.com/iagenticsacademy" },
     nota: "Siga a IAgentics Academy para acompanhar o resultado e os conteúdos da plataforma. Seguir não muda a ordem das inscrições.",
-  },
-  bolsa: {
-    eyebrow: "A bolsa",
-    titulo: "Os 30 dias: do cadastro ao depoimento",
-    periodo: "De 2 de janeiro a 2 de fevereiro de 2027.",
-    passos: [
-      { quando: "2 de janeiro", titulo: "Cadastro", texto: "Os bolsistas recebem a política e o período de uso e se cadastram na plataforma." },
-      { quando: "Durante o mês", titulo: "Uso", texto: "30 dias para usar a plataforma num problema real do seu trabalho. Mandamos e-mails de incentivo pelo caminho." },
-      { quando: "Ao final", titulo: "Depoimento", texto: "Conte como foi. Depoimentos reais vão para as redes da IAgentics Academy e da IAgentics, com a sua autorização." },
-      { quando: "2 de fevereiro", titulo: "Voucher", texto: `Terminada a bolsa, você recebe o voucher de assinatura: ${PRECO_FUNDADOR} por mês durante 12 meses.` },
-    ],
   },
   /* Desde 2026-11-30 o formulário pede só o e-mail e o E-Proc (pedido do
      Rodrigo). As chaves de `erros` são os motivos do servidor; as antigas
@@ -3075,38 +2952,6 @@ export const bolsas = {
       cienciaDados: "Para se inscrever, marque a ciência sobre o uso dos dados.",
     } as Record<string, string>,
   },
-  faq: {
-    eyebrow: "Dúvidas",
-    titulo: "Perguntas frequentes",
-    itens: [
-      { pergunta: "A inscrição é paga?", resposta: "Não. A inscrição é gratuita e não exige compra." },
-      {
-        pergunta: "Como as bolsas são distribuídas?",
-        resposta: "Pela ordem de chegada: as 50 primeiras inscrições válidas ficam com as bolsas. Vale a hora em que a inscrição chega ao nosso servidor, e você vê na tela, ao se inscrever, se ficou entre elas. Cada pessoa tem uma inscrição.",
-      },
-      {
-        pergunta: "Por que vocês perguntam o E-Proc da empresa?",
-        resposta: "Para entender como as empresas de quem participa compram hoje e preparar os conteúdos da IAgentics Academy. A resposta não muda a sua vaga.",
-      },
-      {
-        pergunta: "Vou pagar alguma coisa se ficar com a bolsa?",
-        resposta: `Não. A bolsa são 30 dias gratuitos. Depois, você recebe um voucher para assinar a plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses, se quiser continuar. A assinatura só começa se você usar o voucher.`,
-      },
-      {
-        pergunta: "E se eu me inscrever depois das 50 primeiras?",
-        resposta: `Você recebe por e-mail, até 10 de janeiro de 2027, um voucher exclusivo para se cadastrar na plataforma por ${PRECO_FUNDADOR} por mês durante 12 meses. Ele vale por 15 dias.`,
-      },
-      {
-        pergunta: "Quando sai o resultado?",
-        resposta: "Em 24 de dezembro de 2026, por e-mail para todos os inscritos e em post nas redes da IAgentics Academy. O prazo de inscrição, 5 de dezembro às 23h59, não é prorrogado.",
-      },
-      {
-        pergunta: "Quando começa e termina a bolsa?",
-        resposta: "A bolsa dura 30 dias, de 2 de janeiro a 2 de fevereiro de 2027. No começo, você recebe a política e o período de uso e se cadastra na plataforma.",
-      },
-      { pergunta: "Errei o e-mail na inscrição. E agora?", resposta: "Escreva para contato@iagentics.com.br com o e-mail errado e o certo: trocamos na sua inscrição. Não faça outra, porque duas inscrições da mesma pessoa saem da lista." },
-    ],
-  },
   regulamentoPagina: {
     meta: {
       titulo: "Regulamento do Desafio Prova Real | IAgentics Academy",
@@ -3114,7 +2959,7 @@ export const bolsas = {
     },
     titulo: "Regulamento do Desafio Prova Real",
     versao: "Versão de 30 de novembro de 2026",
-    voltar: "Voltar para o desafio",
+    voltar: "Conhecer os cursos",
   },
   /* Página do voucher (/cursos/voucher/[codigo], 2026-11-18): o link chega por
      e-mail, a página é noindex e só existe para quem tem o código. */
@@ -3647,24 +3492,9 @@ export const pacoteReforma = {
  * WhatsApp, número na tela e por e-mail, botão para a /cursos.
  * As datas que o servidor confere moram em lib/sorteio/regras.ts; o teste
  * confere que o texto daqui bate com elas.
+ * A página foi excluída em 2026-12-23; ficam o regulamento, o painel e o e-mail.
  */
 export const sorteio = {
-  meta: {
-    titulo: "Sorteio IAgentics no Case 2026",
-    descricao: "Cadastre-se, receba seu número da sorte e concorra a um porta-lata moletom IAgentics no Case 2026.",
-  },
-  eyebrow: "Case 2026 · Sorteio IAgentics",
-  titulo: "Concorra a um porta-lata moletom IAgentics.",
-  lead: "Cadastre-se em 30 segundos e receba seu número da sorte na hora. O sorteio é no encerramento do Case 2026, em 26 de novembro.",
-  premio: {
-    alt: "Porta-lata azul em forma de moletom com capuz, zíper e o logo da IAgentics em relevo",
-    legenda: "1 porta-lata moletom IAgentics.",
-  },
-  passos: [
-    { titulo: "Cadastre-se", texto: "Siga a IAgentics e preencha nome, e-mail, WhatsApp e área." },
-    { titulo: "Receba seu número", texto: "Na tela e no seu e-mail." },
-    { titulo: "Sorteio em 26/11", texto: "Avisamos quem ganhar por e-mail e WhatsApp." },
-  ],
   formulario: {
     titulo: "Seu cadastro",
     nome: "Nome completo",
@@ -3708,6 +3538,7 @@ export const sorteio = {
       falha: "Não conseguimos registrar agora. Tente de novo em instantes.",
     } as Record<string, string>,
   },
+  /* `ok` e `redes`: textos do e-mail com o número (lib/email.ts). */
   ok: {
     eyebrow: "Você está participando",
     titulo: "Seu número da sorte",
@@ -3725,15 +3556,11 @@ export const sorteio = {
       { rede: "Instagram", rotulo: "@iagentics no Instagram", href: "https://www.instagram.com/iagentics/" },
     ],
   },
-  encerrado: {
-    titulo: "Cadastros encerrados",
-    texto: "O sorteio do porta-lata moletom IAgentics no Case 2026 já aconteceu. Obrigado a todos que participaram.",
-  },
   regulamentoPagina: {
     meta: { titulo: "Regulamento do sorteio no Case 2026 | IAgentics" },
     titulo: "Regulamento do sorteio no Case 2026",
     versao: "Versão de 23 de novembro de 2026",
-    voltar: "Voltar para o sorteio",
+    voltar: "Ir para o início",
   },
   regulamento: [
     {

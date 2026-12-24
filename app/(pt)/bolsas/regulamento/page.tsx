@@ -21,7 +21,7 @@ export default function PaginaRegulamento() {
       <Nav />
       <main id="conteudo" className="pt-16">
         <article className="mx-auto max-w-[760px] px-5 py-20 sm:px-8 sm:py-24">
-          <Link href="/bolsas" className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted hover:text-fg">
+          <Link href="/cursos" className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted hover:text-fg">
             {t.voltar}
           </Link>
           <h1 className="mt-6 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{t.titulo}</h1>

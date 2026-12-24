@@ -5,8 +5,7 @@ import type { Evento } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
 
 /**
- * Mede o que acontece dentro de uma página (a /cursos desde 2026-10-29, a
- * /bolsas desde 2026-11-23): até onde a pessoa rola (metade e fim, uma vez
+ * Mede o que acontece dentro de uma página (a /cursos desde 2026-10-29): até onde a pessoa rola (metade e fim, uma vez
  * cada por visita) e os cliques nos dois botões que levam ao formulário (o do
  * topo e o fixo). O formulário mede o resto. Não desenha nada.
  */
@@ -20,13 +19,6 @@ export type Medicao = {
 };
 
 export const MEDICAO_CURSOS: Medicao = { metade: "rolagem_50", fim: "rolagem_100", topo: ["#cta-hero", "cta_topo"], fixo: ["#barra-assinar a", "cta_fixo"] };
-export const MEDICAO_BOLSAS: Medicao = {
-  metade: "bolsas_rolagem_50",
-  fim: "bolsas_rolagem_100",
-  topo: ["#cta-bolsas", "bolsas_cta_topo"],
-  fixo: ["#barra-bolsas a", "bolsas_cta_fixo"],
-};
-
 export const MEDICAO_REFORMA: Medicao = { metade: "reforma_rolagem_50", fim: "reforma_rolagem_100", topo: ["#cta-reforma", "reforma_cta_topo"] };
 
 export const MEDICAO_DEMO: Medicao = { metade: "demo_rolagem_50", fim: "demo_rolagem_100" };

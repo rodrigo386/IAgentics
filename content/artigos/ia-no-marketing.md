@@ -16,8 +16,8 @@ faq:
     resposta: "Ela acelera a produção e a análise, mas quem decide posicionamento, público, oferta e o que a marca diz ou não diz continua sendo uma pessoa. A qualidade do resultado depende de quem sabe pedir e de quem sabe revisar."
   - pergunta: "Posso colocar dados de clientes em ferramentas de IA?"
     resposta: "Só com base legal e dentro das regras da empresa. Nome, e-mail e telefone de clientes são dados pessoais pela LGPD, e enviá-los a uma ferramenta de terceiros é tratamento de dados. Na dúvida, use dados anonimizados ou agregados."
-  - pergunta: "Existe curso de marketing com IA na plataforma Solution?"
-    resposta: "Sim. O curso Marketing com IA, com a professora Carol Cavalcante, está publicado na plataforma Solution, do Pecege, e faz parte da assinatura de R$ 49,90 por mês."
+  - pergunta: "Que cursos da plataforma Solution ajudam a usar IA no marketing?"
+    resposta: "O Fundamentos de IA para Negócios dá a base de IA, e cursos como Pesquisa de Marketing, Inteligência de Mercado e Storytelling e suas Aplicações tratam do marketing. Todos fazem parte da assinatura da plataforma Solution, do Pecege, de R$ 49,90 por mês."
 ---
 
 **IA no marketing ajuda mais onde há muito texto, muita repetição e alguém para
@@ -134,8 +134,6 @@ A [assinatura da plataforma Solution](/cursos), do Pecege, reúne as formações
 da IAgentics e os cursos da vitrine por R$ 49,90 por mês, sem fidelidade. Para
 quem trabalha com marketing, estes são os cursos publicados que tratam do tema:
 
-- **Marketing com IA**, com a professora Carol Cavalcante (publicado), uma das
-  formações da IAgentics.
 - **Pesquisa de Marketing**, com o Prof. José Hernandez (publicado).
 - **Inteligência de Mercado**, com o Prof. Edson Barbero (publicado).
 - **Storytelling e suas Aplicações**, com o Prof. Max Pompilio (publicado).
@@ -148,6 +146,6 @@ Ferreira, também está publicado na mesma assinatura.
 ## Próximo passo
 
 Se o seu objetivo é aplicar IA no marketing sem perder a voz da marca, comece
-pelo **Marketing com IA**, com a professora Carol Cavalcante.
+pela base: o **Fundamentos de IA para Negócios**, com o Prof. Vinícius Ferreira.
 [Conheça a assinatura da Solution](/cursos) e veja as outras trilhas
 disponíveis.

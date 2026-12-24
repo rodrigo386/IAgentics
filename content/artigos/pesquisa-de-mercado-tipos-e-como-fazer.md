@@ -125,7 +125,6 @@ fidelidade. Sobre pesquisa, mercado e IA:
 
 - **Pesquisa de Marketing**, com o Prof. José Hernandez (publicado).
 - **Inteligência de Mercado**, com o Prof. Edson Barbero (publicado).
-- **Marketing com IA**, com Prof. Carol Cavalcante (publicado).
 - **Fundamentos de IA para Negócios**, com o Prof. Vinícius Ferreira
   (publicado).
 

@@ -23,11 +23,9 @@ describe("janela das inscrições", () => {
     // 00h30 de 06/12 em SP já é 03h30 em UTC: encerrada nos dois relógios.
     expect(faseDasInscricoes(new Date("2026-12-06T03:30:00Z"))).toBe("encerradas");
   });
-  it("as datas escritas na página batem com as do servidor", () => {
-    expect(bolsas.etapas.itens[0].quando).toBe("23 de novembro a 5 de dezembro");
-    expect(bolsas.capa.fatos[2].valor).toBe("05/12");
-    expect(bolsas.fases.antes).toContain("23 de novembro");
-    expect(bolsas.fases.encerradas).toContain("5 de dezembro");
+  it("as datas escritas no regulamento batem com as do servidor", () => {
+    const texto = bolsas.regulamento.flatMap((r) => r.paragrafos).join(" ");
+    expect(texto).toContain("De 23 de novembro a 5 de dezembro de 2026, até 23h59");
   });
 });
 

@@ -31,13 +31,12 @@ describe("cadastro do sorteio", () => {
       expect(sorteio.formulario.erros[m]).toBeTruthy();
     }
   });
-  it("o cadastro fecha às 18h de 26/11 (SP), como dizem a página e o regulamento", () => {
+  it("o cadastro fecha às 18h de 26/11 (SP), como diz o regulamento", () => {
     expect(cadastroAberto(new Date("2026-11-26T17:59:00-03:00"))).toBe(true);
     expect(cadastroAberto(new Date("2026-11-26T18:01:00-03:00"))).toBe(false);
     expect(CADASTRO_FECHA.toISOString()).toBe("2026-11-26T21:00:00.000Z");
     const regulamento = sorteio.regulamento.flatMap((s) => s.paragrafos).join(" ");
     expect(regulamento).toContain("até as 18h de 26 de novembro de 2026");
-    expect(sorteio.lead).toContain("26 de novembro");
   });
   it("o número tem quatro dígitos", () => {
     expect(formatarNumero(7)).toBe("0007");
