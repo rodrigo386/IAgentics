@@ -236,6 +236,7 @@ export const admin = {
         titulo: "Outras ações",
         itens: [
           { rotulo: "Clicaram no convite da consulta de NCM (desde 23/12)", evento: "demo_convite_consulta" },
+          { rotulo: "Clicaram no convite da calculadora de ICMS (desde 25/12)", evento: "demo_convite_icms" },
           { rotulo: "Voltaram para dentro da demo (navegador ou link do e-mail)", evento: "demo_retorno" },
           { rotulo: "Abriram o \"Entrar com o seu e-mail\" (até 22/12)", evento: "demo_login_abrir" },
           { rotulo: "Pediram o link de acesso (até 22/12)", evento: "demo_login_envio" },

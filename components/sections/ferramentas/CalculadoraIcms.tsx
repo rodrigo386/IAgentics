@@ -7,6 +7,7 @@ import { ALIQUOTAS_ICMS, calcularIcms, entradaValida } from "@/lib/ferramentas/i
 import { ROTA_REFORMA } from "@/lib/reforma";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { botaoLinha, campo, rotulo } from "./Molde";
 
 const t = ferramentas.icms;
@@ -123,10 +124,10 @@ export function CalculadoraIcms() {
             </table>
             <div className="flex flex-col gap-3 border-t border-line pt-5">
               <p className="text-sm leading-relaxed text-fg-muted">{t.resultado.demoTexto}</p>
-              <Link href="/nexo/demo" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
+              <LinkMedido href="/nexo/demo" evento="demo_convite_icms" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
                 {t.resultado.demoCta}
                 <ArrowRight size={16} />
-              </Link>
+              </LinkMedido>
             </div>
           </>
         ) : (

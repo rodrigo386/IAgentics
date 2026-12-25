@@ -6,9 +6,9 @@ import { registrarEvento } from "@/lib/eventos-cliente";
 import type { Evento } from "@/lib/eventos";
 
 /** Link interno que soma um evento ao ser clicado (só o nome do evento sai). */
-export function LinkMedido({ href, evento, className, children }: { href: string; evento: Evento; className?: string; children: ReactNode }) {
+export function LinkMedido({ href, evento, className, children, prefetch }: { href: string; evento: Evento; className?: string; children: ReactNode; prefetch?: boolean }) {
   return (
-    <Link href={href} className={className} onClick={() => registrarEvento(evento)}>
+    <Link href={href} prefetch={prefetch} className={className} onClick={() => registrarEvento(evento)}>
       {children}
     </Link>
   );
