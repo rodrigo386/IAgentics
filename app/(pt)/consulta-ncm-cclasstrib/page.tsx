@@ -5,6 +5,8 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LinkMedido } from "@/components/site/LinkMedido";
+import { CopiarResultado } from "@/components/sections/ferramentas/CopiarResultado";
+import { textoNcm } from "@/lib/copiar-resultado";
 import { PacoteReforma } from "@/components/sections/reforma/PacoteReforma";
 import { consultaNcm as t } from "@/lib/content";
 import { buscar, consultar, formatarNcm, VERSAO_TABELA, type Tratamento } from "@/lib/consulta-ncm";
@@ -165,6 +167,20 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
                     <h3 className="text-lg font-medium text-fg">{t.ncm.seletivoTitulo}</h3>
                     <p className="max-w-[70ch] text-fg-muted">{consulta.seletivo.length ? t.ncm.seletivoSim : t.ncm.seletivoNao}</p>
                   </div>
+
+                  <CopiarResultado
+                    evento="reforma_copiar_ncm"
+                    texto={textoNcm({
+                      ncm: formatarNcm(consulta.codigo),
+                      codigo: consulta.codigo,
+                      /* O nome do item sozinho ("Polido ou brunido") não diz o produto: vai com o nível de cima. */
+                      descricao: consulta.caminho.slice(-2).map((n) => n.descricao.replace(/^[-\s]+|[:\s]+$/g, "")).join(": ") || consulta.descricao,
+                      tratamentos: consulta.tratamentos,
+                      integral: consulta.integral,
+                      seletivo: consulta.seletivo.length > 0,
+                      caminho: t.rota,
+                    })}
+                  />
                 </>
               )}
             </div>

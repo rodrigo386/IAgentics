@@ -9,6 +9,8 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { LinkMedido } from "@/components/site/LinkMedido";
 import { botaoLinha, campo, rotulo } from "./Molde";
+import { CopiarResultado } from "./CopiarResultado";
+import { textoIcms } from "@/lib/copiar-resultado";
 
 const t = ferramentas.icms;
 
@@ -122,6 +124,7 @@ export function CalculadoraIcms() {
                 ))}
               </tbody>
             </table>
+            <CopiarResultado evento="reforma_copiar_icms" texto={textoIcms({ ano, ...entrada, icmsSem: r.icmsSem, icmsCom: r.icmsCom, diferenca: r.diferenca })} />
             <div className="flex flex-col gap-3 border-t border-line pt-5">
               <p className="text-sm leading-relaxed text-fg-muted">{t.resultado.demoTexto}</p>
               <LinkMedido href="/nexo/demo" evento="demo_convite_icms" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">

@@ -73,6 +73,9 @@ export const EVENTOS_REFORMA = [
   "reforma_formulario_inicio", // tocou num campo do pedido por e-mail
   "reforma_formulario_envio", // o pedido saiu do navegador para o servidor
   "reforma_formulario_ok", // pedido registrado
+  "reforma_copiar_comparacao", // "Copiar resultado" no comparador (2026-12-25)
+  "reforma_copiar_icms", // o mesmo botão na calculadora de ICMS
+  "reforma_copiar_ncm", // o mesmo botão na consulta de NCM
   ...MOTIVOS_REFORMA.map((m) => `reforma_erro_${m}` as const), // o pedido foi barrado por este motivo
 ] as const;
 
@@ -93,6 +96,7 @@ export const EVENTOS_DEMO = [
   "demo_concluiu", // chegou à ordem de compra, com ou sem cadastro
   "demo_convite_consulta", // clicou no convite para a demo na consulta de NCM
   "demo_convite_icms", // clicou no convite sob o resultado da calculadora de ICMS (2026-12-25)
+  "demo_convite_reforma", // clicou no convite sob o resultado do comparador (2026-12-25)
   "demo_formulario_inicio", // tocou num campo do cadastro
   "demo_formulario_envio", // o cadastro saiu do navegador para o servidor
   "demo_formulario_ok", // cadastro feito (até 2026-12-22, era a entrada; hoje é opcional, no fecho)

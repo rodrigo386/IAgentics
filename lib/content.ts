@@ -75,7 +75,7 @@ export const privacidade = {
   hero: {
     eyebrow: "Privacidade",
     titulo: "Política de Privacidade",
-    atualizado: "Atualizada em 22 de dezembro de 2026",
+    atualizado: "Atualizada em 25 de dezembro de 2026",
     lead: "Esta página explica quais dados a IAgentics coleta, por que coleta, com quem compartilha e como você pede para removê-los. Está escrita em português direto, sem juridiquês desnecessário.",
   },
   secoes: [
@@ -151,7 +151,7 @@ export const privacidade = {
         {
           termo: "O que acontece nas páginas de cursos, do Desafio e do Nexo Demo",
           texto:
-            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Na consulta de NCM, contamos quantas vezes alguém clica no convite para a demonstração. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
+            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Na consulta de NCM e nas calculadoras da Reforma Tributária e do ICMS, contamos também quantas vezes alguém copia o resultado ou clica no convite para a demonstração. O texto copiado não é enviado para nós. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
         },
         {
           termo: "Google Analytics",

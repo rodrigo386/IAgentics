@@ -478,6 +478,9 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                   valor={numero.format(MOTIVOS_REFORMA.reduce((soma, m) => soma + (funilReforma.totais[`reforma_erro_${m}`] ?? 0), 0))}
                 />
               </div>
+              <p className="text-sm text-fg-muted">
+                {t.reforma.funil.copias(funilReforma.totais.reforma_copiar_comparacao ?? 0, funilReforma.totais.reforma_copiar_icms ?? 0, funilReforma.totais.reforma_copiar_ncm ?? 0)}
+              </p>
             </>
           ) : (
             <p className="text-fg-muted">{t.reforma.funil.semDados}</p>

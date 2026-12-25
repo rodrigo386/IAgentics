@@ -152,6 +152,7 @@ export const admin = {
       enviaram: "Enviaram o pedido",
       pedidos: "Pedidos registrados",
       barrados: "Pedidos barrados",
+      copias: (comparador: number, icms: number, ncm: number) => `Cliques em "Copiar resultado" desde 25/12: comparador ${comparador}, calculadora de ICMS ${icms}, consulta de NCM ${ncm}.`,
     },
     colunas: { nome: "Nome", empresa: "Empresa", email: "E-mail", cenario: "Cenário", data: "Pedido" },
     cotacoes: (n: number) => (n === 1 ? "1 cotação" : `${n} cotações`),
@@ -237,6 +238,7 @@ export const admin = {
         itens: [
           { rotulo: "Clicaram no convite da consulta de NCM (desde 23/12)", evento: "demo_convite_consulta" },
           { rotulo: "Clicaram no convite da calculadora de ICMS (desde 25/12)", evento: "demo_convite_icms" },
+          { rotulo: "Clicaram no convite do comparador de cotações (desde 25/12)", evento: "demo_convite_reforma" },
           { rotulo: "Voltaram para dentro da demo (navegador ou link do e-mail)", evento: "demo_retorno" },
           { rotulo: "Abriram o \"Entrar com o seu e-mail\" (até 22/12)", evento: "demo_login_abrir" },
           { rotulo: "Pediram o link de acesso (até 22/12)", evento: "demo_login_envio" },

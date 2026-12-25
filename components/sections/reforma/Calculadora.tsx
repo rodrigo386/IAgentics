@@ -9,6 +9,7 @@ import { registrarEvento } from "@/lib/eventos-cliente";
 import type { MOTIVOS_REFORMA } from "@/lib/eventos";
 import {
   ANOS,
+  ROTA_REFORMA,
   CBS_REFERENCIA,
   IBS_REFERENCIA,
   MAX_COTACOES,
@@ -23,6 +24,9 @@ import {
   type Regime,
 } from "@/lib/reforma";
 import { conversaoGa } from "@/lib/ga";
+import { LinkMedido } from "@/components/site/LinkMedido";
+import { CopiarResultado } from "@/components/sections/ferramentas/CopiarResultado";
+import { textoComparacao } from "@/lib/copiar-resultado";
 
 /**
  * A calculadora da Reforma Tributária (2026-11-18). A conta roda aqui, na hora,
@@ -297,6 +301,10 @@ export function Calculadora() {
                     {t.anual}: <b className="font-mono font-medium">{reais(conta.diferencaAnual)}</b>
                   </p>
                 ) : null}
+                <CopiarResultado
+                  evento="reforma_copiar_comparacao"
+                  texto={textoComparacao({ ano, taxa: conta.taxa, reducao, compradorCredita: credita, resultados: conta.resultados, regimes: t.regimes, caminho: ROTA_REFORMA })}
+                />
                 <div className="flex flex-col gap-3 border-t border-line pt-5">
                   <a href="#pedir-comparativo" onClick={() => registrarEvento("reforma_cta_resultado")} className={`${botao} justify-center`}>
                     <span>{t.pedirCta}</span>
@@ -306,10 +314,10 @@ export function Calculadora() {
                 </div>
                 <div className="flex flex-col gap-3 border-t border-line pt-5">
                   <p className="text-sm leading-relaxed text-fg-muted">{t.demoTexto}</p>
-                  <Link href="/nexo/demo" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
+                  <LinkMedido href="/nexo/demo" evento="demo_convite_reforma" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
                     {t.demoCta}
                     <ArrowRight size={16} />
-                  </Link>
+                  </LinkMedido>
                 </div>
               </>
             )}
