@@ -184,6 +184,9 @@ export const ferramentas = {
       totalCom: "Carga total, regra com a inclusão",
       exemplo: (valor: string, icmsSem: string, icmsCom: string) => `Nesta compra de ${valor}, o ICMS vai de ${icmsSem} para ${icmsCom} se IBS e CBS entrarem na base.`,
       multiplica: "Multiplique pela quantidade comprada no ano: é isso que muda preço de tabela, margem e a comparação entre fornecedores.",
+      /** Convite sob o resultado (2026-12-25): o mesmo texto da calculadora da Reforma. */
+      demoTexto: "Quer ver uma compra andando do pedido à ordem de compra, com cotação e aprovação?",
+      demoCta: "Testar o Nexo Demo",
     },
     guia: {
       titulo: "Como a conta é feita",

@@ -6,6 +6,7 @@ import { ANOS, aliquotasDoAno, pct, reais, type Ano } from "@/lib/reforma";
 import { ALIQUOTAS_ICMS, calcularIcms, entradaValida } from "@/lib/ferramentas/icms";
 import { ROTA_REFORMA } from "@/lib/reforma";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react";
 import { botaoLinha, campo, rotulo } from "./Molde";
 
 const t = ferramentas.icms;
@@ -120,6 +121,13 @@ export function CalculadoraIcms() {
                 ))}
               </tbody>
             </table>
+            <div className="flex flex-col gap-3 border-t border-line pt-5">
+              <p className="text-sm leading-relaxed text-fg-muted">{t.resultado.demoTexto}</p>
+              <Link href="/nexo/demo" prefetch={false} className="inline-flex items-center gap-2 self-start font-medium text-fg underline underline-offset-4 hover:text-accent-text">
+                {t.resultado.demoCta}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
           </>
         ) : (
           <p className="border border-line p-5 text-fg-muted">{t.form.invalido}</p>
