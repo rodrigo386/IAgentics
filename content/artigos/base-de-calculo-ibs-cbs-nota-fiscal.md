@@ -25,10 +25,14 @@ não inclui os próprios tributos. Saber o que entra nessa base é o primeiro
 passo para conferir uma nota de fornecedor, e para comparar duas cotações que
 trazem frete, desconto e impostos de jeitos diferentes.
 
-**Atualização de 22 de dezembro de 2026:** a cobrança da CBS, das novas
+**Atualização de 25 de dezembro de 2026:** a cobrança da CBS, das novas
 alíquotas do IBS e do Imposto Seletivo passou para **1º de março de 2027**, por
-acordo homologado no STF em 21 de dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)), ainda sujeito à
-confirmação do Plenário. A regra de base de cálculo abaixo continua a mesma.
+acordo homologado no STF em 21 de dezembro (ADI 8053), ainda sujeito à
+confirmação do Plenário. Pelo
+[comunicado da Receita e do Comitê Gestor](https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria),
+de 1º de janeiro a 28 de fevereiro as notas do regime regular já devem destacar
+a CBS de 10,4% e o IBS de 0,1% (com as reduções de cada item), como teste e sem
+cobrança. A regra de base de cálculo abaixo continua a mesma.
 
 ## A regra da LC 214
 

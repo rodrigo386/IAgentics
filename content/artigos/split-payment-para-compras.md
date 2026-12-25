@@ -15,7 +15,7 @@ faq:
   - pergunta: "O split payment muda o preço que a empresa paga?"
     resposta: "O total pago continua o mesmo. A diferença está no destino de cada parte: os tributos saem direto para o governo no pagamento, em vez de passarem pelo caixa do fornecedor."
   - pergunta: "Qual a relação entre split payment e crédito de IBS e CBS?"
-    resposta: "O crédito de quem compra depende de o tributo do fornecedor ter sido extinto, por exemplo pelo recolhimento no split payment (LC 214, art. 47). Quando o pagamento não passa pelo split nem pelo recolhimento do próprio comprador, o crédito depende do destaque correto na nota (art. 48)."
+    resposta: "O crédito de quem compra depende de o tributo do fornecedor ter sido extinto, por exemplo pelo recolhimento no split payment (LC 214, art. 47). A lei só dispensa essa condição se nem o split nem o recolhimento pelo próprio comprador tiverem sido implementados (art. 48). A Receita e o Comitê Gestor recomendam que quem vai usar o crédito faça o recolhimento pelo comprador a partir de 1º de março de 2027, até o split estar disponível. Planeje como se o crédito dependesse de o tributo ser pago e confirme com a contabilidade."
   - pergunta: "A empresa compradora pode recolher o IBS e a CBS no lugar do fornecedor?"
     resposta: "Pode, se estiver no regime regular e o meio de pagamento não permitir a separação automática: a LC 214, art. 36, permite que o adquirente pague o IBS e a CBS da operação, exclusivamente por meio do recolhimento."
   - pergunta: "Quando o split payment começa a valer?"
@@ -34,11 +34,11 @@ pagamento.
 
 ## Quando o split payment começa
 
-**Atualização de 22 de dezembro de 2026:** a cobrança da CBS e das novas
+**Atualização de 25 de dezembro de 2026:** a cobrança da CBS e das novas
 alíquotas do IBS passou de janeiro para **1º de março de 2027**. O ministro
 Dias Toffoli homologou um acordo nesse sentido em 21 de dezembro, na ADI 8053
-([íntegra da decisão](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)). A decisão já vale e ainda depende de confirmação
-do Plenário do STF. Em janeiro e fevereiro continuam as regras de PIS e Cofins,
+([comunicado da Receita e do Comitê Gestor](https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria)).
+A decisão já vale e ainda depende de confirmação do Plenário do STF. Em janeiro e fevereiro continuam as regras de PIS e Cofins,
 IPI, ICMS e ISS em vigor no fim de 2026.
 
 O split payment não começa junto. Em
@@ -51,7 +51,11 @@ não traz data de início.
 
 Enquanto o split não existe, o recolhimento segue por outras modalidades
 previstas na regulamentação, inclusive o recolhimento pelo próprio comprador
-(art. 36, abaixo).
+(art. 36, abaixo). No
+[comunicado conjunto](https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria),
+a Receita e o Comitê Gestor recomendam esse recolhimento, a partir de 1º de
+março de 2027, a quem vai usar o crédito das compras, até o split payment estar
+totalmente disponível nas instituições financeiras.
 
 ## Como funciona, pela lei
 
@@ -73,9 +77,12 @@ previstas na regulamentação, inclusive o recolhimento pelo próprio comprador
 
 **O crédito fica amarrado ao pagamento.** A empresa no regime regular apropria
 o crédito do IBS e da CBS quando o tributo do fornecedor é extinto, e o
-recolhimento no split payment é uma das formas de extinção (art. 47). Se o
-pagamento não passa pelo split nem pelo recolhimento do próprio comprador, o
-crédito depende do destaque correto do IBS e da CBS na nota (art. 48).
+recolhimento no split payment é uma das formas de extinção (art. 47). A lei só
+dispensa essa condição se nenhuma das duas formas, split ou recolhimento pelo
+comprador, tiver sido implementada (art. 48). Como a Receita já indica o
+recolhimento pelo comprador a partir de março de 2027, combine com o Financeiro
+como confirmar que o tributo de cada fornecedor foi pago, ou quando a própria
+empresa vai recolher, e valide essa leitura com a contabilidade.
 
 **A nota precisa estar certa antes do pagamento.** No procedimento padrão, o
 valor separado sai da nota fiscal. Classificação tributária errada, redução

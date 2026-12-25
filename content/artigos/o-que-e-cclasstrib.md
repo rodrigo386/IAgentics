@@ -26,11 +26,14 @@ código de classificação tributária. Para quem vende, é obrigação de emiss
 Para quem compra, é onde mora o crédito: se o código estiver errado, o imposto
 da nota está errado, e o crédito que a sua empresa espera recuperar também.
 
-**Atualização de 22 de dezembro de 2026:** a cobrança da CBS e das novas
+**Atualização de 25 de dezembro de 2026:** a cobrança da CBS e das novas
 alíquotas do IBS passou para **1º de março de 2027**, por acordo homologado no
-STF em 21 de dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)), ainda sujeito à confirmação do
-Plenário. Janeiro e fevereiro servem para acertar cadastro e sistemas, então use
-o prazo para revisar a classificação dos seus itens.
+STF em 21 de dezembro (ADI 8053), ainda sujeito à confirmação do Plenário. De 1º
+de janeiro a 28 de fevereiro, as notas do regime regular já devem destacar a CBS
+de 10,4% e o IBS de 0,1% (com as reduções de cada item), como teste e sem
+cobrança, segundo o
+[comunicado da Receita e do Comitê Gestor](https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria).
+Use o prazo para revisar a classificação dos seus itens.
 
 ## Como ler um cClassTrib
 

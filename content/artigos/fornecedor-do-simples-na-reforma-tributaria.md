@@ -15,7 +15,7 @@ faq:
   - pergunta: "O fornecedor do Simples vai ficar mais caro depois da Reforma?"
     resposta: "O preço de nota dele não sobe por causa da Reforma. O que muda é o custo líquido para quem compra no regime regular: como o crédito que ele passa é menor, a nota dele precisa ser mais baixa para empatar com a de um fornecedor do regime regular."
   - pergunta: "Como saber quanto de crédito o fornecedor do Simples passa?"
-    resposta: "Pergunte ao fornecedor e confira na nota. A nota do optante pelo Simples passa a informar o percentual de IBS e CBS devido no regime, e é esse valor que vira crédito. Na nota de mercadoria, a emissão com IBS e CBS é obrigatória para o Simples a partir de 1º de março de 2027 (Ato Conjunto RFB/CGIBS nº 7/2026)."
+    resposta: "Pergunte ao fornecedor e confira na nota. A nota do optante pelo Simples passa a informar o percentual de IBS e CBS devido no regime, e é esse valor que vira crédito. Para o optante que não recolhe IBS e CBS pelo regime regular, a emissão com IBS e CBS é obrigatória a partir de 1º de março de 2027 (Ato Conjunto RFB/CGIBS nº 27/2026)."
   - pergunta: "Vale trocar fornecedor do Simples por um do regime regular?"
     resposta: "Depende do preço. Compare pelo custo líquido (nota menos crédito) e calcule quanto a nota do fornecedor do Simples precisaria custar para empatar. Muitas vezes a saída é renegociar o preço ou pedir que ele recolha IBS e CBS por fora do Simples, sem trocar de fornecedor."
 ---
@@ -33,8 +33,9 @@ perguntar a ele antes de fechar a próxima compra.
 
 A cobrança da CBS e das novas alíquotas do IBS passou de janeiro para **1º de
 março de 2027**, por acordo homologado pelo ministro Dias Toffoli em 21 de
-dezembro ([ADI 8053](https://www.reformatributaria.com/wp-content/uploads/2026/12/DECISAO.pdf)). A decisão vale desde já e ainda passa pelo
-Plenário do STF. Para quem compra, o crédito descrito neste texto começa junto
+dezembro, na ADI 8053
+([comunicado da Receita e do Comitê Gestor](https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria)).
+A decisão vale desde já e ainda passa pelo Plenário do STF. Para quem compra, o crédito descrito neste texto começa junto
 com a cobrança.
 
 A opção do fornecedor do Simples pelo regime regular no primeiro semestre de
@@ -43,10 +44,10 @@ vale de julho a dezembro e pode ser cancelada até 31 de maio. Até a data desta
 atualização, não encontramos norma que mude esses prazos por causa do
 adiamento.
 
-Sobre a nota, o [Ato Conjunto RFB/CGIBS nº 7/2026](https://www.cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf), anterior à decisão
-do STF, marcou a emissão com IBS e CBS pelo Simples para 1º de março de 2027 na
-mercadoria e para 1º de janeiro em parte dos serviços. Confirme a data com o
-fornecedor.
+Sobre a nota, o [Ato Conjunto RFB/CGIBS nº 27/2026](https://cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf),
+de 22 de dezembro, marcou para **1º de março de 2027** o início da emissão com
+IBS e CBS pelo fornecedor do Simples que não optou pelo regime regular, em
+mercadorias e em serviços.
 
 ## A regra em três situações
 
