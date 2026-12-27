@@ -45,3 +45,18 @@ test("NCM sem tratamento especial cai na tributação integral; cerveja tem Impo
   await page.goto(`${ROTA}?ncm=12345678`);
   await expect(page.getByText(/não existe na tabela vigente/)).toBeVisible();
 });
+
+/* Sem a seta, nada dizia que a pergunta abre (2026-12-27). */
+test("as perguntas da consulta e da calculadora têm a seta e abrem no clique", async ({ page }) => {
+  for (const rota of [ROTA, "/reforma-tributaria-compras"]) {
+    await page.goto(rota);
+    const perguntas = page.locator("main details.faq-item");
+    const total = await perguntas.count();
+    expect(total, rota).toBeGreaterThanOrEqual(4);
+    await expect(perguntas.locator("summary .faq-seta")).toHaveCount(total);
+    const resposta = perguntas.first().locator("p");
+    await expect(resposta).not.toBeVisible();
+    await perguntas.first().locator("summary").click();
+    await expect(resposta).toBeVisible();
+  }
+});

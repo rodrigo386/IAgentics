@@ -712,6 +712,8 @@ export const academy = {
   hero: {
     anterior: "Título anterior",
     proximo: "Próximo título",
+    explorar: "Explorar trilhas",
+    verFormatos: "Ver formatos",
     /* Sem kicker: o time pediu para tirar "Trilhas em destaque". O título já diz
        o que a página é, e um kicker acima de um carrossel de três títulos era
        uma etiqueta que servia a só um deles. */
@@ -836,6 +838,7 @@ export const academy = {
     kicker: "Formatos de experiência",
     title: "Uma experiência para transformar pessoas, processos & negócios",
     cta: "Quero saber mais sobre isso",
+    ver: (nome: string) => `Ver o formato ${nome}`,
     items: [
       {
         name: "Cursos",

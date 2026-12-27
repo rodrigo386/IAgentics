@@ -333,6 +333,27 @@ test("a operação já existe: lista, Kanban, filtros, cotação de exemplo só 
   await expect(page.getByRole("rowheader", { name: /Alfa Suprimentos Ltda/ })).toBeVisible();
 });
 
+/* Em notebook, a conversa aberta cobria o "Próximo passo" (2026-12-27). */
+test("com a conversa da MIA aberta, o botão do guia e os do topo seguem à vista", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await entrar(page);
+  await page.getByRole("button", { name: "Visão geral e dashboards" }).click();
+  await page.getByRole("button", { name: "Abrir a MIA" }).click();
+  const conversa = page.locator("[data-mia-aberta]");
+  const caixa = (e: Element) => { const { left, right, top, bottom } = e.getBoundingClientRect(); return { left, right, top, bottom }; };
+  for (const [width, height] of [[1280, 800], [1366, 641], [1440, 789], [1440, 900], [1024, 768], [768, 1024], [768, 800]]) {
+    await page.setViewportSize({ width, height });
+    for (const botao of [guia(page), page.getByRole("link", { name: "Falar com o time" })]) {
+      await expect
+        .poll(async () => {
+          const [b, m] = [await botao.evaluate(caixa), await conversa.evaluate(caixa)];
+          return b.right <= m.left || b.bottom <= m.top;
+        }, { message: `${width}x${height}` })
+        .toBe(true);
+    }
+  }
+});
+
 /* Telas do Nexo 1.8 (2026-12-22). */
 test("a MIA abre a requisição conversando: pergunta o que falta e só abre com o pode abrir", async ({ page }) => {
   await entrar(page);

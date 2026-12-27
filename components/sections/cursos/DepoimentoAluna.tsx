@@ -31,6 +31,7 @@ function comDestaques(texto: string) {
 export function DepoimentoAluna() {
   return (
     <section
+      data-faixa-violeta=""
       aria-label={`${t.eyebrow}: ${t.nome}, ${t.cargo} no ${t.empresa}`}
       className="relative isolate overflow-hidden bg-accent py-20 text-accent-on sm:py-28"
     >

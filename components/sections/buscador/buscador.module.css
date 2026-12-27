@@ -6,6 +6,8 @@
    LAYOUT faixa violeta com título; abaixo, formulário fixo à esquerda (360px) e resultado à direita; no celular empilha */
 
 .root {
+  /* Altura do cabeçalho fixo do site (h-16 mais a linha, no Nav): o que gruda no topo para abaixo dele. */
+  --bf-cabecalho: 65px;
   --bf-bg: #ffffff;
   --bf-ink: #17112e;
   --bf-muted: #5e5878;
@@ -56,8 +58,10 @@
 
 /* ---------- grade principal ---------- */
 .layout { max-width: calc(1240px + 10vw); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding-block: clamp(20px, 3vw, 36px) 48px; padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); align-items: start; }
-.formCol { position: sticky; top: 16px; margin-top: clamp(-56px, -3vw, -24px); }
-.resCol { scroll-margin-top: 16px; }
+.formCol { position: sticky; top: calc(var(--bf-cabecalho) + 16px); margin-top: clamp(-56px, -3vw, -24px); }
+.resCol { scroll-margin-top: calc(var(--bf-cabecalho) + 16px); }
+/* Em janela baixa o botão de buscar ficaria fora da tela: o formulário rola com a página. */
+@media (max-height: 640px) { .formCol { position: static; } }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
   .formCol { position: static; }
@@ -191,7 +195,7 @@
 .gate .check { font-size: 13px; color: var(--bf-muted); }
 
 /* barra de ações */
-.actionBar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 0 0 10px; padding: 10px 14px; background: var(--bf-bg); box-shadow: var(--bf-sombra); border-radius: 12px; }
+.actionBar { position: sticky; top: var(--bf-cabecalho); z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 0 0 10px; padding: 10px 14px; background: var(--bf-bg); box-shadow: var(--bf-sombra); border-radius: 12px; }
 .actionBar > .muted { margin: 0; }
 .actionBtns { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px) {

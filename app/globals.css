@@ -1916,6 +1916,14 @@ dialog.gaveta.gaveta-centro[open] {
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(91 33 230 / 0.9);
   animation: nexo-demo-proximo 1.6s ease-in-out infinite;
 }
+/* Com a conversa da MIA aberta (400px no canto), o "Agora" do guia termina onde
+   ela começa, senão o "Próximo passo" fica atrás dela. Em janela alta os dois não
+   se encontram; no celular a conversa ocupa a tela toda. */
+@media (min-width: 768px) and (max-height: 920px) {
+  .nexo-demo:has([data-mia-aberta]) .nexo-demo-agora {
+    margin-inline: max(0px, (100% - 72.5rem) / 2) max(26rem, (100% - 72.5rem) / 2);
+  }
+}
 /* O carimbo "Aprovada" das animações de aprovação: cai sobre o cartão. */
 @keyframes nexo-demo-carimbo {
   from {

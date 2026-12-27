@@ -81,7 +81,7 @@ export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar, recome
       </details>
 
       {/* Agora: onde a pessoa está, no papel de quem, e o clique seguinte. */}
-      <div role="status" className="mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3">
+      <div role="status" className="nexo-demo-agora mx-auto flex max-w-[1160px] flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
             <span className="rounded-full bg-accent-text px-2.5 py-0.5 font-medium text-white">{g.rotulo(atual + 1, FASES.length)}</span>

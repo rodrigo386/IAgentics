@@ -116,6 +116,7 @@ As 39 regras de interface do Rodrigo (2026-12-27) já viraram peça pronta. O CS
 | Lista ou tabela que rola | `esmaece-x` ou `esmaece-y` | A máscara apaga também a sombra do próprio elemento. Cabeçalho grudado leva `data-fixo="topo"` |
 | Linha apagada | `sumir()` | `key` estável, nunca o índice |
 | Menu, submenu, diálogo | `menu-cresce`, `submenu`, `dialog.janela` | |
+| Perguntas que abrem e fecham | `SecaoFaq`; em coluna de texto, `ListaFaq` | `<details>` solto fica sem a seta, e nada diz que ele abre |
 | Cartão que abre uma página | `LinkQueExpande`; dentro da mesma tela, `crescer()` | |
 | Etapas | `vai-adiante` e `vai-atras` | |
 | Texto gerado na hora | `revela`; em peças, `em-ordem` ou `filhos-em-ordem` | Só no que nasce depois de carregado, nunca no que já vem no HTML |

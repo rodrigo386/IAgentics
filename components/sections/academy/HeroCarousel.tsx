@@ -118,7 +118,7 @@ export function AcademyHeroCarousel() {
                   href="#cursos"
                   className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
                 >
-                  <span className="whitespace-nowrap">Explorar trilhas</span>
+                  <span className="whitespace-nowrap">{academy.hero.explorar}</span>
                   <ArrowRight
                     size={17}
                     weight="regular"
@@ -129,7 +129,7 @@ export function AcademyHeroCarousel() {
                   href="#formatos"
                   className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg hover:border-fg"
                 >
-                  <span className="whitespace-nowrap">Ver formatos</span>
+                  <span className="whitespace-nowrap">{academy.hero.verFormatos}</span>
                 </a>
               </div>
             </div>

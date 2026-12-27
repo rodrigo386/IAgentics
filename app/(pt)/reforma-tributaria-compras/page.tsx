@@ -4,6 +4,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { ArrowDown, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ListaFaq } from "@/components/sections/Faq";
 import { AvisoRegra } from "@/components/sections/reforma/AvisoRegra";
 import { Calculadora } from "@/components/sections/reforma/Calculadora";
 import { PacoteReforma } from "@/components/sections/reforma/PacoteReforma";
@@ -190,14 +191,7 @@ export default function Page() {
               <AvisoRegra origem="pagina" />
             </div>
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">{reforma.faqTitulo}</h2>
-            <div className="mt-8 flex flex-col">
-              {faq.map((f) => (
-                <details key={f.pergunta} className="group border-b border-line py-5">
-                  <summary className="cursor-pointer list-none text-lg font-medium text-fg">{f.pergunta}</summary>
-                  <p className="mt-3 leading-relaxed text-fg-muted">{f.resposta}</p>
-                </details>
-              ))}
-            </div>
+            <ListaFaq itens={faq} />
           </div>
         </section>
 

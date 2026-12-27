@@ -232,3 +232,20 @@ test("o botão de assinar acompanha a rolagem e some no formulário", async ({ p
   await page.locator("#assinar").scrollIntoViewIfNeeded();
   await expect(barra).toHaveAttribute("inert", "");
 });
+
+/* A faixa do depoimento tem a cor do botão: sobre ela, ele fica claro (2026-12-27). */
+test("sobre a faixa violeta do depoimento, o botão de assinar continua à vista", async ({ page }) => {
+  await page.goto("/cursos");
+  const botao = page.locator("#barra-assinar a");
+  const faixa = page.locator("[data-faixa-violeta]");
+  const violeta = await faixa.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await faixa.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));
+  await expect(botao).toBeInViewport();
+  await expect(botao).not.toHaveCSS("background-color", violeta);
+  await botao.hover();
+  await expect(botao).toHaveCSS("background-color", "rgb(248, 248, 248)");
+  /* Passou a faixa, volta à cor de sempre. */
+  await faixa.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - window.innerHeight));
+  await page.mouse.move(0, 0);
+  await expect(botao).toHaveCSS("background-color", violeta);
+});

@@ -42,6 +42,16 @@ test("o seletor leva da página em português à mesma página em inglês, e a s
   await expect(page.getByRole("link", { name: "Read this page in English" })).toHaveAttribute("href", "/en");
 });
 
+/* Rótulos que moravam soltos no componente e saíam em português (2026-12-27). */
+test("a Academy em inglês traz em inglês os botões da capa e o nome dos formatos", async ({ page }) => {
+  await page.goto("/en/academy");
+  const main = page.locator("main");
+  await expect(main.getByRole("link", { name: "Explore learning paths" }).first()).toBeVisible();
+  await expect(main.getByRole("link", { name: "See the formats" }).first()).toBeVisible();
+  await expect(main.getByRole("button", { name: /^View the .+ format$/ })).toHaveCount(4);
+  expect(await main.innerHTML()).not.toMatch(/Explorar trilhas|Ver formatos|Ver o formato/);
+});
+
 test("o sitemap traz as páginas em inglês com hreflang", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const [, en] of PARES) expect(xml).toContain(`/${en.replace(/^\//, "")}</loc>`);

@@ -56,7 +56,7 @@ export function AcademyFormats() {
                   <button
                     type="button"
                     aria-pressed={isAtivo}
-                    aria-label={`Ver o formato ${formato.name}`}
+                    aria-label={academy.formats.ver(formato.name)}
                     onClick={() => setAtivo(i)}
                     onPointerEnter={() => setAtivo(i)}
                     onFocus={() => setAtivo(i)}

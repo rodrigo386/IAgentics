@@ -237,7 +237,7 @@ export function MiaFlutuante(mia: PropsMia) {
   return (
     <>
       {aberta !== null ? (
-        <section hidden={!aberta} aria-label={m.nome} style={{ "--origem": "calc(100% - 1.6rem) calc(100% + 3rem)", "--vem-de": "6px" } as CSSProperties} className={`menu-cresce ${cartao} fixed bottom-24 right-4 z-40 flex h-[min(560px,calc(100dvh-8rem))] w-[min(400px,calc(100vw-2rem))] flex-col gap-3 !p-4 shadow-[0_18px_50px_rgb(19_23_35/0.22)]`}>
+        <section hidden={!aberta} data-mia-aberta={aberta ? "" : undefined} aria-label={m.nome} style={{ "--origem": "calc(100% - 1.6rem) calc(100% + 3rem)", "--vem-de": "6px" } as CSSProperties} className={`menu-cresce ${cartao} fixed bottom-24 right-4 z-40 flex h-[min(560px,calc(100dvh-10rem))] w-[min(400px,calc(100vw-2rem))] flex-col gap-3 !p-4 shadow-[0_18px_50px_rgb(19_23_35/0.22)]`}>
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Sparkle size={16} weight="fill" className="text-accent-text" aria-hidden="true" />

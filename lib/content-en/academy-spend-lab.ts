@@ -17,6 +17,8 @@ export const academy: Traducao<typeof pt.academy> = {
   hero: {
     anterior: "Previous title",
     proximo: "Next title",
+    explorar: "Explore learning paths",
+    verFormatos: "See the formats",
     slides: [
       {
         primary: false,
@@ -109,6 +111,7 @@ export const academy: Traducao<typeof pt.academy> = {
     kicker: "Learning formats",
     title: "An experience that transforms people, processes & business",
     cta: "I want to know more",
+    ver: (nome) => `View the ${nome} format`,
     items: [
       {
         name: "Courses",

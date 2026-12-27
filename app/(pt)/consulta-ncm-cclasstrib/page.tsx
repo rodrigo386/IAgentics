@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { LinkMedido } from "@/components/site/LinkMedido";
 import { CopiarResultado } from "@/components/sections/ferramentas/CopiarResultado";
 import { textoNcm } from "@/lib/copiar-resultado";
+import { ListaFaq } from "@/components/sections/Faq";
 import { PacoteReforma } from "@/components/sections/reforma/PacoteReforma";
 import { consultaNcm as t } from "@/lib/content";
 import { buscar, consultar, formatarNcm, VERSAO_TABELA, type Tratamento } from "@/lib/consulta-ncm";
@@ -239,14 +240,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         <section className="border-b border-line py-16 sm:py-20">
           <div className="mx-auto max-w-[860px] px-5 sm:px-8">
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">{t.faqTitulo}</h2>
-            <div className="mt-8 flex flex-col">
-              {t.faq.map((f) => (
-                <details key={f.pergunta} className="border-b border-line py-5">
-                  <summary className="cursor-pointer list-none text-lg font-medium text-fg">{f.pergunta}</summary>
-                  <p className="mt-3 leading-relaxed text-fg-muted">{f.resposta}</p>
-                </details>
-              ))}
-            </div>
+            <ListaFaq itens={t.faq} />
           </div>
         </section>
 

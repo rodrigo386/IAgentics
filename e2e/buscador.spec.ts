@@ -45,6 +45,24 @@ test("busca: 5 liberados sem cadastro, contatos só depois do cadastro, e a RFQ"
   await expect(page.getByRole("dialog")).toContainText("Assunto");
 });
 
+/* O cabeçalho do site é fixo: o que gruda no topo para abaixo dele (2026-12-27). */
+test("ao rolar, a barra da RFQ e o formulário param abaixo do cabeçalho", async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(ROTA);
+    await page.getByRole("button", { name: "Parafuso sextavado" }).click();
+    const gerar = page.getByRole("button", { name: "Gerar RFQ com a MIA" });
+    await expect(gerar).toBeVisible();
+    const topo = (e: Element) => e.getBoundingClientRect().top;
+    const fimDoCabecalho = await page.locator("header").first().evaluate((e) => e.getBoundingClientRect().bottom);
+    await gerar.evaluate((b) => window.scrollBy(0, b.getBoundingClientRect().top + 260));
+    const barra = gerar.locator("xpath=../..");
+    await expect.poll(() => barra.evaluate(topo), { message: `${width}px` }).toBeLessThan(fimDoCabecalho + 40);
+    expect(await barra.evaluate(topo), `${width}px`).toBeGreaterThanOrEqual(fimDoCabecalho);
+    if (width > 900) expect(await page.locator("form").first().evaluate(topo)).toBeGreaterThanOrEqual(fimDoCabecalho);
+  }
+});
+
 test("o servidor recusa o que está fora do formato e nunca devolve dado fora da demonstração", async ({ request }) => {
   const busca = { produto: "Parafuso sextavado M8", uf: "SP", tipos: { fabricantes: true, distribuidores: true }, incluirMicro: false };
   expect((await request.post("/api/buscador/fornecedores", { data: { ...busca, uf: "XX" } })).status()).toBe(400);
