@@ -15,7 +15,7 @@ que não resolve é pior que link ausente.
 
 ### `Link` headers (RFC 8288)
 
-Toda página HTML devolve, em `next.config.ts`:
+Toda página HTML devolve, em `next.config.mjs`:
 
 ```
 Link: </llms.txt>; rel="describedby"; type="text/plain", </privacidade>; rel="privacy-policy"

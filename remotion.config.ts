@@ -4,7 +4,7 @@ import { enableTailwind } from "@remotion/tailwind-v4";
 
 /**
  * Configuração do Remotion. Só vale para `npm run video` e `npm run video:render` -
- * o Next.js nunca lê este arquivo, e o Remotion nunca lê o next.config.ts. São dois
+ * o Next.js nunca lê este arquivo, e o Remotion nunca lê o next.config.mjs. São dois
  * bundlers vivendo no mesmo repositório, o que é suportado, mas exige que a ponte
  * entre eles seja explícita. É o que este arquivo faz, em dois pontos.
  */

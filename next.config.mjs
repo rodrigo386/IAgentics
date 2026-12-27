@@ -1,6 +1,12 @@
-import type { NextConfig } from "next";
+// @ts-check
+/* Em .mjs de propósito: não volte para .ts. O `next start` precisa do pacote
+   `typescript` para ler um next.config.ts, e a imagem de produção instala sem
+   as devDependencies (Dockerfile). Em .ts, o servidor baixava 308 pacotes do
+   npm a cada partida, falhava na primeira e só ligava na segunda; com o npm
+   fora do ar, não ligava (corrigido em 2026-12-27). */
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
   /* Dois layouts raiz desde 2026-11-24 (app/(pt) e app/en, cada um com o seu
      <html lang>). Com mais de um raiz, o app/not-found.tsx não alcança URL

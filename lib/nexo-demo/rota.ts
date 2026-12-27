@@ -1,7 +1,7 @@
 /**
  * Onde o Nexo Demo mora. Nasceu como prévia em /preview/nexo-demo
  * (2026-11-27) e foi promovido em 2026-11-30 ("aprovado, pode promover para
- * /nexo/demo"). O endereço antigo redireciona (next.config.ts): os e-mails de
+ * /nexo/demo"). O endereço antigo redireciona (next.config.mjs): os e-mails de
  * acesso já enviados levam o link da prévia.
  */
 export const ROTA_NEXO_DEMO = "/nexo/demo";

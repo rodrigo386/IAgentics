@@ -3,7 +3,7 @@
  * (/preview/ferramentas, 2026-12-03, pedido do Rodrigo: replicar de forma
  * gratuita o que ainda não tínhamos, com código e texto próprios) e foram
  * promovidas no mesmo dia ("coloque todos os links para ferramentas em
- * /ferramentas"). O endereço da prévia redireciona (next.config.ts).
+ * /ferramentas"). O endereço da prévia redireciona (next.config.mjs).
  *
  * /ferramentas é o índice de TODAS as ferramentas, inclusive as que têm
  * endereço próprio desde antes (calculadora da Reforma, consulta de NCM e

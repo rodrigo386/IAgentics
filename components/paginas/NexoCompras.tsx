@@ -12,7 +12,7 @@ import { definirLingua, textosEm } from "@/lib/textos";
 
 /**
  * /nexo/compras (2026-12-03): a página do Nexo Compras. Substituiu a /nexo,
- * que agora redireciona 301 para cá (next.config.ts). Só em português
+ * que agora redireciona 301 para cá (next.config.mjs). Só em português
  * (decisão do Rodrigo: "sem inglês"); /en/nexo redireciona para /en.
  */
 export const ROTA_NEXO_COMPRAS = "/nexo/compras";

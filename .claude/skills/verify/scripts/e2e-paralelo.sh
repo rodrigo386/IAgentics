@@ -11,7 +11,7 @@ for p in 3000 4010; do
 done
 lsof -nP -iTCP:54329 -sTCP:LISTEN >/dev/null || { echo "Banco local parado: npm run db:local"; exit 1; }
 [ -f .next/BUILD_ID ] || { echo "Sem build: npx next build"; exit 1; }
-NOVO=$(find app components lib content public middleware.ts next.config.ts -type f -newer .next/BUILD_ID ! -name '*.test.ts' 2>/dev/null | head -1)
+NOVO=$(find app components lib content public middleware.ts next.config.mjs -type f -newer .next/BUILD_ID ! -name '*.test.ts' 2>/dev/null | head -1)
 [ -z "$NOVO" ] || { echo "Build velho: $NOVO mudou depois dele. Rode npx next build."; exit 1; }
 
 node --import tsx $AQUI/servidores.mts > "$T/servidores.log" 2>&1 & SERV=$!
