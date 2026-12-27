@@ -2,12 +2,15 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Carlito, Manrope, Nothing_You_Could_Do } from "next/font/google";
 import { comprarTemNexo, site } from "@/lib/content";
+import "../interacao.css";
 import "@/components/comprar-tem-nexo/base.css";
 
 /**
  * Layout raiz só da página "Comprar tem Nexo" (2026-12-22). O Rodrigo pediu
  * para não reaproveitar nada do frontend do site, então ela não carrega o
- * globals.css, o menu nem o rodapé: tem documento próprio.
+ * globals.css, o menu nem o rodapé: tem documento próprio. A única folha em
+ * comum é a interacao.css, que diz como um controle responde (aperto, erro,
+ * andamento) e não tem cor nem forma.
  *
  * Três vozes. Manrope, a fonte que veio com o logo da IAgentics e é a do site
  * todo, é o Nexo. Carlito tem as medidas da letra padrão da planilha e do e-mail

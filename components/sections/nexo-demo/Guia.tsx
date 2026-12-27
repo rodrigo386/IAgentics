@@ -1,7 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowsClockwise, Check } from "@phosphor-icons/react";
+import { ArrowRight, ArrowsClockwise } from "@phosphor-icons/react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
+import { Desfazer, type useDesfazer } from "@/components/ui/desfazer";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { FASES, faseDe, proximaAcao, type Estado } from "@/lib/nexo-demo/regras";
 import { botao, botaoLinha, proximo } from "./pecas";
@@ -32,14 +34,14 @@ function Passo({ i, atual, lista = false }: { i: number; atual: number; lista?: 
     <li aria-current={aqui ? "step" : undefined} className={lista ? "flex items-center gap-2.5 py-1" : "flex min-w-0 flex-1 flex-col items-center gap-1.5"}>
       {lista ? null : (
         <span className="flex w-full items-center" aria-hidden="true">
-          <span className={`h-0.5 flex-1 ${i === 0 ? "opacity-0" : i <= atual ? "bg-[#0f8a4b]" : "bg-line"}`} />
-          <span className={bola}>{feito ? <Check size={12} weight="bold" /> : i + 1}</span>
-          <span className={`h-0.5 flex-1 ${i === FASES.length - 1 ? "opacity-0" : feito ? "bg-[#0f8a4b]" : "bg-line"}`} />
+          <span className={`h-0.5 flex-1 transition-colors duration-500 ${i === 0 ? "opacity-0" : i <= atual ? "bg-[#0f8a4b]" : "bg-line"}`} />
+          <span className={bola}>{feito ? <CheckDesenhado size={14} traco={3.2} /> : i + 1}</span>
+          <span className={`h-0.5 flex-1 transition-colors duration-500 ${i === FASES.length - 1 ? "opacity-0" : feito ? "bg-[#0f8a4b]" : "bg-line"}`} />
         </span>
       )}
       {lista ? (
         <span className={bola} aria-hidden="true">
-          {feito ? <Check size={12} weight="bold" /> : i + 1}
+          {feito ? <CheckDesenhado size={14} traco={3.2} /> : i + 1}
         </span>
       ) : null}
       <span className={`text-xs leading-tight ${lista ? "" : "px-1 text-center"} ${aqui ? "font-semibold text-accent-text" : feito ? "text-fg" : "text-fg-muted"}`}>
@@ -50,7 +52,7 @@ function Passo({ i, atual, lista = false }: { i: number; atual: number; lista?: 
   );
 }
 
-export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar }: { e: Estado; noDestino: boolean; /** Na tela inicial, a requisição também se abre conversando. */ naMia?: boolean; irDestino: () => void; reiniciar: () => void }) {
+export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar, recomeco }: { e: Estado; noDestino: boolean; /** O "Desfazer" de quem acabou de recomeçar. */ recomeco: ReturnType<typeof useDesfazer>; /** Na tela inicial, a requisição também se abre conversando. */ naMia?: boolean; irDestino: () => void; reiniciar: () => void }) {
   const fase = faseDe(e);
   const atual = FASES.indexOf(fase);
   const f = g.fases[fase];
@@ -106,6 +108,7 @@ export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar }: { e:
           ) : null}
         </div>
       </div>
+      <Desfazer oferta={recomeco.oferta} retirar={recomeco.retirar} className="mx-auto max-w-[1160px] px-4 pb-3 text-sm" />
     </section>
   );
 }

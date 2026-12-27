@@ -58,8 +58,19 @@ test("ICMS: a conta de R$ 1.000 a 18% bate com o teste unitário", async ({ page
   await expect(page.getByText(/219,51/).first()).toBeVisible();
   await expect(page.getByText(/238,83/).first()).toBeVisible();
   await expect(page.getByText(/19,32/).first()).toBeVisible();
-  await page.getByLabel("Valor da mercadoria, sem tributos (R$)").fill("");
+  /* Regra 4: apagar para digitar outro número não é erro; sair do campo vazio é. */
+  const valor = page.getByLabel("Valor da mercadoria, sem tributos (R$)");
+  await valor.fill("");
+  await expect(page.getByText(/Confira os números/)).toHaveCount(0);
+  await expect(page.getByText(/219,51/).first()).toBeVisible();
+  await valor.blur();
   await expect(page.getByText(/Confira os números/)).toBeVisible();
+  await expect(valor).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("Digite um valor maior que zero, como 1.500,00.")).toBeVisible();
+  /* Regra 20: o número é aceito do jeito que a pessoa escreve. */
+  await valor.fill("R$ 1.000");
+  await expect(page.getByText(/219,51/).first()).toBeVisible();
+  await expect(valor).toHaveAttribute("aria-invalid", "false");
 });
 
 test("pedido de cotação: exige a necessidade e monta o pedido do exemplo", async ({ page }) => {

@@ -49,7 +49,8 @@ export function BarraAssinar() {
     >
       <a
         href="#assinar"
-        className="block rounded-control bg-accent px-7 py-3.5 text-center font-medium text-accent-on shadow-[0_12px_30px_-10px_rgba(118,7,232,0.55)] transition-colors hover:bg-accent-hover active:translate-y-px"
+        /* `canto`: o clique vale até as bordas da tela (na barra do celular, os três lados). */
+        className="canto relative block rounded-control bg-accent px-7 py-3.5 text-center font-medium text-accent-on shadow-[0_12px_30px_-10px_rgba(118,7,232,0.55)] [--ate-baixo:max(0.75rem,env(safe-area-inset-bottom))] [--ate-direita:1.25rem] [--ate-esquerda:1.25rem] hover:bg-accent-hover sm:[--ate-baixo:1.5rem] sm:[--ate-direita:1.5rem] sm:[--ate-esquerda:0px]"
       >
         {cursos.assinatura.cta}
       </a>

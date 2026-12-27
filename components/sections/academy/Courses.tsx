@@ -1,6 +1,7 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { borrao } from "@/lib/borroes";
 import { textos } from "@/lib/textos";
 
 /**
@@ -45,13 +46,14 @@ export function AcademyCourses() {
         <ul className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {academy.courses.items.map((course) => (
             <Reveal key={course.name}>
-              <li className="flex h-full flex-col border border-line bg-surface">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line">
+              <li className="flex h-full flex-col bg-surface shadow-cartao">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
                     src={course.image}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+                    {...borrao(course.image)}
                     className="object-cover"
                   />
                 </div>
@@ -90,7 +92,7 @@ export function AcademyCourses() {
         <Reveal className="mt-12 border-t border-line-strong pt-12">
           <a
             href="#contato"
-            className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
           >
             <span className="whitespace-nowrap">{academy.courses.cta}</span>
             <ArrowRight

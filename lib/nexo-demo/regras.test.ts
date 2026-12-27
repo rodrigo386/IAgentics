@@ -321,6 +321,7 @@ describe("Nexo Demo: os dados fictícios e a operação de exemplo", () => {
   it("lê preço digitado no portal", () => {
     expect(centavosDe("6.782,40")).toBe(678_240);
     expect(centavosDe("R$ 120")).toBe(12_000);
+    expect(centavosDe("6 782,40")).toBe(678_240);
     expect(centavosDe("12,5")).toBe(1_250);
     expect(centavosDe("abc")).toBeNaN();
     expect(centavosDe("1,234")).toBeNaN();

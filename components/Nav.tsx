@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { TrocaIcone } from "@/components/ui/TrocaIcone";
 import { nav as navPt, cta as ctaPt, ui as uiPt } from "@/lib/content";
 import { nav as navEn, cta as ctaEn } from "@/lib/content-en/geral";
 import { ui as uiEn } from "@/lib/content-en/ui";
@@ -32,7 +33,9 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
   const [nav, cta, ui] = lingua === "en" ? [navEn, ctaEn, uiEn] : [navPt, ctaPt, uiPt];
   /* Na própria entrada da demo o botão não levaria a lugar nenhum. */
   const mostraDemo = rota !== ROTA_NEXO_DEMO;
-  const [open, setOpen] = useState(false);
+  /* null: ainda não abriu nesta página. A folha só entra no HTML na primeira
+     abertura e depois fica, escondida, para também poder fechar com movimento. */
+  const [open, setOpen] = useState<boolean | null>(null);
 
   // Locks background scroll while the mobile sheet is open.
   useEffect(() => {
@@ -48,7 +51,7 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
         aria-label={ui.principal}
         className="mx-auto flex h-16 max-w-[1400px] items-center gap-6 px-5 sm:px-8"
       >
-        <Link href={lingua === "en" ? "/en" : "/"} className="shrink-0 text-fg" aria-label={ui.inicio}>
+        <Link href={lingua === "en" ? "/en" : "/"} className="canto relative shrink-0 text-fg [--ate-baixo:1rem] [--ate-cima:1rem] [--ate-esquerda:1.25rem] sm:[--ate-esquerda:2rem]" aria-label={ui.inicio}>
           <Logo className="w-[132px]" />
         </Link>
 
@@ -56,18 +59,18 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           {nav.links.map((link) => {
             const filhos = "filhos" in link ? link.filhos : null;
             return (
-              <li key={link.href} className={filhos ? "group relative" : undefined}>
+              <li key={link.href} className={filhos ? "relative" : undefined}>
                 <Link
                   href={link.href}
-                  className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
+                  className={`text-sm text-fg-muted transition-colors duration-200 hover:text-fg ${filhos ? "relative z-20" : ""}`}
                 >
                   {link.label}
                 </Link>
                 {filhos ? (
-                  /* Abre com o mouse ou com o foco do teclado; sem JavaScript.
-                     O padding de cima cobre o vão entre o link e a lista. */
-                  <ul className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <li className="min-w-[220px] border border-line bg-bg py-2 shadow-none">
+                  /* Abre com o mouse ou com o foco do teclado; sem JavaScript. O
+                     link fica por cima do funil do submenu, para seguir clicável. */
+                  <ul className="submenu">
+                    <li className="min-w-[220px] bg-bg py-2 shadow-cartao">
                       {filhos.map((f) => (
                         <Link key={f.href} href={f.href} className="block whitespace-nowrap px-4 py-2 text-sm text-fg-muted transition-colors duration-200 hover:text-fg">
                           {f.label}
@@ -89,7 +92,7 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
             hrefLang={ui.idioma.lingua}
             lang={ui.idioma.lingua}
             aria-label={ui.idioma.nome}
-            className="grid h-10 place-items-center rounded-control border border-line px-3 font-mono text-xs tracking-[0.12em] text-fg transition-colors duration-200 hover:border-line-strong"
+            className="grid h-10 place-items-center rounded-control border border-line px-3 font-mono text-xs tracking-[0.12em] text-fg hover:border-line-strong"
           >
             {ui.idioma.rotulo}
           </Link>
@@ -99,14 +102,14 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
             <Link
               href={ROTA_NEXO_DEMO}
               aria-label={cta.demoNome}
-              className="hidden whitespace-nowrap rounded-control border border-line-strong px-4 py-2.5 text-sm font-medium text-fg transition-[border-color,transform] duration-200 hover:border-fg active:scale-[0.98] lg:inline-block"
+              className="hidden whitespace-nowrap rounded-control border border-line-strong px-4 py-2.5 text-sm font-medium text-fg hover:border-fg lg:inline-block"
             >
               {cta.demo}
             </Link>
           ) : null}
           <a
             href={contato}
-            className="hidden whitespace-nowrap rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98] sm:inline-block"
+            className="canto relative hidden whitespace-nowrap rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on [--ate-cima:0.75rem] hover:bg-accent-hover sm:inline-block lg:[--ate-direita:2rem] min-[1401px]:[--ate-direita:calc(2rem+(100vw-1400px)/2)] min-[1465px]:[--ate-direita:0px]"
           >
             {cta.contact}
           </a>
@@ -114,20 +117,21 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
+            aria-expanded={open === true}
             aria-controls="menu-mobile"
             aria-label={open ? ui.fecharMenu : ui.abrirMenu}
-            className="grid size-10 place-items-center rounded-control border border-line text-fg transition-colors duration-200 hover:border-line-strong active:scale-[0.96] lg:hidden"
+            className="canto relative grid size-10 place-items-center rounded-control border border-line text-fg [--ate-cima:0.75rem] [--ate-direita:1.25rem] hover:border-line-strong sm:[--ate-direita:2rem] lg:hidden"
           >
-            {open ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
+            <TrocaIcone trocado={open === true} de={<List size={18} weight="regular" />} para={<X size={18} weight="regular" />} />
           </button>
         </div>
       </nav>
 
-      {open ? (
+      {open !== null ? (
         <div
           id="menu-mobile"
-          className="border-t border-line bg-bg lg:hidden"
+          hidden={!open}
+          className="menu-cresce border-t border-line bg-bg [--origem:calc(100%-2.5rem)_0] lg:hidden"
         >
           <ul className="mx-auto flex max-w-[1400px] flex-col px-5 sm:px-8">
             {nav.links.flatMap((link) =>

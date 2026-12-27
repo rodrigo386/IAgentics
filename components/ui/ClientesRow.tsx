@@ -28,7 +28,7 @@ export function ClientesRow() {
       {clientes.logos.map((logo, i) => (
         <li
           key={logo.name}
-          className="cliente-placa flex h-16 w-[calc((100%-0.75rem)/2)] items-center justify-center border border-line bg-brand-paper px-3 sm:w-auto sm:flex-1"
+          className="cliente-placa flex h-16 w-[calc((100%-0.75rem)/2)] items-center justify-center bg-brand-paper px-3 shadow-cartao sm:w-auto sm:flex-1"
           style={{ animationDelay: `${ENTRADA_MS + i * PASSO_MS}ms` }}
         >
           <Image

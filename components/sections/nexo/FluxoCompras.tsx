@@ -5,6 +5,7 @@ import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import { nexo as nexoPt } from "@/lib/content";
 import { nexo as nexoEn } from "@/lib/content-en/nexo";
 import { useLingua } from "@/lib/lingua-cliente";
+import { useDesliza } from "@/lib/movimento";
 import posterPassoAPasso from "@/public/nexo/nexo-compras-passos-v5-poster.jpg";
 
 /**
@@ -35,6 +36,7 @@ export function NexoFluxoCompras() {
   const passos = nexo.fluxo.passos;
   const [ativo, setAtivo] = useState(0);
   const video = useRef<HTMLVideoElement | null>(null);
+  const trilho = useDesliza<HTMLOListElement>(ativo);
 
   function irPara(i: number) {
     setAtivo(i);
@@ -55,15 +57,17 @@ export function NexoFluxoCompras() {
           </h2>
         </div>
 
-        <ol className="mx-auto mt-12 grid max-w-[1100px] grid-cols-7 border-t border-line-strong">
+        <ol ref={trilho} className="desliza desliza-em-cima mx-auto mt-12 grid max-w-[1100px] grid-cols-7 border-t border-line-strong [--destaque-recuo:-2px]">
           {passos.map((p, i) => (
             <li key={p.n}>
               <button
                 type="button"
+                data-aba=""
+                data-ativa={ativo === i ? "" : undefined}
                 onClick={() => irPara(i)}
                 aria-current={ativo === i ? "step" : undefined}
                 aria-label={`${nexo.fluxo.video.irPara} ${p.nome}`}
-                className={`-mt-px block w-full border-t-2 pb-4 pt-3 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${ativo === i ? "border-accent" : "border-transparent hover:border-line-strong"}`}
+                className={`-mt-px block w-full border-t-2 border-transparent pb-4 pt-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${ativo === i ? "" : "hover:border-line-strong"}`}
               >
                 <span className={`font-mono text-[11px] tracking-[0.16em] ${ativo === i ? "text-accent-text" : "text-fg-muted"}`}>{p.n}</span>
                 <span className={`mt-1 hidden pr-3 text-sm leading-snug lg:block ${ativo === i ? "font-medium text-fg" : "text-fg-muted"}`}>{p.nome}</span>

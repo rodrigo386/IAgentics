@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import Link from "next/link";
+import { BotaoStatus, type EstadoBotao } from "@/components/ui/BotaoStatus";
+import { ErroCampo, useErrosPacientes } from "@/components/ui/erros";
+import { normalizarCelular } from "@/lib/assinatura/regras";
 import { cursos } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
@@ -13,10 +16,21 @@ import { conversaoGa } from "@/lib/ga";
  * celular, a autorização da cobrança e a ciência do compartilhamento; o servidor decide o valor (R$ 49,90) e devolve a
  * URL da primeira fatura no Asaas, para onde a pessoa vai em seguida.
  *
- * O erro volta como um `motivo` só (o primeiro campo que falhou); a mensagem
- * aparece junto do botão, num `role="alert"` que o leitor de tela anuncia.
+ * O servidor devolve um `motivo` só (o primeiro campo que falhou). Se for um
+ * campo, a mensagem aparece embaixo dele; se não, junto do botão. Desde
+ * 2026-12-27 o mesmo aviso aparece ao SAIR do campo (as regras são as do
+ * servidor) e isso não conta na medição: `invalid` e os eventos são só do envio.
  */
 const padrao = cursos.assinatura.formulario;
+type Campo = "nome" | "email" | "cpf" | "telefone";
+const CAMPOS: readonly Campo[] = ["nome", "email", "cpf", "telefone"];
+
+function serve(campo: Campo, valor: string): boolean {
+  if (campo === "cpf") return validarCpf(valor) !== null;
+  if (campo === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
+  if (campo === "telefone") return [10, 11].includes(normalizarCelular(valor).length);
+  return valor.trim().length >= 2;
+}
 
 /**
  * Desde 2026-11-18 o voucher do Desafio Prova Real usa o mesmo formulário,
@@ -39,8 +53,16 @@ export function AssinaturaForm({
   const registrar = (e: Parameters<typeof registrarEvento>[0]) => {
     if (medir) registrarEvento(e);
   };
-  const [enviando, setEnviando] = useState(false);
+  const [estado, setEstado] = useState<EstadoBotao>("parado");
   const [erro, setErro] = useState<string | null>(null);
+  const { erros, campo, idDe, marcar, conferirTudo } = useErrosPacientes<Campo>((c, v) => (serve(c, v) ? null : t.erros[c]));
+  /* Voltou da fatura pelo botão do navegador: a página volta como estava, com o
+     botão desligado em "Abrindo o pagamento". */
+  useEffect(() => {
+    const voltou = (e: PageTransitionEvent) => e.persisted && setEstado("parado");
+    window.addEventListener("pageshow", voltou);
+    return () => window.removeEventListener("pageshow", voltou);
+  }, []);
   // Funil por dentro (2026-10-29): "começou o formulário" conta uma vez por visita.
   const comecou = useRef(false);
   // Medição por campo (2026-12-10): o primeiro toque em cada campo e o campo em que o
@@ -53,10 +75,10 @@ export function AssinaturaForm({
     return (CAMPOS_CURSOS as readonly string[]).includes(nome) ? (nome as (typeof CAMPOS_CURSOS)[number]) : null;
   };
   const aoComecar = (e: FocusEvent<HTMLFormElement>) => {
-    const campo = nomeDoCampo(e.target);
-    if (campo && !tocados.current.has(campo)) {
-      tocados.current.add(campo);
-      registrar(`formulario_campo_${campo}`);
+    const tocado = nomeDoCampo(e.target);
+    if (tocado && !tocados.current.has(tocado)) {
+      tocados.current.add(tocado);
+      registrar(`formulario_campo_${tocado}`);
     }
     if (comecou.current) return;
     comecou.current = true;
@@ -67,8 +89,8 @@ export function AssinaturaForm({
     const agora = Date.now();
     if (agora - ultimoBloqueio.current < 1000) return;
     ultimoBloqueio.current = agora;
-    const campo = nomeDoCampo(e.target);
-    if (campo) registrar(`formulario_bloqueio_${campo}`);
+    const barrado = nomeDoCampo(e.target);
+    if (barrado) registrar(`formulario_bloqueio_${barrado}`);
   };
   const recusa = (motivo: unknown) => {
     const m = (MOTIVOS_CURSOS as readonly unknown[]).includes(motivo) ? (motivo as (typeof MOTIVOS_CURSOS)[number]) : "falha";
@@ -77,17 +99,15 @@ export function AssinaturaForm({
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    /* CPF conferido ANTES de enviar (2026-12-17): só o servidor o conferia, e quem
-       errava um dígito voltava sem saber o campo. Mesma regra do servidor. */
-    if (!validarCpf(String(f.get("cpf") ?? ""))) {
-      registrar("formulario_bloqueio_cpf");
-      setErro(t.erros.cpf);
-      (e.currentTarget.elements.namedItem("cpf") as HTMLInputElement | null)?.focus();
-      return;
-    }
-    setEnviando(true);
+    const form = e.currentTarget;
+    const f = new FormData(form);
     setErro(null);
+    /* Conferido ANTES de enviar (o CPF desde 2026-12-17): quem errava um dígito
+       voltava do servidor sem saber o campo. Mesmas regras de lá. */
+    const texto = (c: Campo) => String(f.get(c) ?? "");
+    const barrado = conferirTudo(form, { nome: texto("nome"), email: texto("email"), cpf: texto("cpf"), telefone: texto("telefone") });
+    if (barrado) return registrar(`formulario_bloqueio_${barrado}`);
+    setEstado("enviando");
     registrar("formulario_envio");
     try {
       const r = await fetch(endereco, {
@@ -107,44 +127,46 @@ export function AssinaturaForm({
       if (r.ok && corpo.url) {
         registrar("formulario_ok");
         conversaoGa("begin_checkout", "assinatura");
+        setEstado("feito");
         window.location.href = corpo.url;
         return;
       }
       registrar("formulario_erro");
       recusa(corpo.error);
-      setErro(t.erros[corpo.error] ?? t.erros.falha);
+      const recusado = CAMPOS.find((c) => c === corpo.error);
+      if (recusado) {
+        marcar(recusado, t.erros[recusado]);
+        (form.elements.namedItem(recusado) as HTMLInputElement | null)?.focus();
+      } else setErro(t.erros[corpo.error] ?? t.erros.falha);
     } catch {
       registrar("formulario_erro");
       recusa("falha");
       setErro(t.erros.falha);
     }
-    setEnviando(false);
+    setEstado("parado");
   }
 
-  const campo = "rounded-control border border-line bg-bg px-4 py-3 text-fg outline-none focus-visible:border-fg";
-  const rotulo = "font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted";
+  const entrada = (nome: Campo, rotulo: string, atributos: InputHTMLAttributes<HTMLInputElement>, nota?: ReactNode) => (
+    <div className="flex flex-col gap-1.5">
+      <label className="flex flex-col gap-1.5">
+        {/* Os espaços entre os itens não mudam nada no flex, mas separam
+            rótulo e nota na leitura em texto ("CPFPedido pelo Asaas…"). */}
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">{rotulo}</span>{" "}
+        <input name={nome} required {...atributos} {...campo(nome)} className="rounded-control border border-line bg-bg px-4 py-3 text-fg outline-none focus-visible:border-fg" />{" "}
+        {nota}
+      </label>
+      <ErroCampo id={idDe(nome)} className="text-sm text-fg">
+        {erros[nome]}
+      </ErroCampo>
+    </div>
+  );
 
   return (
     <form onSubmit={enviar} onFocusCapture={aoComecar} onInvalidCapture={aoBarrar} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1.5">
-        <span className={rotulo}>{t.nome}</span>
-        <input name="nome" required autoComplete="name" className={campo} />
-      </label>
-      <label className="flex flex-col gap-1.5">
-        <span className={rotulo}>{t.email}</span>
-        <input name="email" type="email" required autoComplete="email" className={campo} />
-      </label>
-      <label className="flex flex-col gap-1.5">
-        <span className={rotulo}>{t.cpf}</span>{" "}
-        <input name="cpf" required inputMode="numeric" autoComplete="off" className={campo} />{" "}
-        {/* Os espaços entre os itens não mudam nada no flex, mas separam
-            rótulo e nota na leitura em texto ("CPFPedido pelo Asaas…"). */}
-        <span className="text-xs text-fg-muted">{t.cpfNota}</span>
-      </label>
-      <label className="flex flex-col gap-1.5">
-        <span className={rotulo}>{t.telefone}</span>
-        <input name="telefone" type="tel" required autoComplete="tel" className={campo} />
-      </label>
+      {entrada("nome", t.nome, { autoComplete: "name" })}
+      {entrada("email", t.email, { type: "email", autoComplete: "email" })}
+      {entrada("cpf", t.cpf, { inputMode: "numeric", autoComplete: "off" }, <span className="text-xs text-fg-muted">{t.cpfNota}</span>)}
+      {entrada("telefone", t.telefone, { type: "tel", autoComplete: "tel" })}
       <label className="flex items-start gap-3 text-sm leading-relaxed text-fg-muted">
         <input name="consentimento" type="checkbox" required className="mt-1 size-4 shrink-0 accent-[var(--accent)]" />
         <span>{t.consentimento}</span>
@@ -158,16 +180,14 @@ export function AssinaturaForm({
           </Link>
         </span>
       </label>
-      <button
-        type="submit"
-        disabled={enviando}
-        className="mt-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-colors hover:bg-accent-hover disabled:opacity-60"
-      >
-        {enviando ? t.enviando : t.botao}
-      </button>
+      <BotaoStatus
+        estado={estado}
+        textos={{ parado: t.botao, enviando: t.enviando, feito: t.enviado }}
+        className="mt-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover disabled:opacity-60"
+      />
       <p className="text-center text-xs text-fg-muted">{cursos.assinatura.garantia}</p>
       {erro ? (
-        <p role="alert" className="text-sm text-fg">
+        <p role="alert" className="treme text-sm text-fg">
           {erro}
         </p>
       ) : null}

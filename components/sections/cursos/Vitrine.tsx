@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { borrao } from "@/lib/borroes";
 import { cursos } from "@/lib/content";
 import { LinhaVitrine } from "./LinhaVitrine";
 
@@ -46,6 +47,7 @@ export function CursosVitrine() {
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 184px, (min-width: 640px) 160px, 132px"
+                      {...borrao(c.capa)}
                       className="object-cover"
                     />
                   </div>

@@ -1,7 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Check, DownloadSimple, Sparkle } from "@phosphor-icons/react";
+import { ArrowRight, DownloadSimple, Sparkle } from "@phosphor-icons/react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
+import { ErroCampo, useErrosPacientes } from "@/components/ui/erros";
+import { menosMovimento, useDesliza } from "@/lib/movimento";
+import { numeroBr } from "@/lib/numero";
 import { FORNECEDORES } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import {
@@ -36,7 +41,7 @@ import {
 import { OrdemCompra } from "./OrdemCompra";
 import { GuiaJanela } from "./Guia";
 import { FilmeFornecedor } from "./FilmeFornecedor";
-import { Dado, Janela, Selo, Vazio, botao, botaoLinha, botaoMia, botaoVerde, campo, dataCurta, destaque, linque, rotulo, type Tom } from "./pecas";
+import { Dado, Janela, Selo, Vazio, botao, botaoLinha, botaoMia, botaoVerde, caixa, campo, dataCurta, destaque, erroTexto, linque, rotulo, type Tom } from "./pecas";
 
 /**
  * O detalhe da cotação no Nexo Demo (2026-11-27): a janela que abre sobre a
@@ -65,18 +70,23 @@ function andamentoDasAbas(e: Estado, numero: string): Record<Aba, { sub: string;
     oc: { sub: ocs > 0 ? s.ocs(ocs) : s.falta, feita: ocs > 0 },
   };
 }
+/** A ordem das abas é a do processo: ir adiante desliza para um lado, voltar desliza para o outro. */
+const ORDEM = Object.keys(c.abas) as Aba[];
+type Lugar = { aba: Aba; sentido: "" | "vai-adiante" | "vai-atras"; /** Aberta pelo botão que acabou de gerar o conteúdo. */ nova: boolean };
 export const abaDaVez = (e: Estado): Aba => (e.ocGerada ? "oc" : e.selecaoEnviada ? "selecao" : e.mapaGerado ? "mapa" : e.convitesEnviados ? "propostas" : "fornecedores");
 
 export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Props & { fechar: () => void; sair: (para: "aprovacoes" | "fecho") => void }) {
   const { e } = rfq;
-  const [aba, setAba] = useState<Aba>(abaDaVez(e));
+  const [{ aba, sentido, nova }, setLugar] = useState<Lugar>({ aba: abaDaVez(e), sentido: "", nova: false });
+  const setAba = (para: Aba, gerada = false) => setLugar((l) => (l.aba === para ? l : { aba: para, sentido: ORDEM.indexOf(para) > ORDEM.indexOf(l.aba) ? "vai-adiante" : "vai-atras", nova: gerada }));
+  const abas = useDesliza<HTMLDivElement>(aba);
   /** O fornecedor cujo portal está aberto (a pessoa responde no lugar dele). */
   const [portal, setPortal] = useState<string | null>(null);
   const rc = e.rc!;
   const status = statusDaRfq(e);
   const andamento = andamentoDasAbas(e, rfq.numero);
   const primeiro = itemDoCatalogo(rc.itens[0].item)!.nome;
-  const props = { rfq, despachar, leitura, hoje, irPara: setAba, abrirPortal: setPortal };
+  const props = { rfq, despachar, leitura, hoje, nova, irPara: setAba, abrirPortal: setPortal };
   return (
     <Janela
       titulo={`${codigoRfq(rfq.numero)} · ${primeiro}${rc.itens.length > 1 ? ` ${c.maisItens(rc.itens.length - 1)}` : ""}`}
@@ -110,15 +120,15 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
         <Dado nome={c.cabecalho.estimado} valor={<span className="tabular-nums">{reais(estimadoCentavos(rc))}</span>} />
         <Dado nome={c.cabecalho.centro} valor={rc.centro.split(" · ")[0]} />
         <Dado nome={c.cabecalho.necessario} valor={dataCurta(rc.necessarioAte)} />
-        <Dado nome={c.cabecalho.propostas} valor={`${cotacoes(e).length} / ${e.convitesEnviados ? e.convidados.length : 0}`} />
+        <Dado nome={c.cabecalho.propostas} valor={<NumeroVivo valor={cotacoes(e).length} texto={`${cotacoes(e).length} / ${e.convitesEnviados ? e.convidados.length : 0}`} />} />
       </dl>
 
       {portal ? (
         <Portal rfq={rfq} fornecedor={portal} despachar={despachar} fechar={() => setPortal(null)} />
       ) : (
         <>
-          <div role="tablist" aria-label={codigoRfq(rfq.numero)} className="-mx-5 flex gap-1 overflow-x-auto border-b border-line px-5">
-            {(Object.keys(c.abas) as Aba[]).map((id) => (
+          <div ref={abas} role="tablist" aria-label={codigoRfq(rfq.numero)} className="desliza desliza-embaixo esmaece-x -mx-5 flex gap-1 overflow-x-auto border-b border-line px-5">
+            {ORDEM.map((id) => (
               <button
                 key={id}
                 type="button"
@@ -126,11 +136,13 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
                 id={`aba-${id}`}
                 aria-selected={aba === id}
                 aria-controls="painel-rfq"
+                data-aba=""
+                data-ativa={aba === id ? "" : undefined}
                 onClick={() => setAba(id)}
-                className={`-mb-px flex shrink-0 items-center gap-2.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-left text-sm ${aba === id ? "border-accent" : "border-transparent hover:bg-bg"}`}
+                className={`flex shrink-0 items-center gap-2.5 whitespace-nowrap px-3 py-2.5 text-left text-sm ${aba === id ? "" : "hover:bg-bg"}`}
               >
                 <span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${andamento[id].feita ? "bg-[#dcf5e7] text-[#0b6b3a]" : "bg-[#e3e6f2] text-fg-muted"}`} aria-hidden="true">
-                  {andamento[id].feita ? <Check size={11} weight="bold" /> : <span className="size-1.5 rounded-full bg-current" />}
+                  {andamento[id].feita ? <CheckDesenhado size={12} traco={3.4} /> : <span className="size-1.5 rounded-full bg-current" />}
                 </span>
                 <span>
                   <span className={`block ${aba === id ? "font-semibold text-accent" : "text-fg"}`}>{c.abas[id]}</span>{" "}
@@ -139,7 +151,7 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
               </button>
             ))}
           </div>
-          <div role="tabpanel" id="painel-rfq" aria-labelledby={`aba-${aba}`} className="flex flex-col gap-4">
+          <div key={aba} role="tabpanel" id="painel-rfq" aria-labelledby={`aba-${aba}`} className={`flex flex-col gap-4 ${sentido}`}>
             {aba === "fornecedores" ? <AbaFornecedores {...props} /> : null}
             {aba === "propostas" ? <AbaPropostas {...props} /> : null}
             {aba === "mapa" ? <AbaMapa {...props} /> : null}
@@ -153,7 +165,11 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
   );
 }
 
-type PropsAba = Props & { irPara: (a: Aba) => void; abrirPortal: (id: string) => void };
+type PropsAba = Props & { nova: boolean; irPara: (a: Aba, gerada?: boolean) => void; abrirPortal: (id: string) => void };
+/** Um fornecedor por linha, cada um no seu cartão. */
+const linhaFornecedor = "flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface px-4 py-3 shadow-cartao";
+type NovoCampo = keyof typeof c.novoErros;
+const conferirNovo = (nome: NovoCampo, valor: string) => ((nome === "nome" ? valor.trim().length >= 2 : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor.trim())) ? null : c.novoErros[nome]);
 
 /* ---------- Fornecedores ---------- */
 
@@ -162,7 +178,8 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
   const [modo, setModo] = useState<keyof typeof c.modos>("cadastro");
   const [filtro, setFiltro] = useState("");
   const [buscando, setBuscando] = useState(false);
-  const [erroNovo, setErroNovo] = useState(false);
+  const erroNovo = useErrosPacientes<NovoCampo>(conferirNovo);
+  const modos = useDesliza<HTMLDivElement>(modo);
   const rc = e.rc!;
   const nomeDe = (id: string) => fornecedorDe(e, id)?.nome ?? id;
 
@@ -178,7 +195,7 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
           {disponiveis(e)
             .filter((f) => e.convidados.includes(f.id))
             .map((f) => (
-              <li key={f.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-4 py-3">
+              <li key={f.id} className={linhaFornecedor}>
                 <div>
                   <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-fg">
                     {f.nome} <Selo tom={f.homologado ? "neutro" : "ambar"}>{f.homologado ? c.homologado : c.naoHomologado}</Selo>
@@ -208,7 +225,7 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
     const f = fornecedorDe(e, id)!;
     const dentro = e.convidados.includes(id);
     return (
-      <li key={id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-4 py-3">
+      <li key={id} className={linhaFornecedor}>
         <div>
           <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-fg">
             {f.nome} <Selo tom={f.homologado ? "neutro" : "ambar"}>{f.homologado ? c.homologado : c.naoHomologado}</Selo>
@@ -227,9 +244,7 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
     const d = new FormData(ev.currentTarget);
     const nome = String(d.get("nome") ?? "").trim();
     const email = String(d.get("email") ?? "").trim();
-    const ok = nome.length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    setErroNovo(!ok);
-    if (!ok) return;
+    if (erroNovo.conferirTudo(ev.currentTarget, { nome, email })) return;
     despachar({ tipo: "novoFornecedor", nome, email });
     ev.currentTarget.reset();
   };
@@ -237,7 +252,10 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
     <>
       <div className="rounded-lg border border-[#b9c6ff] p-4">
         <h3 className="text-sm font-semibold text-fg">
-          {c.caixa} <span className="font-normal text-fg-muted">({e.convidados.length})</span>
+          {c.caixa}{" "}
+          <span className="font-normal text-fg-muted">
+            (<NumeroVivo valor={e.convidados.length} pulsa />)
+          </span>
         </h3>
         {e.convidados.length === 0 ? (
           <p className="mt-1 text-sm text-fg-muted">{c.caixaVazia}</p>
@@ -252,12 +270,13 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
         )}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-lg border border-line p-4">
+      {/* Os fornecedores são cartões brancos: a caixa que os junta é só o fundo, sem borda dentro de borda. */}
+      <div className="flex flex-col gap-3 rounded-lg bg-bg p-4">
         <h3 className="text-sm font-semibold text-fg">{c.encontrar}</h3>
-        <div role="group" aria-label={c.encontrar} className="flex flex-wrap gap-1 self-start rounded-lg border border-line p-1">
+        <div ref={modos} role="group" aria-label={c.encontrar} className="desliza flex flex-wrap gap-1 self-start rounded-[10px] bg-surface p-1 shadow-cartao">
           {(Object.keys(c.modos) as (keyof typeof c.modos)[]).map((m) => (
-            <button key={m} type="button" aria-pressed={modo === m} onClick={() => setModo(m)} className={`rounded-md px-3 py-1.5 text-sm ${modo === m ? "bg-accent font-medium text-white" : "text-fg hover:bg-bg"}`}>
-              {c.modos[m]}
+            <button key={m} type="button" aria-pressed={modo === m} data-aba="" data-ativa={modo === m ? "" : undefined} onClick={() => setModo(m)} className={`rounded-md px-3 py-1.5 text-sm ${modo === m ? "font-medium text-white" : "text-fg hover:bg-bg"}`}>
+              <span>{c.modos[m]}</span>
             </button>
           ))}
         </div>
@@ -279,17 +298,18 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
             <p className="text-sm text-fg-muted">{c.iaTexto}</p>
             {e.iaBuscada ? (
               <>
-                <p role="status" className="rounded-lg bg-[#f4f1ff] px-4 py-2.5 text-sm text-fg">
+                <p role="status" className="revela rounded-lg bg-[#f4f1ff] px-4 py-2.5 text-sm text-fg">
                   {c.iaAchou(disponiveis(e).filter((f) => !f.homologado && !f.id.startsWith("novo")).length)}
                 </p>
-                <ul className="flex flex-col gap-2">
+                <ul className="filhos-em-ordem flex flex-col gap-2">
                   {disponiveis(e)
                     .filter((f) => !f.homologado && !f.id.startsWith("novo"))
                     .map((f) => itemFornecedor(f.id))}
                 </ul>
               </>
             ) : buscando ? (
-              <p role="status" className="rounded-lg bg-bg px-4 py-4 text-center text-sm text-fg-muted">
+              <p role="status" className="flex items-center justify-center gap-2.5 rounded-lg bg-surface px-4 py-4 text-center text-sm text-fg-muted">
+                <span className="giro" aria-hidden="true" />
                 {c.iaBuscando}
               </p>
             ) : (
@@ -298,7 +318,7 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
                 disabled={leitura}
                 onClick={() => {
                   setBuscando(true);
-                  window.setTimeout(() => despachar({ tipo: "buscarIa" }), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100);
+                  window.setTimeout(() => despachar({ tipo: "buscarIa" }), menosMovimento() ? 0 : 1100);
                 }}
                 className={`${botaoMia} self-start`}
               >
@@ -316,30 +336,29 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
             {e.extras.length >= 2 ? (
               <p className="text-xs text-fg-muted">{c.novoLimite}</p>
             ) : (
-              <form onSubmit={novo} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-                <label className="flex flex-col gap-1">
-                  <span className={rotulo}>{c.novoNome}</span>
-                  <input name="nome" maxLength={80} autoComplete="off" className={campo} />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className={rotulo}>{c.novoEmail}</span>
-                  <input name="email" type="email" maxLength={120} autoComplete="off" className={campo} />
-                </label>
-                <button type="submit" disabled={leitura} className={botao}>
+              <form onSubmit={novo} noValidate className="grid items-start gap-3 sm:grid-cols-[1fr_1fr_auto]">
+                {(["nome", "email"] as const).map((n) => (
+                  <div key={n} className="flex flex-col gap-1">
+                    <label className="flex flex-col gap-1">
+                      <span className={rotulo}>{n === "nome" ? c.novoNome : c.novoEmail}</span>
+                      <input name={n} type={n === "nome" ? "text" : "email"} maxLength={n === "nome" ? 80 : 120} autoComplete="off" {...erroNovo.campo(n)} className={campo} />
+                    </label>
+                    <ErroCampo id={erroNovo.idDe(n)} className={erroTexto}>
+                      {erroNovo.erros[n]}
+                    </ErroCampo>
+                  </div>
+                ))}
+                {/* A altura do rótulo ao lado, para o botão alinhar com os campos e não descer quando um erro aparece. */}
+                <button type="submit" disabled={leitura} className={`${botao} sm:mt-[1.28rem]`}>
                   {c.novoCadastrar}
                 </button>
-                {erroNovo ? (
-                  <p role="alert" className="text-xs text-[#a1201a] sm:col-span-3">
-                    {c.novoErro}
-                  </p>
-                ) : null}
               </form>
             )}
           </>
         ) : null}
       </div>
 
-      <details className="rounded-lg border border-line p-4">
+      <details className={caixa}>
         <summary className="cursor-pointer text-sm font-semibold text-fg">{c.previa}</summary>
         <div className="mt-3 flex flex-col gap-2 rounded-lg bg-bg p-4 text-sm text-fg">
           <p className="text-xs text-fg-muted">
@@ -373,23 +392,27 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
 
 /* ---------- Portal do Fornecedor ---------- */
 
+/** O prazo em dias, do jeito que a pessoa escrever: "9", "9 dias", " 12 ". Fora de 1 a 365, nada. */
+function prazoDe(texto: string): number | null {
+  const n = numeroBr(texto.replace(/dias?/i, ""));
+  return n !== null && Number.isInteger(n) && n > 0 && n <= 365 ? n : null;
+}
+
 function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: string; despachar: (a: Acao) => void; fechar: () => void }) {
   const p = c.portal;
   const { e } = rfq;
   const f = fornecedorDe(e, fornecedor)!;
   const [sugestao] = useState(() => sugestaoPortal(e, fornecedor));
-  const [erro, setErro] = useState(false);
+  /* Os campos já nascem com a sugestão: sair de um deles vazio também é erro. */
+  const paciente = useErrosPacientes<string>((nome, valor) => (nome === "prazo" ? (prazoDe(valor) ? null : p.erroPrazo) : centavosDe(valor) > 0 ? null : p.erroPreco), { vazioConta: true });
   const rc = e.rc!;
   const enviar = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const d = new FormData(ev.currentTarget);
-    const precos: Record<string, number> = {};
-    for (const l of rc.itens) precos[l.item] = centavosDe(String(d.get(`preco-${l.item}`) ?? ""));
-    const prazoDias = Number(d.get("prazo"));
-    const ok = Object.values(precos).every((v) => Number.isInteger(v) && v > 0) && Number.isInteger(prazoDias) && prazoDias > 0 && prazoDias <= 365;
-    setErro(!ok);
-    if (!ok) return;
-    despachar({ tipo: "responderPortal", fornecedor, resposta: { precos, prazoDias } });
+    const escrito = Object.fromEntries([...rc.itens.map((l) => `preco-${l.item}`), "prazo"].map((n) => [n, String(d.get(n) ?? "")]));
+    if (paciente.conferirTudo(ev.currentTarget, escrito)) return;
+    const precos = Object.fromEntries(rc.itens.map((l) => [l.item, centavosDe(escrito[`preco-${l.item}`])]));
+    despachar({ tipo: "responderPortal", fornecedor, resposta: { precos, prazoDias: prazoDe(escrito.prazo)! } });
     fechar();
   };
   return (
@@ -404,7 +427,7 @@ function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: 
         </button>
       </div>
       <p className="truncate rounded-lg bg-bg px-3 py-2 font-mono text-xs text-fg-muted">{p.link(f.id)}</p>
-      <form onSubmit={enviar} className="flex flex-col gap-4">
+      <form onSubmit={enviar} noValidate className="flex flex-col gap-4">
         <div>
           <p className={rotulo}>{p.pedido}</p>
           <p className="text-sm font-medium text-fg">
@@ -414,30 +437,35 @@ function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: 
         {rc.itens.map((l) => {
           const item = itemDoCatalogo(l.item)!;
           return (
-            <label key={l.item} className="flex flex-col gap-1">
-              <span className="text-sm text-fg">
-                {l.qtd} {item.unidade} · {item.nome}
-              </span>
-              <span className="sr-only">{p.preco(item.nome)}</span>
-              <input name={`preco-${l.item}`} inputMode="decimal" defaultValue={(sugestao.precos[l.item] / 100).toFixed(2).replace(".", ",")} aria-label={p.preco(item.nome)} className={`${campo} max-w-[200px] tabular-nums`} />
-            </label>
+            <div key={l.item} className="flex flex-col gap-1">
+              <label className="flex flex-col gap-1">
+                <span className="text-sm text-fg">
+                  {l.qtd} {item.unidade} · {item.nome}
+                </span>
+                <span className="sr-only">{p.preco(item.nome)}</span>
+                <input name={`preco-${l.item}`} inputMode="decimal" autoComplete="off" defaultValue={(sugestao.precos[l.item] / 100).toFixed(2).replace(".", ",")} aria-label={p.preco(item.nome)} {...paciente.campo(`preco-${l.item}`)} className={`${campo} max-w-[200px] tabular-nums`} />
+              </label>
+              <ErroCampo id={paciente.idDe(`preco-${l.item}`)} className={erroTexto}>
+                {paciente.erros[`preco-${l.item}`]}
+              </ErroCampo>
+            </div>
           );
         })}
-        <label className="flex flex-col gap-1">
-          <span className={rotulo}>{p.prazo}</span>
-          <input name="prazo" type="number" min={1} max={365} defaultValue={sugestao.prazoDias} className={`${campo} max-w-[120px]`} />
-        </label>
+        <div className="flex flex-col gap-1">
+          <label className="flex flex-col gap-1">
+            <span className={rotulo}>{p.prazo}</span>
+            <input name="prazo" inputMode="numeric" autoComplete="off" defaultValue={sugestao.prazoDias} {...paciente.campo("prazo")} className={`${campo} max-w-[120px] tabular-nums`} />
+          </label>
+          <ErroCampo id={paciente.idDe("prazo")} className={erroTexto}>
+            {paciente.erros.prazo}
+          </ErroCampo>
+        </div>
         <div className="flex flex-col gap-1">
           <button type="button" disabled className={`${botaoLinha} self-start`}>
             {p.anexo}
           </button>
           <p className="text-xs text-fg-muted">{p.anexoDemo}</p>
         </div>
-        {erro ? (
-          <p role="alert" className="text-sm text-[#a1201a]">
-            {p.erro}
-          </p>
-        ) : null}
         <button type="submit" className={`${botao} self-start`}>
           {p.enviar}
         </button>
@@ -484,19 +512,21 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
       ) : (
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {[
-            [c.resumoPropostas.convidados, String(e.convidados.length)],
-            [c.resumoPropostas.responderam, String(cs.length)],
-            [c.resumoPropostas.melhor, Number.isFinite(menor) ? reais(menor) : "—"],
-          ].map(([nome, valor], i) => (
-            <div key={nome} className={`rounded-lg border border-line p-3 ${i === 2 ? "max-sm:col-span-2" : ""}`}>
-              <dd className="text-lg font-semibold tabular-nums text-fg">{valor}</dd>
+            { nome: c.resumoPropostas.convidados, valor: e.convidados.length, texto: undefined },
+            { nome: c.resumoPropostas.responderam, valor: cs.length, texto: undefined },
+            { nome: c.resumoPropostas.melhor, valor: menor, texto: Number.isFinite(menor) ? reais(menor) : "—" },
+          ].map(({ nome, valor, texto }, i) => (
+            <div key={nome} className={`${caixa} !p-3 ${i === 2 ? "max-sm:col-span-2" : ""}`}>
+              <dd className="text-lg font-semibold text-fg">
+                <NumeroVivo valor={valor} texto={texto} />
+              </dd>
               <dt className={rotulo}>{nome}</dt>
             </div>
           ))}
         </dl>
       )}
       {recado ? (
-        <p role="status" className="rounded-lg bg-[#e9f8ef] px-4 py-2.5 text-sm text-[#0b6b3a]">
+        <p key={recado} role="status" className="revela rounded-lg bg-[#e9f8ef] px-4 py-2.5 text-sm text-[#0b6b3a]">
           {recado}
         </p>
       ) : null}
@@ -522,7 +552,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
             ...(e.negociados.includes(x.fornecedor) ? [] : [c.insightProposta.espaco(porcento(f.descontoRodada))]),
           ];
           return (
-            <li key={x.fornecedor} className="nexo-demo-chega flex flex-col gap-3 rounded-lg border border-line p-4" style={{ animationDelay: `${i * 110}ms` }} data-proposta={x.fornecedor}>
+            <li key={x.fornecedor} className={`nexo-demo-chega flex flex-col gap-3 ${caixa}`} style={{ animationDelay: `${i * 110}ms` }} data-proposta={x.fornecedor}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-fg">
                   {x.nome}
@@ -531,7 +561,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
                   {e.negociados.includes(x.fornecedor) ? <Selo tom="verde">{c.seloNegociado}</Selo> : null}
                   {x.peloPortal ? <Selo tom="violeta">{c.seloPortal}</Selo> : null}
                 </p>
-                <p className="text-base font-semibold tabular-nums text-fg">{reais(x.totalCentavos)}</p>
+                <NumeroVivo valor={x.totalCentavos} texto={reais(x.totalCentavos)} className="text-base font-semibold text-fg" />
               </div>
               <p className="text-xs text-fg-muted">
                 {c.colunas.prazo}: {c.dias(x.prazoDias)} · {c.colunas.pagamento}: {x.pagamento}
@@ -582,7 +612,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
                 </div>
               ) : null}
               {painel === "insights" ? (
-                <ul className="flex list-disc flex-col gap-1 rounded-lg bg-[#f4f1ff] py-3 pl-8 pr-4 text-sm text-fg">
+                <ul className="revela flex list-disc flex-col gap-1 rounded-lg bg-[#f4f1ff] py-3 pl-8 pr-4 text-sm text-fg">
                   {notas.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
@@ -615,7 +645,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
             disabled={leitura}
             onClick={() => {
               despachar({ tipo: "gerarMapa" });
-              irPara("mapa");
+              irPara("mapa", !e.mapaGerado);
             }}
             className={e.mapaGerado ? botaoLinha : `${botaoMia} ${destaque(!leitura)}`}
           >
@@ -634,7 +664,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
 function LinhasDaProposta({ x, e }: { x: Cotacao; e: Estado }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
         <table className="w-full min-w-[480px] text-left text-sm">
           <thead className="bg-bg">
             <tr>
@@ -688,7 +718,7 @@ function baixarCsv(rfq: Rfq) {
   URL.revokeObjectURL(url);
 }
 
-function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
+function AbaMapa({ rfq, despachar, leitura, nova, irPara }: PropsAba) {
   const { e } = rfq;
   if (!e.mapaGerado) return <Vazio>{c.mapaVazio}</Vazio>;
   const rc = e.rc!;
@@ -714,7 +744,7 @@ function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
           </button>
         </div>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-left text-sm" style={{ minWidth: `${220 + cs.length * 170}px` }}>
           <thead className="bg-bg">
             <tr>
@@ -744,9 +774,9 @@ function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
                     <td key={x.fornecedor} className={`px-3 py-3 ${melhor ? "bg-[#f3fbf6]" : ""}`} data-celula={`${l.item}:${x.fornecedor}`}>
                       {p ? (
                         <>
-                          <span className="font-medium tabular-nums text-fg">{reais(p.unitarioCentavos)}</span> {melhor ? <Selo tom="verde">{c.melhorPreco}</Selo> : null}
-                          <span className="block text-xs tabular-nums text-fg-muted">
-                            {c.colunas.total}: {reais(p.totalCentavos)}
+                          <NumeroVivo valor={p.unitarioCentavos} texto={reais(p.unitarioCentavos)} className="font-medium text-fg" /> {melhor ? <Selo tom="verde">{c.melhorPreco}</Selo> : null}
+                          <span className="block text-xs text-fg-muted">
+                            {c.colunas.total}: <NumeroVivo valor={p.totalCentavos} texto={reais(p.totalCentavos)} />
                           </span>
                           <span className="block text-xs text-fg-muted">
                             {c.dias(x.prazoDias)} · {x.pagamento}
@@ -765,8 +795,8 @@ function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
                 {c.totalFornecedor}
               </th>
               {cs.map((x) => (
-                <td key={x.fornecedor} className="px-3 py-3 font-semibold tabular-nums text-fg">
-                  {reais(x.totalCentavos)}
+                <td key={x.fornecedor} className="px-3 py-3 font-semibold text-fg">
+                  <NumeroVivo valor={x.totalCentavos} texto={reais(x.totalCentavos)} />
                 </td>
               ))}
             </tr>
@@ -783,7 +813,7 @@ function AbaMapa({ rfq, despachar, leitura, irPara }: PropsAba) {
           </tbody>
         </table>
       </div>
-      <div className="flex flex-col gap-4 rounded-lg border-l-2 border-accent-text bg-[#f4f1ff] p-4">
+      <div className={`flex flex-col gap-4 rounded-lg border-l-2 border-accent-text bg-[#f4f1ff] p-4 ${nova ? "revela" : ""}`}>
         <h3 className="flex items-center gap-2 text-sm font-semibold text-fg">
           <Sparkle size={16} weight="fill" className="text-accent-text" aria-hidden="true" />
           {c.insights}
@@ -815,7 +845,6 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
   const { e } = rfq;
   /** O desconto que a pessoa pediu em cada linha (para dizer se o fornecedor aceitou tudo ou só parte). */
   const [pedidos, setPedidos] = useState<Record<string, number>>({});
-  const [invalido, setInvalido] = useState<string | null>(null);
   if (!e.mapaGerado) return <Vazio>{c.selecaoVazia}</Vazio>;
   const rc = e.rc!;
   const cs = cotacoes(e);
@@ -845,7 +874,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
         const aceito = e.ajustes[l.item];
         const pedido = pedidos[l.item];
         return (
-          <fieldset key={l.item} className="flex flex-col gap-3 rounded-lg border border-line p-4" data-linha={l.item}>
+          <fieldset key={l.item} className="flex flex-col gap-3 rounded-xl bg-surface p-4 shadow-cartao" data-linha={l.item}>
             <legend className="sr-only">{item.nome}</legend>
             <div className="flex flex-wrap items-center justify-between gap-2" aria-hidden="true">
               <p className="text-sm font-semibold text-fg">
@@ -861,7 +890,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
                   const p = x.linhas[l.item]!;
                   return (
                     <li key={x.fornecedor}>
-                      <label className={`flex h-full flex-col gap-2 rounded-xl border-2 p-4 text-sm transition-colors ${travada ? "" : "cursor-pointer"} ${marcado ? "border-accent bg-[#f5f7ff]" : `border-line ${travada ? "" : "hover:border-line-strong"}`}`}>
+                      <label className={`flex h-full flex-col gap-2 rounded-lg border-2 p-4 text-sm transition-colors ${travada ? "" : "cursor-pointer"} ${marcado ? "border-accent bg-[#f5f7ff]" : `border-line ${travada ? "" : "hover:border-line-strong"}`}`}>
                         <span className="flex items-start justify-between gap-2">
                           <span className="font-semibold text-fg">{x.nome}</span>
                           <input type="radio" name={`vencedor-${rfq.numero}-${l.item}`} checked={marcado} disabled={travada} onChange={() => despachar({ tipo: "selecionar", item: l.item, fornecedor: x.fornecedor })} className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]" />
@@ -886,58 +915,35 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
                 })}
             </ul>
             {escolhido ? (
-              <form
-                className="flex flex-wrap items-end gap-3"
-                onSubmit={(ev) => {
-                  ev.preventDefault();
-                  const pct = Number(String(new FormData(ev.currentTarget).get("pct")).replace(",", "."));
-                  const ok = pct > 0 && pct <= AJUSTE_MAX;
-                  setInvalido(ok ? null : l.item);
-                  if (!ok) return;
+              <Ajuste
+                item={item.nome}
+                qtd={l.qtd}
+                precoCentavos={escolhido.linhas[l.item]!.unitarioCentavos}
+                aceito={aceito}
+                resposta={aceito ? (pedido && pedido > aceito ? c.ajusteParcial(escolhido.nome, porcento(aceito / 100)) : c.ajusteAceito(escolhido.nome, porcento(aceito / 100))) : null}
+                travada={travada}
+                pedir={(pct) => {
                   setPedidos({ ...pedidos, [l.item]: pct });
                   despachar({ tipo: "ajustar", item: l.item, pct });
                 }}
-              >
-                <div className="flex flex-col gap-1">
-                  <span className={rotulo}>{c.qtd}</span>
-                  <p className={`${campo} w-20 bg-bg tabular-nums`}>{l.qtd}</p>
-                </div>
-                <label className="flex flex-col gap-1">
-                  <span className={rotulo}>{c.desc}</span>
-                  <input name="pct" inputMode="decimal" defaultValue={aceito ?? ""} disabled={travada} aria-label={`${c.desc} ${item.nome}`} className={`${campo} w-24 tabular-nums`} />
-                </label>
-                <div className="flex flex-col gap-1">
-                  <span className={rotulo}>{c.precoNeg}</span>
-                  <p className={`${campo} w-36 bg-bg tabular-nums`}>{reais(escolhido.linhas[l.item]!.unitarioCentavos)}</p>
-                </div>
-                <button type="submit" disabled={travada} className={botaoLinha}>
-                  {c.solicitar}
-                </button>
-                {invalido === l.item ? (
-                  <p role="alert" className="basis-full text-xs text-[#a1201a]">
-                    {c.ajusteInvalido}
-                  </p>
-                ) : aceito ? (
-                  <p role="status" className="basis-full text-xs text-[#0b6b3a]">
-                    {pedido && pedido > aceito ? c.ajusteParcial(escolhido.nome, porcento(aceito / 100)) : c.ajusteAceito(escolhido.nome, porcento(aceito / 100))}
-                  </p>
-                ) : null}
-              </form>
+              />
             ) : null}
           </fieldset>
         );
       })}
       {ocs.length > 1 ? <p className="rounded-lg bg-[#f4f1ff] px-4 py-2.5 text-sm text-fg">{c.dividido(ocs.length)}</p> : null}
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-bg p-4 sm:sticky sm:-bottom-5 sm:border sm:border-line sm:shadow-[0_-6px_20px_rgb(19_23_35/0.08)]">
+      <div data-fixo="" className="flex flex-wrap items-end justify-between gap-4 rounded-lg bg-bg p-4 sm:sticky sm:-bottom-5 sm:border sm:border-line sm:shadow-[0_-6px_20px_rgb(19_23_35/0.08)]">
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
-          <Dado nome={c.totalGeral} valor={<span className="text-lg tabular-nums">{completa ? reais(total) : "—"}</span>} />
+          <Dado nome={c.totalGeral} valor={<NumeroVivo valor={completa ? total : 0} texto={completa ? reais(total) : "—"} className="text-lg" />} />
           {completa ? (
             <Dado
               nome={economia >= 0 ? c.economia : c.acima}
               valor={
-                <span className={`text-lg tabular-nums ${economia >= 0 ? "text-[#0b6b3a]" : "text-[#a1201a]"}`}>
-                  {reais(Math.abs(economia))} ({porcento(Math.abs(economia) / estimadoCentavos(rc))})
-                </span>
+                <NumeroVivo
+                  valor={Math.abs(economia)}
+                  texto={`${reais(Math.abs(economia))} (${porcento(Math.abs(economia) / estimadoCentavos(rc))})`}
+                  className={`text-lg ${economia >= 0 ? "text-[#0b6b3a]" : "text-[#a1201a]"}`}
+                />
               }
             />
           ) : null}
@@ -962,6 +968,54 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
   );
 }
 
+/** O pedido de desconto de uma linha já escolhida. */
+function Ajuste({ item, qtd, precoCentavos, aceito, resposta, travada, pedir }: { item: string; qtd: number; precoCentavos: number; aceito?: number; resposta: string | null; travada: boolean; pedir: (pct: number) => void }) {
+  const pctDe = (texto: string) => {
+    const n = numeroBr(texto);
+    return n !== null && n > 0 && n <= AJUSTE_MAX ? n : null;
+  };
+  const paciente = useErrosPacientes<"pct">((_, valor) => (pctDe(valor) ? null : c.ajusteInvalido));
+  const { erros } = paciente;
+  return (
+    <form
+      noValidate
+      className="flex flex-wrap items-end gap-3"
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        const pct = String(new FormData(ev.currentTarget).get("pct") ?? "");
+        if (!paciente.conferirTudo(ev.currentTarget, { pct })) pedir(pctDe(pct)!);
+      }}
+    >
+      <div className="flex flex-col gap-1">
+        <span className={rotulo}>{c.qtd}</span>
+        <p className={`${campo} w-20 bg-bg tabular-nums`}>{qtd}</p>
+      </div>
+      <label className="flex flex-col gap-1">
+        <span className={rotulo}>{c.desc}</span>
+        <input name="pct" inputMode="decimal" autoComplete="off" defaultValue={aceito ?? ""} disabled={travada} aria-label={`${c.desc} ${item}`} {...paciente.campo("pct")} className={`${campo} w-24 tabular-nums`} />
+      </label>
+      <div className="flex flex-col gap-1">
+        <span className={rotulo}>{c.precoNeg}</span>
+        <p className={`${campo} w-36 bg-bg`}>
+          <NumeroVivo valor={precoCentavos} texto={reais(precoCentavos)} />
+        </p>
+      </div>
+      <button type="submit" disabled={travada} className={botaoLinha}>
+        {c.solicitar}
+      </button>
+      {erros.pct ? (
+        <ErroCampo id={paciente.idDe("pct")} className={`basis-full ${erroTexto}`}>
+          {erros.pct}
+        </ErroCampo>
+      ) : resposta ? (
+        <p key={resposta} role="status" className="revela basis-full text-xs text-[#0b6b3a]">
+          {resposta}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
 /* ---------- Rodada e OC ---------- */
 
 function AbaRodada({ rfq }: PropsAba) {
@@ -981,7 +1035,7 @@ function AbaRodada({ rfq }: PropsAba) {
         {rodadas.map((r) => {
           const vigente = r.n === rodadaDe(e);
           return (
-            <li key={r.n} className={`flex flex-col gap-2 rounded-lg border p-4 ${vigente ? "border-accent" : "border-line"}`}>
+            <li key={r.n} className={`flex flex-col gap-2 border ${caixa} ${vigente ? "border-accent" : "border-transparent"}`}>
               <div className="flex gap-2">
                 <Selo tom="azul">{c.rodada(r.n)}</Selo>
                 <Selo tom={vigente ? "verde" : "neutro"}>{vigente ? c.vigente : c.encerrada}</Selo>

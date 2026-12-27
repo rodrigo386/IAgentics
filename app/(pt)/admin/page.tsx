@@ -6,7 +6,10 @@ import { funilInterno } from "@/lib/admin/cursos";
 import { EVENTOS_REFORMA, MOTIVOS_REFORMA } from "@/lib/eventos";
 import type { Cenario } from "@/lib/reforma";
 import { Cartao } from "@/components/admin/Cartao";
+import { Dica } from "@/components/admin/Dica";
 import { MarcadorInterno } from "@/components/admin/MarcadorInterno";
+import { BotaoAcao } from "@/components/ui/BotaoAcao";
+import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
 import { cancelarAssinaturaAdmin, liberarAcesso, liberarAcessoAssinatura, revogarAcessoAssinatura } from "./acoes";
 import { listarAssinaturas } from "@/lib/assinatura/assinaturas";
 import { acaoDoAdmin, hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
@@ -125,9 +128,10 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
         ) : (
           /* Barras em CSS puro: 30 divs com altura proporcional. Não vale uma
              biblioteca de gráfico para isso, e assim funciona sem JS. */
-          <div className="flex h-40 items-end gap-1 border-b border-line" role="img" aria-label={t.visitas.porDia}>
-            {porDia.map((d) => (
-              <div key={d.dia} className="group relative flex-1" title={`${d.dia}: ${d.visitas}`}>
+          <div className="dicas flex h-40 items-end gap-1 border-b border-line" role="img" aria-label={t.visitas.porDia}>
+            {porDia.map((d, i) => (
+              <div key={d.dia} className="group relative flex-1">
+                <Dica lugar={i} de={porDia.length}>{`${d.dia.split("-").reverse().join("/")}: ${numero.format(d.visitas)}`}</Dica>
                 <div
                   className="w-full bg-accent/70 transition-colors group-hover:bg-accent"
                   style={{ height: `${Math.max(2, (d.visitas / pico) * 156)}px` }}
@@ -140,7 +144,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
 
       <section className="flex flex-col gap-4">
         <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.visitas.porPagina}</h2>
-        <div className="overflow-x-auto">
+        <div className="esmaece-x overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-line text-left text-fg-muted">
@@ -189,7 +193,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
               />
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="esmaece-x overflow-x-auto">
               <table className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-line text-left text-fg-muted">
@@ -223,7 +227,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                   {t.origem.porPagina}
                 </h3>
                 <p className="max-w-[70ch] text-xs text-fg-muted">{t.origem.porPaginaNota}</p>
-                <div className="overflow-x-auto">
+                <div className="esmaece-x overflow-x-auto">
                   <table className="w-full min-w-[420px] border-collapse text-sm">
                     <thead>
                       <tr className="border-b border-line text-left text-fg-muted">
@@ -272,7 +276,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
               {listaAssinaturas.length > 0 ? (
                 <a
                   href="/admin/assinaturas.csv"
-                  className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+                  className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover"
                 >
                   {a.exportar}
                 </a>
@@ -287,7 +291,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
             {listaAssinaturas.length === 0 ? (
               <p className="text-fg-muted">{a.nenhuma}</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="esmaece-x overflow-x-auto">
                 <table className="w-full min-w-[56rem] text-left text-sm">
                   <thead className="border-b border-line text-fg-muted">
                     <tr>
@@ -316,16 +320,12 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                           {acao === "liberar" ? (
                             <form action={liberarAcessoAssinatura}>
                               <input type="hidden" name="id" value={x.id} />
-                              <button type="submit" className="rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-on">
-                                {a.botaoLiberar}
-                              </button>
+                              <BotaoAcao className="rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-on">{a.botaoLiberar}</BotaoAcao>
                             </form>
                           ) : acao === "revogar" ? (
                             <form action={revogarAcessoAssinatura}>
                               <input type="hidden" name="id" value={x.id} />
-                              <button type="submit" className="rounded-control border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">
-                                {a.botaoRevogar}
-                              </button>
+                              <BotaoAcao className="rounded-control border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">{a.botaoRevogar}</BotaoAcao>
                             </form>
                           ) : null}
                         </td>
@@ -335,16 +335,11 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                           {x.canceladaEm ? (
                             <span className="block">{a.canceladaEm(dataHora.format(x.canceladaEm))}</span>
                           ) : ["pendente", "ativa", "atrasada", "falhou"].includes(x.status) ? (
-                            /* Dois cliques de propósito: cancelar para a cobrança no Asaas. */
-                            <details className="mt-1">
-                              <summary className="cursor-pointer text-xs underline">{a.cancelar}</summary>
-                              <form action={cancelarAssinaturaAdmin} className="mt-2">
-                                <input type="hidden" name="id" value={x.id} />
-                                <button type="submit" className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">
-                                  {a.confirmarCancelar}
-                                </button>
-                              </form>
-                            </details>
+                            /* Segurar de propósito: cancelar para a cobrança no Asaas. */
+                            <form action={cancelarAssinaturaAdmin} className="mt-1">
+                              <input type="hidden" name="id" value={x.id} />
+                              <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{a.cancelar}</BotaoSegurar>
+                            </form>
                           ) : null}
                         </td>
                       </tr>
@@ -368,7 +363,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
             {listaVendas.length > 0 ? (
               <a
                 href={`/admin/vendas.csv?modo=${modo}`}
-                className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+                className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover"
               >
                 {t.vendas.exportar}
               </a>
@@ -387,7 +382,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
         {listaVendas.length === 0 ? (
           <p className="text-fg-muted">{t.vendas.nenhuma}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="esmaece-x overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-fg-muted">
@@ -419,12 +414,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                       ) : v.status === "pago" ? (
                         <form action={liberarAcesso}>
                           <input type="hidden" name="id" value={v.id} />
-                          <button
-                            type="submit"
-                            className="rounded-control border border-line px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-surface"
-                          >
-                            {t.vendas.liberar}
-                          </button>
+                          <BotaoAcao className="rounded-control border border-line px-3 py-1.5 text-xs font-medium text-fg hover:bg-surface">{t.vendas.liberar}</BotaoAcao>
                         </form>
                       ) : (
                         "—"
@@ -451,7 +441,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
           {leads.length > 0 ? (
             <a
               href="/admin/leads-reforma.csv"
-              className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+              className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover"
             >
               {t.reforma.exportar}
             </a>
@@ -489,7 +479,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
         {leads.length === 0 ? (
           <p className="text-fg-muted">{t.reforma.nenhum}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="esmaece-x overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-fg-muted">
@@ -531,7 +521,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
           {pessoas.length > 0 ? (
             <a
               href="/admin/lista-espera.csv"
-              className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+              className="rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover"
             >
               {t.lista.exportar}
             </a>
@@ -550,7 +540,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
         {pessoas.length === 0 ? (
           <p className="text-fg-muted">{t.lista.nenhum}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="esmaece-x overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-fg-muted">

@@ -120,8 +120,7 @@ test("o /admin/bolsas lista quem está perto do fim do preço de fundador e reaj
   await expect(page.getByRole("heading", { name: "Voucher do preço de fundador" })).toBeVisible();
   const linha = page.getByRole("row", { name: new RegExp(email) });
   await expect(linha).toContainText("20/12/2026");
-  await linha.getByText("Reajustar para R$ 49,90").click();
-  await linha.getByRole("button", { name: "Confirmar o reajuste" }).click();
+  await linha.getByRole("button", { name: "Reajustar para R$ 49,90" }).click({ delay: 2300 }); // segurar é a confirmação
   await expect(page.getByRole("row", { name: new RegExp(email) })).toHaveCount(0);
   await contexto.close();
 

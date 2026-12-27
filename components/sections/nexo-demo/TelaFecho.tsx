@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
+import { ArrowRight } from "@phosphor-icons/react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { NUMERO, cotacoes, economiaCentavos, estimadoCentavos, ordensDeCompra, porcento, reais, rodadaDe } from "@/lib/nexo-demo/regras";
 import type { Acesso } from "./Aplicativo";
@@ -37,7 +38,7 @@ export function TelaFecho({ e, despachar, ir, nome, hoje, acesso, cadastrou }: P
     <>
       <header className="flex flex-col gap-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-[#0b6b3a]">
-          <CheckCircle size={20} weight="fill" aria-hidden="true" />
+          <CheckDesenhado size={22} circulo traco={2} />
           {f.eyebrow}
         </p>
         <h1 className="max-w-[22ch] text-3xl font-semibold tracking-[-0.02em] text-fg sm:text-4xl">{f.titulo}</h1>

@@ -246,6 +246,7 @@ export const comprarTemNexo = {
     },
     botao: "Vamos conversar",
     enviando: "Enviando",
+    enviado: "Enviado",
     sucesso: "Mensagem recebida. Retornamos em até um dia útil.",
     erros: {
       nome: "Informe seu nome.",

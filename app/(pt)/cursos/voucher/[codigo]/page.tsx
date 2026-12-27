@@ -60,7 +60,7 @@ export default async function PaginaVoucher({ params }: { params: Promise<{ codi
             )}
           </div>
           {estado === "valido" ? (
-            <div className="border border-line bg-surface p-6 sm:p-8">
+            <div className="bg-surface p-6 shadow-cartao sm:p-8">
               <h2 className="mb-6 text-xl font-medium tracking-[-0.02em] text-fg">{t.formularioTitulo}</h2>
               <AssinaturaForm
                 endereco="/cursos/voucher/assinar"

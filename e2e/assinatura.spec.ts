@@ -159,8 +159,12 @@ test.describe("fluxo completo", () => {
     const sub = (await estado(request)).assinaturas.at(-1);
     await page.goto("/admin");
     const linha = page.getByRole("row", { name: new RegExp(nome) });
-    await linha.getByText("Cancelar assinatura").click();
-    await linha.getByRole("button", { name: "Confirmar: parar de cobrar" }).click();
+    const cancelar = linha.getByRole("button", { name: "Cancelar e parar de cobrar" });
+    /* Um clique não cancela nada: a página ensina a segurar. */
+    await cancelar.click();
+    await expect(linha.getByText("Segure por 2 segundos")).toBeVisible();
+    expect((await estado(request)).cancelamentos).not.toContain(sub.id);
+    await cancelar.click({ delay: 2300 });
     await expect(page.getByRole("row", { name: new RegExp(nome) }).getByText(/Cancelada em/)).toBeVisible();
     expect((await estado(request)).cancelamentos).toContain(sub.id);
   });

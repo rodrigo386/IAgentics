@@ -105,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Link
                   href="/artigos"
                   prefetch={false}
-                  className="mt-8 inline-block rounded-control border border-line-strong px-5 py-2.5 text-sm text-fg transition-colors duration-200 hover:border-fg"
+                  className="mt-8 inline-block rounded-control border border-line-strong px-5 py-2.5 text-sm text-fg hover:border-fg"
                 >
                   {t.rotulos.voltar}
                 </Link>
@@ -148,7 +148,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
               {/* Convite para as trilhas no fim do artigo (2026-10-29): os
                   artigos trazem gente da busca e não levavam a lugar nenhum. */}
-              <aside aria-labelledby="cta-cursos" className="mt-16 border border-line bg-surface p-6 sm:p-8">
+              <aside aria-labelledby="cta-cursos" className="mt-16 bg-surface p-6 shadow-cartao sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{t.ctaCursos.eyebrow}</p>
                 <h2 id="cta-cursos" className="mt-3 text-2xl font-medium tracking-[-0.02em] text-fg">
                   {t.ctaCursos.titulo}
@@ -157,14 +157,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <Link
                   href="/cursos"
                   prefetch={false}
-                  className="mt-6 inline-block rounded-control bg-accent px-6 py-3 font-medium text-accent-on transition-colors hover:bg-accent-hover"
+                  className="mt-6 inline-block rounded-control bg-accent px-6 py-3 font-medium text-accent-on hover:bg-accent-hover"
                 >
                   {t.ctaCursos.cta}
                 </Link>
               </aside>
 
               {/* Divulgação do pacote de e-books (2026-12-09, pedido do Rodrigo). */}
-              <aside aria-labelledby="cta-ebooks" className="mt-6 border border-line bg-surface p-6 sm:p-8">
+              <aside aria-labelledby="cta-ebooks" className="mt-6 bg-surface p-6 shadow-cartao sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">{t.ctaEbooks.eyebrow}</p>
                 <h2 id="cta-ebooks" className="mt-3 text-2xl font-medium tracking-[-0.02em] text-fg">
                   {t.ctaEbooks.titulo}
@@ -174,7 +174,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                   href={t.ctaEbooks.href}
                   target="_blank"
                   rel="noopener"
-                  className="mt-6 inline-block rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors hover:border-fg"
+                  className="mt-6 inline-block rounded-control border border-line-strong px-6 py-3 font-medium text-fg hover:border-fg"
                 >
                   {t.ctaEbooks.cta}
                 </a>

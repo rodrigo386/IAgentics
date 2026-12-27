@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, EnvelopeSimple, LinkSimple, X } from "@phosphor-icons/react";
+import { EnvelopeSimple, LinkSimple, X } from "@phosphor-icons/react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
+import { menosMovimento } from "@/lib/movimento";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { FILME_PROPOSTA_MS, RITMO_FILME, codigoRfq, fornecedorDe, itemDoCatalogo, reais, type Cotacao, type Estado } from "@/lib/nexo-demo/regras";
 import { botaoLinha, rotulo, secao } from "./pecas";
@@ -25,7 +27,7 @@ const semCifra = (centavos: number) => reais(centavos).replace(/^R\$\s/, "");
 const digitado = (texto: string, ms: number, de: number, ate: number) => texto.slice(0, Math.max(0, Math.min(texto.length, Math.ceil(((ms - de) / (ate - de)) * texto.length))));
 
 export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: { e: Estado; numero: string; cotacao: Cotacao; outros: number; pular?: () => void; fechar?: () => void }) {
-  const [parado] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [parado] = useState(menosMovimento);
   const [ms, setMs] = useState(0);
   useEffect(() => {
     if (parado) return;
@@ -49,7 +51,7 @@ export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: {
   const email = (aberto: boolean, apertado: boolean) => (
     <div className="flex flex-col gap-3">
       <p className={rotulo}>{f.caixa}</p>
-      <div className="nexo-demo-chega flex items-start gap-3 rounded-lg border border-line bg-surface p-3">
+      <div className="nexo-demo-chega flex items-start gap-3 rounded-lg bg-surface p-3 shadow-cartao">
         <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#dfe6ff] text-accent">
           <EnvelopeSimple size={16} weight="fill" />
         </span>
@@ -102,7 +104,7 @@ export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: {
   const enviada = (
     <div className="nexo-demo-chega flex flex-col items-center gap-2 py-6 text-center">
       <span className="flex size-12 items-center justify-center rounded-full bg-[#0f8a4b] text-white">
-        <Check size={24} weight="bold" />
+        <CheckDesenhado size={26} traco={2.8} espera={0.16} />
       </span>
       <p className="text-base font-semibold text-fg">{f.enviadaTitulo}</p>
       <p className="text-sm tabular-nums text-fg-muted">{f.enviadaTotal(reais(cotacao.totalCentavos), cotacao.prazoDias)}</p>
@@ -147,13 +149,13 @@ export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: {
             {f.passos.map((p, i) => (
               <li key={p} className={`flex items-center gap-1.5 ${i === cena ? "font-semibold text-accent-text" : i < cena ? "text-fg" : "text-fg-muted"}`}>
                 <span className={`flex size-5 items-center justify-center rounded-full text-[11px] font-semibold ${i < cena || cena === 2 ? "bg-[#0f8a4b] text-white" : i === cena ? "bg-accent-text text-white" : "bg-[#e3e6f2] text-fg-muted"}`}>
-                  {i < cena || cena === 2 ? <Check size={12} weight="bold" /> : i + 1}
+                  {i < cena || cena === 2 ? <CheckDesenhado size={13} traco={3.4} /> : i + 1}
                 </span>
                 {p}
               </li>
             ))}
           </ol>
-          <div className="overflow-hidden rounded-lg border border-line bg-bg">
+          <div className="overflow-hidden rounded-lg bg-bg shadow-cartao">
             <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2">
               <span className="flex gap-1">
                 {[0, 1, 2].map((i) => (

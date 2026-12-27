@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { cursos } from "@/lib/content";
 import { buscarAssinatura } from "@/lib/assinatura/assinaturas";
 
@@ -28,7 +29,8 @@ export default async function PaginaAssinatura({ params }: { params: Promise<{ i
         <section className="mx-auto max-w-[760px] px-5 py-24 sm:px-8 sm:py-32">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{t.eyebrow}</p>
           <h1 className="mt-5 text-4xl font-medium tracking-[-0.03em] text-fg sm:text-5xl">{t.ola(primeiroNome)}</h1>
-          <p role="status" className="mt-8 inline-block rounded-control border border-line-strong px-4 py-1.5 text-sm font-medium text-fg">
+          <p role="status" className="mt-8 inline-flex items-center gap-2 rounded-control border border-line-strong px-4 py-1.5 text-sm font-medium text-fg">
+            {a.status === "ativa" ? <CheckDesenhado size={18} circulo className="text-accent-text" /> : null}
             {estado.rotulo}
           </p>
           <p className="mt-6 text-lg leading-relaxed text-fg-muted">{estado.texto}</p>

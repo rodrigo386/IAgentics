@@ -34,7 +34,7 @@ export default async function AdminSorteio() {
         {linhas.length > 0 ? (
           <a
             href="/admin/sorteio.csv"
-            className="self-start rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+            className="self-start rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover"
           >
             {t.exportar}
           </a>
@@ -42,35 +42,37 @@ export default async function AdminSorteio() {
           <p className="text-fg-muted">{t.vazio}</p>
         )}
         {linhas.length > 0 ? (
-          <div className="overflow-x-auto border border-line">
-            <table className="w-full min-w-[860px] text-left text-sm">
-              <thead className="bg-surface font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
-                <tr>
-                  {Object.values(t.colunas).map((c) => (
-                    <th key={c} className="px-4 py-3 font-normal">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {linhas.map((l) => (
-                  <tr key={l.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3 font-mono tabular-nums text-fg">{formatarNumero(l.numero)}</td>
-                    <td className="px-4 py-3 text-fg">{l.nome}</td>
-                    <td className="px-4 py-3 text-fg-muted">
-                      {l.email}
-                      <br />
-                      {l.whatsapp}
-                    </td>
-                    <td className="px-4 py-3 text-fg-muted">{l.area}</td>
-                    <td className="px-4 py-3 text-fg-muted">{[l.empresa, l.cargo].filter(Boolean).join(" · ")}</td>
-                    <td className="px-4 py-3 text-fg-muted">{dataHora.format(l.criadoEm)}</td>
-                    <td className="px-4 py-3 text-fg-muted">{l.comunicacoesEm ? "sim" : "não"}</td>
+          <div className="overflow-clip bg-surface shadow-cartao">
+            <div className="esmaece-x overflow-x-auto">
+              <table className="w-full min-w-[860px] text-left text-sm">
+                <thead className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+                  <tr>
+                    {Object.values(t.colunas).map((c) => (
+                      <th key={c} className="px-4 py-3 font-normal">
+                        {c}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {linhas.map((l) => (
+                    <tr key={l.id} className="border-t border-line align-top">
+                      <td className="px-4 py-3 font-mono tabular-nums text-fg">{formatarNumero(l.numero)}</td>
+                      <td className="px-4 py-3 text-fg">{l.nome}</td>
+                      <td className="px-4 py-3 text-fg-muted">
+                        {l.email}
+                        <br />
+                        {l.whatsapp}
+                      </td>
+                      <td className="px-4 py-3 text-fg-muted">{l.area}</td>
+                      <td className="px-4 py-3 text-fg-muted">{[l.empresa, l.cargo].filter(Boolean).join(" · ")}</td>
+                      <td className="px-4 py-3 text-fg-muted">{dataHora.format(l.criadoEm)}</td>
+                      <td className="px-4 py-3 text-fg-muted">{l.comunicacoesEm ? "sim" : "não"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : null}
         <p className="max-w-[70ch] text-xs text-fg-muted">{t.lgpd}</p>

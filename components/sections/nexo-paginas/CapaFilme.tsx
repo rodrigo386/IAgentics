@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { Pause, Play } from "@phosphor-icons/react";
+import { TrocaIcone } from "@/components/ui/TrocaIcone";
 import { atoDaCapa } from "@/lib/nexo-capa-tempos";
 import { nexo } from "@/lib/content";
 import { Rotulo } from "./Pecas";
@@ -95,9 +96,9 @@ export function CapaFilme({
       type="button"
       onClick={alternar}
       aria-label={tocando ? nexo.controlesVideo.pausar : nexo.controlesVideo.continuar}
-      className="relative inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors duration-150 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="relative inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
-      {tocando ? <Pause size={18} weight="fill" aria-hidden="true" /> : <Play size={18} weight="fill" aria-hidden="true" />}
+      <TrocaIcone trocado={tocando} de={<Play size={18} weight="fill" />} para={<Pause size={18} weight="fill" />} />
     </button>
   );
   /* O verbo da vez fica aceso e os outros recuam; parado (antes do primeiro

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
+import { TrocaIcone } from "@/components/ui/TrocaIcone";
 
 /**
  * O filme de propaganda da hero da /cursos (2026-10-14): loop mudo de 18 s,
@@ -86,9 +87,9 @@ export function FilmeHero({
           type="button"
           onClick={alternar}
           aria-label={tocando ? rotulos.pausar : rotulos.continuar}
-          className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-control border border-line-strong bg-bg/80 text-fg backdrop-blur transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+          className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-control border border-line-strong bg-bg/80 text-fg backdrop-blur hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
-          {tocando ? <Pause size={14} weight="fill" aria-hidden="true" /> : <Play size={14} weight="fill" aria-hidden="true" />}
+          <TrocaIcone trocado={tocando} de={<Play size={14} weight="fill" />} para={<Pause size={14} weight="fill" />} />
         </button>
       )}
     </div>

@@ -5,6 +5,7 @@ import { RCS_NA_FILA, SEMENTES, CATALOGO, SALA } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
 import { alcadaDe, codigoRc, codigoRfq, cotacoes, estadoDaSemente, estimadoCentavos, faseDe, itemDoCatalogo, milhoes, reais, totalSelecionado, type Estado, type Requisicao, type Tela } from "@/lib/nexo-demo/regras";
+import { useDesliza } from "@/lib/movimento";
 import { Selo, TOM_URGENCIA, cartao, linque } from "./pecas";
 
 /**
@@ -46,6 +47,7 @@ function Linha({ titulo, sub, lado, acao }: { titulo: string; sub?: string; lado
 
 export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props) {
   const [papel, setPapel] = useState<Papel>("comprador");
+  const papeis = useDesliza<HTMLDivElement>(papel);
   const abertas = useMemo(() => SEMENTES.filter((s) => s.ate !== "oc").sort((a, b) => b.diasAberto - a.diasAberto).map((s) => ({ ...s, estado: estadoDaSemente(s, hoje) })), [hoje]);
   const nomeItem = (s: { itens: readonly { item: string }[] }) => itemDoCatalogo(s.itens[0].item)!.nome;
   const fase = faseDe(e);
@@ -156,21 +158,21 @@ export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props
       <ul className="grid gap-3 md:grid-cols-3" aria-label={i.alertas.titulo}>
         {alertas.map((a) => (
           <li key={a.titulo}>
-            <button type="button" onClick={a.acao} className={`${cartao} h-full w-full !border-l-[3px] !p-4 text-left transition-colors hover:border-line-strong ${a.cor}`}>
+            <button type="button" onClick={a.acao} className={`${cartao} h-full w-full !border-l-[3px] !p-4 aperto-leve text-left hover:bg-[#f7f8ff] ${a.cor}`}>
               <span className="block text-sm font-semibold text-fg">{a.titulo}</span>
               <span className="mt-0.5 block text-xs text-fg-muted">{a.texto}</span>
             </button>
           </li>
         ))}
       </ul>
-      <div role="group" aria-label={i.papeisRotulo} className="flex flex-wrap gap-2">
+      <div ref={papeis} role="group" aria-label={i.papeisRotulo} className="desliza flex flex-wrap gap-2 [--destaque-recuo:-1px]">
         {(Object.keys(i.papeis) as Papel[]).map((p) => (
-          <button key={p} type="button" aria-pressed={papel === p} onClick={() => setPapel(p)} className={`rounded-full border px-3.5 py-1.5 text-sm ${papel === p ? "border-accent bg-accent font-medium text-white" : "border-line bg-surface text-fg hover:border-line-strong"}`}>
-            {i.papeis[p]}
+          <button key={p} type="button" aria-pressed={papel === p} data-aba="" data-ativa={papel === p ? "" : undefined} onClick={() => setPapel(p)} className={`rounded-full border px-3.5 py-1.5 text-sm ${papel === p ? "border-transparent font-medium text-white" : "border-line bg-surface text-fg hover:border-line-strong"}`}>
+            <span>{i.papeis[p]}</span>
           </button>
         ))}
       </div>
-      <div className={`grid items-start gap-3 ${papel === "comprador" ? "md:grid-cols-3" : "md:grid-cols-2"}`}>{quadros[papel]}</div>
+      <div key={papel} className={`filhos-em-ordem grid items-start gap-3 ${papel === "comprador" ? "md:grid-cols-3" : "md:grid-cols-2"}`}>{quadros[papel]}</div>
     </div>
   );
 }

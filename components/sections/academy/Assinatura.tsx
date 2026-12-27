@@ -22,7 +22,7 @@ export function AcademyAssinatura() {
         </div>
         <Link
           href="/cursos"
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-colors hover:bg-accent-hover lg:self-center"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover lg:self-center"
         >
           {t.cta}
           <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />

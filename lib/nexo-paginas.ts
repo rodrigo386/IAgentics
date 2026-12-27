@@ -103,6 +103,8 @@ export const nexoPaginas = {
       texto: "Preencha com os números da sua operação. A conta mostra quanto tempo o time gasta hoje com o processo de compra.",
       campos: { compras: "Compras por mês", horas: "Horas de trabalho por compra", custo: "Custo médio da hora (R$)" },
       resultados: { horasMes: "horas por mês", custoAno: "por ano em trabalho manual" },
+      /** Debaixo do campo, depois que a pessoa sai dele. */
+      erro: "Digite um número, como 120 ou 4,5.",
     },
     clientes: "Empresas que utilizam soluções IAgentics",
     fluxo: { legenda: "Telas do Nexo, com dados de demonstração." },

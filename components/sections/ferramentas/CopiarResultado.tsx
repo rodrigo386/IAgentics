@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "@phosphor-icons/react";
+import { BotaoCopiar } from "@/components/ui/BotaoCopiar";
+import { interacao as t } from "@/lib/content";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import type { Evento } from "@/lib/eventos";
 import { botaoLinha } from "./Molde";
@@ -24,12 +25,9 @@ export function CopiarResultado({ texto, evento, className }: { texto: string; e
 
   return (
     <div className={`flex flex-col items-start gap-2 ${className ?? ""}`}>
-      <button type="button" onClick={copiar} className={`${botaoLinha} inline-flex items-center gap-2`}>
-        {atual?.ok ? <Check size={16} /> : <Copy size={16} />}
-        {atual?.ok ? "Resultado copiado" : "Copiar resultado"}
-      </button>
+      <BotaoCopiar copiado={atual?.ok === true} textos={{ copiar: t.copiarResultado, copiado: t.resultadoCopiado }} tamanho={16} onClick={copiar} className={botaoLinha} />
       <span role="status" className="text-sm text-fg-muted">
-        {atual?.ok ? "Cole no WhatsApp ou no e-mail." : atual ? "Não deu para copiar neste navegador. Selecione o resultado e copie." : ""}
+        {atual?.ok ? t.copiouOnde : atual ? t.naoCopiou : ""}
       </span>
     </div>
   );

@@ -41,52 +41,54 @@ export default async function AdminNexoDemo() {
       </div>
       <section className="flex flex-col gap-4">
         {linhas.length > 0 ? (
-          <a href="/admin/nexo-demo.csv" className="self-start rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover">
+          <a href="/admin/nexo-demo.csv" className="self-start rounded-control bg-accent px-5 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover">
             {t.exportar}
           </a>
         ) : (
           <p className="text-fg-muted">{t.vazio}</p>
         )}
         {linhas.length > 0 ? (
-          <div className="overflow-x-auto border border-line">
-            <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-surface font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
-                <tr>
-                  {Object.values(t.colunas).map((c) => (
-                    <th key={c} className="px-4 py-3 font-normal">
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {linhas.map((l) => (
-                  <tr key={l.id} className="border-t border-line align-top">
-                    <td className="px-4 py-3 text-fg-muted">{dataHora.format(l.criadoEm)}</td>
-                    <td className="px-4 py-3 text-fg">{l.nome || "—"}</td>
-                    <td className="px-4 py-3 text-fg">{l.empresa}</td>
-                    <td className="px-4 py-3 text-fg-muted">
-                      {l.email}
-                      <br />
-                      {l.celular}
-                    </td>
-                    <td className="px-4 py-3 text-fg-muted">
-                      {l.linkedin.startsWith("https://") ? (
-                        <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
-                          {l.linkedin.replace("https://www.linkedin.com/", "")}
-                        </a>
-                      ) : (
-                        l.linkedin || "—"
-                      )}
-                    </td>
-                    <td className={`px-4 py-3 ${l.concluiuEm ? "font-medium text-fg" : "text-fg-muted"}`}>
-                      {l.passo + 1}/{PASSOS.length} · {PASSOS[l.passo] ?? PASSOS[0]}
-                    </td>
-                    <td className="px-4 py-3 text-fg-muted">{l.passoEm ? dataHora.format(l.passoEm) : "—"}</td>
+          <div className="overflow-clip bg-surface shadow-cartao">
+            <div className="esmaece-x overflow-x-auto">
+              <table className="w-full min-w-[900px] text-left text-sm">
+                <thead className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">
+                  <tr>
+                    {Object.values(t.colunas).map((c) => (
+                      <th key={c} className="px-4 py-3 font-normal">
+                        {c}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {linhas.map((l) => (
+                    <tr key={l.id} className="border-t border-line align-top">
+                      <td className="px-4 py-3 text-fg-muted">{dataHora.format(l.criadoEm)}</td>
+                      <td className="px-4 py-3 text-fg">{l.nome || "—"}</td>
+                      <td className="px-4 py-3 text-fg">{l.empresa}</td>
+                      <td className="px-4 py-3 text-fg-muted">
+                        {l.email}
+                        <br />
+                        {l.celular}
+                      </td>
+                      <td className="px-4 py-3 text-fg-muted">
+                        {l.linkedin.startsWith("https://") ? (
+                          <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-fg">
+                            {l.linkedin.replace("https://www.linkedin.com/", "")}
+                          </a>
+                        ) : (
+                          l.linkedin || "—"
+                        )}
+                      </td>
+                      <td className={`px-4 py-3 ${l.concluiuEm ? "font-medium text-fg" : "text-fg-muted"}`}>
+                        {l.passo + 1}/{PASSOS.length} · {PASSOS[l.passo] ?? PASSOS[0]}
+                      </td>
+                      <td className="px-4 py-3 text-fg-muted">{l.passoEm ? dataHora.format(l.passoEm) : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : null}
         <p className="max-w-[70ch] text-xs text-fg-muted">{t.lgpd}</p>

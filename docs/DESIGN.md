@@ -34,6 +34,10 @@ Regra de dois níveis, aplicada em tudo:
 
 Card com canto arredondado ou botão quadrado = quebra de sistema.
 
+**Onde a superfície é arredondada de propósito**: Nexo Demo (pele do produto), painel da MIA na home, capas de curso, buscador de fornecedores e "Comprar tem Nexo". Nelas o canto é concêntrico: raio de fora = raio de dentro + espaçamento.
+
+Em formulário com campo em pill, a caixa de texto grande usa `rounded-3xl`: em pill, a curva corta as letras do canto (`campoLongo` em `components/sections/ferramentas/Molde.tsx`).
+
 ## 3. Tipografia
 
 - **Sans**: **Manrope** (`--font-sans`, via `next/font`), a fonte entregue junto com o logo. Substituiu a Space Grotesk em 2026-12-22, a pedido do Rodrigo. Display: `tracking-[-0.03em]`, títulos `text-4xl → lg:text-6xl`. O espaço dela é estreito, por isso `h1` a `h3` levam `word-spacing: 0.04em` no `globals.css`.
@@ -56,6 +60,7 @@ Card com canto arredondado ou botão quadrado = quebra de sistema.
 - Variante por classe: `@custom-variant dark (&:where(.dark, .dark *))`; a classe em `<html>` é setada por script inline no `layout.tsx` antes do paint (preferência do sistema + toggle manual).
 - Tudo passa por token semântico (`bg`, `surface`, `fg`, `fg-muted`, `fg-subtle`, `line`, `accent*`). Componente nunca usa hex direto — exceto as constantes de placa (item 4).
 - Sombras tintadas: `--shadow-tint` (ink no light, preto no dark). Nada de sombra preta pura sobre fundo claro.
+- Cartão usa `shadow-cartao` no lugar da borda (2026-12-27). No escuro, onde a sombra some, o mesmo token desenha um fio de luz por dentro.
 
 ## 6. Movimento
 
@@ -63,12 +68,14 @@ Card com canto arredondado ou botão quadrado = quebra de sistema.
 - Revelação por scroll: componente `Reveal` (IntersectionObserver adicionando classe). Scrollytelling (ex.: fluxo do Nexo): observer com `rootMargin "-45% 0px -45% 0px"` + crossfade de opacidade, palco `sticky`.
 - **`motion-reduce` sempre respeitado** (`motion-reduce:transition-none` / media query nos keyframes).
 - Transições de estado: `duration-300`–`500`. Movimento carrega significado (sequência, estado ativo), não decoração.
+- Toda transição começa rápido e termina devagar: `cubic-bezier(0.22, 1, 0.36, 1)` é o padrão do Tailwind aqui, `var(--curva)` no CSS e `CURVA` em `lib/movimento.ts`. A exceção é o botão de segurar, que enche em linha reta porque é um relógio.
+- Resposta a clique, erro, desfazer, abas e menus têm peça pronta: ver o item 10.
 
 ## 7. Layout
 
 - Contêiner: `max-w-[1400px] mx-auto px-5 sm:px-8`. Grid de 12 colunas no `lg`.
 - Hero nunca com `h-screen` — usar `min-h-[100dvh]`.
-- Separação por **hairlines** (`border-line`, `border-line-strong`, `divide-y`) e espaço negativo; card só quando elevação comunica hierarquia real.
+- Separação por **hairlines** (`border-line`, `border-line-strong`, `divide-y`) e espaço negativo; card só quando elevação comunica hierarquia real, e então com sombra suave e sem borda. Linha entre seções, item de lista e grade de linhas continuam com hairline.
 - Linguagem editorial: eyebrow mono em caps, título com tracking negativo, lead `text-lg text-fg-muted max-w-[46ch]`, colunas assimétricas (5/7, 6/6).
 - Z-index só na escala documentada: `--z-grain: 60`, `--z-nav: 50`, `--z-overlay: 40`.
 
@@ -87,3 +94,32 @@ Card com canto arredondado ou botão quadrado = quebra de sistema.
 5. Placas de terceiros sobre `bg-brand-paper`, sem recolorir?
 6. Funciona nos dois temas (rodar com `.dark` no html)?
 7. Mobile: sem overflow horizontal, `min-h-[100dvh]` no hero, imagens `max-w-full`?
+8. Botão, formulário, aba, menu, diálogo ou lista usa a peça do item 10, e funciona com toque e teclado?
+
+## 10. Interação
+
+As 39 regras de interface do Rodrigo (2026-12-27) já viraram peça pronta. O CSS está em [`app/interacao.css`](../app/interacao.css), com o número da regra em cada bloco; o que precisa medir a tela, em `lib/movimento.ts`; os componentes, em `components/ui/`; os textos ("Salvando", "Desfazer"), em `lib/content-interacao.ts`. A regra só se aplica a elemento que já existe na tela: não crie um para usar o efeito.
+
+| Quando houver | Use | Cuidado |
+|---|---|---|
+| Botão | Nada: ele já encolhe ao ser pressionado | Link com classe própria leva `aperta`; peça larga, `aperto-leve`; área transparente, `sem-aperto`. Classe de CSS module com `transition` própria tem de incluir `scale` |
+| Envio de formulário | `BotaoStatus`, ou `BotaoAcao` com ação do servidor | `conclusao={null}` quando o desfecho aparece na página |
+| Apagar ou trocar algo que volta | `useDesfazer` + `<Desfazer>` | Sem relógio: a oferta sai quando a pessoa segue em frente |
+| Ação sem volta | `BotaoSegurar` (2 s) | Nada muda de lugar enquanto a pessoa segura |
+| Erro de campo | `useErrosPacientes` + `<ErroCampo>` | O texto vai fora do `<label>`. Nunca `checkValidity()` ao sair do campo: dispara `invalid`, que a medição conta como envio barrado |
+| Erro em `onBlur` próprio | `depoisDoClique` | Mostrado antes de o clique terminar, ele empurra o botão e o envio se perde |
+| Campos lado a lado | `content-start` ou subgrid | Sem isso, o erro de um estica o vizinho |
+| Número digitado | `numeroBr` (`lib/numero.ts`) | Aceita R$, espaço, ponto e vírgula |
+| Número que muda | `NumeroVivo` | `pulsa` só no contador que recebeu a ação |
+| Copiar, tocar, abrir | `BotaoCopiar`, `TrocaIcone`, `CheckDesenhado` | O nome do botão diz o estado; o ícone é decoração |
+| Abas e filtros | `useDesliza` ou `<Desliza>` | O texto da aba vai dentro de um `<span>`. Faixa que rola de lado traz a escolhida para o meio |
+| Lista ou tabela que rola | `esmaece-x` ou `esmaece-y` | A máscara apaga também a sombra do próprio elemento. Cabeçalho grudado leva `data-fixo="topo"` |
+| Linha apagada | `sumir()` | `key` estável, nunca o índice |
+| Menu, submenu, diálogo | `menu-cresce`, `submenu`, `dialog.janela` | |
+| Cartão que abre uma página | `LinkQueExpande`; dentro da mesma tela, `crescer()` | |
+| Etapas | `vai-adiante` e `vai-atras` | |
+| Texto gerado na hora | `revela`; em peças, `em-ordem` ou `filhos-em-ordem` | Só no que nasce depois de carregado, nunca no que já vem no HTML |
+| Foto, capa ou tela | `{...borrao(src)}` no `<Image>` | Só em componente de servidor. Imagem nova: `node scripts/borroes.mjs` |
+| Botão no canto da tela | `canto` com `--ate-*` | Cresce só a área do clique |
+
+Uma transição de CSS em curso vence a animação da mesma propriedade: para animar `scale` ou `opacity` num elemento que já tem transição delas, desligue a transição antes.

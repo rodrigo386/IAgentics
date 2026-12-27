@@ -1,0 +1,699 @@
+/* ===========================================================================
+   REGRAS DE INTERFACE (2026-12-27, lista do Rodrigo)
+
+   O acabamento comum dos controles e das respostas do site. Mora num arquivo só
+   para toda tela nova já nascer com ele; o número de cada bloco é o da regra na
+   lista. Os componentes que usam estas classes ficam em components/ui e a parte
+   que precisa de JavaScript, em lib/movimento.ts.
+
+   Três compromissos valem para tudo aqui: o estado de repouso é o visível (sem
+   JavaScript nada some), quem pede menos movimento recebe o estado final (regra
+   global do globals.css) e nada depende só de mouse.
+=========================================================================== */
+
+/* 7. Começa rápido e termina devagar: curva padrão de toda `transition-*`. */
+@theme {
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --shadow-cartao: var(--sombra-cartao);
+}
+
+:root {
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 14. A sombra que faz o papel da borda nos cartões (`shadow-cartao`). */
+  --sombra-clara: 0 0 1px rgb(19 23 35 / 0.24), 0 1px 2px rgb(19 23 35 / 0.05), 0 14px 32px -18px rgb(19 23 35 / 0.26);
+  --sombra-cartao: var(--sombra-clara);
+}
+/* No escuro a sombra quase não aparece: um fio de luz por dentro desenha o cartão. */
+.dark {
+  --sombra-cartao: inset 0 0 0 1px rgb(248 248 248 / 0.07), 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -18px rgb(0 0 0 / 0.7);
+}
+/* Áreas que ficam claras nos dois temas: a hero da home e o Nexo Demo. */
+.palco-branco,
+.nexo-demo {
+  --shadow-tint: 19 23 35;
+  --sombra-cartao: var(--sombra-clara);
+}
+
+/* 13. Título equilibrado e parágrafo sem palavra sozinha na última linha. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  legend,
+  blockquote {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+}
+
+/* 1. O botão encolhe enquanto é pressionado e volta devagar.
+   Fora das camadas do Tailwind de propósito: `transition-colors` não anima
+   `scale`, e esta lista precisa valer em qualquer botão, com ou sem utilitário.
+   Link com cara de botão e classe própria entra com `aperta`. Peça larga usa
+   `aperto-leve` (3% de uma linha inteira é muito); área transparente por cima
+   de outra coisa usa `sem-aperto`. */
+:where(
+    button,
+    [role="button"],
+    .aperta,
+    a[class*="rounded-control"],
+    a[class*="rounded-full"],
+    a[class*="rounded-lg"],
+    label:has(> input:is(.sr-only, .opacity-0))
+  ) {
+  transition:
+    color 0.2s var(--curva),
+    background-color 0.2s var(--curva),
+    border-color 0.2s var(--curva),
+    text-decoration-color 0.2s var(--curva),
+    fill 0.2s var(--curva),
+    stroke 0.2s var(--curva),
+    opacity 0.2s var(--curva),
+    box-shadow 0.2s var(--curva),
+    transform 0.3s var(--curva),
+    translate 0.3s var(--curva),
+    scale 0.26s var(--curva);
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    scale: var(--aperto, 0.97);
+    transition-duration: 0.1s;
+  }
+}
+.aperto-leve {
+  --aperto: 0.985;
+}
+.sem-aperto {
+  --aperto: 1;
+}
+/* Botão só de ícone encolhe mais: 3% de 36 px não se vê. */
+:where(button, a):where([class~="size-9"], [class~="size-10"], [class~="size-13"], [class~="h-8"][class~="w-8"]) {
+  --aperto: 0.9;
+}
+
+/* 10. O botão de canto pega o clique até a borda da tela: a pessoa joga o
+   cursor no canto e a própria borda segura. O desenho não muda; cresce só a
+   área. `--ate-*` é a distância do botão até cada borda (quem usa já é
+   `relative`, `absolute` ou `fixed`). */
+.canto::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ate-cima, 0px) * -1) calc(var(--ate-direita, 0px) * -1) calc(var(--ate-baixo, 0px) * -1) calc(var(--ate-esquerda, 0px) * -1);
+}
+
+/* 2. O andamento dentro do próprio botão (BotaoStatus): o texto novo sobe no
+   lugar do anterior, que é desenhado pelo ::before para não duplicar o nome do
+   botão para o leitor de tela. */
+.rotulo-vivo {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  white-space: nowrap;
+}
+.rotulo-vivo > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rotulo-vivo[data-antes] > span {
+  animation: rotulo-chega 0.3s var(--curva) backwards;
+}
+.rotulo-vivo[data-antes]::before {
+  content: attr(data-antes);
+  content: attr(data-antes) / "";
+  position: absolute;
+  animation: rotulo-sai 0.2s var(--curva) both;
+}
+@keyframes rotulo-chega {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    filter: blur(3px);
+  }
+}
+@keyframes rotulo-sai {
+  to {
+    opacity: 0;
+    translate: 0 -70%;
+    filter: blur(3px);
+  }
+}
+/* O aro que gira ao lado de "Enviando". */
+.giro {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: giro 0.8s linear infinite;
+}
+@keyframes giro {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* 3. O que não dá para desfazer pede o botão segurado: enche em 2 s e, solto
+   antes, esvazia em 0,2 s (BotaoSegurar). */
+.segurar {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.segurar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Translúcido: o texto continua legível antes, durante e depois do enchimento. */
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.2s var(--curva);
+}
+.segurar[data-segurando]::before {
+  scale: 1 1;
+  /* O enchimento é o relógio da espera: por isso é o único em linha reta. */
+  transition: scale 2s linear;
+}
+/* Sem percurso, o botão segurado ainda precisa dizer que está contando. */
+@media (prefers-reduced-motion: reduce) {
+  .segurar[data-segurando]::before {
+    scale: 1 1;
+    opacity: 0.7;
+  }
+}
+
+/* 5. O campo que recusou a entrada treme uma vez. O texto do erro vai ao lado,
+   sempre: quem não vê o movimento lê o motivo. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(input, textarea, select)[aria-invalid="true"],
+  .treme {
+    animation: treme 0.36s ease-in-out;
+  }
+  .erro-chega {
+    animation: erro-chega 0.3s var(--curva) backwards;
+  }
+}
+@keyframes treme {
+  20% {
+    translate: -6px 0;
+  }
+  40% {
+    translate: 6px 0;
+  }
+  60% {
+    translate: -4px 0;
+  }
+  80% {
+    translate: 3px 0;
+  }
+}
+@keyframes erro-chega {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* 8. Avançar desliza para a esquerda; voltar, para a direita. */
+.vai-adiante {
+  animation: desliza-de 0.42s var(--curva) backwards;
+  --de: 32px;
+}
+.vai-atras {
+  animation: desliza-de 0.42s var(--curva) backwards;
+  --de: -32px;
+}
+@keyframes desliza-de {
+  from {
+    opacity: 0;
+    translate: var(--de) 0;
+  }
+}
+
+/* 16. O fim da lista esmaece enquanto há mais para rolar, e só enquanto há: sem
+   conteúdo sobrando a linha do tempo da rolagem não existe e a máscara fica
+   inteira. Navegador sem o recurso mostra a lista sem o esmaecido. */
+@property --borda-ini {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --borda-fim {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  .esmaece-x,
+  .esmaece-y {
+    --mascara: transparent, #000 var(--borda-ini), #000 calc(100% - var(--borda-fim)), transparent;
+    animation:
+      esmaece-ini linear both,
+      esmaece-fim linear both;
+    animation-duration: auto !important;
+    animation-range:
+      0px 48px,
+      calc(100% - 48px) 100%;
+  }
+  .esmaece-x {
+    animation-timeline: scroll(self inline), scroll(self inline);
+    mask-image: linear-gradient(to right, var(--mascara));
+  }
+  .esmaece-y {
+    animation-timeline: scroll(self block), scroll(self block);
+    mask-image: linear-gradient(to bottom, var(--mascara));
+  }
+  /* Barra grudada no pé da lista (`data-fixo`) não esmaece junto. */
+  .esmaece-y:has([data-fixo]) {
+    --mascara: transparent, #000 var(--borda-ini);
+  }
+  /* E cabeçalho grudado em cima também não. */
+  .esmaece-y:has([data-fixo="topo"]) {
+    --mascara: #000 calc(100% - var(--borda-fim)), transparent;
+  }
+}
+@keyframes esmaece-ini {
+  to {
+    --borda-ini: var(--esmaece, 40px);
+  }
+}
+@keyframes esmaece-fim {
+  from {
+    --borda-fim: var(--esmaece, 40px);
+  }
+}
+
+/* 19. O número que muda rola: para cima se subiu, para baixo se desceu. O texto
+   de verdade fica no lugar; os dígitos em movimento são desenhados por cima e
+   somem ao terminar (NumeroVivo). */
+.numero-vivo {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.numero-vivo[data-gira] > .numero-texto {
+  color: transparent;
+}
+.numero-giro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  white-space: pre;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.numero-giro > i {
+  position: relative;
+  font-style: normal;
+}
+.numero-giro > i::after {
+  content: attr(data-para);
+}
+.numero-giro > i[data-de]::before {
+  content: attr(data-de);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  animation: numero-sai 0.38s var(--curva) calc(var(--i, 0) * 22ms) both;
+}
+.numero-giro > i[data-de]::after {
+  display: inline-block;
+  animation: numero-chega 0.38s var(--curva) calc(var(--i, 0) * 22ms) backwards;
+}
+.numero-giro[data-sobe] {
+  --rumo: 1;
+}
+.numero-giro {
+  --rumo: -1;
+}
+@keyframes numero-chega {
+  from {
+    translate: 0 calc(var(--rumo) * 90%);
+    opacity: 0;
+  }
+}
+@keyframes numero-sai {
+  to {
+    translate: 0 calc(var(--rumo) * -90%);
+    opacity: 0;
+  }
+}
+
+/* 28. O contador que recebeu a ação pulsa uma vez. */
+.pulsa {
+  animation: pulsa 0.42s var(--curva);
+}
+@keyframes pulsa {
+  35% {
+    scale: 1.16;
+  }
+}
+
+/* 22. O menu cresce do botão que o abriu. A origem fica no canto do botão e o
+   fechamento também anima, onde o navegador sabe esperar (allow-discrete). */
+.menu-cresce {
+  transform-origin: var(--origem, top right);
+  transition:
+    opacity 0.22s var(--curva),
+    scale 0.3s var(--curva),
+    translate 0.3s var(--curva),
+    display 0.3s allow-discrete,
+    visibility 0.22s allow-discrete;
+}
+.menu-cresce:is([hidden], [data-fechado]) {
+  opacity: 0;
+  scale: 0.94;
+  /* Menu que abre para cima, de um botão embaixo, usa `--vem-de: 6px`. */
+  translate: 0 var(--vem-de, -6px);
+}
+@starting-style {
+  .menu-cresce:not([hidden], [data-fechado]) {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 var(--vem-de, -6px);
+  }
+}
+
+/* 21. O submenu espera o cursor: do link até a lista há um funil invisível (o
+   triângulo seguro), então ir na diagonal até um item não o fecha. Ele também
+   demora um instante para sair. Abre com o mouse ou com o foco, sem JavaScript. */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  padding-top: 0.75rem;
+  transform-origin: 50% 0;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% -6px;
+  scale: 0.94;
+  transition:
+    opacity 0.18s var(--curva),
+    translate 0.28s var(--curva),
+    scale 0.28s var(--curva),
+    visibility 0.18s;
+  transition-delay: 0.14s;
+}
+:is(:hover, :focus-within) > .submenu {
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+  transition-delay: 0s;
+}
+.submenu::before {
+  content: "";
+  position: absolute;
+  inset: -1.25rem 0 auto;
+  height: 2rem;
+  clip-path: polygon(calc(50% - 1.5rem) 0, calc(50% + 1.5rem) 0, 100% 100%, 0 100%);
+}
+
+/* 23. Diálogo aberto escurece o fundo, aos poucos, e devolve a luz ao fechar. */
+dialog.janela {
+  opacity: 0;
+  scale: 0.97;
+  transition:
+    opacity 0.24s var(--curva),
+    scale 0.3s var(--curva),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+dialog.janela[open] {
+  opacity: 1;
+  scale: 1;
+}
+/* Enquanto some, já não segura o clique de quem seguiu em frente. */
+dialog.janela:not([open]),
+dialog.janela:not([open])::backdrop {
+  pointer-events: none;
+}
+dialog.janela::backdrop {
+  background-color: rgb(19 23 35 / 0);
+  transition:
+    background-color 0.3s var(--curva),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+dialog.janela[open]::backdrop {
+  background-color: rgb(19 23 35 / 0.58);
+}
+@starting-style {
+  dialog.janela[open] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  dialog.janela[open]::backdrop {
+    background-color: rgb(19 23 35 / 0);
+  }
+}
+
+/* 25. A folha que nasce no cartão e cresce até a tela inteira (LinkQueExpande e
+   `crescer`, em lib/movimento.ts). */
+.folha-cresce {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: clip;
+}
+
+/* 24. O tema novo se espalha em círculo a partir do botão (ThemeToggle).
+   Enquanto a cópia da tela anda, nada por baixo dela faz transição própria. */
+html[data-transicao]::view-transition-old(root),
+html[data-transicao]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-transicao]::view-transition-new(root) {
+  z-index: 1;
+}
+html[data-transicao="tema"] *,
+html[data-transicao="tema"] *::before,
+html[data-transicao="tema"] *::after {
+  transition: none !important;
+}
+
+/* 26. O destaque das abas desliza até a escolhida. Parado, ele é CSS puro: o
+   ::before da própria aba ativa (sem JavaScript continua lá). Ao trocar, o
+   `useDesliza` faz esse fundo partir do lugar da aba anterior.
+   A aba ativa sobe um degrau e o texto das vizinhas, dois: o destaque passa por
+   cima do fundo delas e por baixo do que está escrito. Por isso o texto da aba
+   vai dentro de um elemento (`<span>`), nunca solto. */
+.desliza {
+  position: relative;
+  isolation: isolate;
+}
+.desliza [data-aba] {
+  position: relative;
+}
+.desliza [data-aba][data-ativa] {
+  z-index: 1;
+}
+@layer base {
+  :where(.desliza [data-aba] > *) {
+    position: relative;
+    z-index: 2;
+  }
+}
+.desliza [data-aba][data-ativa]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* Aba com borda: `--destaque-recuo: -1px`, para o destaque cobrir a borda. */
+  inset: var(--destaque-recuo, 0px);
+  border-radius: inherit;
+  background: var(--destaque, var(--accent));
+  box-shadow: var(--destaque-sombra, none);
+}
+/* Variantes em linha: embaixo (abas) e em cima (trilho de etapas). */
+.desliza-embaixo [data-aba][data-ativa]::before {
+  inset: auto 0 var(--destaque-recuo, 0px);
+  height: 2px;
+  border-radius: 0;
+}
+.desliza-em-cima [data-aba][data-ativa]::before {
+  inset: var(--destaque-recuo, 0px) 0 auto;
+  height: 2px;
+  border-radius: 0;
+}
+
+/* 27. Um ícone vira o outro com um leve desfoque (TrocaIcone). */
+.troca-icone {
+  display: inline-grid;
+  flex: none;
+}
+.troca-icone > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s var(--curva),
+    filter 0.24s var(--curva),
+    scale 0.28s var(--curva);
+}
+.troca-icone > [data-fora] {
+  opacity: 0;
+  filter: blur(4px);
+  scale: 0.5;
+}
+
+/* 29. O visto é desenhado na hora em que a coisa termina (CheckDesenhado). */
+.check-desenhado circle,
+.check-desenhado path {
+  stroke-dasharray: 1;
+}
+.check-desenhado circle {
+  animation: check-desenha 0.5s var(--curva) backwards;
+}
+.check-desenhado path {
+  animation: check-desenha 0.36s var(--curva) var(--espera-check, 0.24s) backwards;
+}
+.check-desenhado:not(:has(circle)) {
+  --espera-check: 0.04s;
+}
+@keyframes check-desenha {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+/* 32. A primeira dica espera meio segundo; com o cursor já passeando pelas
+   barras, as seguintes aparecem na hora. Quem conta a espera é a caixa
+   (`.dicas`), e ela recomeça quando o cursor sai. Pelo teclado não há espera. */
+@property --espera-dica {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0.5s;
+}
+.dicas:hover {
+  animation: dica-pronta 1ms linear 0.5s forwards;
+}
+@keyframes dica-pronta {
+  to {
+    --espera-dica: 0s;
+  }
+}
+.dica {
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.16s var(--curva),
+    display 0.16s allow-discrete;
+}
+:is(:hover, :focus-visible) > .dica {
+  display: block;
+  opacity: 1;
+  transition-delay: var(--espera-dica);
+}
+:focus-visible > .dica {
+  transition-delay: 0s;
+}
+@starting-style {
+  :is(:hover, :focus-visible) > .dica {
+    opacity: 0;
+  }
+}
+
+/* 33. Texto que acabou de ser gerado se revela de cima para baixo. Só para o que
+   nasce na tela depois de carregado: o que já vem no HTML não passa por aqui. */
+@property --revelado {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+.revela {
+  mask-image: linear-gradient(to bottom, #000 var(--revelado), transparent calc(var(--revelado) + 35%));
+  animation: revela 0.7s var(--curva) backwards;
+}
+@keyframes revela {
+  from {
+    --revelado: -35%;
+    translate: 0 6px;
+  }
+}
+
+/* 34. Peça por peça: `--i` é a ordem de cada uma. */
+.em-ordem {
+  animation: em-ordem 0.42s var(--curva) calc(var(--i, 0) * 55ms) backwards;
+}
+/* A mesma entrada para os filhos de uma lista, sem numerar um a um. */
+.filhos-em-ordem > * {
+  animation: em-ordem 0.42s var(--curva) calc(var(--i, 8) * 55ms) backwards;
+}
+.filhos-em-ordem > :nth-child(1) { --i: 0; }
+.filhos-em-ordem > :nth-child(2) { --i: 1; }
+.filhos-em-ordem > :nth-child(3) { --i: 2; }
+.filhos-em-ordem > :nth-child(4) { --i: 3; }
+.filhos-em-ordem > :nth-child(5) { --i: 4; }
+.filhos-em-ordem > :nth-child(6) { --i: 5; }
+.filhos-em-ordem > :nth-child(7) { --i: 6; }
+.filhos-em-ordem > :nth-child(8) { --i: 7; }
+@keyframes em-ordem {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* 39. Na fileira que rola de lado, a peça que está saindo da vista encolhe: a
+   que está inteira na tela é a maior. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .em-profundidade > * {
+      animation: profundidade linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes profundidade {
+  entry 0% {
+    scale: 0.92;
+    opacity: 0.7;
+  }
+  entry 100% {
+    scale: 1;
+    opacity: 1;
+  }
+  exit 0% {
+    scale: 1;
+    opacity: 1;
+  }
+  exit 100% {
+    scale: 0.92;
+    opacity: 0.7;
+  }
+}
+
+/* Nada disto se anima no papel. */
+@media print {
+  .revela,
+  .esmaece-x,
+  .esmaece-y {
+    mask-image: none;
+    animation: none;
+  }
+}

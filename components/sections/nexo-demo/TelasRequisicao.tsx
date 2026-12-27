@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Sparkle, X } from "@phosphor-icons/react";
+import { BotaoStatus, VER_FEITO_MS } from "@/components/ui/BotaoStatus";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
+import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
+import { depoisDoClique, ErroCampo, useErrosPacientes } from "@/components/ui/erros";
+import { interacao } from "@/lib/content";
+import { menosMovimento, sumir, useDesliza } from "@/lib/movimento";
 import { CATALOGO, CENTROS, FORNECEDORES, RCS_NA_FILA, URGENCIAS } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import {
@@ -31,8 +37,9 @@ import {
   type LinhaForm,
   type Requisicao,
 } from "@/lib/nexo-demo/regras";
+import { numeroBr } from "@/lib/numero";
 import { FilmeAprovacao } from "./FilmeAprovacao";
-import { Dado, Janela, Lista, Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, botaoMia, botaoVerde, campo, cartao, dataCurta, destaque, linque, rotulo, secao, type PropsTela, type Tom } from "./pecas";
+import { Dado, Janela, Lista, Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, botaoMia, botaoVerde, campo, cartao, dataCurta, destaque, erroTexto, linque, rotulo, secao, type PropsTela, type Tom } from "./pecas";
 
 /**
  * Telas do lado da requisição no Nexo Demo (2026-11-27): a abertura da RC
@@ -76,13 +83,39 @@ function formDoPrefill(prefill: Prefill, hoje: Date): Formulario {
   return prefill ? { ...VAZIO, linhas: prefill } : VAZIO;
 }
 
+/** A linha na tela: chave própria (com o índice, apagar a primeira reaproveitaria a segunda) e a quantidade do jeito que a pessoa escreveu. */
+type LinhaTela = { id: number; texto: string; qtd: string };
+type FormTela = Omit<Formulario, "linhas"> & { linhas: LinhaTela[] };
+let ultimaChave = 0;
+const linhaNova = (l: LinhaForm): LinhaTela => ({ id: ++ultimaChave, texto: l.texto, qtd: Number.isNaN(l.qtd) ? "" : String(l.qtd) });
+const naTela = (f: Formulario): FormTela => ({ ...f, linhas: f.linhas.map(linhaNova) });
+function qtdDe(texto: string): number {
+  const n = numeroBr(texto);
+  return n !== null && Number.isInteger(n) ? n : Number.NaN;
+}
+const semChave = (f: FormTela): Formulario => ({ ...f, linhas: f.linhas.map((l) => ({ texto: l.texto, qtd: qtdDe(l.qtd) })) });
+
+/** As escolhas em pílula: o destaque desliza até a escolhida. */
+const pilulas = "desliza flex flex-wrap gap-2 [--destaque-recuo:-1px] [--destaque-sombra:inset_0_0_0_1px_var(--accent)] [--destaque:#e8ecff]";
+const pilula = (marcada: boolean) =>
+  `cursor-pointer border px-3.5 py-1.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-accent-text ${marcada ? "border-transparent font-medium text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`;
+
 export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }: PropsTela & { prefill: Prefill; consumirPrefill: () => void }) {
   const r = t.rc;
-  const [form, setForm] = useState<Formulario>(() => formDoPrefill(prefill, hoje));
+  const [form, setForm] = useState<FormTela>(() => naTela(formDoPrefill(prefill, hoje)));
   /** Quantas vezes a MIA preencheu o pedido padrão: 0 = nenhuma. Cada vez refaz o clarão dos campos e o aviso. */
   const [vezMia, setVezMia] = useState(prefill === "padrao" ? 1 : 0);
   const [tipo, setTipo] = useState<string | null>(null);
   const [ativa, setAtiva] = useState<number | null>(null);
+  /** O que acabou de ser apagado ou trocado volta com um clique, no lugar em que aconteceu. */
+  const volta = useDesfazer();
+  const [onde, setOnde] = useState<"itens" | "form" | "rascunho" | "mia">("form");
+  const [salvo, setSalvo] = useState(false);
+  const paciente = useErrosPacientes<string>((nome, valor) =>
+    nome === "data" ? valor !== "" && valor < isoEm(hoje, 0) && r.erros.data : nome.startsWith("qtd") ? !(qtdDe(valor) >= 1 && qtdDe(valor) <= QTD_MAX) && r.erros.qtd(QTD_MAX) : valor.trim().length < 2 && r.erros.item,
+  );
+  const tipos = useDesliza<HTMLDivElement>(tipo);
+  const urgencias = useDesliza<HTMLDivElement>(form.urgencia);
   /* Quem chega com o formulário preenchido pela MIA vê o formulário, mesmo
      com uma devolução anterior guardada (antes a MIA dizia "preenchi" e a
      tela mostrava a devolução). */
@@ -98,7 +131,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
       const b = abrirBotao.current;
       if (!b) return;
       const { top, bottom } = b.getBoundingClientRect();
-      if (top < 120 || bottom > window.innerHeight - 24) b.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (top < 120 || bottom > window.innerHeight - 24) b.scrollIntoView({ block: "center", behavior: menosMovimento() ? "auto" : "smooth" });
       b.focus({ preventScroll: true });
     });
   useEffect(() => {
@@ -106,6 +139,11 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
     consumirPrefill();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao montar: o pedido da MIA vale uma vez.
   }, []);
+  useEffect(() => {
+    if (!salvo) return;
+    const fim = window.setTimeout(() => setSalvo(false), VER_FEITO_MS * 2);
+    return () => window.clearTimeout(fim);
+  }, [salvo]);
 
   if (e.rc) {
     return (
@@ -148,7 +186,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
           <button
             type="button"
             onClick={() => {
-              if (e.rascunho) setForm(e.rascunho);
+              if (e.rascunho) setForm(naTela(e.rascunho));
               setCorrigindo(true);
             }}
             className={`${botao} self-start`}
@@ -160,15 +198,38 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
     );
   }
 
-  const faltas = faltasDoForm(form, isoEm(hoje, 0));
+  const dados = semChave(form);
+  const faltas = faltasDoForm(dados, isoEm(hoje, 0));
   const emBranco = form.linhas.every((l) => l.texto.trim() === "") && !form.urgencia && !form.necessarioAte && !form.centro;
   const clarao = vezMia > 0 ? "nexo-demo-preenchido" : "";
-  const total = estimadoDoForm(form.linhas);
-  const linha = (i: number, parte: Partial<LinhaForm>) => setForm({ ...form, linhas: form.linhas.map((l, j) => (j === i ? { ...l, ...parte } : l)) });
+  const total = estimadoDoForm(dados.linhas);
+  const linha = (id: number, parte: Partial<LinhaTela>) => setForm({ ...form, linhas: form.linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)) });
+  /** Troca o formulário inteiro e, se havia algo escrito, guarda a volta. */
+  const trocar = (novo: FormTela, vez: number, lugar: typeof onde, texto: string) => {
+    if (emBranco) volta.retirar();
+    else {
+      volta.oferecer(texto, () => {
+        setForm(form);
+        setVezMia(vezMia);
+      });
+      setOnde(lugar);
+    }
+    paciente.limpar();
+    setForm(novo);
+    setVezMia(vez);
+  };
+  const remover = async (caixa: HTMLElement | null, i: number) => {
+    const tirada = form.linhas[i];
+    await sumir(caixa);
+    setForm((f) => (f.linhas.length > 1 ? { ...f, linhas: f.linhas.filter((l) => l.id !== tirada.id) } : f));
+    setOnde("itens");
+    volta.oferecer(r.removido(i + 1), () => setForm((f) => ({ ...f, linhas: [...f.linhas.slice(0, i), tirada, ...f.linhas.slice(i)] })), true);
+  };
+  const desfazer = (lugar: typeof onde) => (onde === lugar ? <Desfazer oferta={volta.oferta} retirar={volta.retirar} /> : null);
   const enviar = () => {
     if (faltas.length > 0) return;
     const valida = form.linhas.every((l) => "item" in classificar(l.texto));
-    despachar({ tipo: "abrirRc", form });
+    despachar({ tipo: "abrirRc", form: dados });
     /* Válida, a moldura leva à aprovação do gestor (Aplicativo, `despachar`). */
     if (!valida) {
       setCorrigindo(false);
@@ -184,8 +245,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
           <button
             type="button"
             onClick={() => {
-              setForm(formDoPrefill("padrao", hoje));
-              setVezMia((n) => n + 1);
+              trocar(naTela(formDoPrefill("padrao", hoje)), vezMia + 1, "mia", interacao.trocado);
               mostrarAbrir();
             }}
             className={`${botaoMia} ${destaque(emBranco)}`}
@@ -201,19 +261,30 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
           {t.mia.r.abrirPadrao}
         </p>
       ) : null}
+      {desfazer("mia")}
       {e.rascunho && !corrigindo ? (
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-fg">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-surface px-4 py-3 text-sm text-fg shadow-cartao">
           <strong className="font-semibold">{r.rascunhos}</strong>
           <span className="text-fg-muted">{e.rascunho.linhas.map((l) => l.texto || r.semDescricao).join(" · ")}</span>
-          <button type="button" onClick={() => setForm(e.rascunho!)} className={linque}>
+          <button type="button" onClick={() => trocar(naTela(e.rascunho!), 0, "rascunho", r.trocadoRascunho)} className={linque}>
             {r.retomar}
           </button>
           <span aria-hidden="true">·</span>
-          <button type="button" onClick={() => despachar({ tipo: "descartarRascunho" })} className="text-sm font-medium text-[#a1201a] hover:underline">
+          <button
+            type="button"
+            onClick={() => {
+              const antigo = e.rascunho!;
+              despachar({ tipo: "descartarRascunho" });
+              setOnde("rascunho");
+              volta.oferecer(r.descartado, () => despachar({ tipo: "salvarRascunho", form: antigo }), true);
+            }}
+            className="text-sm font-medium text-[#a1201a] hover:underline"
+          >
             {r.descartar}
           </button>
         </p>
       ) : null}
+      {desfazer("rascunho")}
       <form
         className="grid gap-5 lg:grid-cols-[1fr_300px]"
         onSubmit={(ev) => {
@@ -227,14 +298,11 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             <p className="flex items-center gap-2 text-sm font-semibold text-fg" aria-hidden="true">
               <Numero n={1} /> {r.passo1}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div ref={tipos} className={pilulas}>
               {[null, ...TIPOS].map((tp) => (
-                <label
-                  key={tp ?? "todos"}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-accent-text ${tipo === tp ? "border-accent bg-[#e8ecff] font-medium text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`}
-                >
+                <label key={tp ?? "todos"} data-aba="" data-ativa={tipo === tp ? "" : undefined} className={`rounded-full ${pilula(tipo === tp)}`}>
                   <input type="radio" name="tipo" checked={tipo === tp} onChange={() => setTipo(tp)} className="sr-only" />
-                  {tp ?? r.tipoTodos}
+                  <span>{tp ?? r.tipoTodos}</span>
                 </label>
               ))}
             </div>
@@ -249,28 +317,32 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
               const c = classificar(l.texto);
               const item = "item" in c ? itemDoCatalogo(c.item)! : null;
               const exato = item && semAcento(item.nome) === semAcento(l.texto);
-              const sugestoes = ativa === i && !exato ? buscarCatalogo(l.texto, tipo).slice(0, 5) : [];
+              const sugestoes = ativa === l.id && !exato ? buscarCatalogo(l.texto, tipo).slice(0, 5) : [];
+              const qtd = qtdDe(l.qtd);
+              const valor = item && qtd > 0 ? item.referenciaCentavos * qtd : 0;
               return (
-                <div key={i} className="flex flex-col gap-2 rounded-lg bg-bg p-3">
+                <div key={l.id} data-item="" className="em-ordem flex flex-col gap-2 rounded-lg bg-bg p-3">
                   <div className="grid grid-cols-[1fr_auto] gap-3 sm:grid-cols-[1fr_84px_70px_130px_auto]">
                     <label className="col-span-2 flex flex-col gap-1 sm:col-span-1">
                       <span className={rotulo}>
                         {r.item} <span className="sr-only">{i + 1}</span>
                       </span>
-                      <input value={l.texto} onChange={(ev) => linha(i, { texto: ev.target.value })} onFocus={() => setAtiva(i)} placeholder={r.itemPlaceholder} maxLength={120} autoComplete="off" className={campo} />
+                      <input value={l.texto} onChange={(ev) => linha(l.id, { texto: ev.target.value })} onFocus={() => setAtiva(l.id)} placeholder={r.itemPlaceholder} maxLength={120} autoComplete="off" {...paciente.campo(`texto-${l.id}`)} className={campo} />
                     </label>
                     <label className="flex flex-col gap-1">
                       <span className={rotulo}>
                         {r.qtd} <span className="sr-only">{i + 1}</span>
                       </span>
                       <input
-                        type="number"
-                        min={1}
-                        max={QTD_MAX}
                         inputMode="numeric"
-                        value={Number.isNaN(l.qtd) ? "" : l.qtd}
-                        onChange={(ev) => linha(i, { qtd: ev.target.value === "" ? Number.NaN : Math.trunc(Number(ev.target.value)) })}
-                        className={campo}
+                        autoComplete="off"
+                        maxLength={12}
+                        value={l.qtd}
+                        onChange={(ev) => linha(l.id, { qtd: ev.target.value })}
+                        {...paciente.campo(`qtd-${l.id}`)}
+                        // A quantidade já nasce com 1: sair do campo vazio também é erro.
+                        onBlur={({ target }) => depoisDoClique(() => paciente.marcar(`qtd-${l.id}`, !(qtdDe(target.value) >= 1 && qtdDe(target.value) <= QTD_MAX) && r.erros.qtd(QTD_MAX)))}
+                        className={`${campo} tabular-nums`}
                       />
                     </label>
                     <div className="flex flex-col gap-1 max-sm:hidden">
@@ -279,25 +351,32 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                     </div>
                     <div className="flex flex-col gap-1 max-sm:hidden">
                       <span className={rotulo}>{r.valor}</span>
-                      <p className={`${campo} bg-transparent tabular-nums`}>{reais(item && l.qtd > 0 ? item.referenciaCentavos * l.qtd : 0)}</p>
+                      <p className={`${campo} bg-transparent`}>
+                        <NumeroVivo valor={valor} texto={reais(valor)} />
+                      </p>
                     </div>
                     <button
                       type="button"
                       disabled={form.linhas.length === 1}
-                      onClick={() => setForm({ ...form, linhas: form.linhas.filter((_, j) => j !== i) })}
+                      onClick={(ev) => void remover(ev.currentTarget.closest<HTMLElement>("[data-item]"), i)}
                       className="mt-5 self-start rounded-lg p-2.5 text-fg-muted hover:bg-surface disabled:opacity-30"
                       aria-label={r.remover(i + 1)}
                     >
                       <X size={14} aria-hidden="true" />
                     </button>
                   </div>
+                  {["texto", "qtd"].map((c) => (
+                    <ErroCampo key={c} id={paciente.idDe(`${c}-${l.id}`)} className={erroTexto}>
+                      {paciente.erros[`${c}-${l.id}`]}
+                    </ErroCampo>
+                  ))}
                   {sugestoes.length > 0 ? (
                     <div className="flex flex-col gap-1.5">
                       <p className={rotulo}>{r.sugestoes}</p>
                       <ul className="flex flex-wrap gap-1.5">
                         {sugestoes.map((s) => (
                           <li key={s.id}>
-                            <button type="button" onClick={() => linha(i, { texto: s.nome })} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg hover:border-accent">
+                            <button type="button" onClick={() => linha(l.id, { texto: s.nome })} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg hover:border-accent">
                               {s.nome}
                             </button>
                           </li>
@@ -316,7 +395,16 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                 </div>
               );
             })}
-            <button type="button" disabled={form.linhas.length >= LINHAS_MAX} onClick={() => setForm({ ...form, linhas: [...form.linhas, { texto: "", qtd: 1 }] })} className={`${linque} self-start disabled:opacity-40`}>
+            {desfazer("itens")}
+            <button
+              type="button"
+              disabled={form.linhas.length >= LINHAS_MAX}
+              onClick={() => {
+                if (onde === "itens") volta.retirar();
+                setForm({ ...form, linhas: [...form.linhas, linhaNova({ texto: "", qtd: 1 })] });
+              }}
+              className={`${linque} self-start disabled:opacity-40`}
+            >
               {r.adicionar}
             </button>
           </div>
@@ -327,23 +415,25 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             </p>
             <fieldset className="flex flex-col gap-2">
               <legend className={rotulo}>{r.urgencia}</legend>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div ref={urgencias} className={`mt-2 ${pilulas}`}>
                 {URGENCIAS.map((u) => (
-                  <label
-                    key={u}
-                    className={`cursor-pointer rounded-lg border px-3.5 py-1.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-accent-text ${form.urgencia === u ? "border-accent bg-[#e8ecff] font-medium text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`}
-                  >
+                  <label key={u} data-aba="" data-ativa={form.urgencia === u ? "" : undefined} className={`rounded-lg ${pilula(form.urgencia === u)}`}>
                     <input type="radio" name="urgencia" value={u} checked={form.urgencia === u} onChange={() => setForm({ ...form, urgencia: u })} className="sr-only" />
-                    {u}
+                    <span>{u}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1">
-                <span className={rotulo}>{r.necessarioAte}</span>
-                <input type="date" min={isoEm(hoje, 1)} value={form.necessarioAte} onChange={(ev) => setForm({ ...form, necessarioAte: ev.target.value })} className={campo} />
-              </label>
+            <div className="grid items-start gap-3 sm:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <label className="flex flex-col gap-1">
+                  <span className={rotulo}>{r.necessarioAte}</span>
+                  <input type="date" min={isoEm(hoje, 1)} value={form.necessarioAte} onChange={(ev) => setForm({ ...form, necessarioAte: ev.target.value })} {...paciente.campo("data")} className={campo} />
+                </label>
+                <ErroCampo id={paciente.idDe("data")} className={erroTexto}>
+                  {paciente.erros.data}
+                </ErroCampo>
+              </div>
               <label className="flex flex-col gap-1">
                 <span className={rotulo}>{r.centro}</span>
                 <select value={form.centro} onChange={(ev) => setForm({ ...form, centro: ev.target.value })} className={campo}>
@@ -374,11 +464,11 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
         <aside className={`${cartao} flex flex-col gap-3 self-start lg:sticky lg:top-20`} aria-label={r.resumo}>
           <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
             <h2 className="text-sm font-semibold text-fg">{r.resumo}</h2>
-            <span className="text-base font-semibold tabular-nums text-accent">{reais(total)}</span>
+            <NumeroVivo valor={total} texto={reais(total)} className="text-base font-semibold text-accent" />
           </div>
           <dl className="flex flex-col gap-2 text-sm">
-            {form.linhas.map((l, i) => (
-              <LinhaResumo key={i} nome={r.itemN(i + 1)} valor={l.texto.trim() ? `${Number.isNaN(l.qtd) ? 0 : l.qtd} × ${l.texto.trim()}` : r.semDescricao} />
+            {dados.linhas.map((l, i) => (
+              <LinhaResumo key={form.linhas[i].id} nome={r.itemN(i + 1)} valor={l.texto.trim() ? `${Number.isNaN(l.qtd) ? 0 : l.qtd} × ${l.texto.trim()}` : r.semDescricao} />
             ))}
             <LinhaResumo nome={r.urgencia} valor={form.urgencia || "—"} />
             <LinhaResumo nome={r.necessarioAte} valor={form.necessarioAte ? dataCurta(form.necessarioAte) : "—"} />
@@ -387,9 +477,12 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
           {faltas.length > 0 ? (
             <div className="flex flex-col gap-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8a5200]">{r.faltaPreencher(faltas.length)}</p>
-              <ul className="flex flex-col gap-0.5 text-xs text-[#a1201a]">
+              {/* O que falta é só uma lista. Vermelho fica para o que está errado, e a data só conta como passada depois que a pessoa sai do campo (digitar o ano passa por 0002). */}
+              <ul className="flex flex-col gap-0.5 text-xs text-fg-muted">
                 {faltas.map((f) => (
-                  <li key={f}>{r.faltas[f]}</li>
+                  <li key={f} className={f === "dataPassada" && paciente.erros.data ? "text-[#a1201a]" : ""}>
+                    {r.faltas[f === "dataPassada" && !paciente.erros.data ? "data" : f]}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -398,20 +491,21 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             <button ref={abrirBotao} type="submit" disabled={faltas.length > 0} className={`${botao} flex-1 ${destaque(faltas.length === 0)}`}>
               {r.abrir}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setForm(VAZIO);
-                setVezMia(0);
-              }}
-              className={linque}
-            >
+            <button type="button" onClick={() => trocar(naTela(VAZIO), 0, "form", interacao.apagado)} className={linque}>
               {r.limpar}
             </button>
           </div>
-          <button type="button" onClick={() => despachar({ tipo: "salvarRascunho", form })} className={`${botaoLinha} !py-2`}>
-            {r.salvarRascunho}
-          </button>
+          {desfazer("form")}
+          <BotaoStatus
+            type="button"
+            estado={salvo ? "feito" : "parado"}
+            textos={{ parado: r.salvarRascunho, enviando: r.salvarRascunho, feito: r.rascunhoSalvo }}
+            onClick={() => {
+              despachar({ tipo: "salvarRascunho", form: dados });
+              setSalvo(true);
+            }}
+            className={`${botaoLinha} !py-2 disabled:!opacity-100`}
+          />
         </aside>
       </form>
     </>
@@ -557,11 +651,11 @@ export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
           <Vazio>{q.vazio}</Vazio>
         </div>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="filhos-em-ordem grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visiveis.map((r) => {
             const codigo = codigoRc(r.numero || undefined);
             return (
-              <li key={codigo} className={`${cartao} flex flex-col gap-2.5 ${r.sua ? "!border-accent" : ""}`}>
+              <li key={codigo} data-cartao="" className={`${cartao} flex flex-col gap-2.5 ${r.sua ? "!border-accent" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs text-fg-muted">{codigo}</span>
                   <Selo tom={TOM_STATUS[r.status]}>{q.status[r.status]}</Selo>
@@ -685,7 +779,7 @@ export function TelaAprovacoes({
   const aprovarSelecao = () => {
     despachar({ tipo: "aprovarSelecao" });
     /* Sem animação não há o que assistir: vai direto ao resumo, como antes. */
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) ir("fecho");
+    if (menosMovimento()) ir("fecho");
     else setFilme({ tipo: "oc", rever: false, fim: false });
   };
   const selecaoPendente = e.selecaoEnviada && !e.ocGerada;
@@ -722,7 +816,7 @@ export function TelaAprovacoes({
           <p className="text-xs text-fg-muted">{a.selecoesSub}</p>
         </div>
         {selecaoPendente && e.rc ? (
-          <div className="flex flex-col gap-3 rounded-lg border border-line p-4">
+          <div className="flex flex-col gap-3 rounded-lg bg-bg p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-fg">{codigoRfq()}</span>
               <Selo tom="ambar">{t.minhas.cadeiaPassos.pendente}</Selo>
@@ -767,7 +861,7 @@ export function TelaAprovacoes({
       <section className={`${cartao} flex flex-col gap-3`}>
         <h2 className="text-sm font-semibold text-fg">{a.rcs}</h2>
         {rcPendente && e.rc ? (
-          <div className="flex flex-col gap-3 rounded-lg border border-line p-4">
+          <div className="flex flex-col gap-3 rounded-lg bg-bg p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-fg">{codigoRc()}</span>
               <Selo tom="ambar">{t.minhas.cadeiaPassos.pendente}</Selo>

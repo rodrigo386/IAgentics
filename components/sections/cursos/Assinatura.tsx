@@ -58,7 +58,7 @@ export function CursosAssinar() {
             {t.whatsapp.texto}
           </a>
         </div>
-        <div className="border border-line bg-surface p-6 sm:p-8 lg:col-span-6 lg:col-start-7">
+        <div className="bg-surface p-6 shadow-cartao sm:p-8 lg:col-span-6 lg:col-start-7">
           <AssinaturaForm />
         </div>
       </div>

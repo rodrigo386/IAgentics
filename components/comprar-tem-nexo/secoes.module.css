@@ -6,7 +6,7 @@
 .fecho h2 { max-width: 13em; font-size: clamp(38px, 5.9cqw, 112px); letter-spacing: -0.024em; line-height: 1.04; }
 .convite { display: flex; align-items: center; gap: 20px 32px; margin-top: clamp(28px, 5svh, 52px); }
 .convite p { max-width: 27em; color: var(--texto); }
-.botao { flex: none; display: flex; align-items: center; min-height: 64px; padding-inline: 34px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; transition: background-color 0.2s; }
+.botao { flex: none; display: flex; align-items: center; min-height: 64px; padding-inline: 34px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
 .botao:hover { background: var(--tinta); }
 .clientes { margin-top: clamp(64px, 12svh, 128px); }
 .clientes p { color: var(--mudo); }
@@ -43,9 +43,9 @@
 
 /* Aqui o arquivo fechado continua legível, riscado: é o par do que entrou. */
 .sai > span { max-width: 100%; }
-:global([data-anima]) .troca.troca .sai > span { scale: 1; opacity: 1; transition: background-color 0.25s linear 0.55s, color 0.25s linear 0.55s, border-color 0.25s linear 0.55s; }
-:global([data-anima]) .troca[data-visto] .sai > span { background: transparent; border-color: transparent; color: var(--mudo); padding-left: 0; text-decoration: line-through; text-decoration-thickness: 1.5px; }
-:global([data-anima]) .troca[data-visto] .sai i { background: var(--violeta); scale: 0; transition: scale 0.25s cubic-bezier(0.6, 0, 0.8, 0.4) 0.5s; }
+:global([data-anima]) .troca.troca .sai > span { scale: 1; opacity: 1; text-decoration: line-through transparent; text-decoration-thickness: 1.5px; transition: background-color 0.25s linear 0.55s, color 0.25s linear 0.55s, border-color 0.25s linear 0.55s, text-decoration-color 0.25s linear 0.55s, padding-left 0.35s var(--mola) 0.55s; }
+:global([data-anima]) .troca[data-visto] .sai > span { background: transparent; border-color: transparent; color: var(--mudo); padding-left: 0; text-decoration-color: var(--mudo); }
+:global([data-anima]) .troca[data-visto] .sai i { background: var(--violeta); scale: 0; transition: scale 0.25s var(--mola) 0.5s; }
 
 /* ---------- o que muda ---------- */
 .mudanca { container-type: inline-size; background: var(--azul); }
@@ -78,7 +78,8 @@
 .perguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; list-style: none; cursor: pointer; }
 .perguntas summary::-webkit-details-marker { display: none; }
 .perguntas h3 { font-size: clamp(20px, 2cqw, 32px); font-weight: 520; letter-spacing: -0.012em; line-height: 1.24; }
-.perguntas i { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--violeta); transition: background-color 0.2s, color 0.2s; }
+.perguntas i { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--violeta); transition: background-color 0.2s, color 0.2s, scale 0.26s var(--mola); }
+.perguntas summary:active i { scale: 0.92; }
 .perguntas i svg { width: 28px; height: 28px; rotate: 45deg; transition: rotate 0.35s var(--mola); }
 .perguntas summary:hover i, .perguntas [open] i { background: var(--violeta); color: #fff; }
 .perguntas [open] i svg { rotate: 0deg; }

@@ -50,7 +50,7 @@ export function SecaoFaq({
                   <span>{item.pergunta}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-line-strong text-fg transition-colors duration-200 group-hover:border-fg"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-control border border-line-strong text-fg transition-[color,border-color,scale] duration-200 group-hover:border-fg in-[summary:active]:scale-90"
                   >
                     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="faq-seta">
                       <path d="M4 6.5L8 10.5L12 6.5" vectorEffect="non-scaling-stroke" />

@@ -45,7 +45,7 @@ export function NexoAssurance() {
           <Reveal className="lg:col-span-6 lg:self-center">
             <div className="grid grid-cols-1 items-center gap-4 border-t border-current/20 py-8 sm:grid-cols-[9rem_1fr] sm:gap-8 sm:py-10">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-60">Plataforma</span>
-              <div className="selo-plataforma flex items-center justify-center border border-line bg-brand-paper px-8 py-10 shadow-[0_8px_30px_rgb(123_94_237/0.12)] sm:py-12">
+              <div className="selo-plataforma flex items-center justify-center bg-brand-paper px-8 py-10 shadow-[0_8px_30px_rgb(123_94_237/0.12)] sm:py-12">
                 <Image src={dm.src} alt={dm.name} width={dm.w} height={dm.h} className="max-h-14 w-auto object-contain sm:max-h-20" />
               </div>
             </div>
@@ -54,10 +54,10 @@ export function NexoAssurance() {
               {/* 50/50 na largura toda: selos soltos deixavam um buraco à direita,
                   desalinhado com a prancha do DM acima. */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="flex items-center justify-center border border-line bg-brand-paper px-6 py-5">
+                <div className="flex items-center justify-center bg-brand-paper px-6 py-5 shadow-cartao">
                   <Image src={iso.src} alt={iso.name} width={iso.w} height={iso.h} className="h-20 w-auto object-contain sm:h-24" />
                 </div>
-                <div className="flex items-center justify-center border border-line bg-brand-paper px-6 py-5">
+                <div className="flex items-center justify-center bg-brand-paper px-6 py-5 shadow-cartao">
                   <Image src={itil.src} alt={itil.name} width={itil.w} height={itil.h} className="h-11 w-auto object-contain sm:h-14" />
                 </div>
               </div>

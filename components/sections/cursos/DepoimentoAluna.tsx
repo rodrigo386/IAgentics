@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Quotes } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/ui/Reveal";
+import { borrao } from "@/lib/borroes";
 import { cursos } from "@/lib/content";
 
 /**
@@ -63,6 +64,7 @@ export function DepoimentoAluna() {
               width={400}
               height={400}
               sizes="(min-width: 1024px) 176px, 144px"
+              {...borrao(t.foto)}
               className="size-32 shrink-0 border-2 border-accent-on/80 object-cover sm:size-36 lg:size-44"
             />
             <figcaption>

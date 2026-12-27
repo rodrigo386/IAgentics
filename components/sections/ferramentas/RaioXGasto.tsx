@@ -1,11 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { DownloadSimple } from "@phosphor-icons/react";
-import { ferramentas } from "@/lib/content";
+import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
+import { ErroCampo } from "@/components/ui/erros";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
+import { ferramentas, interacao } from "@/lib/content";
+import { tremer } from "@/lib/movimento";
 import { LIMITE_LINHAS, analisar, lerLinhas, type Analise, type Classe, type Colunas, type Grupo } from "@/lib/ferramentas/gasto";
 import { pct, reais } from "@/lib/reforma";
-import { botao, botaoLinha, campo, rotulo } from "./Molde";
+import { botao, botaoLinha, campoLongo, cartao, rotulo } from "./Molde";
 
 const t = ferramentas.raioX;
 const MOSTRAR = 15;
@@ -46,7 +50,9 @@ function BarraClasses({ resumo }: { resumo: Analise["porClasseFornecedor"] }) {
               <span className={`size-2.5 ${COR[c]}`} aria-hidden="true" />
               {t.resultado.classes[c]}
             </dt>
-            <dd className="font-mono text-lg font-medium tabular-nums text-fg">{p1(resumo[c].parte)}</dd>
+            <dd className="font-mono text-lg font-medium tabular-nums text-fg">
+              <NumeroVivo valor={resumo[c].parte} texto={p1(resumo[c].parte)} />
+            </dd>
             <dd className="text-xs text-fg-muted">{resumo[c].quantidade.toLocaleString("pt-BR")}</dd>
           </div>
         ))}
@@ -57,6 +63,8 @@ function BarraClasses({ resumo }: { resumo: Analise["porClasseFornecedor"] }) {
 
 function Tabela({ grupos, titulo, arquivo }: { grupos: Grupo[]; titulo: string; arquivo: string }) {
   const c = t.resultado.colunasTabela;
+  /* A lista para nos 15 maiores. Uma linha a mais, sumindo, mostra que ela continua no CSV. */
+  const temMais = grupos.length > MOSTRAR;
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-end gap-3">
@@ -65,7 +73,7 @@ function Tabela({ grupos, titulo, arquivo }: { grupos: Grupo[]; titulo: string; 
           {t.resultado.baixar}
         </button>
       </div>
-      <div className="overflow-x-auto">
+      <div className="esmaece-x overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-left text-sm">
           <caption className="sr-only">{titulo}</caption>
           <thead>
@@ -78,8 +86,8 @@ function Tabela({ grupos, titulo, arquivo }: { grupos: Grupo[]; titulo: string; 
             </tr>
           </thead>
           <tbody>
-            {grupos.slice(0, MOSTRAR).map((g, i) => (
-              <tr key={g.nome} className="border-b border-line">
+            {grupos.slice(0, MOSTRAR + 1).map((g, i) => (
+              <tr key={g.nome} aria-hidden={i === MOSTRAR || undefined} className={i === MOSTRAR ? "opacity-30 [mask-image:linear-gradient(#000,transparent)]" : "border-b border-line"}>
                 <td className="py-2 pr-4 font-mono tabular-nums text-fg-muted">{i + 1}</td>
                 <th scope="row" className="max-w-[28ch] truncate py-2 pr-4 font-medium text-fg">
                   {g.nome}
@@ -98,7 +106,7 @@ function Tabela({ grupos, titulo, arquivo }: { grupos: Grupo[]; titulo: string; 
           </tbody>
         </table>
       </div>
-      {grupos.length > MOSTRAR ? <p className="text-sm text-fg-muted">{t.resultado.mostrando(MOSTRAR, grupos.length)}</p> : null}
+      {temMais ? <p className="text-sm text-fg-muted">{t.resultado.mostrando(MOSTRAR, grupos.length)}</p> : null}
     </div>
   );
 }
@@ -107,6 +115,10 @@ export function RaioXGasto() {
   const [texto, setTexto] = useState("");
   const [estado, setEstado] = useState<Estado>(null);
   const arquivo = useRef<HTMLInputElement>(null);
+  const area = useRef<HTMLTextAreaElement>(null);
+  const idErro = useId();
+  const { oferta, oferecer, retirar } = useDesfazer();
+  const erro = estado && "erro" in estado ? estado.erro : null;
 
   function rodar(origem: string) {
     const l = lerLinhas(origem);
@@ -114,20 +126,33 @@ export function RaioXGasto() {
       const msg =
         l.erro === "vazio" ? t.erros.vazio : l.erro === "limite" ? t.erros.limite(LIMITE_LINHAS) : l.erro === "sem_valor" ? t.erros.semValor : l.faltam.map((f) => t.erros[f]).join(" ");
       setEstado({ erro: msg });
+      if (erro) tremer(area.current);
+      area.current?.focus();
       return;
     }
     setEstado({ analise: analisar(l.linhas), colunas: l.colunas, descartadas: l.descartadas });
   }
 
+  /** Limpar e trocar pelo exemplo acontecem na hora; o relatório colado volta com um clique. */
+  function guardar(frase: string) {
+    if (!texto.trim() || texto === t.exemplos.produtos || texto === t.exemplos.servicos) return retirar();
+    oferecer(frase, () => {
+      setTexto(texto);
+      setEstado(estado);
+    });
+  }
+
   async function lerArquivo(f: File | undefined) {
     if (!f) return;
     const conteudo = await f.text();
+    guardar(interacao.trocadoArquivo);
     setTexto(conteudo);
     rodar(conteudo);
     if (arquivo.current) arquivo.current.value = "";
   }
 
   function usar(exemplo: string) {
+    guardar(interacao.trocado);
     setTexto(exemplo);
     rodar(exemplo);
   }
@@ -144,10 +169,26 @@ export function RaioXGasto() {
           </h2>
           <p className="max-w-[70ch] leading-relaxed text-fg-muted">{t.entrada.instrucao}</p>
         </div>
-        <label className="flex flex-col gap-1.5">
-          <span className={rotulo}>{t.entrada.colar}</span>
-          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={8} spellCheck={false} className={`${campo} font-mono text-sm`} />
-        </label>
+        <div className="flex flex-col gap-1.5">
+          <label className="flex flex-col gap-1.5">
+            <span className={rotulo}>{t.entrada.colar}</span>
+            <textarea
+              ref={area}
+              value={texto}
+              onChange={(e) => {
+                retirar();
+                setTexto(e.target.value);
+                if (erro) setEstado(null);
+              }}
+              rows={8}
+              spellCheck={false}
+              aria-invalid={Boolean(erro)}
+              aria-describedby={erro ? idErro : undefined}
+              className={`${campoLongo} font-mono text-sm`}
+            />
+          </label>
+          <ErroCampo id={idErro}>{erro ?? undefined}</ErroCampo>
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" className={botao}>
             {t.entrada.analisar}
@@ -162,16 +203,12 @@ export function RaioXGasto() {
           <button type="button" onClick={() => usar(t.exemplos.servicos)} className={botaoLinha}>
             {t.entrada.exemploServicos}
           </button>
-          <button type="button" onClick={() => { setTexto(""); setEstado(null); }} className="text-sm text-fg-muted underline underline-offset-4 hover:text-fg">
+          <button type="button" onClick={() => { guardar(interacao.apagado); setTexto(""); setEstado(null); }} className="text-sm text-fg-muted underline underline-offset-4 hover:text-fg">
             {t.entrada.limpar}
           </button>
         </div>
+        <Desfazer oferta={oferta} retirar={retirar} />
         <p className="text-sm text-fg-muted">{t.entrada.limite(LIMITE_LINHAS)}</p>
-        {estado && "erro" in estado ? (
-          <p role="alert" className="border border-line-strong bg-surface p-4 text-fg">
-            {estado.erro}
-          </p>
-        ) : null}
       </form>
 
       {a && estado && "analise" in estado ? (
@@ -180,14 +217,16 @@ export function RaioXGasto() {
 
           <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
-              [r.indicadores.total, reais(a.total)],
-              [r.indicadores.linhas, a.linhas.toLocaleString("pt-BR")],
-              [r.indicadores.fornecedores, a.fornecedores.length.toLocaleString("pt-BR")],
-              [r.indicadores.itens, a.temItem ? a.itens.length.toLocaleString("pt-BR") : "—"],
-            ].map(([rot, v]) => (
-              <div key={rot} className="flex flex-col-reverse gap-1 border-t-2 border-accent pt-3">
+              { rot: r.indicadores.total, valor: a.total, texto: reais(a.total) },
+              { rot: r.indicadores.linhas, valor: a.linhas },
+              { rot: r.indicadores.fornecedores, valor: a.fornecedores.length },
+              { rot: r.indicadores.itens, valor: a.itens.length, texto: a.temItem ? undefined : "—" },
+            ].map(({ rot, valor, texto: escrito }, i) => (
+              <div key={rot} className="em-ordem flex flex-col-reverse gap-1 border-t-2 border-accent pt-3" style={{ "--i": i } as React.CSSProperties}>
                 <dt className="text-sm text-fg-muted">{rot}</dt>
-                <dd className="font-mono text-xl font-medium tabular-nums text-fg sm:text-2xl">{v}</dd>
+                <dd className="font-mono text-xl font-medium tabular-nums text-fg sm:text-2xl">
+                  <NumeroVivo valor={valor} texto={escrito} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -211,7 +250,7 @@ export function RaioXGasto() {
             <Tabela grupos={a.fornecedores} titulo={r.curvaFornecedor} arquivo="curva-abc-fornecedores.csv" />
           </section>
 
-          <section className="flex flex-col gap-3 border border-line bg-surface p-6">
+          <section className={`${cartao} flex flex-col gap-3 p-6`}>
             <h3 className="text-xl font-medium tracking-[-0.02em] text-fg">{r.cauda.titulo}</h3>
             <p className="max-w-[70ch] leading-relaxed text-fg">
               {a.cauda.quantidade > 0 ? r.cauda.texto(a.cauda.quantidade, p1(a.cauda.proporcao), p1(a.cauda.parte)) : r.cauda.sem}
@@ -234,7 +273,7 @@ export function RaioXGasto() {
                 ) : (
                   <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {a.itensEmVariosFornecedores.map((i) => (
-                      <li key={i.item} className="flex flex-col gap-3 border border-line p-5">
+                      <li key={i.item} className={`${cartao} flex flex-col gap-3 p-5`}>
                         <div className="flex items-start justify-between gap-3">
                           <span className="font-medium text-fg">{i.item}</span>
                           {i.diferenca !== null && i.diferenca > 0 ? (

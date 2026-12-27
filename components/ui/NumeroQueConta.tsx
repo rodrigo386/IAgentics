@@ -63,7 +63,7 @@ export function NumeroQueConta({ valor, sufixo = "%", className = "" }: { valor:
           {valor}
           {sufixo}
         </span>
-        <span aria-hidden="true" data-contagem>
+        <span aria-hidden="true" data-contagem className="tabular-nums">
           {mostrado}
           {sufixo}
         </span>

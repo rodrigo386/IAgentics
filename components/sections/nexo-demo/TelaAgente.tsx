@@ -2,6 +2,8 @@
 
 import { ArrowRight, Check, Robot, Sparkle } from "@phosphor-icons/react";
 import { useState } from "react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
+import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
 import { COMPRAS_AGENTE, FORNECEDORES, type CompraAgente } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { esperaDecisao, nomeDaCompra, pedidoDaCompra, situacaoDe, totalDaCompra, type SituacaoAgente } from "@/lib/nexo-demo/agentes";
@@ -46,7 +48,7 @@ export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: ()
       </div>
       <section className={`${cartao} flex flex-col gap-3`}>
         <h2 className="text-sm font-semibold text-fg">{a.recorrentes(COMPRAS_AGENTE.length)}</h2>
-        <div className="-mx-5 overflow-x-auto px-5">
+        <div className="esmaece-x -mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
               <tr>
@@ -107,10 +109,20 @@ export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: ()
 
 /** As compras do agente, com a linha do tempo e a decisão. Quem espera a pessoa vem primeiro. */
 export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despachar">) {
+  /** Reprovar acontece na hora; a volta fica na própria compra até a pessoa decidir outra. */
+  const volta = useDesfazer();
+  const [reprovada, setReprovada] = useState<string | null>(null);
+  const decidir = (compra: string, decisao: "aprovada" | "reprovada") => {
+    despachar({ tipo: "decidirAgente", compra, decisao });
+    volta.retirar();
+    if (decisao === "aprovada") return;
+    setReprovada(compra);
+    volta.oferecer(a.reprovadaTexto, () => despachar({ tipo: "desfazerAgente", compra }), true);
+  };
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-fg-muted">{a.abaSub}</p>
-      <ul className="flex flex-col gap-4" aria-label={a.aba}>
+      <ul className="filhos-em-ordem flex flex-col gap-4" aria-label={a.aba}>
         {COMPRAS_AGENTE.map((c) => {
           const s = situacaoDe(c, e);
           const espera = esperaDecisao(c, e);
@@ -132,9 +144,14 @@ export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despach
                   {baixou > 0 ? ` ${a.economia(reais(baixou))}` : ""}
                 </p>
               )}
-              <div role="status" className="text-sm font-medium text-fg empty:hidden">
-                {s === "aprovada" || s === "concluida" ? a.pedido(pedidoDaCompra(c)) : s === "reprovada" ? a.reprovadaTexto : null}
-              </div>
+              {s === "reprovada" && volta.oferta && reprovada === c.id ? (
+                <Desfazer oferta={volta.oferta} retirar={volta.retirar} />
+              ) : (
+                <div role="status" className="flex items-center gap-1.5 text-sm font-medium text-fg empty:hidden">
+                  {s === "aprovada" ? <CheckDesenhado size={16} traco={3} className="shrink-0 text-[#0b6b3a]" /> : null}
+                  {s === "aprovada" || s === "concluida" ? a.pedido(pedidoDaCompra(c)) : s === "reprovada" ? a.reprovadaTexto : null}
+                </div>
+              )}
               <details className="group">
                 <summary className="cursor-pointer text-sm font-medium text-accent hover:underline">{a.verPassos}</summary>
                 <ol className="mt-3 flex flex-col gap-3 border-l-2 border-line pl-4">
@@ -148,10 +165,10 @@ export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despach
               </details>
               {espera ? (
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => despachar({ tipo: "decidirAgente", compra: c.id, decisao: "aprovada" })} className={`${botaoVerde} !py-2`} aria-label={`${a.aprovar}: ${nomeDaCompra(c)}`}>
+                  <button type="button" onClick={() => decidir(c.id, "aprovada")} className={`${botaoVerde} !py-2`} aria-label={`${a.aprovar}: ${nomeDaCompra(c)}`}>
                     {a.aprovar}
                   </button>
-                  <button type="button" onClick={() => despachar({ tipo: "decidirAgente", compra: c.id, decisao: "reprovada" })} className={`${botaoLinha} !py-2`} aria-label={`${a.reprovar}: ${nomeDaCompra(c)}`}>
+                  <button type="button" onClick={() => decidir(c.id, "reprovada")} className={`${botaoLinha} !py-2`} aria-label={`${a.reprovar}: ${nomeDaCompra(c)}`}>
                     {a.reprovar}
                   </button>
                 </div>

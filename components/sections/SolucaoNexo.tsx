@@ -25,7 +25,7 @@ export function SolucaoNexo() {
     <section id="solucoes" className="pb-24 sm:pb-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <div className="border border-line-strong">
+          <div className="shadow-cartao">
             <div className="relative isolate overflow-hidden bg-brand-ink px-6 py-10 text-white sm:px-10 sm:py-14">
               {/* Brilho violeta no canto: só textura, sem texto por trás. */}
               <div
@@ -48,14 +48,14 @@ export function SolucaoNexo() {
                 <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
                   <Link
                     href={ROTA_NEXO_DEMO}
-                    className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-6 py-3 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-brand-indigo active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-6 py-3 font-medium text-white hover:bg-brand-indigo"
                   >
                     <span className="whitespace-nowrap">{n.ctaDemo}</span>
                     <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                   <a
                     href="#contato"
-                    className="inline-flex items-center rounded-control border border-white/40 px-6 py-3 font-medium text-white transition-colors duration-200 hover:border-white active:scale-[0.98]"
+                    className="inline-flex items-center rounded-control border border-white/40 px-6 py-3 font-medium text-white hover:border-white"
                   >
                     {n.ctaContato}
                   </a>
@@ -75,7 +75,7 @@ export function SolucaoNexo() {
                     <div className="mt-auto pt-8">
                       <Link
                         href={f.href}
-                        className="group inline-flex items-center gap-2 rounded-control border border-line-strong px-6 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+                        className="group inline-flex items-center gap-2 rounded-control border border-line-strong px-6 py-3 font-medium text-fg hover:border-fg"
                       >
                         <span>{f.cta}</span>
                         <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />

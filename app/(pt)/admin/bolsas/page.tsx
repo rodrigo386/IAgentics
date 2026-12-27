@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { admin } from "@/lib/content-admin";
 import { Cartao } from "@/components/admin/Cartao";
+import { BotaoAcao } from "@/components/ui/BotaoAcao";
+import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
+import { interacao } from "@/lib/content";
 import { bolsasPorDia, bolsasPorEproc, listarInscricoes, resumoBolsas, resumoSelecao, resumoVouchers, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
 import { listarPrecoFundador } from "@/lib/assinatura/assinaturas";
 import { hojeSP } from "@/lib/assinatura/regras";
@@ -204,24 +207,20 @@ export default async function PainelBolsas({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <form action={aplicarOrdemAdmin} className="flex flex-col gap-3 border border-line bg-surface p-5">
+            <form action={aplicarOrdemAdmin} className="flex flex-col gap-3 bg-surface p-5 shadow-cartao">
               <h3 className="text-base font-medium text-fg">{s.ordem.titulo}</h3>
               <p className="text-sm text-fg-muted">{s.ordem.texto(vagasRestantes)}</p>
               {!encerradas ? (
                 <p className="text-sm text-fg-muted">{s.ordem.cedo}</p>
               ) : (
                 <>
-                  <label className="flex items-start gap-2 text-sm text-fg">
-                    <input type="checkbox" name="confirmar" required className="mt-1 size-4 accent-[var(--accent)]" />
-                    <span>{s.ordem.confirmar}</span>
-                  </label>
-                  <button type="submit" className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
-                    {s.ordem.botao}
-                  </button>
+                  {/* A ordem não se desfaz: o botão segurado é a confirmação que a ação exige. */}
+                  <input type="hidden" name="confirmar" value="on" />
+                  <BotaoSegurar className="w-fit rounded-control border border-line-strong px-4 py-2 text-sm font-medium text-fg">{s.ordem.botao}</BotaoSegurar>
                 </>
               )}
             </form>
-            <form action={enviarResultados} className="flex flex-col gap-3 border border-line bg-surface p-5">
+            <form action={enviarResultados} className="flex flex-col gap-3 bg-surface p-5 shadow-cartao">
               <h3 className="text-base font-medium text-fg">{s.resultado.titulo}</h3>
               <p className="text-sm text-fg-muted">{s.resultado.texto}</p>
               <p className="text-sm text-fg">
@@ -233,14 +232,14 @@ export default async function PainelBolsas({
               ) : !encerradas ? (
                 <p className="text-sm text-fg-muted">{s.resultado.cedo}</p>
               ) : (
-                <button type="submit" className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
+                <BotaoAcao andamento={interacao.enviando} conclusao={null} className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
                   {s.resultado.botao(sel.resultadoPendente)}
-                </button>
+                </BotaoAcao>
               )}
             </form>
           </div>
 
-          <div className="flex flex-col gap-4 border border-line bg-surface p-5">
+          <div className="flex flex-col gap-4 bg-surface p-5 shadow-cartao">
             <h3 className="text-base font-medium text-fg">{v.titulo}</h3>
             <p className="max-w-[75ch] text-sm text-fg-muted">{v.texto}</p>
             <p className="text-sm text-fg">
@@ -262,9 +261,9 @@ export default async function PainelBolsas({
                     ) : janela === "cedo" ? (
                       <p className="text-sm text-fg-muted">{v.cedo[g]}</p>
                     ) : (
-                      <button type="submit" className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
+                      <BotaoAcao andamento={interacao.enviando} conclusao={null} className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
                         {v.grupos[g].botao(aEnviar[g])}
-                      </button>
+                      </BotaoAcao>
                     )}
                   </form>
                 );
@@ -272,7 +271,7 @@ export default async function PainelBolsas({
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border border-line bg-surface p-5">
+          <div className="flex flex-col gap-3 bg-surface p-5 shadow-cartao">
             <h3 className="text-base font-medium text-fg">{t.reajuste.titulo}</h3>
             <p className="max-w-[75ch] text-sm text-fg-muted">{t.reajuste.texto}</p>
             {reajustar.length === 0 ? (
@@ -294,16 +293,11 @@ export default async function PainelBolsas({
                       <td className="py-2 pr-4 text-fg-muted">{a.email}</td>
                       <td className="py-2 pr-4 tabular-nums text-fg">{(a.precoFundadorAte ?? "").split("-").reverse().join("/")}</td>
                       <td className="py-2">
-                        {/* Dois cliques: muda a cobrança no Asaas. */}
-                        <details>
-                          <summary className="cursor-pointer text-xs underline">{t.reajuste.botao}</summary>
-                          <form action={reajustarAssinaturaAdmin} className="mt-2">
-                            <input type="hidden" name="id" value={a.id} />
-                            <button type="submit" className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">
-                              {t.reajuste.confirmar}
-                            </button>
-                          </form>
-                        </details>
+                        {/* Segurar de propósito: muda a cobrança no Asaas. */}
+                        <form action={reajustarAssinaturaAdmin}>
+                          <input type="hidden" name="id" value={a.id} />
+                          <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{t.reajuste.botao}</BotaoSegurar>
+                        </form>
                       </td>
                     </tr>
                   ))}
@@ -341,7 +335,7 @@ export default async function PainelBolsas({
             {linhas.map((l) => {
               const eproc = nomeEproc(l.eproc, l.eprocOutro);
               return (
-                <li key={l.id} className="border border-line bg-surface p-5">
+                <li key={l.id} className="bg-surface p-5 shadow-cartao">
                   <form action={salvarInscricao} className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
                     <input type="hidden" name="id" value={l.id} />
                     <div className="flex flex-col gap-2 text-sm">
@@ -403,9 +397,7 @@ export default async function PainelBolsas({
                         <span className={rotuloCampo}>{s.campos.observacao}</span>
                         <input name="observacao" maxLength={1000} defaultValue={l.observacao ?? ""} className={campo} />
                       </label>
-                      <button type="submit" className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">
-                        {s.campos.salvar}
-                      </button>
+                      <BotaoAcao className="w-fit rounded-control bg-accent px-4 py-2 text-sm font-medium text-accent-on">{s.campos.salvar}</BotaoAcao>
                     </div>
                   </form>
                 </li>

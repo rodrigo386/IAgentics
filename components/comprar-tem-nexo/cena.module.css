@@ -9,7 +9,7 @@
   background: #fff; color: var(--tinta); border: 1px solid var(--contorno); border-radius: 9px;
   font: 400 17px/1 var(--velha); letter-spacing: 0; white-space: nowrap;
   transform-origin: calc(100% - 20px) 50%;
-  transition: scale 0.32s cubic-bezier(0.6, 0, 0.8, 0.4) 0.85s, opacity 0.1s linear 1.08s;
+  transition: scale 0.32s var(--mola) 0.85s, opacity 0.1s linear 1.08s;
 }
 .arquivo > span:not(:global(.so-leitor)) { overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
 .arquivo i { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; transition: background-color 0.1s linear 0.7s; }

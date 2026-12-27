@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { borrao } from "@/lib/borroes";
 import { cursos } from "@/lib/content";
 import { BASE_TRILHAS, dadosDaTrilha } from "@/lib/cursos-trilhas";
 
@@ -39,7 +40,7 @@ export function PaginaTrilha({ slug }: { slug: string }) {
           </p>
           <a
             href="/cursos#assinar"
-            className="mt-8 inline-block rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-colors hover:bg-accent-hover active:translate-y-px"
+            className="mt-8 inline-block rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
           >
             {cursos.assinatura.cta}
           </a>
@@ -57,7 +58,7 @@ export function PaginaTrilha({ slug }: { slug: string }) {
               <li key={c.nome}>
                 {/* Capa decorativa: o nome e o professor estão em texto logo abaixo. */}
                 <div className="relative aspect-[306/466] overflow-hidden rounded-[10px] bg-brand-ink">
-                  <Image src={c.capa} alt="" fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 45vw" className="object-cover" />
+                  <Image src={c.capa} alt="" fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 45vw" {...borrao(c.capa)} className="object-cover" />
                 </div>
                 <h3 className="mt-3 text-base font-medium leading-snug text-fg">{c.nome}</h3>
                 <p className="mt-1 text-sm text-fg-muted">{c.emBreve ? cursos.vitrine.emBreve : c.professor}</p>

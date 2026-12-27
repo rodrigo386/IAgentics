@@ -1,5 +1,6 @@
 /* A base da página "Comprar tem Nexo". Vale só para o layout raiz dela: nada
-   daqui alcança o site, e nada do site (globals.css, Tailwind) chega aqui.
+   daqui alcança o site, e do site só chega app/interacao.css (o aperto do
+   botão, a tremida do erro, o andamento), nunca o globals.css nem o Tailwind.
 
    DOIS MUNDOS. Do lado de fora, cinza, janela e letra de planilha. Do lado de
    dentro, as cores da marca diluídas em branco, cantos redondos e a letra que

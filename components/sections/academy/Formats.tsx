@@ -60,7 +60,7 @@ export function AcademyFormats() {
                     onClick={() => setAtivo(i)}
                     onPointerEnter={() => setAtivo(i)}
                     onFocus={() => setAtivo(i)}
-                    className="absolute inset-0 z-10 h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-text"
+                    className="sem-aperto absolute inset-0 z-10 h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-text"
                   />
                   <h4
                     className={`format-name pointer-events-none block py-1 text-[min(13vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.045em] transition-colors duration-300 motion-reduce:transition-none sm:text-[min(11vw,6rem)] lg:text-[min(7vw,7rem)] ${

@@ -7,6 +7,7 @@ import { NexoFluxoCompras } from "@/components/sections/nexo/FluxoCompras";
 import { NexoDemoFaixa } from "@/components/sections/nexo/DemoFaixa";
 import { NexoAssurance } from "@/components/sections/nexo/Assurance";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
+import { borrao } from "@/lib/borroes";
 import { nexo } from "@/lib/content";
 import { VideoVitrine } from "@/components/ui/VideoVitrine";
 import posterCapa from "@/public/nexo/nexo-capa-v3-poster.jpg";
@@ -152,7 +153,7 @@ export function PaginaCompras() {
             {g.titulo[0]} <span className="text-brand-periwinkle">{g.titulo[1]}</span>
           </h2>
           <p className="mt-8 max-w-[56ch] text-xl leading-relaxed text-white/80">{g.texto}</p>
-          <div className="mt-14 overflow-x-auto">
+          <div className="esmaece-x mt-14 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/30">
@@ -263,7 +264,7 @@ export function PalcoTelas({ itens, defasagem = 0 }: { itens: readonly { tela: s
         const tela = t.telas[i.tela as ChaveTela];
         return (
           <div key={i.tela} className="palco-tela absolute inset-0" style={{ animationDelay: `${n * 3 - 0.4 + defasagem}s`, opacity: n === 0 ? 1 : 0 }}>
-            <Image src={tela.src} alt="" width={tela.w} height={tela.h} sizes="(min-width: 768px) 50vw, 100vw" priority={n === 0} className="absolute inset-0 size-full object-cover object-left-top" />
+            <Image src={tela.src} alt="" width={tela.w} height={tela.h} sizes="(min-width: 768px) 50vw, 100vw" priority={n === 0} {...borrao(tela.src)} className="absolute inset-0 size-full object-cover object-left-top" />
             <span className="absolute bottom-3 left-3 bg-brand-ink/85 px-3 py-1.5 text-xs font-medium tracking-wide text-white">{i.rotulo}</span>
           </div>
         );

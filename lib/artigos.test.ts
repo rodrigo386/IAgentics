@@ -193,7 +193,7 @@ describe("renderização de markdown", () => {
   it("embrulha tabela em contêiner que rola sozinho", () => {
     /* Sem o wrapper, tabela larga empurra a página inteira no celular. */
     const html = renderizarMarkdown("| a | b |\n|---|---|\n| 1 | 2 |");
-    expect(html).toContain('<div class="artigo-tabela"><table>');
+    expect(html).toContain('<div class="artigo-tabela esmaece-x"><table>');
     expect(html).toContain("</table></div>");
   });
 

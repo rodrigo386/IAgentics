@@ -179,6 +179,18 @@ test("o formulário traz o aviso de LGPD e o rodapé traz CNPJ, endereço e e-ma
   await expect(page.locator("#contato form").getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/en/privacy");
 });
 
+/* O erro que aparece ao sair do campo empurra a tela. Mostrado antes de o clique
+   terminar, ele tirava o botão de baixo do cursor e o envio se perdia
+   (2026-12-27). O `delay` é o tempo do dedo no botão. */
+test("sair do e-mail inválido direto para o botão não perde o clique", async ({ page }) => {
+  await page.goto("/");
+  const form = page.locator("#contato form");
+  await form.getByLabel("E-mail corporativo").fill("ana@");
+  await form.getByRole("button", { name: "Vamos conversar" }).click({ delay: 120 });
+  await expect(form.getByText("Informe um e-mail válido.")).toBeVisible();
+  await expect(form.getByText("Informe seu nome.")).toBeVisible();
+});
+
 /* A legenda do selo quebrava palavra por palavra na coluna estreita do rodapé
    (reunião de revisão do site, 2026-12-16). Em 768 px ela tem largura de frase. */
 test("a coluna de credenciais do rodapé não espreme a legenda", async ({ page }) => {

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, EnvelopeSimple, X } from "@phosphor-icons/react";
+import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
+import { menosMovimento } from "@/lib/movimento";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { FILME_APROVACAO_MS, RITMO_FILME, alcadaDe, codigoRc, codigoRfq, economiaCentavos, estimadoCentavos, itemDoCatalogo, ordensDeCompra, reais, totalSelecionado, type Estado } from "@/lib/nexo-demo/regras";
 import { Selo, TOM_URGENCIA, botaoLinha, rotulo, secao } from "./pecas";
@@ -25,7 +27,7 @@ const f = t.aprovacoes.filme;
 const CENA = { aprova: 2500, depois: 5300 } as const;
 
 export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { tipo: "rc" | "oc"; e: Estado; nome: string; hoje: Date; aoFim?: () => void; pular?: () => void; fechar?: () => void }) {
-  const [parado] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [parado] = useState(menosMovimento);
   const [ms, setMs] = useState(0);
   const fim = useRef(aoFim);
   fim.current = aoFim;
@@ -70,7 +72,7 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
       <div className="flex flex-col gap-3">
         <p className={rotulo}>{t.cotacoes.filme.caixa}</p>
         {ms < 350 ? null : (
-          <div className="nexo-demo-chega flex items-start gap-3 rounded-lg border border-line bg-surface p-3">
+          <div className="nexo-demo-chega flex items-start gap-3 rounded-lg bg-surface p-3 shadow-cartao">
             <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#dfe6ff] text-accent">
               <EnvelopeSimple size={16} weight="fill" />
             </span>
@@ -91,7 +93,7 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
         )}
       </div>
     ) : cena === 1 ? (
-      <div className="nexo-demo-chega flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+      <div className="nexo-demo-chega flex flex-col gap-3 rounded-lg bg-surface p-4 shadow-cartao">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-fg">{codigo}</span>
           {carimbado ? <Selo tom="verde">{f.seloAprovada}</Selo> : <Selo tom="ambar">{t.minhas.cadeiaPassos.pendente}</Selo>}
@@ -117,9 +119,9 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
     ) : (
       <ul className="flex flex-col gap-2">
         {depois.map((d, i) => (
-          <li key={d} className="nexo-demo-chega flex items-start gap-2 rounded-lg border border-line bg-surface p-3 text-sm text-fg" style={{ animationDelay: `${i * 260}ms` }}>
+          <li key={d} className="nexo-demo-chega flex items-start gap-2 rounded-lg bg-surface p-3 text-sm text-fg shadow-cartao" style={{ animationDelay: `${i * 260}ms` }}>
             <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0f8a4b] text-white">
-              <Check size={12} weight="bold" />
+              <CheckDesenhado size={13} traco={3.4} espera={i * 0.26 + 0.2} />
             </span>
             {d}
           </li>
@@ -164,13 +166,13 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
             {x.passos.map((p, i) => (
               <li key={p} className={`flex items-center gap-1.5 ${i === cena ? "font-semibold text-accent-text" : i < cena ? "text-fg" : "text-fg-muted"}`}>
                 <span className={`flex size-5 items-center justify-center rounded-full text-[11px] font-semibold ${i < cena || cena === 2 ? "bg-[#0f8a4b] text-white" : i === cena ? "bg-accent-text text-white" : "bg-[#e3e6f2] text-fg-muted"}`}>
-                  {i < cena || cena === 2 ? <Check size={12} weight="bold" /> : i + 1}
+                  {i < cena || cena === 2 ? <CheckDesenhado size={13} traco={3.4} /> : i + 1}
                 </span>
                 {p}
               </li>
             ))}
           </ol>
-          <div className="overflow-hidden rounded-lg border border-line bg-bg">
+          <div className="overflow-hidden rounded-lg bg-bg shadow-cartao">
             <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2">
               <span className="flex gap-1">
                 {[0, 1, 2].map((i) => (

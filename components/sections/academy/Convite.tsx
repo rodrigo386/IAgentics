@@ -45,7 +45,7 @@ export function AcademyConvite() {
         <Reveal className="lg:col-span-7">
           {/* Fundo tinta atrás do quadro: se a proporção do arquivo não bater
               exatamente com 16:9, a sobra lê como moldura e não como falha. */}
-          <div className="aspect-video w-full overflow-hidden border border-line bg-brand-ink">
+          <div className="aspect-video w-full overflow-hidden bg-brand-ink shadow-cartao">
             <VideoComVelocidade
               className="h-full w-full"
               src={convite.src}

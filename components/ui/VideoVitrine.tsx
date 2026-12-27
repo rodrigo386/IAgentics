@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { Pause, Play, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
+import { TrocaIcone } from "./TrocaIcone";
 
 /**
  * Vídeo de produto que toca mudo, em loop, quando entra na tela (2026-10-06,
@@ -14,8 +15,8 @@ import { Pause, Play, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
  *   2. o vídeo fica transparente por cima dela e só aparece, num fade de
  *      300ms, quando o PRIMEIRO QUADRO está pintado (evento `playing`) — nunca
  *      um retângulo preto entre a capa e o vídeo;
- *   3. sem controles nativos: dois botões discretos, com o ícone trocando em
- *      crossfade de 150ms.
+ *   3. sem controles nativos: dois botões discretos, com um ícone virando o
+ *      outro (TrocaIcone).
  *
  * As regras do AutoplayVideo continuam valendo, pelos mesmos motivos: mudo
  * sempre (autoplay com som o navegador recusa), só enquanto visível, nada sob
@@ -103,8 +104,7 @@ export function VideoVitrine({
   }
 
   const botao =
-    "relative inline-flex size-10 items-center justify-center rounded-full bg-brand-ink/70 text-brand-paper ring-1 ring-brand-paper/15 backdrop-blur-sm transition-colors duration-150 hover:bg-brand-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-  const icone = "absolute transition-opacity duration-150 motion-reduce:transition-none";
+    "relative inline-flex size-10 items-center justify-center rounded-full bg-brand-ink/70 text-brand-paper ring-1 ring-brand-paper/15 backdrop-blur-sm hover:bg-brand-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <div className={`group relative overflow-hidden bg-brand-ink ring-1 ring-line transition-[box-shadow] duration-200 hover:ring-line-strong ${className}`}>
@@ -140,13 +140,11 @@ export function VideoVitrine({
       <div className="absolute right-3 top-3 flex gap-2 sm:right-4 sm:top-4">
         {semSom ? null : (
           <button type="button" onClick={alternarSom} aria-pressed={!mudo} aria-label={mudo ? textos.ligarSom : textos.desligarSom} className={botao}>
-            <SpeakerSlash size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-100" : "opacity-0"}`} />
-            <SpeakerHigh size={18} weight="fill" aria-hidden="true" className={`${icone} ${mudo ? "opacity-0" : "opacity-100"}`} />
+            <TrocaIcone trocado={!mudo} de={<SpeakerSlash size={18} weight="fill" />} para={<SpeakerHigh size={18} weight="fill" />} />
           </button>
         )}
         <button type="button" onClick={alternarPausa} aria-label={tocando ? textos.pausar : textos.continuar} className={botao}>
-          <Pause size={18} weight="fill" aria-hidden="true" className={`${icone} ${tocando ? "opacity-100" : "opacity-0"}`} />
-          <Play size={18} weight="fill" aria-hidden="true" className={`${icone} ${tocando ? "opacity-0" : "opacity-100"}`} />
+          <TrocaIcone trocado={tocando} de={<Play size={18} weight="fill" />} para={<Pause size={18} weight="fill" />} />
         </button>
       </div>
     </div>

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, PaperPlaneRight, Play, Sparkle } from "@phosphor-icons/react";
 import { heroPalco as heroPt } from "@/lib/content";
 import { heroPalco as heroEn } from "@/lib/content-en";
+import { TrocaIcone } from "@/components/ui/TrocaIcone";
 import { useLingua } from "@/lib/lingua-cliente";
+import { useDesliza } from "@/lib/movimento";
 
 /**
  * O painel do hero da prévia (2026-12-15), no desenho da MIA dentro do Nexo
@@ -245,14 +247,7 @@ export function PainelNexo() {
     return () => clearTimeout(t);
   }, [animar, naTela, pausado, ciclo, fase, letras, visiveis, aba, rodizio, p.abas]);
 
-  const faixa = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const f = faixa.current;
-    const chip = f?.querySelector<HTMLElement>(`#aba-palco-${aba}`);
-    if (!f || !chip) return;
-    const alvo = chip.offsetLeft - (f.clientWidth - chip.offsetWidth) / 2;
-    f.scrollTo({ left: Math.max(0, alvo), behavior: animar ? "smooth" : "auto" });
-  }, [aba, animar]);
+  const faixa = useDesliza<HTMLDivElement>(aba);
 
   function completa(i: number) {
     setFase("pronto");
@@ -309,7 +304,7 @@ export function PainelNexo() {
         <div className="flex flex-col gap-3 p-3 sm:p-5">
           {/* Altura da conversa = a da aba mais alta (medida em 390, 768 e 1440 px): trocar de aba não empurra a página. */}
           {/* Os assuntos, no desenho dos chips de papel do Nexo. */}
-          <div ref={faixa} role="tablist" aria-label={p.rotulo} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 sm:gap-2">
+          <div ref={faixa} role="tablist" aria-label={p.rotulo} className="desliza esmaece-x -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 [--destaque-recuo:-1px] sm:gap-2">
             {p.abas.map((a, i) => {
               const ativa = i === aba;
               return (
@@ -318,16 +313,18 @@ export function PainelNexo() {
                   id={`aba-palco-${i}`}
                   role="tab"
                   type="button"
+                  data-aba=""
+                  data-ativa={ativa ? "" : undefined}
                   aria-selected={ativa}
                   aria-controls="painel-palco"
                   tabIndex={ativa ? 0 : -1}
                   onClick={() => escolher(i)}
                   onKeyDown={(e) => teclar(e, i)}
-                  className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-200 sm:px-3.5 sm:text-[13px] ${
-                    ativa ? "border-accent bg-accent text-white" : "border-line bg-surface text-fg hover:border-line-strong"
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[12.5px] font-medium sm:px-3.5 sm:text-[13px] ${
+                    ativa ? "border-line bg-surface text-white" : "border-line bg-surface text-fg hover:border-line-strong"
                   }`}
                 >
-                  {a.nome}
+                  <span>{a.nome}</span>
                 </button>
               );
             })}
@@ -415,7 +412,7 @@ export function PainelNexo() {
             </div>
 
             {/* O campo, como o do Nexo: a pergunta é digitada aqui antes de ir. */}
-            <div aria-hidden className="mt-3 flex items-center gap-2 rounded-xl border border-line bg-surface p-1.5">
+            <div aria-hidden className="mt-3 flex items-center gap-2 rounded-3xl border border-line bg-surface p-1.5">
               <p className={`min-h-[1.5em] min-w-0 flex-1 px-2.5 py-1.5 text-[13px] sm:text-sm ${noCampo ? "break-words" : "truncate"}`}>
                 {noCampo ? (
                   <span className="text-fg">{noCampo}</span>
@@ -437,9 +434,9 @@ export function PainelNexo() {
           type="button"
           onClick={alternarPausa}
           aria-label={pausado ? p.continuar : p.pausar}
-          className={`absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border transition-colors border-brand-ink/25 text-brand-ink hover:border-brand-ink`}
+          className={`absolute -bottom-11 right-0 flex h-8 w-8 items-center justify-center rounded-control border border-brand-ink/25 text-brand-ink hover:border-brand-ink`}
         >
-          {pausado ? <Play size={14} weight="fill" /> : <Pause size={14} weight="fill" />}
+          <TrocaIcone trocado={pausado} de={<Pause size={14} weight="fill" />} para={<Play size={14} weight="fill" />} />
         </button>
       ) : null}
     </div>

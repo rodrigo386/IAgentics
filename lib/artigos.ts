@@ -71,7 +71,7 @@ const md = new MarkdownIt({ html: true, linkify: true, typographer: false });
    checklist do DESIGN.md §9 proíbe overflow horizontal na página, e a regra
    geral é que conteúdo largo rola dentro do próprio contêiner. Feito no
    renderer porque markdown não tem como declarar um wrapper. */
-md.renderer.rules.table_open = () => '<div class="artigo-tabela"><table>';
+md.renderer.rules.table_open = () => '<div class="artigo-tabela esmaece-x"><table>';
 md.renderer.rules.table_close = () => "</table></div>";
 
 /** Markdown → HTML. Exportado para o teste conseguir exercer a renderização

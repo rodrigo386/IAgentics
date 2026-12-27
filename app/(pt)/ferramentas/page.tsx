@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { Molde } from "@/components/sections/ferramentas/Molde";
+import { Molde, cartao } from "@/components/sections/ferramentas/Molde";
+import { LinkQueExpande } from "@/components/ui/LinkQueExpande";
 import { ferramentas } from "@/lib/content";
 import { BASE_FERRAMENTAS } from "@/lib/ferramentas/rotas";
 import { ogDaPagina } from "@/lib/seo";
@@ -21,15 +21,15 @@ export default function Page() {
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {t.itens.map((i) => (
           <li key={i.id}>
-            <Link href={i.rota} className="group flex h-full flex-col gap-3 border border-line p-6 transition-colors hover:border-fg">
+            <LinkQueExpande href={i.rota} className={`group flex h-full flex-col gap-3 p-6 ${cartao}`}>
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-text">{i.etiqueta}</span>
-              <span className="text-xl font-medium tracking-[-0.02em] text-fg">{i.titulo}</span>
+              <span className="text-xl font-medium tracking-[-0.02em] text-fg transition-colors group-hover:text-accent-text">{i.titulo}</span>
               <span className="leading-relaxed text-fg-muted">{i.texto}</span>
               <span className="mt-auto inline-flex items-center gap-2 pt-2 font-medium text-fg">
                 {t.abrir}
                 <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-            </Link>
+            </LinkQueExpande>
           </li>
         ))}
       </ul>

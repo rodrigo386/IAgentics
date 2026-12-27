@@ -15,7 +15,7 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
   const c = t.cotacoes.colunas;
   const alcada = alcadaDe(totalSelecionado(e));
   return (
-    <article className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-5 sm:p-6" aria-label={`${o.titulo} ${oc.codigo}`}>
+    <article className="flex flex-col gap-5 rounded-xl bg-surface p-5 shadow-cartao sm:p-6" aria-label={`${o.titulo} ${oc.codigo}`}>
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
         <div>
           <p className={rotulo}>{o.titulo}</p>
@@ -43,7 +43,7 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
         <Dado nome={o.entrega} valor={o.entregaEm(oc.prazoDias)} />
         <Dado nome={o.centro} valor={e.rc!.centro} />
       </dl>
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
         <table className="w-full min-w-[520px] text-left text-sm">
           <thead className="bg-bg">
             <tr>

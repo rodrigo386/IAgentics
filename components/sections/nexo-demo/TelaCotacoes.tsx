@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
+import { useDesliza } from "@/lib/movimento";
 import { SEMENTES } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
@@ -88,6 +90,10 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
   const andamento = rfqs.filter((r) => !r.e.ocGerada);
   const selecionada = rfqs.find((r) => r.numero === aberta);
   const pendentes = pendentesDoAgente(e).length;
+  const abas = useDesliza<HTMLDivElement>(agente);
+  const funil = useDesliza<HTMLDivElement>(etapa);
+  const chips = useDesliza<HTMLDivElement>(chip);
+  const visoes = useDesliza<HTMLDivElement>(visao);
 
   const botaoAbrir = (r: Rfq) => {
     const acao = c.proximas[statusDaRfq(r.e)];
@@ -112,7 +118,7 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
   };
 
   const linhaRfq = (r: Rfq) => (
-    <li key={r.numero} className={`grid gap-x-4 gap-y-2.5 border-l-[3px] px-4 py-3.5 lg:grid-cols-[2.3fr_1.2fr_1.2fr_1fr_1.1fr_auto] lg:items-center ${r.sua ? "bg-[#f7f5ff]" : ""}`} style={{ borderLeftColor: COR[etapaDaRfq(r)] }}>
+    <li key={r.numero} data-cartao="" className={`grid gap-x-4 gap-y-2.5 border-l-[3px] px-4 py-3.5 lg:grid-cols-[2.3fr_1.2fr_1.2fr_1fr_1.1fr_auto] lg:items-center ${r.sua ? "bg-[#f7f5ff]" : ""}`} style={{ borderLeftColor: COR[etapaDaRfq(r)] }}>
       <div className="min-w-0">
         {titulo(r)}
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
@@ -138,7 +144,7 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
     </li>
   );
   const cartaoRfq = (r: Rfq, compacto = false) => (
-    <li key={r.numero} className={`${cartao} flex flex-col gap-2.5 !border-t-[3px] ${compacto ? "!p-3" : "!p-4"} ${r.sua ? "!border-accent" : ""}`} style={{ borderTopColor: COR[etapaDaRfq(r)] }}>
+    <li key={r.numero} data-cartao="" className={`${cartao} flex flex-col gap-2.5 !border-t-[3px] ${compacto ? "!p-3" : "!p-4"} ${r.sua ? "!border-accent" : ""}`} style={{ borderTopColor: COR[etapaDaRfq(r)] }}>
       <p className="flex flex-wrap items-center gap-1.5 text-xs text-fg-muted">
         {codigoRfq(r.numero)} {urgencia(r)} {r.sua ? <Selo tom="violeta">{c.sua}</Selo> : null}
       </p>
@@ -169,10 +175,10 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
   return (
     <>
       <TituloTela titulo={c.titulo} sub={c.resumo(andamento.length, milhoes(andamento.reduce((s, r) => s + estimado(r), 0)), Math.round(andamento.reduce((s, r) => s + r.diasAberto, 0) / Math.max(1, andamento.length)))} />
-      <div className="flex gap-1 overflow-x-auto border-b border-line" role="group" aria-label={c.titulo}>
+      <div ref={abas} className="desliza desliza-embaixo esmaece-x flex gap-1 overflow-x-auto border-b border-line" role="group" aria-label={c.titulo}>
         {[false, true].map((v) => (
-          <button key={String(v)} type="button" aria-pressed={agente === v} onClick={() => verAgente(v)} className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm ${agente === v ? "border-accent font-semibold text-accent" : "border-transparent text-fg-muted hover:text-fg"}`}>
-            {v ? t.agente.aba : t.agente.abaCotacoes}
+          <button key={String(v)} type="button" aria-pressed={agente === v} data-aba="" data-ativa={agente === v ? "" : undefined} onClick={() => verAgente(v)} className={`flex shrink-0 items-center gap-2 px-3 py-2.5 text-sm ${agente === v ? "font-semibold text-accent" : "text-fg-muted hover:text-fg"}`}>
+            <span>{v ? t.agente.aba : t.agente.abaCotacoes}</span>
             {v && pendentes > 0 ? <Selo tom="ambar">{pendentes}</Selo> : null}
           </button>
         ))}
@@ -182,28 +188,31 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
         <ComprasDoAgente e={e} despachar={despachar} />
       ) : (
         <>
-          <div role="group" aria-label={c.funilRotulo} className="flex gap-1 overflow-x-auto rounded-xl border border-line bg-[#e3e6f6] p-1">
+          {/* Canto de fora = canto de dentro (8) + o vão (4), regra 15. */}
+          <div ref={funil} role="group" aria-label={c.funilRotulo} className="desliza esmaece-x flex gap-1 overflow-x-auto rounded-[12px] bg-[#e3e6f6] p-1 [--destaque-sombra:0_1px_2px_rgb(19_23_35/0.12)] [--destaque:var(--surface)]">
             {(Object.keys(c.funil) as Etapa[]).map((x) => {
               const dela = rfqs.filter((r) => naEtapa(r, x));
               return (
-                <button key={x} type="button" aria-pressed={etapa === x} onClick={() => setEtapa(x)} className={`flex min-w-36 flex-1 flex-col gap-0.5 rounded-lg px-3 py-2.5 text-left ${etapa === x ? "bg-surface shadow-sm" : "hover:bg-white/50"}`}>
+                <button key={x} type="button" aria-pressed={etapa === x} data-aba="" data-ativa={etapa === x ? "" : undefined} onClick={() => setEtapa(x)} className={`flex min-w-36 flex-1 flex-col gap-0.5 rounded-lg px-3 py-2.5 text-left ${etapa === x ? "" : "hover:bg-white/50"}`}>
                   <span className="flex items-center gap-1.5 text-xs text-fg">
                     <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: COR[x] }} aria-hidden="true" />
                     {c.funil[x]}
                   </span>
-                  <span className={`text-2xl font-semibold tabular-nums ${etapa === x ? "text-accent" : dela.length === 0 ? "text-fg-subtle" : "text-fg"}`}>{dela.length}</span>
+                  <span className={`text-2xl font-semibold tabular-nums ${etapa === x ? "text-accent" : dela.length === 0 ? "text-fg-subtle" : "text-fg"}`}>
+                    <NumeroVivo valor={dela.length} />
+                  </span>
                   <span className="text-xs tabular-nums text-fg-muted">{dela.length === 0 ? "—" : c.estimados(milhoes(dela.reduce((s, r) => s + estimado(r), 0)))}</span>
                 </button>
               );
             })}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div ref={chips} className="desliza flex flex-wrap items-center gap-2 [--destaque-recuo:-1px] [--destaque-sombra:inset_0_0_0_1px_var(--accent)] [--destaque:#e8ecff]">
             <span className="text-xs text-fg-muted">{c.atencao}</span>
             {(Object.keys(CHIPS) as (keyof typeof CHIPS)[]).map((k) => {
               const q = rfqs.filter(CHIPS[k]).length;
               return (
-                <button key={k} type="button" aria-pressed={chip === k} onClick={() => setChip(chip === k ? null : k)} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${chip === k ? "border-accent bg-[#e8ecff] font-semibold text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`}>
-                  {c.chips[k]} <span className="font-semibold tabular-nums">{q}</span>
+                <button key={k} type="button" aria-pressed={chip === k} data-aba="" data-ativa={chip === k ? "" : undefined} onClick={() => setChip(chip === k ? null : k)} className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${chip === k ? "border-transparent font-semibold text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`}>
+                  <span>{c.chips[k]}</span> <span className="font-semibold tabular-nums">{q}</span>
                 </button>
               );
             })}
@@ -233,10 +242,10 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
             <button type="button" onClick={limpar} className={botaoLinha}>
               {c.limpar}
             </button>
-            <div role="group" aria-label={c.visoesRotulo} className="flex gap-1 rounded-lg border border-line bg-surface p-1">
+            <div ref={visoes} role="group" aria-label={c.visoesRotulo} className="desliza flex gap-1 rounded-[11px] border border-line bg-surface p-1 [--destaque:var(--fg)]">
               {(Object.keys(c.visoes) as (keyof typeof c.visoes)[]).map((v) => (
-                <button key={v} type="button" aria-pressed={visao === v} onClick={() => setVisao(v)} className={`rounded-md px-3 py-1.5 text-sm ${visao === v ? "bg-fg font-medium text-white" : "text-fg hover:bg-bg"}`}>
-                  {c.visoes[v]}
+                <button key={v} type="button" aria-pressed={visao === v} data-aba="" data-ativa={visao === v ? "" : undefined} onClick={() => setVisao(v)} className={`rounded-md px-3 py-1.5 text-sm ${visao === v ? "font-medium text-white" : "text-fg hover:bg-bg"}`}>
+                  <span>{c.visoes[v]}</span>
                 </button>
               ))}
             </div>
@@ -255,21 +264,21 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
                   </span>
                 ))}
               </div>
-              <ul className="divide-y divide-line" aria-label={c.lista}>
+              <ul className="filhos-em-ordem divide-y divide-line" aria-label={c.lista}>
                 {visiveis.map(linhaRfq)}
               </ul>
             </div>
           ) : visao === "cartoes" ? (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label={c.lista}>
+            <ul className="filhos-em-ordem grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label={c.lista}>
               {visiveis.map((r) => cartaoRfq(r))}
             </ul>
           ) : (
-            <div className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
-              <div className="grid min-w-[1060px] grid-cols-5 gap-3">
+            <div className="esmaece-x -mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">
+              <div className="filhos-em-ordem grid min-w-[1060px] grid-cols-5 gap-3">
                 {COLUNAS.map((col) => {
                   const daColuna = visiveis.filter((r) => col.includes(statusDaRfq(r.e)));
                   return (
-                    <section key={col[0]} className="flex flex-col gap-2 rounded-xl bg-[#e3e6f6] p-2" aria-label={c.status[col[0]]}>
+                    <section key={col[0]} className="flex flex-col gap-2 rounded-[20px] bg-[#e3e6f6] p-2" aria-label={c.status[col[0]]}>
                       <h2 className="flex items-center justify-between px-1 pt-1 text-xs font-semibold text-fg">
                         {c.status[col[0]]} <span className="tabular-nums text-fg-muted">{daColuna.length}</span>
                       </h2>

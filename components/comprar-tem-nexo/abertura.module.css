@@ -27,6 +27,10 @@
 
 /* ---------- topo ---------- */
 .topo { position: absolute; z-index: 3; inset: 0 0 auto; height: var(--topo); padding-inline: var(--borda); display: flex; align-items: center; justify-content: space-between; }
+/* O clique vale até o canto da tela, sem mudar o desenho. */
+.topo .logo { position: relative; --ate-cima: 16px; --ate-esquerda: var(--borda); }
+.topo nav a { position: relative; }
+.topo nav a:last-child { --ate-cima: 16px; --ate-direita: var(--borda); }
 .logo { width: 142px; height: 44px; background: currentColor; mask: url(/iagentics-lockup.png) left center / contain no-repeat; }
 .topo nav { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: 17px; font-weight: 520; }
 .topo nav a { padding-block: 10px; text-decoration: none; }
@@ -69,7 +73,7 @@
 
 .x { display: inline-grid; place-items: center; width: 0.54em; height: 0.54em; margin-inline: 0.055em 0.05em; vertical-align: middle; border-radius: 50%; background: var(--violeta); color: #fff; }
 .x svg { width: 74%; height: 74%; }
-.fora .x { cursor: pointer; animation: convidar 0.7s var(--mola) 1.5s 2; }
+.fora .x { --aperto: 0.92; cursor: pointer; animation: convidar 0.7s var(--mola) 1.5s 2; }
 @keyframes convidar { 40% { scale: 1.14; } }
 @media (hover: hover) { .fora .x:hover { background: var(--tinta); } }
 
@@ -102,6 +106,7 @@
 .titulo { flex: none; display: flex; align-items: center; height: 36px; padding-inline: 14px 8px; background: var(--barra); border-bottom: 1px solid var(--fio); }
 .titulo span { overflow: hidden; text-overflow: ellipsis; }
 .titulo i { position: relative; flex: none; margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; cursor: pointer; }
+.titulo i { --aperto: 0.88; } /* peça miúda: 3% não se vê */
 /* O alvo do clique é maior do que o desenho. */
 .titulo i::after { content: ""; position: absolute; inset: -8px; }
 .titulo i:hover { background: var(--tinta); }
@@ -122,7 +127,7 @@
 .pe { flex: none; min-height: var(--pe); display: flex; align-items: center; justify-content: space-between; gap: 24px 56px; padding-block: 12px 18px; }
 .pe p { max-width: 33em; font-size: clamp(18px, 1.5cqw, 24px); line-height: 1.44; color: var(--texto); text-wrap: pretty; }
 .acoes { flex: none; display: flex; gap: 12px; font-size: 18px; font-weight: 600; }
-.acoes > * { display: flex; align-items: center; min-height: 60px; border-radius: 99px; text-decoration: none; transition: background-color 0.2s; }
+.acoes > * { display: flex; align-items: center; min-height: 60px; border-radius: 99px; text-decoration: none; }
 .cheio { padding-inline: 30px; background: var(--violeta); color: #fff; }
 .cheio:hover { background: var(--tinta); }
 .fecharTudo { gap: 14px; padding-inline: 10px 26px; background: #fff; }
@@ -134,17 +139,21 @@
 /* A linha da compra (jornada.module.css) pousa aqui embaixo. */
 .dentro .quadro { justify-content: center; gap: clamp(20px, 6.6svh, 68px); padding-bottom: 100px; }
 .pedido label { font-size: clamp(22px, 2.4cqw, 38px); font-weight: 520; letter-spacing: -0.012em; }
-.campo { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 12px 12px clamp(20px, 2.3cqw, 36px); border-radius: 34px; background: #fff; box-shadow: var(--sombra); transition: box-shadow 0.25s; }
+.campo { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 12px 12px clamp(20px, 2.3cqw, 36px); border-radius: 46px; /* a curva do botão mais o respiro */ background: #fff; box-shadow: var(--sombra); transition: box-shadow 0.25s; }
 .campo:focus-within { box-shadow: 0 0 0 3px var(--violeta), var(--sombra); }
-.campo textarea { flex: 1; resize: none; field-sizing: content; overflow: hidden; min-width: 0; padding: 0.3em 0; font-size: clamp(22px, 2.9cqw, 46px); font-weight: 480; letter-spacing: -0.015em; line-height: 1.24; outline: none; }
+/* Quem treme é a caixa inteira. */
+.campo textarea { animation: none; flex: 1; resize: none; field-sizing: content; overflow: hidden; min-width: 0; padding: 0.3em 0; font-size: clamp(22px, 2.9cqw, 46px); font-weight: 480; letter-spacing: -0.015em; line-height: 1.24; outline: none; }
 @supports not (field-sizing: content) { .campo textarea { overflow-y: auto; } }
-.campo button { flex: none; min-width: 136px; min-height: 68px; padding-inline: 34px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 22px; font-weight: 600; transition: background-color 0.2s; }
+.campo button { flex: none; min-width: 136px; min-height: 68px; padding-inline: 34px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 22px; font-weight: 600; }
 .campo button:hover { background: var(--tinta); }
 .aviso { min-height: 1.5em; margin-top: 10px; padding-left: clamp(20px, 2.3cqw, 36px); font-weight: 560; }
+.aviso span { display: block; }
 .exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 18px; }
 .exemplos span { margin-right: 8px; color: var(--texto); }
-.exemplos button { min-height: 46px; padding: 6px 20px; border-radius: 99px; background: rgb(255 255 255 / 0.62); text-align: left; font-weight: 500; line-height: 1.25; transition: background-color 0.2s; }
+.exemplos button { min-height: 46px; padding: 6px 20px; border-radius: 99px; background: rgb(255 255 255 / 0.62); text-align: left; font-weight: 500; line-height: 1.25; }
 .exemplos button:hover { background: #fff; }
+/* O fim esmaecido é da fila que rola, no celular; aqui cortaria o contorno do foco. */
+@media (min-width: 900px) { .pedido .exemplos { mask-image: none; } }
 
 /* ---------- celular: cada janela ganha a própria linha ---------- */
 @media (max-width: 899px) {
@@ -175,7 +184,7 @@
   .fecharTudo { padding-inline: 8px 16px; font-size: min(17px, 5cqw); white-space: nowrap; }
   .fecharTudo i { width: 36px; height: 36px; }
   .dentro .quadro { padding-bottom: 84px; }
-  .campo { flex-wrap: wrap; padding: 10px; border-radius: 28px; }
+  .campo { flex-wrap: wrap; padding: 10px; border-radius: 37px; }
   .campo textarea { flex-basis: 100%; min-height: 2.9em; padding: 0.3em 0.5em; }
   .campo button { width: 100%; min-height: 54px; font-size: 20px; }
   .aviso { padding-left: 14px; }

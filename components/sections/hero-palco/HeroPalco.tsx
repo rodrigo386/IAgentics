@@ -105,14 +105,14 @@ export function HeroPalco() {
           {/* A demo é o botão principal desde 2026-12-22 (pedido do Rodrigo), depois de abrir sem cadastro. */}
           <Link
             href="/nexo/demo"
-            className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-4 py-3 text-[15px] font-medium sm:px-6 sm:text-base text-brand-paper transition-[background-color,transform] duration-200 hover:bg-brand-indigo active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-4 py-3 text-[15px] font-medium sm:px-6 sm:text-base text-brand-paper hover:bg-brand-indigo"
           >
             <span className="whitespace-nowrap">{heroPalco.ctaDemo}</span>
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <a
             href="#contato"
-            className="inline-flex items-center rounded-control border border-brand-ink/25 px-6 py-3 font-medium text-brand-ink transition-colors duration-200 hover:border-brand-ink active:scale-[0.98]"
+            className="inline-flex items-center rounded-control border border-brand-ink/25 px-6 py-3 font-medium text-brand-ink hover:border-brand-ink"
           >
             <span className="whitespace-nowrap">{cta.contact}</span>
           </a>

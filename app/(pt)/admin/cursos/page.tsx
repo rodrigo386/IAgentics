@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cartao } from "@/components/admin/Cartao";
+import { Dica } from "@/components/admin/Dica";
+import { BotaoAcao } from "@/components/ui/BotaoAcao";
+import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
+import { Desliza } from "@/components/ui/Desliza";
 import { admin } from "@/lib/content-admin";
 import { cursos as cursosTextos } from "@/lib/content";
 import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
@@ -51,30 +55,21 @@ function Acoes({ a, etapa }: { a: Assinatura; etapa: Etapa }) {
       {etapa === "liberar" ? (
         <form action={liberarAcessoAssinatura}>
           <input type="hidden" name="id" value={a.id} />
-          <button type="submit" className="w-full rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-on">
-            {s.botaoLiberar}
-          </button>
+          <BotaoAcao className="w-full rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-on">{s.botaoLiberar}</BotaoAcao>
         </form>
       ) : null}
       {etapa === "revogar" ? (
         <form action={revogarAcessoAssinatura}>
           <input type="hidden" name="id" value={a.id} />
-          <button type="submit" className="w-full rounded-control border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">
-            {s.botaoRevogar}
-          </button>
+          <BotaoAcao className="w-full rounded-control border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">{s.botaoRevogar}</BotaoAcao>
         </form>
       ) : null}
       {["pendente", "ativa", "atrasada", "falhou"].includes(a.status) ? (
-        /* Dois cliques de propósito: cancelar para a cobrança no Asaas. */
-        <details>
-          <summary className="cursor-pointer text-xs text-fg-muted underline">{s.cancelar}</summary>
-          <form action={cancelarAssinaturaAdmin} className="mt-2">
-            <input type="hidden" name="id" value={a.id} />
-            <button type="submit" className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">
-              {s.confirmarCancelar}
-            </button>
-          </form>
-        </details>
+        /* Segurar de propósito: cancelar para a cobrança no Asaas. */
+        <form action={cancelarAssinaturaAdmin}>
+          <input type="hidden" name="id" value={a.id} />
+          <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{s.cancelar}</BotaoSegurar>
+        </form>
       ) : null}
     </div>
   );
@@ -89,7 +84,7 @@ type Barra = { dia: string; partes: { valor: number; classe: string }[]; dica: s
  * Gráfico de barras do painel, em CSS puro. Os números aparecem: o valor em
  * cima de cada barra quando o período tem até 31 dias (mais que isso, as
  * barras ficam finas demais para o texto), e em qualquer período ao passar o
- * mouse ou focar a barra pelo teclado. O eixo mostra datas a cada poucos dias
+ * mouse ou focar a barra pelo teclado (a primeira dica espera, as vizinhas não). O eixo mostra datas a cada poucos dias
  * e a linha do máximo.
  */
 function GraficoBarras({ barras, rotulo }: { barras: Barra[]; rotulo: string }) {
@@ -105,8 +100,8 @@ function GraficoBarras({ barras, rotulo }: { barras: Barra[]; rotulo: string }) 
         <span className="absolute right-0 text-[10px] tabular-nums text-fg-muted" style={{ bottom: ALTURA + 2 }}>
           {t.graficos.maximo(numero.format(pico))}
         </span>
-        <div className="absolute inset-0 flex items-end gap-[3px]">
-          {barras.map((b) => {
+        <div className="dicas absolute inset-0 flex items-end gap-[3px]">
+          {barras.map((b, i) => {
             const total = totalDe(b);
             return (
               <div key={b.dia} tabIndex={0} className="group relative flex h-full flex-1 flex-col justify-end outline-none" aria-label={b.dica}>
@@ -114,14 +109,12 @@ function GraficoBarras({ barras, rotulo }: { barras: Barra[]; rotulo: string }) 
                   <span className="mb-0.5 text-center text-[10px] leading-none tabular-nums text-fg-muted">{total}</span>
                 ) : null}
                 <div className="flex flex-col-reverse">
-                  {b.partes.map((x, i) => (
-                    <div key={i} className={`w-full ${x.classe}`} style={{ height: `${(x.valor / pico) * ALTURA}px` }} />
+                  {b.partes.map((x, n) => (
+                    <div key={n} className={`w-full ${x.classe}`} style={{ height: `${(x.valor / pico) * ALTURA}px` }} />
                   ))}
                 </div>
                 {total === 0 ? <div className="h-[2px] w-full bg-line" /> : null}
-                <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-control bg-brand-ink px-2 py-1 text-[11px] text-brand-paper group-hover:block group-focus:block">
-                  {b.dica}
-                </span>
+                <Dica lugar={i} de={barras.length}>{b.dica}</Dica>
               </div>
             );
           })}
@@ -166,20 +159,22 @@ function FormFiltros({ f }: { f: Filtros }) {
   const campo = "rounded-control border border-line-strong bg-bg px-3 py-1.5 text-sm text-fg";
   const rotulo = "flex flex-col gap-1 text-xs text-fg-muted";
   return (
-    <section aria-label={t.filtros.titulo} className="flex flex-col gap-3 border border-line bg-surface p-4">
-      <nav aria-label={t.periodo} className="flex flex-wrap items-center gap-2">
+    <section aria-label={t.filtros.titulo} className="flex flex-col gap-3 bg-surface p-4 shadow-cartao">
+      <Desliza ativa={f.pronto} aria-label={t.periodo} className="flex flex-wrap items-center gap-2 [--destaque-recuo:-1px]">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">{t.periodo}</span>
         {PERIODOS.map((p) => (
           <Link
             key={p}
             href={`/admin/cursos?dias=${p}`}
             aria-current={p === f.pronto ? "page" : undefined}
-            className={`rounded-control border px-3 py-1.5 text-sm ${p === f.pronto ? "border-accent bg-accent text-accent-on" : "border-line-strong text-fg"}`}
+            data-aba=""
+            data-ativa={p === f.pronto ? "" : undefined}
+            className={`rounded-control border px-3 py-1.5 text-sm ${p === f.pronto ? "border-transparent text-accent-on" : "border-line-strong text-fg"}`}
           >
-            {t.dias(p)}
+            <span>{t.dias(p)}</span>
           </Link>
         ))}
-      </nav>
+      </Desliza>
       <form method="get" action="/admin/cursos" className="flex flex-wrap items-end gap-3">
         {f.pronto ? <input type="hidden" name="dias" value={f.pronto} /> : null}
         <label className={rotulo}>
@@ -436,9 +431,9 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
 
         <details className="lg:col-span-2">
           <summary className="cursor-pointer text-sm text-fg underline">{t.graficos.numerosPorDia}</summary>
-          <div className="mt-3 max-h-96 overflow-auto">
+          <div className="esmaece-y mt-3 max-h-96 overflow-auto">
             <table className="w-full min-w-[520px] border-collapse text-sm">
-              <thead className="sticky top-0 bg-bg">
+              <thead data-fixo="topo" className="sticky top-0 bg-bg">
                 <tr className="border-b border-line text-left text-fg-muted">
                   <th className="py-2 pr-4 font-normal">{t.graficos.colunaDia}</th>
                   <th className="py-2 pr-4 text-right font-normal">{t.graficos.colunaVisitas}</th>
@@ -493,7 +488,7 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
           <p className="mt-1 text-sm text-fg-muted">{t.fluxo.garantia}</p>
           <p className="mt-1 text-sm font-medium text-fg">{t.filtros.resultado(comEtapa.length, todasComEtapa.length)}</p>
         </div>
-        <div className="-mx-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8">
+        <div className="esmaece-x -mx-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8">
           <div className="grid min-w-[1300px] grid-cols-6 gap-3">
             {ETAPAS.map((etapa) => {
               const lista = porEtapa(etapa);
@@ -503,7 +498,7 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
                 <section
                   key={etapa}
                   aria-label={info.nome}
-                  className={`flex flex-col gap-3 border p-3 ${pedeAcao ? "border-accent bg-accent/5" : "border-line bg-surface"}`}
+                  className={`flex flex-col gap-3 border p-3 ${pedeAcao ? "border-accent bg-accent/5" : "border-transparent bg-fg/[0.04]"}`}
                 >
                   <header>
                     <p className="flex items-center justify-between text-sm font-medium text-fg">
@@ -520,7 +515,7 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
                     (pedeAcao ? lista : lista.slice(0, LIMITE_COLUNA)).map((a) => {
                       const prazo = etapa === "liberar" && a.ultimoPagamentoEm ? prazoDeLiberacao(a.ultimoPagamentoEm, agora) : null;
                       return (
-                        <article key={a.id} className="border border-line bg-bg p-3 text-xs">
+                        <article key={a.id} className="bg-surface p-3 text-xs shadow-cartao">
                           <p className="text-sm font-medium text-fg">{a.nome}</p>
                           <a href={`mailto:${a.email}`} className="mt-1 block break-all text-fg-muted underline">
                             {a.email}
@@ -559,7 +554,7 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
             {t.tabela.exportar}
           </a>
         </div>
-        <div className="overflow-x-auto">
+        <div className="esmaece-x overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-line text-left text-fg-muted">

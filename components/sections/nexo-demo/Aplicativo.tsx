@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ChartBar, ChatCircleDots, CheckCircle, ClipboardText, Gauge, PaperPlaneTilt, Plus, Presentation, Robot, ShieldCheck, SignOut, Sparkle, Stack, Truck, type Icon } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
@@ -19,6 +19,8 @@ import { TelaFecho } from "./TelaFecho";
 import { Guia } from "./Guia";
 import { botao, botaoLinha } from "./pecas";
 import { registrarEvento } from "@/lib/eventos-cliente";
+import { useDesliza } from "@/lib/movimento";
+import { useDesfazer } from "@/components/ui/desfazer";
 
 /**
  * A moldura do Nexo Demo (2026-11-27): topo, menu, guia, a MIA flutuante e a
@@ -117,6 +119,8 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
     setMensagens([]);
     setConversa(null);
   };
+  /** "Recomeçar" acontece na hora e fica desfazível até a pessoa seguir em frente (regra 3). */
+  const recomeco = useDesfazer();
   /** A animação do gestor aprovando, tocada sozinha logo depois de abrir a RC (ver `despachar`). */
   const [filmeRc, setFilmeRc] = useState(false);
   const despachar = (a: Acao) => {
@@ -126,6 +130,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
        anteriores não são relevantes mostrar"). Sem animação (reduced motion),
        vai direto à cotação. */
     if (a.tipo === "abrirRc" && !e.rc && reduzir(e, a).rc) {
+      recomeco.retirar();
       despacharBase(a);
       despacharBase({ tipo: "aprovarRc" });
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) abrirMinhaRfq();
@@ -140,11 +145,18 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
       novoChat();
       setAbaAgente(false);
       ir("mia");
-    }
+      recomeco.oferecer(t.app.recomecou, () => {
+        despacharBase({ tipo: "restaurar", estado: e });
+        setMensagens(mensagens);
+        setConversa(conversa);
+        ir(tela);
+      }, true);
+    } else recomeco.retirar();
     /* Aprovada a seleção, a tela de aprovações mostra a animação da alçada e só então leva ao resumo (TelaAprovacoes). */
   };
   /** Devolve se a resposta levou a pessoa a uma tela: o painel flutuante fecha para não cobrir o que a MIA fez. */
   const perguntar = (texto: string) => {
+    recomeco.retirar();
     const { resposta: r, conversa: seguinte, abrir, formulario } = turno(texto, e, conversa, hoje);
     setConversa(seguinte);
     setMensagens((ms) => [...ms, { de: "voce", texto }, { de: "mia", texto: r.texto, bloco: r.bloco, opcoes: r.opcoes, requisicao: r.requisicao }]);
@@ -169,8 +181,10 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
     ir(id);
   };
   const itens: { id: string; rotulo: string }[] = t.app.menu.flatMap((m) => [...m.itens]);
+  const menu = useDesliza<HTMLDivElement>(tela);
+  const faixa = useDesliza<HTMLElement>(tela);
   return (
-    <div className="nexo-demo flex min-h-dvh flex-col">
+    <div className="nexo-demo flex min-h-dvh flex-col" data-pele>
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface px-4">
         <Image src="/nexo-app-icon.svg" alt="" width={26} height={26} />
         <span className="text-base font-semibold text-fg">{t.app.marca}</span>
@@ -192,7 +206,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
               window.history.replaceState(null, "", window.location.pathname);
               sair();
             }}
-            className={`${botaoLinha} !px-3 !py-2`} aria-label={t.app.sair} title={t.app.sair}>
+            className={`${botaoLinha} canto relative !px-3 !py-2`} style={{ "--ate-cima": "11px", "--ate-direita": "1rem" } as CSSProperties} aria-label={t.app.sair} title={t.app.sair}>
             <SignOut size={16} aria-hidden="true" />
           </button>
         </div>
@@ -201,15 +215,17 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
 
       <div className="flex min-h-0 flex-1">
         {/* Menu: coluna no desktop; no celular, faixa que rola de lado. */}
-        <nav aria-label={t.app.marca} className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 flex-col gap-3 overflow-y-auto border-r border-line bg-surface p-3 lg:flex">
-          {t.app.menu.map((grupo) => (
-            <div key={grupo.grupo} className="flex flex-col gap-0.5">
-              <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-subtle">{grupo.grupo}</p>
-              {grupo.itens.map((i) => (
-                <ItemMenu key={i.id} id={i.id as Tela} ativo={tela === i.id} rotulo={i.rotulo} selo={selos[i.id as Tela]} onClick={() => irMenu(i.id as Tela)} />
-              ))}
-            </div>
-          ))}
+        <nav aria-label={t.app.marca} className="esmaece-y sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 flex-col gap-3 overflow-y-auto border-r border-line bg-surface p-3 lg:flex">
+          <div ref={menu} className="desliza flex flex-col gap-3 [--destaque:#e8ecff]">
+            {t.app.menu.map((grupo) => (
+              <div key={grupo.grupo} className="flex flex-col gap-0.5">
+                <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-subtle">{grupo.grupo}</p>
+                {grupo.itens.map((i) => (
+                  <ItemMenu key={i.id} id={i.id as Tela} ativo={tela === i.id} rotulo={i.rotulo} selo={selos[i.id as Tela]} onClick={() => irMenu(i.id as Tela)} />
+                ))}
+              </div>
+            ))}
+          </div>
           <div className="flex flex-col gap-0.5 border-t border-line pt-3" aria-hidden="true">
             <p className="px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg-subtle">{t.app.completa}</p>
             {t.app.menuCompleto.map((i) => (
@@ -221,13 +237,13 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
         </nav>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <nav aria-label={t.app.marca} className="relative flex gap-1 overflow-x-auto border-b border-line bg-surface px-2 py-2 lg:hidden">
+          <nav ref={faixa} aria-label={t.app.marca} className="desliza esmaece-x flex gap-1 overflow-x-auto border-b border-line bg-surface px-2 py-2 [--destaque:#e8ecff] lg:hidden">
             {itens.map((i) => (
               <ItemMenu key={i.id} id={i.id as Tela} ativo={tela === i.id} rotulo={i.rotulo} selo={selos[i.id as Tela]} onClick={() => irMenu(i.id as Tela)} compacto />
             ))}
           </nav>
 
-          <Guia e={e} naMia={tela === "mia"} noDestino={noDestino} irDestino={() => (g.tela === "cotacoes" ? abrirMinhaRfq() : ir(g.tela as Tela))} reiniciar={() => despachar({ tipo: "reiniciar" })} />
+          <Guia e={e} naMia={tela === "mia"} noDestino={noDestino} irDestino={() => (g.tela === "cotacoes" ? abrirMinhaRfq() : ir(g.tela as Tela))} reiniciar={() => despachar({ tipo: "reiniciar" })} recomeco={recomeco} />
 
           <main id="conteudo" ref={conteudo} tabIndex={-1} className="flex-1 px-4 pb-28 pt-6 outline-none sm:px-6 sm:pt-8">
             <div className={`mx-auto flex flex-col gap-5 ${["cotacoes", "requisicoes", "spend", "sala", "fornecedores", "relatorios", "agente"].includes(tela) ? "max-w-[1160px]" : "max-w-[980px]"}`}>
@@ -262,10 +278,12 @@ function ItemMenu({ id, ativo, rotulo, selo = 0, onClick, compacto = false }: { 
       type="button"
       onClick={onClick}
       aria-current={ativo ? "page" : undefined}
-      className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${compacto ? "shrink-0 whitespace-nowrap" : ""} ${ativo ? "bg-[#e8ecff] font-medium text-accent" : "text-fg hover:bg-bg"}`}
+      data-aba=""
+      data-ativa={ativo ? "" : undefined}
+      className={`flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-sm ${compacto ? "shrink-0 whitespace-nowrap" : ""} ${ativo ? "font-medium text-accent" : "text-fg hover:bg-bg"}`}
     >
       <Icone size={16} weight={ativo ? "fill" : "regular"} className={ativo ? "" : "text-fg-muted"} aria-hidden="true" />
-      {rotulo}
+      <span>{rotulo}</span>
       {selo > 0 ? (
         <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c8281f] px-1.5 text-[11px] font-semibold tabular-nums text-white">
           <span aria-hidden="true">{selo}</span>

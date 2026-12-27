@@ -130,11 +130,11 @@ export function Molde({
               <p className="leading-relaxed text-fg-muted">{c.nexo.texto}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/nexo/compras" className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]">
+              <Link href="/nexo/compras" className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover">
                 <span className="whitespace-nowrap">{c.nexo.cta}</span>
                 <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link href={ROTA_NEXO_DEMO} className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]">
+              <Link href={ROTA_NEXO_DEMO} className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg hover:border-fg">
                 <span className="whitespace-nowrap">{c.nexo.demo}</span>
               </Link>
             </div>
@@ -147,8 +147,13 @@ export function Molde({
 }
 
 export const rotulo = "font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted";
-export const campo = "w-full rounded-control border border-line bg-bg px-4 py-3 text-fg outline-none focus-visible:border-fg";
+const campoBase = "w-full border border-line bg-bg px-4 py-3 text-fg outline-none focus-visible:border-fg";
+export const campo = `${campoBase} rounded-control`;
+/** Caixa de texto: o canto é o arco dos campos de uma linha. Em pílula, a caixa alta corta as letras nas pontas. */
+export const campoLongo = `${campoBase} rounded-3xl`;
 export const botao =
-  "group inline-flex items-center justify-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover disabled:opacity-60";
 export const botaoLinha =
-  "inline-flex items-center justify-center gap-2 rounded-control border border-line-strong px-5 py-3 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2 rounded-control border border-line-strong px-5 py-3 font-medium text-fg hover:border-fg";
+/** O bloco de resultado: cartão com sombra suave no lugar da borda (2026-12-27). */
+export const cartao = "bg-surface shadow-cartao";

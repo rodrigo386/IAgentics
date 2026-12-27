@@ -47,7 +47,7 @@ test("pede o comparativo por e-mail e o contato aparece no /admin", async ({ pag
   await page.getByLabel(/^Empresa/).fill("Indústria Teste");
   await page.getByRole("checkbox", { name: /Quero receber o comparativo/ }).check();
   await page.getByRole("button", { name: "Enviar para o meu e-mail" }).click();
-  await expect(page.getByRole("status")).toContainText("Recebemos o seu pedido");
+  await expect(page.getByRole("status").filter({ hasText: "Recebemos o seu pedido" })).toBeVisible(); // o "copiar resultado" também é status
 
   const usuario = env("ADMIN_USUARIO");
   const senha = env("ADMIN_SENHA");

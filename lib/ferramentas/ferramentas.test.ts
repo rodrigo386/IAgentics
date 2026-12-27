@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { acharColunas, analisar, chaveFornecedor, lerLinhas, lerTabela, numeroBr } from "./gasto";
+import { numeroBr } from "@/lib/numero";
+import { acharColunas, analisar, chaveFornecedor, lerLinhas, lerTabela } from "./gasto";
 import { calcularIcms, entradaValida } from "./icms";
 import { RFQ_VAZIO, dataBr, montarRfq, validarRfq } from "./rfq";
 import { ferramentas } from "./textos";
@@ -18,11 +19,22 @@ describe("numeroBr", () => {
     expect(numeroBr("1300.50")).toBe(1300.5);
     expect(numeroBr("0.5")).toBe(0.5);
   });
+  it("aceita espaço, porcento e o que a pessoa colar junto", () => {
+    expect(numeroBr(" R$ 1 300,50 ")).toBe(1300.5);
+    expect(numeroBr("R$\u00a01.300")).toBe(1300);
+    expect(numeroBr("12%")).toBe(12);
+    expect(numeroBr("4,5 %")).toBe(4.5);
+    expect(numeroBr("0.125")).toBe(0.125);
+    expect(numeroBr("+7")).toBe(7);
+  });
   it("negativo e lixo", () => {
     expect(numeroBr("-50,00")).toBe(-50);
     expect(numeroBr("(50,00)")).toBe(-50);
     expect(numeroBr("abc")).toBeNull();
     expect(numeroBr("")).toBeNull();
+    expect(numeroBr("R$")).toBeNull();
+    expect(numeroBr("1,2,3")).toBeNull();
+    expect(numeroBr(",")).toBeNull();
   });
 });
 

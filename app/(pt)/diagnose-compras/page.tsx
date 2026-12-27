@@ -56,7 +56,7 @@ export default function Page() {
                 <div>
                   <a
                     href="#diagnose"
-                    className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
                   >
                     <span className="whitespace-nowrap">{capa.cta}</span>
                     <ArrowDown size={17} className="transition-transform duration-300 group-hover:translate-y-0.5" />

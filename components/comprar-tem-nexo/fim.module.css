@@ -12,21 +12,23 @@
   font: 400 20px/1.35 var(--velha);
   translate: calc(var(--i) * var(--vao) * -1) calc(var(--i) * var(--vao) * -1.5);
   transform-origin: calc(100% - 24px) 20px;
-  transition: translate 0.35s var(--mola), scale 0.28s cubic-bezier(0.6, 0, 0.8, 0.4) calc(var(--i) * 70ms), opacity 0.1s linear calc(var(--i) * 70ms + 0.2s);
+  transition: translate 0.35s var(--mola), scale 0.28s var(--mola) calc(var(--i) * 70ms), opacity 0.1s linear calc(var(--i) * 70ms + 0.2s);
 }
 .frente { --i: 0; position: relative; }
 .pilha[data-fechada] .janela { scale: 0; opacity: 0; }
 .barra { display: flex; align-items: center; height: 42px; padding-inline: 16px 11px; background: var(--barra); border-bottom: 1px solid var(--fio); font-size: 18px; white-space: nowrap; }
 .barra span { overflow: hidden; text-overflow: ellipsis; }
 .barra i { position: relative; flex: none; margin-left: auto; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--violeta); color: #fff; cursor: pointer; }
+.barra i { --aperto: 0.88; }
 .barra i::after { content: ""; position: absolute; inset: -9px; }
 .barra i:hover { background: var(--tinta); }
 .barra svg { width: 16px; height: 16px; }
 .conteudo { padding: clamp(24px, 4cqw, 46px); }
 .conteudo h2 { font-size: clamp(25px, 3.1cqw, 42px); font-weight: 400; letter-spacing: -0.01em; word-spacing: 0; line-height: 1.2; text-wrap: pretty; }
 .conteudo > p { min-height: 1.35em; margin-top: 16px; font-size: 22px; color: var(--mudo); }
+.conteudo > p span { display: block; }
 .botoes { display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px; }
-.botoes button { min-width: 150px; min-height: 54px; padding-inline: 26px; border: 1px solid var(--contorno); border-radius: 99px; background: var(--barra); font-size: 21px; transition: background-color 0.2s, border-color 0.2s; }
+.botoes button { min-width: 150px; min-height: 54px; padding-inline: 26px; border: 1px solid var(--contorno); border-radius: 99px; background: var(--barra); font-size: 21px; }
 .botoes button:hover { background: var(--fio); }
 .botoes button[data-forte] { border-color: var(--violeta); background: var(--violeta); color: #fff; font-weight: 700; }
 .botoes button[data-forte]:hover { border-color: var(--tinta); background: var(--tinta); }
@@ -50,12 +52,13 @@
 .campo [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--violeta); }
 .campo p { margin-top: 8px; padding-left: 24px; font-size: 18px; font-weight: 560; }
 .envio { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px 32px; margin-top: 8px; }
-.envio button { flex: none; min-height: 72px; padding-inline: 42px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 23px; font-weight: 600; transition: background-color 0.2s; }
+.envio button { flex: none; min-height: 72px; padding-inline: 42px; border-radius: 99px; background: var(--violeta); color: #fff; font-size: 23px; font-weight: 600; }
 .envio button:hover { background: var(--tinta); }
-.envio button:disabled { opacity: 0.7; cursor: progress; }
+.envio [aria-busy] { opacity: 0.7; }
 .envio p { max-width: 34em; font-size: 17px; color: var(--texto); }
 .falhou { grid-column: 1 / -1; font-weight: 560; }
 .sucesso { margin-top: clamp(40px, 8svh, 84px); max-width: 17em; font-size: clamp(28px, 3.7cqw, 66px); font-weight: 520; letter-spacing: -0.02em; line-height: 1.14; }
+.sucesso svg { width: 1.7em; height: 1.7em; margin: 0 0 0.3em -0.12em; color: var(--violeta); }
 
 @media (max-width: 899px) {
   .mesa { min-height: 92svh; padding-block: 200px 72px; }

@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CornersIn, CornersOut, X } from "@phosphor-icons/react";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
+import { TrocaIcone } from "@/components/ui/TrocaIcone";
+import { CURVA, menosMovimento } from "@/lib/movimento";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import type { Acao, Estado, Tela } from "@/lib/nexo-demo/regras";
 
@@ -9,16 +12,21 @@ import type { Acao, Estado, Tela } from "@/lib/nexo-demo/regras";
 export type { Tela };
 export type PropsTela = { e: Estado; despachar: (a: Acao) => void; ir: (t: Tela) => void; nome: string; hoje: Date };
 
-export const cartao = "rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(19_23_35/0.05)]";
+/* O cartão separa com sombra, sem borda (regra 14 de app/interacao.css). A borda fica transparente para quem a acende como estado ou etapa. */
+export const cartao = "rounded-xl border border-transparent bg-surface p-5 shadow-cartao";
+/** O cartão dentro de uma janela: um degrau menor de canto. */
+export const caixa = "rounded-lg bg-surface p-4 shadow-cartao";
 export const botao =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45";
 export const botaoLinha =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-45";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-fg hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-45";
 export const botaoVerde = `${botao} !bg-[#0f8a4b] hover:!bg-[#0b6b3a]`;
-export const botaoMia = "inline-flex items-center justify-center gap-2 rounded-lg bg-accent-text px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-45";
+export const botaoMia = "inline-flex items-center justify-center gap-2 rounded-lg bg-accent-text px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-45";
 export const linque = "text-sm font-medium text-accent hover:underline";
 export const rotulo = "text-[11px] font-medium uppercase tracking-[0.08em] text-fg-muted";
-export const campo = "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-fg outline-none focus-visible:border-accent";
+export const campo = "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-fg outline-none focus-visible:border-accent aria-invalid:border-[#a1201a]";
+/** O texto do erro ao lado do campo (ErroCampo). */
+export const erroTexto = "text-xs text-[#a1201a]";
 /** O botão que o guia manda clicar agora: anel que pulsa (globals.css). `destaque(cond)` liga só quando é a vez dele. */
 export const proximo = "nexo-demo-proximo";
 export const destaque = (vez: boolean) => (vez ? proximo : "");
@@ -93,7 +101,7 @@ export function Barra({ nome, valor, fracao, acao }: { nome: string; valor: stri
   const dentro = (
     <>
       <span className={acao?.ativa ? "font-semibold text-accent" : "text-fg"}>{nome}</span>
-      <span className="tabular-nums text-fg-muted">{valor}</span>
+      <NumeroVivo valor={fracao} texto={valor} className="text-fg-muted" />
       <span className="col-span-2 h-2 rounded-full bg-bg" aria-hidden="true">
         <span className={`block h-2 rounded-full transition-[width] duration-500 motion-reduce:transition-none ${acao?.apagada ? "bg-[#b9c6ff]" : "bg-accent"}`} style={{ width: `${Math.max(2, fracao * 100)}%` }} />
       </span>
@@ -146,28 +154,46 @@ export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { nome: s
 
 export const dataCurta = (iso: string) => iso.split("-").reverse().join("/");
 
+/** O tempo da saída em app/interacao.css (`dialog.janela`): só depois dele a janela sai do estado de quem a abriu. */
+const SAIDA_MS = 240;
+
 /**
  * Janela sobre a tela, como o detalhe da cotação e a análise da RC no Nexo
  * real, com "Tela cheia". É um <dialog> nativo aberto com showModal(): o foco
- * fica preso dentro, Esc fecha e o resto da página fica inerte.
+ * fica preso dentro, Esc fecha e o resto da página fica inerte. Ela cresce do
+ * cartão ou da linha de onde foi aberta (`data-cartao`, regra 25).
  */
 export function Janela({ titulo, sobre, selos, fechar, children, larga = true }: { titulo: string; sobre?: string; selos?: ReactNode; fechar: () => void; children: ReactNode; larga?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [cheia, setCheia] = useState(false);
   useEffect(() => {
     const d = ref.current;
-    if (d && !d.open) d.showModal();
+    const origem = menosMovimento() ? undefined : document.activeElement?.closest("[data-cartao]")?.getBoundingClientRect();
+    if (d && !d.open) {
+      // A transição de entrada do CSS venceria a animação abaixo: fica desligada até ela terminar.
+      if (origem) d.style.transition = "none";
+      d.showModal();
+    }
+    if (d && origem) {
+      const r = d.getBoundingClientRect();
+      d.style.transformOrigin = `${origem.left + origem.width / 2 - r.left}px ${origem.top + origem.height / 2 - r.top}px`;
+      d.animate([{ scale: Math.min(0.9, Math.max(0.3, origem.width / r.width)), opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 360, easing: CURVA }).finished.then(
+        () => d.style.removeProperty("transition"),
+        () => {},
+      );
+    }
     return () => d?.close();
   }, []);
+  const sair = () => ref.current?.close();
   return (
     <dialog
       ref={ref}
-      onClose={fechar}
+      onClose={() => !ref.current?.open && window.setTimeout(fechar, menosMovimento() ? 0 : SAIDA_MS)}
       onClick={(ev) => {
-        if (ev.target === ref.current) fechar();
+        if (ev.target === ref.current) sair();
       }}
       aria-label={titulo}
-      className={`m-auto flex-col overflow-hidden border border-line bg-surface p-0 text-fg shadow-[0_24px_60px_rgb(19_23_35/0.25)] backdrop:bg-[#131723]/55 open:flex ${
+      className={`janela m-auto flex-col overflow-hidden bg-surface p-0 text-fg shadow-[0_24px_60px_rgb(19_23_35/0.25)] open:flex ${
         cheia ? "h-dvh max-h-none w-screen max-w-none rounded-none" : `max-h-[calc(100dvh-1.5rem)] max-w-none rounded-xl ${larga ? "w-[min(1180px,calc(100vw-1.5rem))]" : "w-[min(720px,calc(100vw-1.5rem))]"}`
       }`}
     >
@@ -179,15 +205,15 @@ export function Janela({ titulo, sobre, selos, fechar, children, larga = true }:
         <div className="flex flex-wrap items-center gap-2">
           {selos}
           <button type="button" onClick={() => setCheia(!cheia)} className={`${botaoLinha} !px-2.5 !py-1.5 max-sm:hidden`} aria-pressed={cheia}>
-            {cheia ? <CornersIn size={14} aria-hidden="true" /> : <CornersOut size={14} aria-hidden="true" />}
+            <TrocaIcone trocado={cheia} de={<CornersOut size={14} />} para={<CornersIn size={14} />} />
             <span className="text-xs">{cheia ? t.app.janela.sairTelaCheia : t.app.janela.telaCheia}</span>
           </button>
-          <button type="button" onClick={fechar} className={`${botaoLinha} !px-2.5 !py-1.5`} aria-label={t.app.janela.fechar}>
+          <button type="button" onClick={sair} className={`${botaoLinha} canto relative !px-2.5 !py-1.5`} style={{ "--ate-cima": "1rem", "--ate-direita": "1.25rem" } as CSSProperties} aria-label={t.app.janela.fechar}>
             <X size={14} aria-hidden="true" />
           </button>
         </div>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 py-5 [&>*]:shrink-0">{children}</div>
+      <div className="esmaece-y flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden px-5 py-5 [&>*]:shrink-0">{children}</div>
     </dialog>
   );
 }

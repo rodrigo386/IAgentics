@@ -110,6 +110,9 @@ describe("Nexo Demo: Agente Autônomo", () => {
     expect(faseDe(e)).toBe("inicio");
     expect(reduzir(e, { tipo: "decidirAgente", compra: "toner", decisao: "reprovada" })).toBe(e);
     expect(reduzir(e, { tipo: "decidirAgente", compra: "luva", decisao: "aprovada" })).toBe(e);
+    /* O "Desfazer" devolve só aquela compra à fila. */
+    const duas = reduzir(e, { tipo: "decidirAgente", compra: "manutencao", decisao: "reprovada" });
+    expect(reduzir(duas, { tipo: "desfazerAgente", compra: "manutencao" }).agente).toEqual({ toner: "aprovada" });
     const comRc = reduzir(e, { tipo: "abrirRc", form: { linhas: [{ texto: "luva", qtd: 5 }], urgencia: "Alta", necessarioAte: "2027-01-10", centro: CENTROS[0], justificativa: "" } });
     expect(comRc.agente).toEqual({ toner: "aprovada" });
     for (const x of [e, comRc]) expect(estadoGuardado(JSON.parse(JSON.stringify(x)))).toEqual(x);

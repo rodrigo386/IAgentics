@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { CHAVE_LOCAL, ESTADO_INICIAL, estadoGuardado, type Estado } from "@/lib/nexo-demo/regras";
+import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
 import { Aplicativo, type Acesso } from "./Aplicativo";
 import { MEDICAO_DEMO, MedidorPagina } from "@/components/site/MedidorPagina";
 import { registrarEvento } from "@/lib/eventos-cliente";
@@ -64,6 +65,8 @@ export function NexoDemo({
   const [acesso, setAcesso] = useState<Acesso | null>(null);
   const [inicial, setInicial] = useState<Estado>(ESTADO_INICIAL);
   const [avisoAcesso, setAvisoAcesso] = useState(false);
+  /** "Sair" apaga o avanço deste navegador: a volta fica à mão na entrada (regra 3). */
+  const saida = useDesfazer();
 
   useEffect(() => {
     const guardado = ler();
@@ -110,9 +113,16 @@ export function NexoDemo({
         inicial={inicial}
         guardar={(estado) => gravar({ acesso, estado })}
         sair={() => {
+          const antes = ler();
           gravar(null);
           setInicial(ESTADO_INICIAL);
           setAcesso(null);
+          if (antes)
+            saida.oferecer(t.app.saiu, () => {
+              gravar(antes);
+              setInicial(antes.estado);
+              setAcesso(antes.acesso);
+            }, true);
         }}
       />
     );
@@ -123,8 +133,10 @@ export function NexoDemo({
       <main id="conteudo" className="pt-16">
         <Entrada
           aviso={avisoAcesso}
+          saida={saida.oferta ? <Desfazer oferta={saida.oferta} retirar={saida.retirar} /> : null}
           comecar={() => {
             registrarEvento("demo_comecou");
+            saida.retirar();
             window.scrollTo(0, 0);
             setAcesso({ token: null, nome: "", empresa: "" });
           }}
@@ -137,9 +149,12 @@ export function NexoDemo({
 
 function Entrada({
   aviso,
+  saida,
   comecar,
 }: {
   aviso: boolean;
+  /** Quem acabou de sair ainda pode voltar para onde estava. */
+  saida: ReactNode;
   comecar: () => void;
 }) {
   const f = t.formulario;
@@ -176,7 +191,7 @@ function Entrada({
           {t.entrada.tempo}
         </p>
       </div>
-      <div className="order-1 border border-line bg-surface p-6 sm:p-8 lg:order-none lg:self-start">
+      <div className="order-1 bg-surface p-6 shadow-cartao sm:p-8 lg:order-none lg:self-start">
         <div className="flex flex-col gap-4">
           <h2 className="text-2xl font-medium tracking-[-0.02em] text-fg">
             {c.titulo}
@@ -190,11 +205,12 @@ function Entrada({
           <button
             type="button"
             onClick={comecar}
-            className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-accent px-5 py-4 text-base font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.98] sm:px-7 sm:text-lg"
+            className="mt-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-accent px-5 py-4 text-base font-medium text-accent-on hover:bg-accent-hover sm:px-7 sm:text-lg"
           >
             {c.botao}
             <ArrowRight size={18} weight="bold" aria-hidden="true" />
           </button>
+          {saida}
         </div>
       </div>
     </section>

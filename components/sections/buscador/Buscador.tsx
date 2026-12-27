@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { X } from '@phosphor-icons/react';
+import { BotaoCopiar } from '@/components/ui/BotaoCopiar';
+import { BotaoStatus } from '@/components/ui/BotaoStatus';
+import { CheckDesenhado } from '@/components/ui/CheckDesenhado';
+import { NumeroVivo } from '@/components/ui/NumeroVivo';
+import { ErroCampo, useErrosPacientes } from '@/components/ui/erros';
+import { menosMovimento } from '@/lib/movimento';
+import { numeroBr } from '@/lib/numero';
 import type { BuscaInput, BuscaResultado, BuscadorApi, Fornecedor, RfqResultado } from '@/lib/buscador/types';
 import {
   brl, emailCorporativo, formatarCnae, formatarCnpj, gerarCsv, pct, ROTULO_PAPEL, ROTULO_PORTE, ROTULO_REGIME, UFS,
@@ -30,6 +38,18 @@ const PASSOS = [
 const formatarCodigo = (c?: string) =>
   !c ? '' : c.length === 8 ? `${c.slice(0, 4)}.${c.slice(4, 6)}.${c.slice(6)}` : c.length === 9 ? `${c.slice(0, 1)}.${c.slice(1, 5)}.${c.slice(5, 7)}.${c.slice(7)}` : c;
 
+/** O valor escrito do jeito que a pessoa quiser ("10.000,00", "10 000", "R$ 10000"). Zero, negativo ou texto: nada. */
+const valorDe = (texto: string) => { const n = numeroBr(texto); return n !== null && n > 0 ? n : undefined; };
+const escreverValor = (n?: number) => (n ? n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '');
+
+type CampoBusca = 'produto' | 'uf' | 'valor' | 'tipos';
+const conferirBusca = (campo: CampoBusca, v: string) => {
+  if (campo === 'produto') return v.trim().length < 3 && 'Descreva o item com pelo menos 3 letras.';
+  if (campo === 'uf') return !v && 'Escolha o estado.';
+  if (campo === 'valor') return v.trim() !== '' && !valorDe(v) && 'Escreva um valor em reais, como 10.000.';
+  return !v && 'Marque fabricantes, distribuidores ou os dois.';
+};
+
 interface Props {
   api: BuscadorApi;
   /** Busca executada ao abrir (útil para landing pages e para o protótipo). */
@@ -47,6 +67,8 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
   const [carregando, setCarregando] = useState(false);
   const [passo, setPasso] = useState(0);
   const [erro, setErro] = useState('');
+  const { erros, campo, idDe, marcar, limpar, conferirTudo } = useErrosPacientes<CampoBusca>(conferirBusca);
+  const [valorTexto, setValorTexto] = useState(() => escreverValor(buscaInicial?.valor));
   const [token, setToken] = useState<string | undefined>(undefined);
   const [selecionados, setSelecionados] = useState<Set<string>>(new Set());
   const [rfqAberta, setRfqAberta] = useState(false);
@@ -69,7 +91,7 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
 
   async function buscar(entrada: BuscaInput, tk = token, rolar = true) {
     setErro(''); setAviso(''); setCarregando(true); setPasso(0);
-    const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduzido = menosMovimento();
     const timer = setInterval(() => setPasso(p => Math.min(p + 1, PASSOS.length - 1)), reduzido ? 99999 : 420);
     try {
       const r = await api.buscar({ ...entrada, municipio: entrada.municipio || undefined, leadToken: tk });
@@ -83,11 +105,11 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
     }
   }
 
-  function enviar(e: FormEvent) {
+  function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (form.produto.trim().length < 3) return setErro('Descreva o item com pelo menos 3 caracteres.');
-    if (!form.uf) return setErro('Escolha o estado.');
-    if (!form.tipos.fabricantes && !form.tipos.distribuidores) return setErro('Marque fabricantes, distribuidores ou os dois.');
+    setErro('');
+    const tipos = form.tipos.fabricantes || form.tipos.distribuidores ? 'sim' : '';
+    if (conferirTudo(e.currentTarget, { produto: form.produto, uf: form.uf, valor: valorTexto, tipos })) return;
     void buscar({ ...form, codigoConfirmado: undefined });
   }
 
@@ -95,6 +117,8 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
     const ex = EXEMPLOS[i];
     const novo: BuscaInput = { ...form, produto: ex.produto, uf: ex.uf, municipio: ex.municipio ?? '', valor: ex.valor };
     setForm(novo);
+    setValorTexto(escreverValor(ex.valor));
+    limpar();
     void buscar(novo);
   }
 
@@ -118,6 +142,11 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
   const bloqueados = resultado?.fornecedores.filter(f => f.bloqueado) ?? [];
   const cadastrado = !!token;
   const set = <K extends keyof BuscaInput>(k: K, v: BuscaInput[K]) => setForm(f => ({ ...f, [k]: v }));
+  const marcarTipo = (tipo: keyof BuscaInput['tipos'], sim: boolean) => {
+    set('tipos', { ...form.tipos, [tipo]: sim });
+    if (sim) marcar('tipos', null);
+  };
+  const campoValor = campo('valor', 'bf-valor-ajuda');
 
   return (
     <div className={s.root}>
@@ -136,19 +165,21 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
         <form className={s.formCol} onSubmit={enviar} noValidate>
           <div className={s.panel}>
             <label className={s.label} htmlFor="bf-produto">O que você precisa comprar?</label>
-            <input id="bf-produto" className={s.input} value={form.produto} maxLength={300}
+            <input id="bf-produto" name="produto" className={s.input} value={form.produto} maxLength={300}
               placeholder="Ex.: parafuso sextavado M8, 7318.15.00 ou limpeza predial"
-              onChange={e => set('produto', e.target.value)} />
-            <p className={s.hint}>Texto livre, NCM (mercadoria) ou NBS (serviço).</p>
+              {...campo('produto', 'bf-produto-ajuda')} onChange={e => set('produto', e.target.value)} />
+            <ErroCampo id={idDe('produto')} className={s.fieldError}>{erros.produto}</ErroCampo>
+            <p className={s.hint} id="bf-produto-ajuda">Texto livre, NCM (mercadoria) ou NBS (serviço).</p>
 
             <div className={s.row2}>
               <div>
                 <label className={s.label} htmlFor="bf-uf">Estado</label>
-                <select id="bf-uf" className={s.input} value={form.uf}
-                  onChange={e => setForm(f => ({ ...f, uf: e.target.value, municipio: '' }))}>
+                <select id="bf-uf" name="uf" className={s.input} value={form.uf}
+                  {...campo('uf')} onChange={e => setForm(f => ({ ...f, uf: e.target.value, municipio: '' }))}>
                   <option value="">Selecione</option>
                   {UFS.map(([sigla, nome]) => <option key={sigla} value={sigla}>{sigla} · {nome}</option>)}
                 </select>
+                <ErroCampo id={idDe('uf')} className={s.fieldError}>{erros.uf}</ErroCampo>
               </div>
               <div>
                 <label className={s.label} htmlFor="bf-mun">Município <span className={s.opt}>(opcional)</span></label>
@@ -163,25 +194,29 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
             <label className={s.label} htmlFor="bf-valor">Valor da compra <span className={s.opt}>(opcional)</span></label>
             <div className={s.money}>
               <span>R$</span>
-              <input id="bf-valor" className={s.input} inputMode="numeric" placeholder="10.000"
-                value={form.valor ? form.valor.toLocaleString('pt-BR') : ''}
-                onChange={e => { const n = Number(e.target.value.replace(/\D/g, '')); set('valor', n > 0 ? n : undefined); }} />
+              <input id="bf-valor" name="valor" className={s.input} inputMode="decimal" autoComplete="off" placeholder="10.000"
+                value={valorTexto} {...campoValor}
+                onChange={e => { setValorTexto(e.target.value); set('valor', valorDe(e.target.value)); }}
+                onBlur={e => { campoValor.onBlur(e); if (form.valor) setValorTexto(escreverValor(form.valor)); }} />
             </div>
-            <p className={s.hint}>Usado no cálculo do crédito de CBS/IBS. Sem valor, usamos R$ 10.000.</p>
+            <ErroCampo id={idDe('valor')} className={s.fieldError}>{erros.valor}</ErroCampo>
+            <p className={s.hint} id="bf-valor-ajuda">Usado no cálculo do crédito de CBS/IBS. Sem valor, usamos R$ 10.000.</p>
 
             <fieldset className={s.checks}>
               <legend className={s.label}>Quem pode fornecer</legend>
-              <label className={s.check}><input type="checkbox" checked={form.tipos.fabricantes}
-                onChange={e => set('tipos', { ...form.tipos, fabricantes: e.target.checked })} /> Fabricantes</label>
+              <label className={s.check}><input type="checkbox" name="tipos" checked={form.tipos.fabricantes}
+                aria-invalid={Boolean(erros.tipos)} aria-describedby={erros.tipos ? idDe('tipos') : undefined}
+                onChange={e => marcarTipo('fabricantes', e.target.checked)} /> Fabricantes</label>
               <label className={s.check}><input type="checkbox" checked={form.tipos.distribuidores}
-                onChange={e => set('tipos', { ...form.tipos, distribuidores: e.target.checked })} /> Distribuidores e atacadistas</label>
+                aria-invalid={Boolean(erros.tipos)}
+                onChange={e => marcarTipo('distribuidores', e.target.checked)} /> Distribuidores e atacadistas</label>
+              <ErroCampo id={idDe('tipos')} className={s.fieldError}>{erros.tipos}</ErroCampo>
               <label className={s.check}><input type="checkbox" checked={form.incluirMicro}
                 onChange={e => set('incluirMicro', e.target.checked)} /> Incluir microempresas e MEI</label>
             </fieldset>
 
-            <button className={s.primary} type="submit" disabled={carregando}>
-              {carregando ? 'Buscando fornecedores…' : 'Buscar fornecedores'}
-            </button>
+            <BotaoStatus className={s.primary} estado={carregando ? 'enviando' : 'parado'}
+              textos={{ parado: 'Buscar fornecedores', enviando: 'Buscando fornecedores', feito: 'Buscar fornecedores' }} />
             {erro && <p className={s.error} role="alert">{erro}</p>}
 
             <div className={s.examples}>
@@ -219,7 +254,7 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
 
               {resultado.total > 0 && (
                 <div className={s.actionBar}>
-                  <span className={s.muted}>{selecionados.size} {selecionados.size === 1 ? 'selecionado' : 'selecionados'}</span>
+                  <span className={s.muted}><NumeroVivo valor={selecionados.size} pulsa /> {selecionados.size === 1 ? 'selecionado' : 'selecionados'}</span>
                   <div className={s.actionBtns}>
                     <button className={s.secondary} type="button" onClick={exportar} disabled={!cadastrado}
                       title={cadastrado ? '' : 'Disponível após o cadastro'}>Exportar CSV</button>
@@ -234,7 +269,7 @@ export default function Buscador({ api, buscaInicial, linkNexo = '/nexo/compras'
                 <p className={s.empty}>Tente o estado inteiro, inclua microempresas ou descreva o item com outras palavras.</p>
               )}
 
-              <ol className={s.list}>
+              <ol className={`${s.list} filhos-em-ordem`}>
                 {liberados.map((f, i) => (
                   <Linha key={f.cnpj} f={f} pos={i + 1} marcado={selecionados.has(f.cnpj)}
                     onMarcar={v => setSelecionados(prev => { const n = new Set(prev); if (v) n.add(f.cnpj); else n.delete(f.cnpj); return n; })} />
@@ -274,7 +309,10 @@ function Carregando({ passo }: { passo: number }) {
       <h2 className={s.h2}>Montando sua lista de cotação</h2>
       <ol className={s.steps}>
         {PASSOS.map((p, i) => (
-          <li key={p} className={i < passo ? s.stepDone : i === passo ? s.stepNow : s.step}>{p}</li>
+          <li key={p} className={i < passo ? s.stepDone : i === passo ? s.stepNow : s.step}>
+            {i < passo && <CheckDesenhado size={16} circulo traco={2.4} />}
+            {p}
+          </li>
         ))}
       </ol>
     </div>
@@ -299,6 +337,8 @@ function Vazio({ onExemplo }: { onExemplo: (i: number) => void }) {
 function Resumo({ r, onTrocarCodigo }: { r: BuscaResultado; onTrocarCodigo: (c: string) => void }) {
   const [editando, setEditando] = useState(false);
   const [novo, setNovo] = useState('');
+  /* Aceita o código com pontos e espaços; o que vale são os números. */
+  const codigo = useErrosPacientes<'codigo'>((_, v) => { const n = v.replace(/\D/g, '').length; return n !== 8 && n !== 9 && 'O NCM tem 8 números e o NBS tem 9.'; });
   const c = r.classificacao;
   const local = r.regiao.municipio ? `${r.regiao.municipio} (${r.regiao.uf})` : r.regiao.uf;
   return (
@@ -319,9 +359,10 @@ function Resumo({ r, onTrocarCodigo }: { r: BuscaResultado; onTrocarCodigo: (c: 
         )}
         {!editando && <button type="button" className={s.linkBtn} onClick={() => setEditando(true)}>{c.codigo ? 'Trocar código' : 'Informar código'}</button>}
         {editando && (
-          <form className={s.codeForm} onSubmit={e => { e.preventDefault(); const d = novo.replace(/\D/g, ''); if (d.length === 8 || d.length === 9) { onTrocarCodigo(d); setEditando(false); } }}>
-            <input className={s.input} aria-label="Novo NCM ou NBS" placeholder="NCM 8 ou NBS 9 dígitos" value={novo} onChange={e => setNovo(e.target.value)} />
+          <form className={s.codeForm} noValidate onSubmit={e => { e.preventDefault(); if (codigo.conferirTudo(e.currentTarget, { codigo: novo })) return; onTrocarCodigo(novo.replace(/\D/g, '')); setEditando(false); }}>
+            <input className={s.input} name="codigo" inputMode="numeric" autoComplete="off" aria-label="Novo NCM ou NBS" placeholder="NCM 8 ou NBS 9 dígitos" value={novo} {...codigo.campo('codigo')} onChange={e => setNovo(e.target.value)} />
             <button className={s.secondary} type="submit">Aplicar</button>
+            <ErroCampo id={codigo.idDe('codigo')} className={s.fieldError}>{codigo.erros.codigo}</ErroCampo>
           </form>
         )}
       </div>
@@ -456,19 +497,29 @@ function LinhaBloqueada({ f, pos }: { f: Fornecedor; pos: number }) {
   );
 }
 
+type CampoCadastro = 'nome' | 'email' | 'empresa';
+const conferirCadastro = (campo: CampoCadastro, v: string) => {
+  if (campo === 'email') return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Escreva o e-mail completo, como nome@empresa.com.br.' : !emailCorporativo(v) && 'Use seu e-mail corporativo (não aceitamos Gmail, Hotmail e similares).';
+  return v.trim().length < 2 && (campo === 'nome' ? 'Escreva o seu nome.' : 'Escreva o nome da empresa.');
+};
+
 function Cadastro({ api, restantes, contexto, onOk }: {
   api: BuscadorApi; restantes: number; contexto: { produto?: string; uf?: string; municipio?: string }; onOk: (t: string) => Promise<void>;
 }) {
   const [d, setD] = useState({ nome: '', email: '', empresa: '', cargo: '', telefone: '', consentimento: false });
   const [erro, setErro] = useState('');
+  const [semAceite, setSemAceite] = useState(false);
   const [enviando, setEnviando] = useState(false);
+  const { erros, campo, idDe, conferirTudo } = useErrosPacientes<CampoCadastro>(conferirCadastro);
 
-  async function enviar(e: FormEvent) {
+  async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErro('');
-    if (d.nome.trim().length < 2 || d.empresa.trim().length < 2) return setErro('Preencha nome e empresa.');
-    if (!emailCorporativo(d.email)) return setErro('Use seu e-mail corporativo (não aceitamos Gmail, Hotmail e similares).');
-    if (!d.consentimento) return setErro('Precisamos do seu consentimento para continuar.');
+    const form = e.currentTarget;
+    const ruim = conferirTudo(form, { nome: d.nome, email: d.email, empresa: d.empresa });
+    setSemAceite(!d.consentimento);
+    if (!ruim && !d.consentimento) form.querySelector<HTMLInputElement>('[name="consentimento"]')?.focus();
+    if (ruim || !d.consentimento) return;
     setEnviando(true);
     try {
       const { token } = await api.cadastrar({ ...d, cargo: d.cargo || undefined, telefone: d.telefone || undefined, contexto });
@@ -483,19 +534,30 @@ function Cadastro({ api, restantes, contexto, onOk }: {
       <h3 className={s.gateTitle}>Libere mais {Math.max(restantes, 0)} fornecedores</h3>
       <p className={s.muted}>Com um cadastro gratuito você vê até 25 fornecedores com telefone e e-mail comercial, exporta a lista em CSV e a MIA escreve a RFQ.</p>
       <div className={s.gateGrid}>
-        <input className={s.input} id="bf-nome" placeholder="Nome" autoComplete="name" value={d.nome} onChange={e => setD({ ...d, nome: e.target.value })} />
-        <input className={s.input} id="bf-email" type="email" placeholder="E-mail corporativo" autoComplete="email" value={d.email} onChange={e => setD({ ...d, email: e.target.value })} />
-        <input className={s.input} id="bf-empresa" placeholder="Empresa" autoComplete="organization" value={d.empresa} onChange={e => setD({ ...d, empresa: e.target.value })} />
+        <div>
+          <input className={s.input} id="bf-nome" name="nome" placeholder="Nome" autoComplete="name" value={d.nome} {...campo('nome')} onChange={e => setD({ ...d, nome: e.target.value })} />
+          <ErroCampo id={idDe('nome')} className={s.fieldError}>{erros.nome}</ErroCampo>
+        </div>
+        <div>
+          <input className={s.input} id="bf-email" name="email" type="email" placeholder="E-mail corporativo" autoComplete="email" value={d.email} {...campo('email')} onChange={e => setD({ ...d, email: e.target.value })} />
+          <ErroCampo id={idDe('email')} className={s.fieldError}>{erros.email}</ErroCampo>
+        </div>
+        <div>
+          <input className={s.input} id="bf-empresa" name="empresa" placeholder="Empresa" autoComplete="organization" value={d.empresa} {...campo('empresa')} onChange={e => setD({ ...d, empresa: e.target.value })} />
+          <ErroCampo id={idDe('empresa')} className={s.fieldError}>{erros.empresa}</ErroCampo>
+        </div>
         <input className={s.input} id="bf-cargo" placeholder="Cargo (opcional)" autoComplete="organization-title" value={d.cargo} onChange={e => setD({ ...d, cargo: e.target.value })} />
       </div>
       <label className={s.check}>
-        <input type="checkbox" checked={d.consentimento} onChange={e => setD({ ...d, consentimento: e.target.checked })} />
+        <input type="checkbox" name="consentimento" checked={d.consentimento} aria-invalid={semAceite} aria-describedby={semAceite ? 'bf-aceite-erro' : undefined}
+          onChange={e => { setD({ ...d, consentimento: e.target.checked }); if (e.target.checked) setSemAceite(false); }} />
         <span>
           Aceito que a IAgentics use estes dados para liberar a ferramenta e falar comigo sobre soluções de compras, conforme a LGPD e a{' '}
           <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.
         </span>
       </label>
-      <button className={s.primary} type="submit" disabled={enviando}>{enviando ? 'Liberando…' : 'Liberar lista completa'}</button>
+      <ErroCampo id="bf-aceite-erro" className={s.fieldError}>{semAceite ? 'Marque a caixa acima para liberar a lista.' : undefined}</ErroCampo>
+      <BotaoStatus className={s.primary} estado={enviando ? 'enviando' : 'parado'} textos={{ parado: 'Liberar lista completa', enviando: 'Liberando', feito: 'Lista liberada' }} />
       {erro && <p className={s.error} role="alert">{erro}</p>}
     </form>
   );
@@ -509,14 +571,17 @@ function Rfq({ api, r, fornecedores, token, onFechar }: {
   const [erro, setErro] = useState('');
   const [gerando, setGerando] = useState(false);
   const [copiado, setCopiado] = useState(false);
-  const dialog = useRef<HTMLDivElement>(null);
+  /** Voltar do texto pronto para os dados desliza no sentido contrário. */
+  const [voltou, setVoltou] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
+  /* <dialog> nativo: prende o foco, Esc fecha, a página atrás fica inerte e o fundo escurece (`janela`, app/interacao.css). */
   useEffect(() => {
-    dialog.current?.focus();
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onFechar(); };
-    addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
-  }, [onFechar]);
+    const d = dialog.current;
+    if (d && !d.open) { d.showModal(); d.focus(); }
+    return () => d?.close();
+  }, []);
+  const sair = () => dialog.current?.close();
 
   const texto = useMemo(() => res ? `Assunto: ${res.assunto}\n\n${res.corpo}` : '', [res]);
 
@@ -539,14 +604,16 @@ function Rfq({ api, r, fornecedores, token, onFechar }: {
   const emails = fornecedores.map(f => f.contato?.email).filter(Boolean) as string[];
 
   return (
-    <div className={s.overlay} onMouseDown={e => { if (e.target === e.currentTarget) onFechar(); }}>
-      <div className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="bf-rfq-t" tabIndex={-1} ref={dialog}>
+    <dialog className={`janela ${s.dialog}`} aria-labelledby="bf-rfq-t" tabIndex={-1} ref={dialog}
+      onMouseDown={e => { if (e.target === e.currentTarget) sair(); }}
+      onClose={() => { if (!dialog.current?.open) setTimeout(onFechar, menosMovimento() ? 0 : 240); }}>
+      <div className={s.dialogBody}>
         <div className={s.dialogHead}>
           <h2 className={s.h2} id="bf-rfq-t">RFQ para {fornecedores.length} {fornecedores.length === 1 ? 'fornecedor' : 'fornecedores'}</h2>
-          <button type="button" className={s.close} onClick={onFechar} aria-label="Fechar">×</button>
+          <button type="button" className={`canto ${s.close}`} style={{ '--ate-cima': '20px', '--ate-direita': '20px' } as CSSProperties} onClick={sair} aria-label="Fechar"><X size={18} aria-hidden="true" /></button>
         </div>
         {!res && (
-          <form onSubmit={gerar} className={s.rfqForm}>
+          <form onSubmit={gerar} className={`${s.rfqForm} ${voltou ? 'vai-atras' : ''}`}>
             <div className={s.row2}>
               <div><label className={s.label} htmlFor="bf-q">Quantidade</label>
                 <input id="bf-q" className={s.input} placeholder="Ex.: 20.000 unidades" value={d.quantidade} onChange={e => setD({ ...d, quantidade: e.target.value })} /></div>
@@ -561,25 +628,25 @@ function Rfq({ api, r, fornecedores, token, onFechar }: {
             </div>
             <label className={s.label} htmlFor="bf-c">Especificações e condições <span className={s.opt}>(opcional)</span></label>
             <textarea id="bf-c" className={s.textarea} rows={3} placeholder="Ex.: norma DIN 933, classe 8.8; pagamento 28 dias" value={d.condicoes} onChange={e => setD({ ...d, condicoes: e.target.value })} />
-            <button className={s.primary} type="submit" disabled={gerando}>{gerando ? 'A MIA está escrevendo…' : 'Escrever RFQ'}</button>
+            <BotaoStatus className={s.primary} estado={gerando ? 'enviando' : 'parado'} textos={{ parado: 'Escrever RFQ', enviando: 'A MIA está escrevendo', feito: 'Escrever RFQ' }} />
           </form>
         )}
         {res && (
-          <div className={s.rfqOut}>
+          <div className={`${s.rfqOut} vai-adiante`}>
             {res.demo && <p className={s.notice}>Demonstração: no site, a MIA escreve o texto sob medida para o item.</p>}
             <p className={s.label}>Assunto</p>
             <p className={s.rfqSubject}>{res.assunto}</p>
-            <pre className={s.rfqBody}>{res.corpo}</pre>
+            <div className={`${s.rfqBody} revela`}><pre className="esmaece-y">{res.corpo}</pre></div>
             {emails.length > 0 && <p className={s.muted}>Para (cópia oculta): {emails.join(', ')}</p>}
             <div className={s.actionBtns}>
-              <button className={s.secondary} type="button" onClick={() => setRes(null)}>Ajustar dados</button>
-              <button className={s.primary} type="button" onClick={copiar}>{copiado ? 'Copiado' : 'Copiar texto'}</button>
+              <button className={s.secondary} type="button" onClick={() => { setVoltou(true); setRes(null); }}>Ajustar dados</button>
+              <BotaoCopiar className={s.primary} copiado={copiado} textos={{ copiar: 'Copiar texto', copiado: 'Copiado' }} onClick={copiar} />
             </div>
           </div>
         )}
         {erro && <p className={s.error} role="alert">{erro}</p>}
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -591,7 +658,7 @@ function Rodape({ r, linkNexo }: { r: BuscaResultado; linkNexo: string }) {
         <h3 className={s.footTitle}>Quer isso dentro do seu processo de compras?</h3>
         <p className={s.muted}>No Nexo, a MIA busca, homologa e cota fornecedores para toda a sua carteira de itens, com aprovação e histórico.</p>
       </div>
-      <a className={s.secondary} href={linkNexo}>Conhecer o Nexo</a>
+      <a className={`aperta ${s.secondary}`} href={linkNexo}>Conhecer o Nexo</a>
       <p className={s.small}>
         {r.demo ? 'Demonstração com empresas e CNPJs fictícios. ' : ''}
         Fonte: base aberta do CNPJ, Receita Federal{ref ? ` (referência ${ref})` : ''}; sanções no Portal da Transparência (CGU) e Cadastro de Empregadores (MTE).

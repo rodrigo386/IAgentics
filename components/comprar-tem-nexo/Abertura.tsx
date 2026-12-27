@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { comprarTemNexo } from "@/lib/comprar-tem-nexo/textos";
 import { PEDIDO_MAX, type Falta } from "@/lib/comprar-tem-nexo/motor";
+import { menosMovimento, tremer } from "@/lib/movimento";
 import { Caneta } from "./Caneta";
 import { pedir, useCompra } from "./estado";
 import { Xis } from "./Xis";
@@ -15,7 +16,8 @@ const { partes } = fora;
 /** Onde a rolagem para quando a pessoa fecha só a planilha. */
 const SO_PLANILHA = 0.36;
 const limitar = (n: number) => Math.min(Math.max(n, 0), 1);
-const suave = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+/** Responde ao clique na hora e chega devagar. */
+const suave = (t: number) => 1 - (1 - t) ** 3;
 
 /**
  * A abertura: do lado de fora, a planilha e o e-mail; do lado de dentro, o
@@ -140,9 +142,9 @@ export function Abertura() {
     <section className={s.secao} ref={secao}>
       <div className={s.palco} ref={palco}>
         <header className={s.topo}>
-          <Link href="/" className={s.logo} aria-label={topo.inicio} />
+          <Link href="/" className={`${s.logo} canto`} aria-label={topo.inicio} />
           <nav aria-label={topo.rotulo}>
-            {topo.links.map((l) => <a key={l.href} href={l.href}>{l.nome}</a>)}
+            {topo.links.map((l) => <a key={l.href} href={l.href} className="canto">{l.nome}</a>)}
           </nav>
         </header>
 
@@ -168,8 +170,8 @@ export function Abertura() {
             <div className={s.pe}>
               <p>{fora.texto}</p>
               <div className={s.acoes}>
-                <a href="#pedir" className={s.fecharTudo} onClick={(e) => { e.preventDefault(); entrar(); }}><i><Xis /></i>{fora.fechar}</a>
-                <Link href="/nexo/demo" className={s.cheio}>{cta.demo}</Link>
+                <a href="#pedir" className={`${s.fecharTudo} aperta`} onClick={(e) => { e.preventDefault(); entrar(); }}><i><Xis /></i>{fora.fechar}</a>
+                <Link href="/nexo/demo" className={`${s.cheio} aperta`}>{cta.demo}</Link>
               </div>
             </div>
           </div>
@@ -199,7 +201,7 @@ function TemNexo({ aoFechar }: { aoFechar?: () => void }) {
       {partes.tem}{" "}
       <span className={s.n}><b>{partes.ne[0]}</b><b>{dentro.titulo.ne[0]}</b></span>
       {partes.ne[1]}
-      <span className={s.x} data-peca="x" onClick={aoFechar}><Xis /></span>
+      <span className={`${s.x} ${aoFechar ? "aperta" : ""}`} data-peca="x" onClick={aoFechar}><Xis /></span>
       {partes.o}
     </span>
   );
@@ -212,7 +214,7 @@ function Pilha({ tipo, aoFechar }: { tipo: "planilha" | "email"; aoFechar: () =>
     <span className={`${s.pilha} ${s[tipo]}`}>
       {nomes.map((nome, i) => (
         <span className={s.janela} key={nome} style={{ "--i": i } as CSSProperties}>
-          <span className={s.titulo}><span>{nome}</span><i onClick={aoFechar}><Xis /></i></span>
+          <span className={s.titulo}><span>{nome}</span><i className="aperta" onClick={aoFechar}><Xis /></i></span>
           <span className={s.corpo}>
             {tipo === "planilha"
               ? <span className={s.celulas}>{fora.celulas.flat().map((c, j) => <span key={j}>{c}</span>)}</span>
@@ -229,21 +231,25 @@ function Pedido({ campo }: { campo: RefObject<HTMLTextAreaElement | null> }) {
   const { sim } = useCompra();
   const [texto, setTexto] = useState<string>(sim.texto);
   const [falta, setFalta] = useState<Falta | null>(null);
+  const caixa = useRef<HTMLDivElement>(null);
 
   const enviar = (t: string) => {
     setTexto(t);
     const r = pedir(t);
     setFalta(r.ok ? null : r.falta);
-    if (!r.ok) return campo.current?.focus();
+    if (!r.ok) {
+      // Recusado de novo sem sair do erro: a classe já está lá, então treme por aqui.
+      if (falta) tremer(caixa.current);
+      return campo.current?.focus();
+    }
     campo.current?.blur();
-    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("triar")?.scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
+    document.getElementById("triar")?.scrollIntoView({ behavior: menosMovimento() ? "auto" : "smooth" });
   };
 
   return (
     <form className={s.pedido} onSubmit={(e: FormEvent) => { e.preventDefault(); enviar(texto); }} noValidate>
       <label htmlFor="pedido">{dentro.rotulo}</label>
-      <div className={s.campo}>
+      <div className={`${s.campo} ${falta ? "treme" : ""}`} ref={caixa}>
         <textarea
           id="pedido" ref={campo} value={texto} rows={1} maxLength={PEDIDO_MAX} autoComplete="off" enterKeyHint="go"
           onChange={(e) => { setTexto(e.target.value.replace(/\n/g, " ")); setFalta(null); }}
@@ -252,8 +258,8 @@ function Pedido({ campo }: { campo: RefObject<HTMLTextAreaElement | null> }) {
         />
         <button type="submit">{dentro.botao}</button>
       </div>
-      <p id="pedido-aviso" role="status" className={s.aviso}>{falta && dentro.falta[falta]}</p>
-      <div className={s.exemplos}>
+      <p id="pedido-aviso" role="status" className={s.aviso}>{falta && <span key={falta} className="erro-chega">{dentro.falta[falta]}</span>}</p>
+      <div className={`${s.exemplos} esmaece-x`}>
         <span>{dentro.experimente}</span>
         {dentro.exemplos.map((e) => <button key={e} type="button" onClick={() => enviar(e)}>{e}</button>)}
       </div>

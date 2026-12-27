@@ -245,6 +245,10 @@ test("a MIA devolve a requisição vaga, e o rascunho volta para corrigir", asyn
   await page.getByText("Média", { exact: true }).click();
   /* Data que já passou não abre chamado (achado do teste de uso). */
   await page.getByLabel("Necessário até").fill("2020-01-01");
+  /* O erro espera a pessoa sair do campo (2026-12-27). */
+  await expect(page.getByText("A data necessária já passou")).toHaveCount(0);
+  await page.getByLabel("Necessário até").blur();
+  await expect(page.getByText("Escolha uma data a partir de amanhã.")).toBeVisible();
   await page.getByLabel("Centro de custo").selectOption("FAC-030 · Facilities");
   await expect(page.getByText("A data necessária já passou")).toBeVisible();
   await expect(page.getByRole("button", { name: "Abrir chamado" })).toBeDisabled();
@@ -374,6 +378,8 @@ test("sair da demo volta à entrada, e o celular não ganha rolagem de lado", as
   expect(await semRolagem()).toBe(true);
   await abrirRcPelaMia(page);
   expect(await semRolagem()).toBe(true);
+  /* A faixa de telas acompanha a aba, que o guia troca sozinho (2026-12-27). */
+  await expect(page.locator("nav [data-aba][data-ativa]").filter({ visible: true })).toBeInViewport({ ratio: 1 });
   await page.getByRole("button", { name: "Cotações e negociação" }).click();
   await page.getByRole("button", { name: "Abrir RFQ-0137" }).click();
   await expect(janela(page).getByRole("heading", { name: "RFQ-0137" })).toBeVisible();

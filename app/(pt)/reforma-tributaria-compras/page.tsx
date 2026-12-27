@@ -8,6 +8,7 @@ import { AvisoRegra } from "@/components/sections/reforma/AvisoRegra";
 import { Calculadora } from "@/components/sections/reforma/Calculadora";
 import { PacoteReforma } from "@/components/sections/reforma/PacoteReforma";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LinkQueExpande } from "@/components/ui/LinkQueExpande";
 import { consultaNcm, reforma } from "@/lib/content";
 import { artigoPorSlug } from "@/lib/artigos";
 import { ANOS, ROTA_REFORMA, aliquotasDoAno, pct } from "@/lib/reforma";
@@ -70,7 +71,7 @@ export default function Page() {
                   <a
                     id="cta-reforma"
                     href="#calculadora"
-                    className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+                    className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
                   >
                     <span className="whitespace-nowrap">{capa.cta}</span>
                     <ArrowDown size={17} className="transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -95,7 +96,7 @@ export default function Page() {
             </div>
             <Link
               href={consultaNcm.rota}
-              className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98] lg:self-center"
+              className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover lg:self-center"
             >
               <span className="whitespace-nowrap">{reforma.consulta.cta}</span>
               <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -150,7 +151,7 @@ export default function Page() {
               ))}
             </div>
             <aside className="lg:col-span-4 lg:col-start-9">
-              <div className="flex flex-col gap-5 border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-24">
+              <div className="flex flex-col gap-5 bg-surface p-6 shadow-cartao sm:p-8 lg:sticky lg:top-24">
                 <h2 className="text-xl font-medium tracking-[-0.02em] text-fg">{checklist.titulo}</h2>
                 <ol className="flex flex-col gap-3">
                   {checklist.itens.map((item, i) => (
@@ -172,10 +173,10 @@ export default function Page() {
               <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {artigos.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/artigos/${a.slug}`} className="group flex h-full flex-col gap-2 border border-line p-6 transition-colors hover:border-fg">
-                      <span className="text-lg font-medium text-fg">{a.titulo}</span>
+                    <LinkQueExpande href={`/artigos/${a.slug}`} className="group flex h-full flex-col gap-2 bg-surface p-6 shadow-cartao">
+                      <span className="text-lg font-medium text-fg transition-colors group-hover:text-accent-text">{a.titulo}</span>
                       <span className="text-sm leading-relaxed text-fg-muted">{a.descricao}</span>
-                    </Link>
+                    </LinkQueExpande>
                   </li>
                 ))}
               </ul>
@@ -185,7 +186,7 @@ export default function Page() {
 
         <section className="border-b border-line py-16 sm:py-24">
           <div className="mx-auto max-w-[860px] px-5 sm:px-8">
-            <div className="mb-16 border border-line bg-surface p-6 sm:p-8">
+            <div className="mb-16 bg-surface p-6 shadow-cartao sm:p-8">
               <AvisoRegra origem="pagina" />
             </div>
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">{reforma.faqTitulo}</h2>
@@ -216,20 +217,20 @@ export default function Page() {
               <p className="max-w-[60ch] text-sm text-fg-muted">{fontes.conferencia}</p>
               <p className="max-w-[60ch] text-sm text-fg-muted">{fontes.aviso}</p>
             </div>
-            <div className="flex flex-col gap-4 border border-line bg-surface p-6 sm:p-8 lg:col-span-5 lg:col-start-8">
+            <div className="flex flex-col gap-4 bg-surface p-6 shadow-cartao sm:p-8 lg:col-span-5 lg:col-start-8">
               <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg">{nexo.titulo}</h2>
               <p className="leading-relaxed text-fg-muted">{nexo.texto}</p>
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/nexo/compras"
-                  className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
                 >
                   <span className="whitespace-nowrap">{nexo.cta}</span>
                   <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href={ROTA_NEXO_DEMO}
-                  className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+                  className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg hover:border-fg"
                 >
                   <span className="whitespace-nowrap">{nexo.demo}</span>
                 </Link>

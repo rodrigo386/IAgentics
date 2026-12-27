@@ -383,6 +383,7 @@ export const contact: Traducao<typeof pt.contact> = {
       link: "Privacy Policy",
     },
     sending: "Sending",
+    sent: "Sent",
     success: "Message received. We will get back to you within one business day.",
     errors: {
       name: "Please enter your name.",

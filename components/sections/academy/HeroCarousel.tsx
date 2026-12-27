@@ -22,6 +22,10 @@ import { useLingua } from "@/lib/lingua-cliente";
  * recebe foco, ou quando a preferência do sistema é menos movimento. Nesse
  * último caso as setas continuam funcionando - a pessoa escolhe quando trocar,
  * que é diferente de não poder ver os outros slides.
+ *
+ * Avançar desliza para a esquerda e voltar, para a direita (regra 8): o slide
+ * novo entra do lado para onde se vai e o anterior sai pelo outro. A linha que
+ * sobe (`hero-line`) é só da primeira carga.
  */
 const TROCA_MS = 7000;
 
@@ -48,21 +52,25 @@ export function AcademyHeroCarousel() {
     slides.findIndex((s) => s.primary),
   );
   const [ativo, setAtivo] = useState(inicial);
+  // Para onde foi a última troca; 0 enquanto ninguém trocou.
+  const [sentido, setSentido] = useState<-1 | 0 | 1>(0);
   const [parado, setParado] = useState(false);
   const raiz = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (parado) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(
-      () => setAtivo((i) => (i + 1) % slides.length),
-      TROCA_MS,
-    );
+    const t = window.setInterval(() => {
+      setSentido(1);
+      setAtivo((i) => (i + 1) % slides.length);
+    }, TROCA_MS);
     return () => window.clearInterval(t);
   }, [parado, slides.length]);
 
-  const ir = (delta: number) =>
+  const ir = (delta: -1 | 1) => {
+    setSentido(delta);
     setAtivo((i) => (i + delta + slides.length) % slides.length);
+  };
 
   return (
     <div
@@ -79,8 +87,11 @@ export function AcademyHeroCarousel() {
             // Tira do foco de teclado E da árvore de acessibilidade de uma vez.
             // Passar a string vazia não funciona: no React 19 `inert` é booleano.
             inert={i !== ativo}
-            className={`col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:transition-none ${
-              i === ativo ? "opacity-100" : "pointer-events-none opacity-0"
+            // A transição fica só em quem sai: em quem entra ela venceria a animação.
+            className={`col-start-1 row-start-1 ${
+              i === ativo
+                ? sentido === 0 ? "" : sentido > 0 ? "vai-adiante" : "vai-atras"
+                : `pointer-events-none opacity-0 [transition:opacity_0.16s_var(--curva),translate_0.42s_var(--curva)] motion-reduce:transition-none ${sentido < 0 ? "translate-x-8" : "-translate-x-8"}`
             }`}
           >
             {/* UM h1 por página. Só o slide ativo é h1; os outros dois existem no
@@ -92,7 +103,7 @@ export function AcademyHeroCarousel() {
               className="max-w-[16ch] text-[min(11vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.04em] text-fg sm:text-[min(9vw,5.5rem)] lg:text-[min(6.5vw,6.5rem)]"
             >
               <span className="block overflow-hidden pb-[0.14em]">
-                <span className="hero-line block" style={{ animationDelay: "140ms" }}>
+                <span className={`block ${sentido === 0 ? "hero-line" : ""}`} style={{ animationDelay: "140ms" }}>
                   {slide.headline}
                 </span>
               </span>
@@ -105,7 +116,7 @@ export function AcademyHeroCarousel() {
               <div className="flex flex-wrap items-start gap-3 lg:col-span-5 lg:col-start-8">
                 <a
                   href="#cursos"
-                  className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 rounded-control bg-accent px-7 py-3.5 font-medium text-accent-on hover:bg-accent-hover"
                 >
                   <span className="whitespace-nowrap">Explorar trilhas</span>
                   <ArrowRight
@@ -116,7 +127,7 @@ export function AcademyHeroCarousel() {
                 </a>
                 <a
                   href="#formatos"
-                  className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg transition-colors duration-200 hover:border-fg active:scale-[0.98]"
+                  className="inline-flex items-center rounded-control border border-line-strong px-7 py-3.5 font-medium text-fg hover:border-fg"
                 >
                   <span className="whitespace-nowrap">Ver formatos</span>
                 </a>
@@ -132,7 +143,7 @@ export function AcademyHeroCarousel() {
           type="button"
           onClick={() => ir(-1)}
           aria-label={academy.hero.anterior}
-          className="grid size-10 place-items-center rounded-control border border-line-strong text-fg transition-colors duration-200 hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+          className="grid size-10 place-items-center rounded-control border border-line-strong text-fg hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           <CaretLeft size={16} weight="bold" aria-hidden="true" />
         </button>
@@ -142,7 +153,11 @@ export function AcademyHeroCarousel() {
             <li key={slide.headline}>
               <button
                 type="button"
-                onClick={() => setAtivo(i)}
+                onClick={() => {
+                  if (i === ativo) return;
+                  setSentido(i > ativo ? 1 : -1);
+                  setAtivo(i);
+                }}
                 aria-label={slide.headline}
                 aria-current={i === ativo}
                 className="flex h-8 min-w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
@@ -162,7 +177,7 @@ export function AcademyHeroCarousel() {
           type="button"
           onClick={() => ir(1)}
           aria-label={academy.hero.proximo}
-          className="grid size-10 place-items-center rounded-control border border-line-strong text-fg transition-colors duration-200 hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+          className="grid size-10 place-items-center rounded-control border border-line-strong text-fg hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           <CaretRight size={16} weight="bold" aria-hidden="true" />
         </button>

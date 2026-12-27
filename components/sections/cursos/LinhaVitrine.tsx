@@ -51,7 +51,7 @@ export function LinhaVitrine({
   };
 
   const seta =
-    "grid size-9 place-items-center rounded-control border border-line-strong text-fg transition-colors duration-200 hover:border-fg disabled:cursor-default disabled:opacity-30 disabled:hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
+    "grid size-9 place-items-center rounded-control border border-line-strong text-fg hover:border-fg disabled:cursor-default disabled:opacity-30 disabled:hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
 
   return (
     <div>
@@ -72,7 +72,7 @@ export function LinhaVitrine({
         ref={lista}
         tabIndex={0}
         aria-labelledby={id}
-        className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="esmaece-x em-profundidade -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>

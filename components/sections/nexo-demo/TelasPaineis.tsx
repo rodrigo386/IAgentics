@@ -76,7 +76,7 @@ export function TelaSala({ e, nome }: PropsTela) {
           <h2 className="text-sm font-semibold text-fg">{s.decisao}</h2>
           <p className="text-xs text-fg-muted">{s.decisaoSub(decisoes.length)}</p>
         </div>
-        <div className="-mx-5 overflow-x-auto px-5">
+        <div className="esmaece-x -mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[620px] text-left text-sm">
             <thead>
               <tr>
@@ -116,7 +116,7 @@ export function TelaSala({ e, nome }: PropsTela) {
         </section>
         <section className={`${cartao} flex flex-col gap-3`}>
           <h2 className="text-sm font-semibold text-fg">{s.compradores}</h2>
-          <div className="-mx-5 overflow-x-auto px-5">
+          <div className="esmaece-x -mx-5 overflow-x-auto px-5">
             <table className="w-full min-w-[400px] text-left text-sm">
               <thead>
                 <tr>
@@ -171,48 +171,51 @@ export function TelaFornecedores({ e }: PropsTela) {
       <p role="status" className="text-xs text-fg-muted">
         {b.contagem(visiveis.length, todos.length)}
       </p>
-      <div className={`${cartao} overflow-x-auto !p-0`}>
+      {/* Quem rola e esmaece é a caixa de dentro: no próprio cartão, o fundo e a sombra esmaeceriam junto. */}
+      <div className={`${cartao} overflow-clip !p-0`}>
         {visiveis.length === 0 ? (
           <div className="p-5">
             <Vazio>{b.vazio}</Vazio>
           </div>
         ) : (
-          <table className="w-full min-w-[860px] text-left text-sm">
-            <thead className="bg-bg">
-              <tr>
-                {Object.values(b.colunas).map((c) => (
-                  <th key={c} scope="col" className={`${rotulo} px-4 py-3`}>
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {visiveis.map((f) => (
-                <tr key={f.id} className="border-t border-line align-top">
-                  <th scope="row" className="px-4 py-3 font-semibold text-fg">
-                    {f.nome}
-                    <span className="block text-xs font-normal text-fg-muted">{f.email}</span>
-                  </th>
-                  <td className="px-4 py-3">
-                    <ul className="flex flex-wrap gap-1.5">
-                      {categoriasDe(f.id).map((c) => (
-                        <li key={c}>
-                          <Selo>{c}</Selo>
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
-                  <td className="px-4 py-3">
-                    <Selo tom={f.homologado ? "verde" : "ambar"}>{f.homologado ? b.homologadoSelo : b.semFicha}</Selo>
-                  </td>
-                  <td className="px-4 py-3">{f.homologado ? <Selo tom="verde">{b.liberado}</Selo> : <span className="text-fg-muted">{b.naoLiberado}</span>}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-fg">{f.pagamento}</td>
-                  <td className="px-4 py-3 text-fg">{f.homologado ? b.emDia : "—"}</td>
+          <div className="esmaece-x overflow-x-auto">
+            <table className="w-full min-w-[860px] text-left text-sm">
+              <thead className="bg-bg">
+                <tr>
+                  {Object.values(b.colunas).map((c) => (
+                    <th key={c} scope="col" className={`${rotulo} px-4 py-3`}>
+                      {c}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {visiveis.map((f) => (
+                  <tr key={f.id} className="border-t border-line align-top">
+                    <th scope="row" className="px-4 py-3 font-semibold text-fg">
+                      {f.nome}
+                      <span className="block text-xs font-normal text-fg-muted">{f.email}</span>
+                    </th>
+                    <td className="px-4 py-3">
+                      <ul className="flex flex-wrap gap-1.5">
+                        {categoriasDe(f.id).map((c) => (
+                          <li key={c}>
+                            <Selo>{c}</Selo>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td className="px-4 py-3">
+                      <Selo tom={f.homologado ? "verde" : "ambar"}>{f.homologado ? b.homologadoSelo : b.semFicha}</Selo>
+                    </td>
+                    <td className="px-4 py-3">{f.homologado ? <Selo tom="verde">{b.liberado}</Selo> : <span className="text-fg-muted">{b.naoLiberado}</span>}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-fg">{f.pagamento}</td>
+                    <td className="px-4 py-3 text-fg">{f.homologado ? b.emDia : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </>
@@ -228,7 +231,7 @@ export function TelaAlcada({ e }: PropsTela) {
       <TituloTela titulo={a.titulo} sub={a.sub} />
       <section className={`${cartao} flex flex-col gap-4`}>
         <p className="text-sm text-fg">{a.gestor}</p>
-        <div className="overflow-x-auto rounded-lg border border-line">
+        <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead className="bg-bg">
               <tr>

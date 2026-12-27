@@ -16,6 +16,8 @@
  *   unitário pago no período. É um teto de conversa, não uma promessa.
  */
 
+import { numeroBr } from "@/lib/numero";
+
 export const LIMITE_LINHAS = 20000;
 
 export type Linha = { fornecedor: string; item: string; valor: number; quantidade: number | null };
@@ -25,36 +27,6 @@ export type Colunas = { fornecedor: string; item: string | null; valor: string; 
 export type Leitura =
   | { ok: true; linhas: Linha[]; descartadas: number; colunas: Colunas }
   | { ok: false; erro: "vazio" | "colunas" | "limite" | "sem_valor"; faltam: ("fornecedor" | "valor")[] };
-
-/** Número escrito à brasileira ("R$ 1.234,56") ou à americana ("1234.56"). */
-export function numeroBr(bruto: string): number | null {
-  let s = bruto.replace(/R\$|\s| /g, "");
-  if (!s) return null;
-  let neg = false;
-  if (/^\(.*\)$/.test(s)) {
-    neg = true;
-    s = s.slice(1, -1);
-  }
-  if (s.startsWith("-")) {
-    neg = true;
-    s = s.slice(1);
-  }
-  if (!/^[\d.,]+$/.test(s)) return null;
-  const virg = s.lastIndexOf(",");
-  const pto = s.lastIndexOf(".");
-  if (virg >= 0 && pto >= 0) {
-    // O último separador é o decimal.
-    s = virg > pto ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
-  } else if (virg >= 0) {
-    s = s.replace(/\./g, "").replace(",", ".");
-  } else if (pto >= 0) {
-    // Só ponto: "1.300" e "12.345.678" são milhares; "1300.50" e "0.5" são decimais.
-    s = /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "") : s;
-  }
-  const n = Number(s);
-  if (!Number.isFinite(n)) return null;
-  return neg ? -n : n;
-}
 
 /** Divide o texto em linhas de células, com aspas e o separador que mais aparece no cabeçalho. */
 export function lerTabela(texto: string): string[][] {

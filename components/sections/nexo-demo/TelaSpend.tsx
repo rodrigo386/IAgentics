@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X } from "@phosphor-icons/react";
+import { NumeroVivo } from "@/components/ui/NumeroVivo";
 import { SPEND } from "@/lib/nexo-demo/dados";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { milhoes, porcento } from "@/lib/nexo-demo/regras";
@@ -59,12 +60,12 @@ export function TelaSpend() {
       ) : null}
       <section className="flex flex-col gap-4" aria-live="polite">
         <dl className="flex flex-wrap items-end gap-x-10 gap-y-4">
-          <Numero nome={s.numeros.total} valor={milhoes(r.total)} grande />
-          <Numero nome={s.numeros.semCotacao} valor={porcento(1 - cotado)} />
+          <Numero nome={s.numeros.total} valor={milhoes(r.total)} n={r.total} grande />
+          <Numero nome={s.numeros.semCotacao} valor={porcento(1 - cotado)} n={1 - cotado} />
           <Numero nome={s.numeros.maior} valor={forn.nome} />
           {ativos.length === 0 ? <Numero nome={s.numeros.tail} valor={porcento(SPEND.tailSpend)} /> : null}
         </dl>
-        <p className="border-l-2 border-accent pl-4 text-sm leading-relaxed text-fg">
+        <p key={JSON.stringify(filtro)} className="revela border-l-2 border-accent pl-4 text-sm leading-relaxed text-fg">
           {s.leitura(cat.nome, porcento(cat.fracao), forn.nome, porcento(forn.fracao), uni.nome, porcento(uni.fracao)).map(([nome, resto]) => (
             <span key={resto}>
               <strong className="font-semibold">{nome}</strong>
@@ -80,7 +81,7 @@ export function TelaSpend() {
         </section>
         <section className={`${cartao} flex flex-col gap-4`}>
           <div>
-            <h2 className="text-sm font-semibold text-fg">{s.cobertura(porcento(cotado))}</h2>
+            <h2 className="text-sm font-semibold tabular-nums text-fg">{s.cobertura(porcento(cotado))}</h2>
             <p className="text-xs text-fg-muted">{s.coberturaSub}</p>
           </div>
           <div className="flex flex-wrap items-center gap-5">
@@ -91,11 +92,11 @@ export function TelaSpend() {
             <ul className="flex flex-col gap-1.5 text-sm text-fg">
               <li className="flex items-center gap-2">
                 <span className="size-2.5 rounded-sm bg-accent" aria-hidden="true" />
-                {s.comCotacao}: {milhoes(r.total - r.semCotacao)}
+                {s.comCotacao}: <NumeroVivo valor={r.total - r.semCotacao} texto={milhoes(r.total - r.semCotacao)} />
               </li>
               <li className="flex items-center gap-2">
                 <span className="size-2.5 rounded-sm bg-[#d9480f]" aria-hidden="true" />
-                {s.direta}: {milhoes(r.semCotacao)}
+                {s.direta}: <NumeroVivo valor={r.semCotacao} texto={milhoes(r.semCotacao)} />
               </li>
             </ul>
           </div>
@@ -124,11 +125,12 @@ export function TelaSpend() {
   );
 }
 
-function Numero({ nome, valor, grande = false }: { nome: string; valor: string; grande?: boolean }) {
+/** `n`: o valor por trás do texto, quando ele muda com o filtro (diz se o número rola para cima ou para baixo). */
+function Numero({ nome, valor, n, grande = false }: { nome: string; valor: string; n?: number; grande?: boolean }) {
   return (
     <div className="flex flex-col-reverse">
       <dt className={rotulo}>{nome}</dt>
-      <dd className={`font-semibold tabular-nums tracking-[-0.01em] text-fg ${grande ? "text-4xl" : "text-xl"}`}>{valor}</dd>
+      <dd className={`font-semibold tabular-nums tracking-[-0.01em] text-fg ${grande ? "text-4xl" : "text-xl"}`}>{n === undefined ? valor : <NumeroVivo valor={n} texto={valor} />}</dd>
     </div>
   );
 }

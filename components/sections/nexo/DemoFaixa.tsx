@@ -26,7 +26,7 @@ export function NexoDemoFaixa() {
         </div>
         <a
           href={ROTA_NEXO_DEMO}
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-brand-paper px-7 py-3.5 font-medium text-brand-ink transition-transform duration-200 active:scale-[0.98] lg:self-center"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-brand-paper px-7 py-3.5 font-medium text-brand-ink lg:self-center"
         >
           <span className="whitespace-nowrap">{t.cta}</span>
           <ArrowRight size={17} weight="regular" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />

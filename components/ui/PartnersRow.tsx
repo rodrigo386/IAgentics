@@ -45,14 +45,14 @@ const VARIANTES = {
     grade:
       "mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-3 px-5 sm:grid-cols-3 sm:px-8 lg:grid-cols-5",
     placa:
-      "flex h-20 items-center justify-center border border-line bg-brand-paper px-4 sm:px-6",
+      "flex h-20 items-center justify-center bg-brand-paper px-4 shadow-cartao sm:px-6",
     largo: "max-h-10 sm:max-h-11 lg:max-h-12",
     quadrado: "max-h-12 sm:max-h-13 lg:max-h-14",
   },
   coluna: {
     grade: "grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3",
     placa:
-      "flex h-[4.5rem] items-center justify-center border border-line bg-brand-paper px-4",
+      "flex h-[4.5rem] items-center justify-center bg-brand-paper px-4 shadow-cartao",
     largo: "max-h-9 sm:max-h-10",
     quadrado: "max-h-11 sm:max-h-12",
   },

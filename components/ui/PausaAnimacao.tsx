@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Pause, Play } from "@phosphor-icons/react";
+import { TrocaIcone } from "./TrocaIcone";
 
 /**
  * Moldura com botão de pausa para animação em laço feita em CSS (2026-10-07).
@@ -30,9 +31,9 @@ export function PausaAnimacao({
         type="button"
         onClick={() => setPausado((p) => !p)}
         aria-label={pausado ? textos.continuar : textos.pausar}
-        className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-surface text-fg transition-colors hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hidden"
+        className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full border border-line-strong bg-surface text-fg hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hidden"
       >
-        {pausado ? <Play size={14} weight="fill" aria-hidden="true" /> : <Pause size={14} weight="fill" aria-hidden="true" />}
+        <TrocaIcone trocado={pausado} de={<Pause size={14} weight="fill" />} para={<Play size={14} weight="fill" />} />
       </button>
     </div>
   );

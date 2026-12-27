@@ -43,7 +43,10 @@ import { textos } from "@/lib/textos";
  * disso o problema volta; quem for mexer, mexa na largura, não na duração.
  */
 const placa =
-  "flex h-20 w-48 shrink-0 items-center justify-center border border-line bg-brand-paper px-5 sm:w-64";
+  "flex h-20 w-48 shrink-0 items-center justify-center bg-brand-paper px-5 shadow-cartao sm:w-64";
+
+/** A esteira esconde o que passa da borda: sem esta folga ela cortaria a sombra das placas. */
+const folga = "-my-8 py-8";
 
 /** Os apoiadores, logo abaixo da capa. */
 export function AcademyProof() {
@@ -64,7 +67,7 @@ export function AcademyProof() {
       {/* Corre de borda a borda: contida na coluna, a fileira teria pouco
           percurso e o laço ficaria evidente. */}
       <Reveal className="mt-10">
-        <Marquee duration="42s">
+        <Marquee duration="42s" className={folga}>
           {academy.supporters.logos.map((logo) => (
             <div key={logo.name} className={placa}>
               <Image
@@ -107,7 +110,7 @@ export function AcademyClients() {
       </div>
 
       <Reveal className="mt-10">
-        <Marquee duration="58s">
+        <Marquee duration="58s" className={folga}>
           {academy.clients.logos.map((logo) => (
             <div key={logo.name} className={placa}>
               <Image

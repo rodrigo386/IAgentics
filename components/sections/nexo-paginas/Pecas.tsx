@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/ui/Reveal";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
+import { borrao } from "@/lib/borroes";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 /* Peças dos três cenários da prévia da /nexo (2026-12-03). Ver
@@ -9,7 +10,7 @@ import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
 export type ChaveTela = Exclude<keyof typeof t.telas, "legenda">;
 
-const BOTAO = "group inline-flex items-center gap-2 rounded-control px-7 py-3.5 font-medium transition-[background-color,transform,border-color] duration-200 active:scale-[0.98]";
+const BOTAO = "group inline-flex items-center gap-2 rounded-control px-7 py-3.5 font-medium";
 
 export function BotaoDemo({ escuro = false }: { escuro?: boolean }) {
   return (
@@ -34,12 +35,12 @@ export function BotaoContato({ principal = false, escuro = false, rotulo = t.cta
   );
 }
 
-/** Tela do produto numa moldura reta, com sombra leve. */
+/** Tela do produto sobre uma sombra leve, sem moldura. */
 export function Tela({ chave, prioridade = false, className = "" }: { chave: ChaveTela; prioridade?: boolean; className?: string }) {
   const tela = t.telas[chave];
   return (
-    <div className={`overflow-hidden border border-line-strong bg-white shadow-[0_24px_60px_-30px_rgba(40,20,120,0.45)] ${className}`}>
-      <Image src={tela.src} alt={tela.alt} width={tela.w} height={tela.h} priority={prioridade} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
+    <div className={`overflow-hidden bg-white shadow-[0_0_1px_rgb(var(--shadow-tint)/0.4),0_24px_60px_-30px_rgba(40,20,120,0.45)] ${className}`}>
+      <Image src={tela.src} alt={tela.alt} width={tela.w} height={tela.h} priority={prioridade} sizes="(min-width: 1024px) 60vw, 100vw" {...borrao(tela.src)} className="block h-auto w-full" />
     </div>
   );
 }

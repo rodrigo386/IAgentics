@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { borrao } from "@/lib/borroes";
 import { comprarTemNexo, contact, credenciais, footer, nexoPage, partners } from "@/lib/content";
 import { Arquivo, Cena } from "./Cena";
 import { Xis } from "./Xis";
@@ -78,7 +79,7 @@ export function Socios() {
     <section className={s.socios}>
       <h2>{t.socios.titulo}</h2>
       <div className={s.retrato}>
-        <Image src={foto.src} alt={foto.alt(nomes)} width={foto.w} height={foto.h} sizes="(max-width: 639px) 100vw, (max-width: 1099px) 94vw, 60vw" />
+        <Image src={foto.src} alt={foto.alt(nomes)} width={foto.w} height={foto.h} sizes="(max-width: 639px) 100vw, (max-width: 1099px) 94vw, 60vw" {...borrao(foto.src)} />
         <p aria-hidden="true">{pessoas.map((p, i) => <span key={p.nome} style={{ left: `${foto.rostos[i]}%` }}>{p.nome.split(" ")[0]}</span>)}</p>
       </div>
       <ul>

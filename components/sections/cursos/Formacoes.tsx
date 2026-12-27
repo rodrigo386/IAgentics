@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Logo } from "@/components/ui/Logo";
+import { borrao } from "@/lib/borroes";
 import { cursos } from "@/lib/content";
 
 /**
@@ -47,7 +48,7 @@ export function CursosFormacoes() {
             return (
               <li
                 key={f.nome}
-                className="flex flex-col self-start overflow-hidden border border-line bg-surface"
+                className="flex flex-col self-start overflow-hidden bg-surface shadow-cartao"
               >
                 {/* O banner: escuro fixo (tinta da marca), como um cartaz. */}
                 <div className="relative aspect-[16/9] overflow-hidden bg-brand-ink text-brand-paper">
@@ -65,6 +66,7 @@ export function CursosFormacoes() {
                       alt=""
                       fill
                       sizes="(min-width: 768px) 460px, 70vw"
+                      {...borrao(f.foto)}
                       className="object-cover"
                       style={{ objectPosition: f.enquadre }}
                     />

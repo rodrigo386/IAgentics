@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, PaperPlaneRight, Sparkle } from "@phosphor-icons/react";
+import { useDesliza } from "@/lib/movimento";
 import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { gerarRelatorio, type BlocoRelatorio, type Formato, type Relatorio } from "@/lib/nexo-demo/agentes";
 import { Barra, Colunas, Selo, TituloTela, Vazio, botaoLinha, botaoMia, cartao, rotulo } from "./pecas";
@@ -43,24 +44,26 @@ function Bloco({ b, grande = false }: { b: BlocoRelatorio; grande?: boolean }) {
 }
 
 function Slides({ rel }: { rel: Relatorio }) {
-  const [n, setN] = useState(0);
+  const [{ n, sentido }, setSlide] = useState({ n: 0, sentido: "" });
   const total = rel.blocos.length;
   return (
-    <section className={`${cartao} flex flex-col gap-5 !p-6 sm:!p-10`} aria-roledescription="slides" aria-label={rel.titulo}>
+    <section className={`${cartao} nexo-demo-chega flex flex-col gap-5 !p-6 sm:!p-10`} aria-roledescription="slides" aria-label={rel.titulo}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-accent-text">{rel.titulo}</h2>
         <Selo>{rel.recorte ? r.recorte(rel.recorte) : r.semRecorte}</Selo>
       </div>
       <div className="min-h-72" aria-live="polite">
-        <Bloco key={n} b={rel.blocos[n]} grande />
+        <div key={n} className={sentido}>
+          <Bloco b={rel.blocos[n]} grande />
+        </div>
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
         <p className="text-xs tabular-nums text-fg-muted">{r.slide(n + 1, total)}</p>
         <div className="flex gap-2">
-          <button type="button" disabled={n === 0} onClick={() => setN(n - 1)} className={`${botaoLinha} !px-3 !py-2`} aria-label={r.anterior}>
+          <button type="button" disabled={n === 0} onClick={() => setSlide({ n: n - 1, sentido: "vai-atras" })} className={`${botaoLinha} !px-3 !py-2`} aria-label={r.anterior}>
             <ArrowLeft size={14} weight="bold" aria-hidden="true" />
           </button>
-          <button type="button" disabled={n === total - 1} onClick={() => setN(n + 1)} className={`${botaoLinha} !px-3 !py-2`} aria-label={r.seguinte}>
+          <button type="button" disabled={n === total - 1} onClick={() => setSlide({ n: n + 1, sentido: "vai-adiante" })} className={`${botaoLinha} !px-3 !py-2`} aria-label={r.seguinte}>
             <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </button>
         </div>
@@ -73,6 +76,7 @@ function Slides({ rel }: { rel: Relatorio }) {
 export function TelaRelatorios({ pedido, consumirPedido }: { pedido: string | null; consumirPedido: () => void }) {
   const [texto, setTexto] = useState(pedido ?? "");
   const [formato, setFormato] = useState<Formato>("auto");
+  const formatos = useDesliza<HTMLDivElement>(formato);
   const [rel, setRel] = useState<{ chave: number; valor: Relatorio } | null>(() => (pedido === null ? null : { chave: 0, valor: gerarRelatorio(pedido) }));
   useEffect(() => {
     consumirPedido();
@@ -95,25 +99,27 @@ export function TelaRelatorios({ pedido, consumirPedido }: { pedido: string | nu
           {r.caixa}
         </h2>
         <p className="max-w-[80ch] text-sm text-fg-muted">{r.caixaSub}</p>
-        <form onSubmit={enviar} className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface p-1.5 focus-within:border-accent">
+        <form onSubmit={enviar} className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-1.5 focus-within:border-accent">
           <input value={texto} onChange={(ev) => setTexto(ev.target.value)} placeholder={r.campo} aria-label={r.campo} maxLength={200} autoComplete="off" className="min-w-0 flex-1 basis-64 bg-transparent px-2.5 py-2 text-sm text-fg outline-none" />
-          <div role="group" aria-label={r.formatoRotulo} className="flex gap-1 rounded-lg bg-bg p-1">
+          <div ref={formatos} role="group" aria-label={r.formatoRotulo} className="desliza flex gap-1 rounded-[10px] bg-bg p-1 [--destaque-sombra:0_1px_2px_rgb(19_23_35/0.12)] [--destaque:var(--surface)]">
             {(Object.keys(r.formatos) as Formato[]).map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={formato === f}
+                data-aba=""
+                data-ativa={formato === f ? "" : undefined}
                 onClick={() => {
                   setFormato(f);
                   if (rel && texto.trim()) gerar(texto.trim(), f);
                 }}
-                className={`rounded-md px-2.5 py-1.5 text-xs ${formato === f ? "bg-surface font-semibold text-accent-text shadow-sm" : "text-fg-muted hover:text-fg"}`}
+                className={`rounded-md px-2.5 py-1.5 text-xs ${formato === f ? "font-semibold text-accent-text" : "text-fg-muted hover:text-fg"}`}
               >
-                {r.formatos[f]}
+                <span>{r.formatos[f]}</span>
               </button>
             ))}
           </div>
-          <button type="submit" className={`${botaoMia} !py-2`}>
+          <button type="submit" className={`${botaoMia} !rounded-[10px] !py-2`}>
             <PaperPlaneRight size={14} weight="fill" aria-hidden="true" />
             {r.gerar}
           </button>

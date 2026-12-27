@@ -39,7 +39,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Params 
 
 const campo = "w-full min-w-0 rounded-control border border-line bg-bg px-4 py-3.5 text-fg outline-none focus-visible:border-fg";
 const botao =
-  "group inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-accent px-6 py-3.5 font-medium text-accent-on transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]";
+  "group inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-accent px-6 py-3.5 font-medium text-accent-on hover:bg-accent-hover";
 const dataBr = (iso: string) => iso.split("-").reverse().join("/");
 
 export default async function Page({ searchParams }: { searchParams: Params }) {
@@ -94,7 +94,8 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
                     {t.resultados.titulo(q, busca.total)}
                   </h2>
                   {busca.total > busca.achados.length ? <p className="mt-2 text-sm text-fg-muted">{t.resultados.mostrando(busca.achados.length)}</p> : null}
-                  <ul className="mt-6 flex flex-col border-t border-line">
+                  {/* Quando a busca achou mais do que cabe, o último resultado esmaece (regra 16). */}
+                  <ul className={`mt-6 flex flex-col border-t border-line ${busca.total > busca.achados.length ? "[&>li:last-child]:border-b-0 [&>li:last-child]:[mask-image:linear-gradient(#000_25%,rgb(0_0_0/0.2))]" : ""}`}>
                     {busca.achados.map((a) => (
                       <li key={a.codigo} className="border-b border-line">
                         <Link
@@ -222,7 +223,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col gap-4 self-start border border-line bg-surface p-6 sm:p-8">
+            <div className="flex flex-col gap-4 self-start bg-surface p-6 shadow-cartao sm:p-8">
               <h2 className="text-2xl font-medium tracking-[-0.03em] text-fg">{t.calculadora.titulo}</h2>
               <p className="leading-relaxed text-fg-muted">{t.calculadora.texto}</p>
               <div>
@@ -271,7 +272,7 @@ function CartaoTratamento({ tr }: { tr: Tratamento }) {
   const r = tr.reducao.cbs ?? 0;
   const calculavel = (REDUCOES as readonly number[]).includes(r) && r > 0;
   return (
-    <li className="flex flex-col gap-4 border border-line bg-surface p-6">
+    <li className="flex flex-col gap-4 bg-surface p-6 shadow-cartao">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <span className="font-mono text-xl font-medium tabular-nums text-fg">cClassTrib {tr.cClassTrib}</span>
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg-muted">

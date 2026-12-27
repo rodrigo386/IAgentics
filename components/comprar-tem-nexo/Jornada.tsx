@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import { alcadaDe, CRITERIOS, posicoes, reais, resumir, type Campo, type Criterio } from "@/lib/comprar-tem-nexo/motor";
 import { comprarTemNexo } from "@/lib/comprar-tem-nexo/textos";
+import { menosMovimento, tremer, useDesliza } from "@/lib/movimento";
 import { Caneta } from "./Caneta";
 import { Cena, Titulo } from "./Cena";
 import { assinar, escolher, useCompra, vencedora } from "./estado";
@@ -128,14 +129,15 @@ function Comparar() {
   const lugar = posicoes(sim.propostas, criterio);
   const atual = vencedora(compra);
   const frente = sim.propostas.find((p) => lugar[p.id].lugar === 0)!;
+  const criterios = useDesliza<HTMLDivElement>(criterio);
 
   return (
     <Cena id="comparar" className={`${s.etapa} ${s.comparar}`} chave={sim.texto}>
       <Titulo sai={t.comparar.sai}>{t.comparar.titulo}</Titulo>
       <p className={s.apoio}>{t.comparar.texto}</p>
-      <div className={s.criterios} role="group" aria-label={t.comparar.pergunta}>
+      <div className={`${s.criterios} desliza`} role="group" aria-label={t.comparar.pergunta} ref={criterios}>
         <span aria-hidden>{t.comparar.pergunta}</span>
-        {CRITERIOS.map((c) => <button key={c} type="button" aria-pressed={c === criterio} onClick={() => setCriterio(c)}>{t.comparar.criterios[c]}</button>)}
+        {CRITERIOS.map((c) => <button key={c} type="button" aria-pressed={c === criterio} data-aba="" data-ativa={c === criterio ? "" : undefined} onClick={() => setCriterio(c)}><span>{t.comparar.criterios[c]}</span></button>)}
       </div>
       <p className="so-leitor" role="status">{t.comparar.frente(frente.nome, t.comparar.criterios[criterio])}</p>
       <ul className={s.disputa} style={varia({ "--n": sim.propostas.length })}>
@@ -172,7 +174,10 @@ function Aprovar() {
     e.preventDefault();
     const limpo = nome.trim().replace(/\s+/g, " ");
     setErro(!limpo);
-    if (!limpo) return campo.current?.focus();
+    if (!limpo) {
+      if (erro) tremer(campo.current);
+      return campo.current?.focus();
+    }
     assinar(limpo);
     campo.current?.blur();
   };
@@ -198,7 +203,7 @@ function Aprovar() {
           {!assinatura && <button type="submit">{t.aprovar.botao}</button>}
         </div>
         <p id="assinatura-aviso" role="status" className={s.recibo}>
-          {erro && t.aprovar.erro}
+          {erro && <span className="erro-chega">{t.aprovar.erro}</span>}
           {assinatura && t.aprovar.aprovado(assinatura.hora)}
           {assinatura && <button type="button" onClick={() => { assinar(null); campo.current?.focus(); }}>{t.aprovar.desfazer}</button>}
         </p>
@@ -217,8 +222,7 @@ function Comprar({ erps }: { erps: readonly LogoErp[] }) {
 
   const irAssinar = (e: MouseEvent) => {
     e.preventDefault();
-    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("aprovar")?.scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
+    document.getElementById("aprovar")?.scrollIntoView({ behavior: menosMovimento() ? "auto" : "smooth" });
     document.getElementById("assinatura")?.focus({ preventScroll: true });
   };
 
@@ -229,7 +233,7 @@ function Comprar({ erps }: { erps: readonly LogoErp[] }) {
       <div className={s.ordem}>
         {assinatura
           ? <p className={s.codigo}>{t.comprar.numero}</p>
-          : <p className={s.falta}>{t.comprar.espera} <a href="#aprovar" onClick={irAssinar}>{t.comprar.assinar}</a></p>}
+          : <p className={s.falta}>{t.comprar.espera} <a href="#aprovar" className="aperta" onClick={irAssinar}>{t.comprar.assinar}</a></p>}
       </div>
       <dl className={s.detalhes}>
         {[
@@ -260,6 +264,7 @@ function Linha() {
   const compra = useCompra();
   const { sim, assinatura } = compra;
   const [atual, setAtual] = useState(0);
+  const trilho = useDesliza<HTMLOListElement>(atual);
 
   useEffect(() => {
     let quadro = 0;
@@ -285,9 +290,9 @@ function Linha() {
   ];
 
   return (
-    <ol className={s.linha} aria-label={t.linha.rotulo}>
+    <ol className={s.linha} aria-label={t.linha.rotulo} ref={trilho}>
       {t.linha.etapas.map((nome, i) => (
-        <li key={nome} data-feita={i <= atual ? "" : undefined} aria-current={i === atual ? "step" : undefined}>
+        <li key={nome} data-feita={i <= atual ? "" : undefined} aria-current={i === atual ? "step" : undefined} data-aba="" data-ativa={i === atual ? "" : undefined}>
           <span>{nome}</span>
           <b data-mao={i === APROVACAO && assinatura ? "" : undefined}>{i <= atual ? valores[i] : ""}</b>
         </li>

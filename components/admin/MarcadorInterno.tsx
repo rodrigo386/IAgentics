@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { TextoVivo } from "@/components/ui/TextoVivo";
 import { admin as t } from "@/lib/content-admin";
 import { definirNaoContar, naoContarEsteNavegador } from "@/lib/nao-contar";
 
@@ -30,7 +31,7 @@ export function MarcadorInterno() {
   }
 
   return (
-    <div className="flex flex-col gap-4 border border-line bg-surface p-5">
+    <div className="flex flex-col gap-4 bg-surface p-5 shadow-cartao">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-muted">{t.interno.titulo}</p>
@@ -51,9 +52,9 @@ export function MarcadorInterno() {
             type="button"
             onClick={alternar}
             aria-pressed={marcado}
-            className="shrink-0 rounded-control border border-line px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:bg-brand-paper active:scale-[0.98]"
+            className="shrink-0 rounded-control border border-line px-5 py-2.5 text-sm font-medium text-fg hover:bg-bg"
           >
-            {marcado ? t.interno.ligar : t.interno.desligar}
+            <TextoVivo texto={marcado ? t.interno.ligar : t.interno.desligar} />
           </button>
         )}
       </div>

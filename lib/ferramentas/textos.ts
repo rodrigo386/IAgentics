@@ -171,6 +171,9 @@ export const ferramentas = {
       premissas: "As alíquotas de cada ano vêm da mesma tabela da calculadora de custo líquido: a CBS de 2027 parte da referência fixada pelo Senado, e os anos seguintes são estimativas. Edite se souber as da sua operação.",
       atalhos: "Alíquotas comuns",
       invalido: "Confira os números: o valor precisa ser maior que zero e as alíquotas, positivas e menores que 100%.",
+      /** Debaixo do campo, depois que a pessoa sai dele. */
+      valorInvalido: "Digite um valor maior que zero, como 1.500,00.",
+      aliquotaInvalida: "Digite uma alíquota de 0 a 99,99. CBS e IBS somadas ficam abaixo de 100.",
     },
     resultado: {
       titulo: "2. O resultado",

@@ -20,7 +20,7 @@ const COLUNAS = "grid-cols-[minmax(0,1.4fr)_0.5fr_repeat(3,minmax(0,1fr))]";
 export function ExplicadorMapaCotacao() {
   return (
     <figure className="explicador">
-      <PausaAnimacao textos={{ pausar: explicadores.pausar, continuar: explicadores.continuar }} className="border border-line bg-surface p-5 sm:p-7">
+      <PausaAnimacao textos={{ pausar: explicadores.pausar, continuar: explicadores.continuar }} className="bg-surface p-5 shadow-cartao sm:p-7">
         <figcaption className="pr-12 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-text">{t.titulo}</figcaption>
 
         {/* Progresso: um degrau por passo, cada um enche na sua vez. */}
@@ -48,7 +48,7 @@ export function ExplicadorMapaCotacao() {
         </ol>
 
         {/* O mapa */}
-        <div className="mt-6 overflow-x-auto" aria-hidden="true">
+        <div className="esmaece-x mt-6 overflow-x-auto" aria-hidden="true">
           <div className="min-w-[30rem] text-sm">
             <div className={`grid ${COLUNAS} gap-x-2 border-b border-line pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-fg-muted`}>
               <span>{t.colunas.item}</span>

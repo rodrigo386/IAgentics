@@ -20,7 +20,7 @@ export function Fecho({ clientes }: { clientes: { label: string; logos: readonly
     <Cena className={s.fecho}>
       <h2>{assinatura ? fecho.comprou(resumir(sim)) : fecho.semAssinar}</h2>
       <div className={s.convite}>
-        <Link href="/nexo/demo" className={s.botao}>{cta.demo}</Link>
+        <Link href="/nexo/demo" className={`${s.botao} aperta`}>{cta.demo}</Link>
         <p>{fecho.texto}</p>
       </div>
       <div className={s.clientes}>

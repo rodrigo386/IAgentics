@@ -1387,6 +1387,7 @@ export const contact = {
       link: "Política de Privacidade",
     },
     sending: "Enviando",
+    sent: "Enviado",
     success: "Mensagem recebida. Retornamos em até um dia útil.",
     errors: {
       name: "Informe seu nome.",
@@ -2180,6 +2181,7 @@ export const cursos = {
       privacidade: "Ver política de privacidade",
       botao: "Ir para o pagamento",
       enviando: "Gerando sua fatura…",
+      enviado: "Abrindo o pagamento",
       erros: {
         nome: "Escreva seu nome completo.",
         email: "Confira o e-mail digitado.",
@@ -2511,6 +2513,8 @@ export const diagnose = {
     comecar: "Começar o diagnóstico",
     continuar: "Continuar de onde parei",
     zerar: "Começar do zero",
+    /** Ao recomeçar: as respostas voltam com um clique, até a pessoa preencher algo novo. */
+    apagadas: "As suas respostas foram apagadas.",
   },
   identificacao: {
     eyebrow: "Antes de começar",
@@ -2538,6 +2542,8 @@ export const diagnose = {
       papel: "seu papel",
       consentimento: "a autorização",
     },
+    /** Debaixo do campo, ao sair dele. */
+    emailInvalido: "Confira o e-mail, como nome@empresa.com.br.",
     voltar: "Voltar",
     seguir: "Ir para o 1º pilar",
   },
@@ -2556,6 +2562,7 @@ export const diagnose = {
     proximo: "Próximo pilar",
     enviar: "Enviar e ver a prévia",
     enviando: "Enviando...",
+    enviado: "Enviado",
     tentarDeNovo: "Tentar enviar de novo",
     erroEnvio: "Não conseguimos enviar. Confira a internet e tente de novo. Se continuar, escreva para",
   },
@@ -3146,6 +3153,14 @@ export const reforma = {
     percentualNota: "Peça ao fornecedor ou veja na nota. Em branco, a conta usa zero.",
     adicionar: "Adicionar cotação",
     remover: "Remover",
+    /** Depois do "Remover": a cotação volta com um clique, no lugar em que estava. */
+    removida: (n: number) => `Cotação ${n} removida.`,
+    /** Debaixo do campo, depois que a pessoa sai dele com algo que não é número. */
+    errosCampo: {
+      valor: "Digite o total em reais, como 1.300,50.",
+      percentual: "Digite um percentual de 0 a 100, como 4,5.",
+      vezes: "Digite um número inteiro, como 12.",
+    },
     vezes: "Quantas vezes por ano você faz essa compra (opcional)",
     avancado: "Alíquotas usadas na conta",
     cbsRef: "CBS de referência (%)",
@@ -3176,6 +3191,7 @@ export const reforma = {
     email: "Seu e-mail",
     botao: "Quero ser avisado",
     enviando: "Enviando",
+    enviado: "Anotado",
     ok: "Anotado. O aviso vai para o seu e-mail quando houver mudança.",
     consentimento: "Ao enviar, você autoriza a IAgentics a mandar esses avisos. Para sair, é só responder o e-mail. Veja a",
     privacidade: "política de privacidade",
@@ -3200,6 +3216,7 @@ export const reforma = {
     avisar: "Também quero um aviso quando a alíquota de referência da CBS ou do IBS mudar",
     enviar: "Enviar para o meu e-mail",
     enviando: "Enviando",
+    enviado: "Enviado",
     ok: "Pronto. O comparativo está a caminho do seu e-mail.",
     okSemEmail: "Recebemos o seu pedido. O e-mail não saiu agora, e a nossa equipe manda em seguida.",
     erros: {
@@ -3622,6 +3639,7 @@ export const sorteio = {
 export { nexoDemo } from "./nexo-demo/textos";
 export { comprarTemNexo } from "./comprar-tem-nexo/textos";
 export { ferramentas } from "./ferramentas/textos";
+export { interacao } from "./content-interacao";
 
 /**
  * Hero da home no molde da exa.ai (prévia em 2026-12-15, versão de fundo branco

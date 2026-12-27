@@ -107,7 +107,10 @@ export type Acao =
   | { tipo: "concluirSelecao" }
   | { tipo: "aprovarSelecao" }
   | { tipo: "decidirAgente"; compra: string; decisao: DecisaoAgente }
-  | { tipo: "reiniciar" };
+  | { tipo: "desfazerAgente"; compra: string }
+  | { tipo: "reiniciar" }
+  /** Desfaz o "Recomeçar": devolve a demonstração ao ponto em que estava. */
+  | { tipo: "restaurar"; estado: Estado };
 
 /* ---------- catálogo e classificação da MIA ---------- */
 
@@ -428,8 +431,15 @@ export function reduzir(e: Estado, a: Acao): Estado {
       if (!c || e.agente[c.id] || (c.situacao !== "aguardando" && c.situacao !== "devolvida")) return e;
       return { ...e, agente: { ...e.agente, [c.id]: a.decisao } };
     }
+    case "desfazerAgente": {
+      const agente = { ...e.agente };
+      delete agente[a.compra];
+      return { ...e, agente };
+    }
     case "reiniciar":
       return ESTADO_INICIAL;
+    case "restaurar":
+      return a.estado;
   }
 }
 
@@ -657,7 +667,8 @@ export function sugestaoPortal(e: Estado, id: string): RespostaPortal {
  * uso de 2026-11-27 ele era lido como milhar e o preço saía cem vezes maior.
  */
 export function centavosDe(texto: string): number {
-  const cru = texto.trim().replace(/^R\$\s*/i, "");
+  /* Espaço no meio ("6 782,40") também é jeito de escrever milhar. */
+  const cru = texto.replace(/\s/g, "").replace(/^R\$/i, "");
   const limpo = /^\d+\.\d{1,2}$/.test(cru) ? cru : cru.replace(/\./g, "").replace(",", ".");
   return /^\d+(\.\d{1,2})?$/.test(limpo) ? Math.round(Number(limpo) * 100) : Number.NaN;
 }
