@@ -17,6 +17,13 @@ const cobrancas = [];
 const assinaturas = [];
 const cancelamentos = [];
 const reajustes = [];
+/* Assinaturas em que o Asaas falso falha (2026-12-28), por id, para um teste
+   não mexer com os outros. "recusa": nega o pedido, mas responde à consulta.
+   "mudo": derruba a conexão em tudo. Liga com PUT /__recusar/<id> (ou ?mudo) e
+   desliga com DELETE. */
+const falhando = new Map();
+/* Como o de verdade, a recusa pode trazer dado do cliente: não pode chegar à tela. */
+const RECUSA = { errors: [{ code: "invalid_action", description: "Recusa para o CPF 529.982.247-25" }] };
 
 function json(res, status, corpo) {
   res.writeHead(status, { "Content-Type": "application/json" });
@@ -34,6 +41,13 @@ function lerCorpo(req) {
 http
   .createServer(async (req, res) => {
     if (req.method === "GET" && req.url === "/__estado") return json(res, 200, { clientes, cobrancas, assinaturas, cancelamentos, reajustes });
+
+    const recusar = req.url?.match(/^\/__recusar\/([^/?]+)(\?mudo)?$/);
+    if (recusar) {
+      if (req.method === "DELETE") falhando.delete(recusar[1]);
+      else falhando.set(recusar[1], recusar[2] ? "mudo" : "recusa");
+      return json(res, 200, {});
+    }
 
     if (!req.headers["access_token"] && req.url !== "/__estado" && !req.url?.startsWith("/fatura/")) {
       return json(res, 401, { errors: [{ code: "sem_chave" }] });
@@ -60,16 +74,25 @@ http
       const id = `pay_${a.id}_1`;
       return json(res, 200, { data: [{ id, invoiceUrl: `http://127.0.0.1:${PORTA}/fatura/${id}`, dueDate: a.nextDueDate }] });
     }
-    const cancelar = req.url?.match(/^\/subscriptions\/([^/]+)$/);
-    // Reajuste de valor (fim do preço de fundador, 2026-11-18).
-    if (req.method === "PUT" && cancelar) {
-      const corpo = await lerCorpo(req);
-      reajustes.push({ id: cancelar[1], ...corpo });
-      return json(res, 200, { id: cancelar[1], ...corpo });
+    const id = req.url?.match(/^\/subscriptions\/([^/]+)$/)?.[1];
+    if (id && falhando.get(id) === "mudo") return req.socket.destroy();
+    // Como a assinatura está: o painel pergunta depois de uma falha.
+    if (req.method === "GET" && id) {
+      const a = assinaturas.find((x) => x.id === id);
+      return a ? json(res, 200, { id, value: a.value, status: "ACTIVE", deleted: cancelamentos.includes(id) }) : json(res, 404, { errors: [{ code: "nao_encontrado" }] });
     }
-    if (req.method === "DELETE" && cancelar) {
-      cancelamentos.push(cancelar[1]);
-      return json(res, 200, { deleted: true, id: cancelar[1] });
+    // Recusa também o que já foi removido: a documentação não diz o que o de verdade faz.
+    if (id && (falhando.has(id) || cancelamentos.includes(id))) return json(res, 400, RECUSA);
+    // Reajuste de valor (fim do preço de fundador, 2026-11-18).
+    if (req.method === "PUT" && id) {
+      const corpo = await lerCorpo(req);
+      reajustes.push({ id, ...corpo });
+      Object.assign(assinaturas.find((x) => x.id === id) ?? {}, { value: corpo.value });
+      return json(res, 200, { id, ...corpo });
+    }
+    if (req.method === "DELETE" && id) {
+      cancelamentos.push(id);
+      return json(res, 200, { deleted: true, id });
     }
 
     if (req.method === "GET" && req.url?.startsWith("/fatura/")) {

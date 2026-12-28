@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { emailResultadoBolsa, emailVoucherBolsa, enviarEmail, RESPONDER_BOLSAS } from "@/lib/email";
 import { site } from "@/lib/content";
-import { hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
+import { hojeSP, VALOR_ASSINATURA_CENTAVOS, type FalhaAsaas } from "@/lib/assinatura/regras";
 import { reajustarAssinatura } from "@/lib/assinatura/assinaturas";
 import { desfazerReservaResultado, desfazerVoucher, proximosVouchers, reservarVoucher, proximosResultados, reservarResultado, aplicarOrdem, salvarStatus, STATUS_VALIDOS } from "@/lib/bolsas/inscricoes";
 import { agoraBolsas, faseDasInscricoes } from "@/lib/bolsas/regras";
@@ -88,13 +88,17 @@ export async function enviarVouchers(formData: FormData) {
   redirect(`${PAGINA}?voucher=${ok}-${falhas}`);
 }
 
-/** Fim do preço de fundador: passa a assinatura a R$ 49,90 no Asaas e aqui. */
-export async function reajustarAssinaturaAdmin(formData: FormData) {
+/** Fim do preço de fundador: passa a assinatura a R$ 49,90 no Asaas e aqui.
+ *  Devolve a falha para a tela (AcaoNoAsaas), ou null quando o valor mudou. */
+export async function reajustarAssinaturaAdmin(_antes: FalhaAsaas | null, formData: FormData): Promise<FalhaAsaas | null> {
+  let falha: FalhaAsaas | null;
   try {
-    await reajustarAssinatura(String(formData.get("id") ?? ""), VALOR_ASSINATURA_CENTAVOS);
+    falha = await reajustarAssinatura(String(formData.get("id") ?? ""), VALOR_ASSINATURA_CENTAVOS);
   } catch (erro) {
     console.error("[admin] reajuste falhou", erro instanceof Error ? erro.message.slice(0, 40) : "erro");
+    falha = "incerto";
   }
   revalidatePath(PAGINA);
   revalidatePath("/admin");
+  return falha;
 }

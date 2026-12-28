@@ -99,6 +99,13 @@ export function hojeSP(agora: Date = new Date()): string {
 }
 
 /**
+ * O que o /admin pode afirmar quando uma mudança pedida ao Asaas não deu certo
+ * (2026-12-28). "recusado": o Asaas confirmou que nada mudou. "incerto": ele não
+ * respondeu, e a mudança pode ou não ter chegado lá.
+ */
+export type FalhaAsaas = "recusado" | "incerto";
+
+/**
  * O que o /admin precisa fazer com a linha. A liberação na Solution é manual,
  * feita pelo Pecege: "liberar" quem pagou e ainda não tem acesso; "revogar"
  * quem tem acesso e deixou de ter direito (o mês pago acabou, ou o pagamento

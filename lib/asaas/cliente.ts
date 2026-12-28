@@ -118,7 +118,15 @@ export async function primeiraFatura(assinaturaId: string): Promise<{ id: string
 
 /** Cancela no Asaas: para de gerar cobrança nova. As faturas já pagas ficam. */
 export async function cancelarAssinaturaAsaas(assinaturaId: string): Promise<void> {
-  await chamar(`/subscriptions/${encodeURIComponent(assinaturaId)}`, undefined, "DELETE");
+  const r = await chamar<{ deleted?: boolean }>(`/subscriptions/${encodeURIComponent(assinaturaId)}`, undefined, "DELETE");
+  // `deleted` é a confirmação: responder 200 sem remover também é não cancelar.
+  if (r.deleted === false) throw new Error("asaas não removeu");
+}
+
+/** Como a assinatura está no Asaas agora. Tira a dúvida quando um pedido falha. */
+export async function situacaoNoAsaas(assinaturaId: string): Promise<{ removida: boolean; valorCentavos: number }> {
+  const r = await chamar<{ deleted?: boolean; value?: number }>(`/subscriptions/${encodeURIComponent(assinaturaId)}`, undefined, "GET");
+  return { removida: r.deleted === true, valorCentavos: Math.round((r.value ?? 0) * 100) };
 }
 
 /**

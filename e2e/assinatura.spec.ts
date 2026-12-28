@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext } from "@playwright/test";
+import { test, expect, type APIRequestContext, type Locator } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 /**
@@ -167,6 +167,40 @@ test.describe("fluxo completo", () => {
     await cancelar.click({ delay: 2300 });
     await expect(page.getByRole("row", { name: new RegExp(nome) }).getByText(/Cancelada em/)).toBeVisible();
     expect((await estado(request)).cancelamentos).toContain(sub.id);
+  });
+
+  /* Até 2026-12-28 a recusa só ia para o log, e o painel recarregava como se
+     tivesse dado certo: a cobrança seguia sem ninguém saber. */
+  test("se o Asaas não cancela, os dois painéis avisam; cancelado direto no Asaas, eles se acertam", async ({ page, request }) => {
+    const nome = `Assinante Recusa ${Date.now()}`;
+    await request.post("/cursos/assinar", { data: dados({ nome, cpf: cpfValido(Date.now() + 31) }) });
+    const sub = (await estado(request)).assinaturas.at(-1);
+    const segurar = (onde: Locator) => onde.getByRole("button", { name: "Cancelar e parar de cobrar" }).click({ delay: 2300 });
+
+    // O Asaas nega e confirma que a assinatura continua lá.
+    await request.put(`${ASAAS_FALSO}/__recusar/${sub.id}`);
+    await page.goto("/admin");
+    const linha = page.getByRole("row", { name: new RegExp(nome) });
+    const resposta = page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith("/admin"));
+    await segurar(linha);
+    await expect(linha.getByRole("alert")).toContainText("a cobrança continua");
+    await expect(linha.getByText(/Cancelada em/)).toHaveCount(0);
+    // A mensagem do Asaas pode trazer dado do cliente: não chega ao navegador.
+    expect(await (await resposta).text()).not.toMatch(/invalid_action|529\.982/);
+
+    // O Asaas não responde: o painel não afirma o que não sabe.
+    await request.put(`${ASAAS_FALSO}/__recusar/${sub.id}?mudo`);
+    await page.goto(`/admin/cursos?q=${encodeURIComponent(nome)}`);
+    const cartao = page.getByRole("article").filter({ hasText: nome });
+    await segurar(cartao);
+    await expect(cartao.getByRole("alert")).toContainText("a cobrança pode continuar");
+
+    // Quem cancela no Asaas e repete aqui recebe outra recusa, mas o painel confere e registra.
+    await request.delete(`${ASAAS_FALSO}/__recusar/${sub.id}`);
+    await request.delete(`${ASAAS_FALSO}/subscriptions/${sub.id}`, { headers: { access_token: "pelo-site-do-asaas" } });
+    await segurar(cartao);
+    await expect(page.getByRole("row", { name: new RegExp(nome) })).toContainText("Cancelada");
+    await expect(cartao.getByRole("alert")).toHaveCount(0);
   });
 });
 

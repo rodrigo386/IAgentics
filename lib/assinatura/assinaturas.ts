@@ -2,10 +2,10 @@ import "server-only";
 import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { assinaturas } from "@/lib/db/schema";
-import { cancelarAssinaturaAsaas, reajustarAssinaturaAsaas } from "@/lib/asaas/cliente";
+import { cancelarAssinaturaAsaas, reajustarAssinaturaAsaas, situacaoNoAsaas } from "@/lib/asaas/cliente";
 import { emailBoasVindas, enviarEmail, RESPONDER_ASSINATURA } from "@/lib/email";
 import { enviarCompraGa, lerReferencia } from "@/lib/ga-servidor";
-import { EVENTOS_PAGO, pagoAteDaFatura, transicaoAssinatura } from "./regras";
+import { EVENTOS_PAGO, pagoAteDaFatura, transicaoAssinatura, type FalhaAsaas } from "./regras";
 
 /**
  * Banco da assinatura da Solution (2026-10-14). Mesmo desenho de
@@ -140,20 +140,48 @@ export async function marcarAcessoRevogado(id: string): Promise<boolean> {
 }
 
 /**
+ * Pede uma mudança ao Asaas e devolve null quando ela vale. Se o pedido falhar,
+ * pergunta ao Asaas como a assinatura está (2026-12-28), para o painel só dizer
+ * "a cobrança continua" quando for verdade. A pergunta também acerta o painel
+ * quando a mudança já tinha sido feita no site do Asaas, ou chegou lá e só a
+ * resposta se perdeu.
+ */
+async function pedirAoAsaas(
+  pedido: () => Promise<void>,
+  asaasId: string,
+  jaVale: (s: Awaited<ReturnType<typeof situacaoNoAsaas>>) => boolean,
+): Promise<FalhaAsaas | null> {
+  try {
+    await pedido();
+    return null;
+  } catch (erro) {
+    // Só o código: a mensagem do Asaas pode trazer dado do cliente.
+    console.error("[assinatura] o Asaas não atendeu", erro instanceof Error ? erro.message.slice(0, 40) : "erro");
+    const s = await situacaoNoAsaas(asaasId).catch(() => null);
+    if (!s) return "incerto";
+    return jaVale(s) ? null : "recusado";
+  }
+}
+
+/**
  * Cancela a pedido da pessoa (WhatsApp ou e-mail, decisão do Rodrigo): para de
  * cobrar no Asaas e marca aqui. O acesso continua até `pagoAte`; quando ele
- * passar, o /admin manda revogar.
+ * passar, o /admin manda revogar. Devolve null quando a cobrança parou.
  */
-export async function cancelarAssinatura(id: string): Promise<boolean> {
+export async function cancelarAssinatura(id: string): Promise<FalhaAsaas | null> {
   const a = await buscarAssinatura(id);
-  if (!a || a.status === "cancelada") return false;
-  if (a.asaasAssinaturaId) await cancelarAssinaturaAsaas(a.asaasAssinaturaId);
-  const r = await db
+  if (!a) return "incerto";
+  if (a.status === "cancelada") return null;
+  const asaasId = a.asaasAssinaturaId;
+  if (asaasId) {
+    const falha = await pedirAoAsaas(() => cancelarAssinaturaAsaas(asaasId), asaasId, (s) => s.removida);
+    if (falha) return falha;
+  }
+  await db
     .update(assinaturas)
     .set({ status: "cancelada", canceladaEm: sql`now()` })
-    .where(and(eq(assinaturas.id, id), inArray(assinaturas.status, ["pendente", "ativa", "atrasada", "falhou"])))
-    .returning({ id: assinaturas.id });
-  return r.length > 0;
+    .where(and(eq(assinaturas.id, id), inArray(assinaturas.status, ["pendente", "ativa", "atrasada", "falhou"])));
+  return null;
 }
 
 /** Assinaturas do preço de fundador ainda vivas, para o /admin avisar do
@@ -169,12 +197,17 @@ export async function listarPrecoFundador(): Promise<Assinatura[]> {
 /**
  * Fim do preço de fundador: passa a assinatura ao preço público no Asaas e
  * aqui. `precoFundadorAte` vira nulo, e a linha sai da lista de reajuste.
- * O aviso por e-mail antes (promessa do regulamento) é do time.
+ * O aviso por e-mail antes (promessa do regulamento) é do time. Devolve null
+ * quando o valor novo vale.
  */
-export async function reajustarAssinatura(id: string, valorCentavos: number): Promise<boolean> {
+export async function reajustarAssinatura(id: string, valorCentavos: number): Promise<FalhaAsaas | null> {
   const a = await buscarAssinatura(id);
-  if (!a || !a.precoFundadorAte || !a.asaasAssinaturaId) return false;
-  await reajustarAssinaturaAsaas(a.asaasAssinaturaId, valorCentavos);
+  if (!a) return "incerto";
+  if (!a.precoFundadorAte) return null; // já reajustada em outra aba
+  const asaasId = a.asaasAssinaturaId;
+  if (!asaasId) return "incerto";
+  const falha = await pedirAoAsaas(() => reajustarAssinaturaAsaas(asaasId, valorCentavos), asaasId, (s) => s.valorCentavos === valorCentavos);
+  if (falha) return falha;
   await db.update(assinaturas).set({ valorCentavos, precoFundadorAte: null }).where(eq(assinaturas.id, id));
-  return true;
+  return null;
 }

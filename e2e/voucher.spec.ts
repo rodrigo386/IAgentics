@@ -129,3 +129,36 @@ test("o /admin/bolsas lista quem está perto do fim do preço de fundador e reaj
   const r = await comBanco((c) => c.query("select valor_centavos, preco_fundador_ate from assinaturas where asaas_assinatura_id = $1", [asaasId]));
   expect(r.rows).toEqual([{ valor_centavos: 4990, preco_fundador_ate: null }]);
 });
+
+/* Até 2026-12-28 a recusa só ia para o log, e o painel recarregava calado. */
+test("se o Asaas não muda o valor, o /admin/bolsas avisa e a assinatura continua na lista", async ({ browser, request }) => {
+  const usuario = env("ADMIN_USUARIO");
+  const senha = env("ADMIN_SENHA");
+  test.skip(!usuario || !senha, "sem ADMIN_USUARIO/ADMIN_SENHA no .env.local");
+  const { id } = await (await request.post(`${ASAAS_FALSO}/subscriptions`, { headers: { access_token: "e2e" }, data: { value: 29.9 } })).json();
+  const email = `e2e-reajuste-recusa-${Date.now()}@teste.invalido`;
+  await comBanco((c) =>
+    c.query(
+      `insert into assinaturas (nome, email, telefone, valor_centavos, status, asaas_assinatura_id, preco_fundador_ate)
+       values ('Reajuste Recusa E2E', $1, '11988887777', 2990, 'ativa', $2, '2026-12-20')`,
+      [email, id],
+    ),
+  );
+  await request.put(`${ASAAS_FALSO}/__recusar/${id}`);
+
+  const contexto = await browser.newContext({ httpCredentials: { username: usuario!, password: senha! } });
+  const page = await contexto.newPage();
+  await page.goto("/admin/bolsas");
+  const linha = page.getByRole("row", { name: new RegExp(email) });
+  const reajustar = () => linha.getByRole("button", { name: "Reajustar para R$ 49,90" }).click({ delay: 2300 });
+  await reajustar();
+  await expect(linha.getByRole("alert")).toContainText("a cobrança continua como antes");
+  const r = await comBanco((c) => c.query("select valor_centavos, preco_fundador_ate is null as saiu from assinaturas where asaas_assinatura_id = $1", [id]));
+  expect(r.rows).toEqual([{ valor_centavos: 2990, saiu: false }]);
+
+  // Tentou de novo e o Asaas aceitou: a linha sai da lista.
+  await request.delete(`${ASAAS_FALSO}/__recusar/${id}`);
+  await reajustar();
+  await expect(linha).toHaveCount(0);
+  await contexto.close();
+});

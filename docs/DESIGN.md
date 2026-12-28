@@ -106,6 +106,7 @@ As 39 regras de interface do Rodrigo (2026-12-27) já viraram peça pronta. O CS
 | Envio de formulário | `BotaoStatus`, ou `BotaoAcao` com ação do servidor | `conclusao={null}` quando o desfecho aparece na página |
 | Apagar ou trocar algo que volta | `useDesfazer` + `<Desfazer>` | Sem relógio: a oferta sai quando a pessoa segue em frente |
 | Ação sem volta | `BotaoSegurar` (2 s) | Nada muda de lugar enquanto a pessoa segura |
+| Botão do `/admin` que muda a cobrança no Asaas | `AcaoNoAsaas` | Já segura e avisa quando não dá certo. O aviso é texto nosso: a mensagem do Asaas pode trazer dado do cliente |
 | Erro de campo | `useErrosPacientes` + `<ErroCampo>` | O texto vai fora do `<label>`. Nunca `checkValidity()` ao sair do campo: dispara `invalid`, que a medição conta como envio barrado |
 | Erro em `onBlur` próprio | `depoisDoClique` | Mostrado antes de o clique terminar, ele empurra o botão e o envio se perde |
 | Campos lado a lado | `content-start` ou subgrid | Sem isso, o erro de um estica o vizinho |

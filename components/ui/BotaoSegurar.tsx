@@ -42,7 +42,7 @@ export function BotaoSegurar({ children, className = "", aoConfirmar, disabled }
     if (e.clientX < r.left - FOLGA_PX || e.clientX > r.right + FOLGA_PX || e.clientY < r.top - FOLGA_PX || e.clientY > r.bottom + FOLGA_PX) parar();
   };
   const comecar = () => {
-    if (relogio.current !== null || disabled) return;
+    if (relogio.current !== null || disabled || pending) return;
     setSegurando(true);
     relogio.current = window.setTimeout(() => {
       relogio.current = null;
@@ -55,11 +55,15 @@ export function BotaoSegurar({ children, className = "", aoConfirmar, disabled }
   useEffect(() => () => void (relogio.current !== null && window.clearTimeout(relogio.current)), []);
 
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+    // `relative`: numa tabela que rola de lado, o texto escondido alargava a página no celular.
+    <span className="relative inline-flex flex-wrap items-center gap-x-3 gap-y-1">
       <button
         ref={botao}
         type="button"
-        disabled={disabled || pending}
+        disabled={disabled}
+        // Enviando, não usa `disabled`: o navegador tiraria o foco, e quem está no
+        // teclado perderia o botão na hora de tentar de novo.
+        aria-disabled={pending || undefined}
         aria-describedby={ajuda}
         data-segurando={segurando ? "" : undefined}
         onPointerDown={(e) => {

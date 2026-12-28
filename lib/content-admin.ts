@@ -85,6 +85,12 @@ export const admin = {
     botaoLiberar: "Marcar acesso liberado",
     botaoRevogar: "Marcar acesso revogado",
     cancelar: "Cancelar e parar de cobrar",
+    /* Embaixo do botão quando o Asaas não cancela (2026-12-28). "recusado" é
+       certeza: ele confirmou que a assinatura continua lá. */
+    falhaCancelar: {
+      recusado: "O Asaas não cancelou, e a cobrança continua. Tente de novo. Se não der, cancele no painel do Asaas e depois aqui.",
+      incerto: "O Asaas não confirmou o cancelamento, e a cobrança pode continuar. Tente de novo em alguns minutos ou confira no painel do Asaas.",
+    },
     liberadoEm: (data: string) => `Liberado em ${data}`,
     revogadoEm: (data: string) => `Revogado em ${data}`,
     canceladaEm: (data: string) => `Cancelada em ${data}`,
@@ -516,6 +522,10 @@ export const admin = {
       texto: "Assinaturas do voucher que chegam ao fim dos 12 meses nos próximos 60 dias. Avise a pessoa por e-mail antes (promessa do regulamento) e então reajuste: o Asaas passa a cobrar R$ 49,90, inclusive a fatura já gerada e não paga.",
       colunas: { nome: "Nome", email: "E-mail", ate: "Preço de fundador até", acao: "Ação" },
       botao: "Reajustar para R$ 49,90",
+      falha: {
+        recusado: "O Asaas não mudou o valor, e a cobrança continua como antes. Tente de novo. Se não der, mude no painel do Asaas e depois aqui.",
+        incerto: "O Asaas não confirmou o valor novo. Tente de novo em alguns minutos ou confira no painel do Asaas.",
+      },
       vazio: "Nenhuma assinatura perto do fim do preço de fundador.",
     },
     exportar: "Exportar CSV",

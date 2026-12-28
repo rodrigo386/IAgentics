@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AcaoNoAsaas } from "@/components/admin/AcaoNoAsaas";
 import { Cartao } from "@/components/admin/Cartao";
 import { Dica } from "@/components/admin/Dica";
 import { BotaoAcao } from "@/components/ui/BotaoAcao";
-import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
 import { Desliza } from "@/components/ui/Desliza";
 import { admin } from "@/lib/content-admin";
 import { cursos as cursosTextos } from "@/lib/content";
@@ -65,11 +65,7 @@ function Acoes({ a, etapa }: { a: Assinatura; etapa: Etapa }) {
         </form>
       ) : null}
       {["pendente", "ativa", "atrasada", "falhou"].includes(a.status) ? (
-        /* Segurar de propósito: cancelar para a cobrança no Asaas. */
-        <form action={cancelarAssinaturaAdmin}>
-          <input type="hidden" name="id" value={a.id} />
-          <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{s.cancelar}</BotaoSegurar>
-        </form>
+        <AcaoNoAsaas acao={cancelarAssinaturaAdmin} id={a.id} botao={s.cancelar} falhas={s.falhaCancelar} />
       ) : null}
     </div>
   );

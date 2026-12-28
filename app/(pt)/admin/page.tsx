@@ -5,11 +5,11 @@ import { listarAvisos, listarLeads } from "@/lib/reforma-leads";
 import { funilInterno } from "@/lib/admin/cursos";
 import { EVENTOS_REFORMA, MOTIVOS_REFORMA } from "@/lib/eventos";
 import type { Cenario } from "@/lib/reforma";
+import { AcaoNoAsaas } from "@/components/admin/AcaoNoAsaas";
 import { Cartao } from "@/components/admin/Cartao";
 import { Dica } from "@/components/admin/Dica";
 import { MarcadorInterno } from "@/components/admin/MarcadorInterno";
 import { BotaoAcao } from "@/components/ui/BotaoAcao";
-import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
 import { cancelarAssinaturaAdmin, liberarAcesso, liberarAcessoAssinatura, revogarAcessoAssinatura } from "./acoes";
 import { listarAssinaturas } from "@/lib/assinatura/assinaturas";
 import { acaoDoAdmin, hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
@@ -335,11 +335,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                           {x.canceladaEm ? (
                             <span className="block">{a.canceladaEm(dataHora.format(x.canceladaEm))}</span>
                           ) : ["pendente", "ativa", "atrasada", "falhou"].includes(x.status) ? (
-                            /* Segurar de propósito: cancelar para a cobrança no Asaas. */
-                            <form action={cancelarAssinaturaAdmin} className="mt-1">
-                              <input type="hidden" name="id" value={x.id} />
-                              <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{a.cancelar}</BotaoSegurar>
-                            </form>
+                            <AcaoNoAsaas acao={cancelarAssinaturaAdmin} id={x.id} botao={a.cancelar} falhas={a.falhaCancelar} className="mt-1" />
                           ) : null}
                         </td>
                       </tr>

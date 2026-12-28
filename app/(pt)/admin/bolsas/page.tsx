@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { admin } from "@/lib/content-admin";
+import { AcaoNoAsaas } from "@/components/admin/AcaoNoAsaas";
 import { Cartao } from "@/components/admin/Cartao";
 import { BotaoAcao } from "@/components/ui/BotaoAcao";
 import { BotaoSegurar } from "@/components/ui/BotaoSegurar";
@@ -277,32 +278,30 @@ export default async function PainelBolsas({
             {reajustar.length === 0 ? (
               <p className="text-sm text-fg-muted">{t.reajuste.vazio}</p>
             ) : (
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-line-strong text-fg-muted">
-                    <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.nome}</th>
-                    <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.email}</th>
-                    <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.ate}</th>
-                    <th scope="col" className="py-2 font-normal">{t.reajuste.colunas.acao}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {reajustar.map((a) => (
-                    <tr key={a.id} className="border-b border-line">
-                      <td className="py-2 pr-4 text-fg">{a.nome}</td>
-                      <td className="py-2 pr-4 text-fg-muted">{a.email}</td>
-                      <td className="py-2 pr-4 tabular-nums text-fg">{(a.precoFundadorAte ?? "").split("-").reverse().join("/")}</td>
-                      <td className="py-2">
-                        {/* Segurar de propósito: muda a cobrança no Asaas. */}
-                        <form action={reajustarAssinaturaAdmin}>
-                          <input type="hidden" name="id" value={a.id} />
-                          <BotaoSegurar className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-fg">{t.reajuste.botao}</BotaoSegurar>
-                        </form>
-                      </td>
+              <div className="esmaece-x overflow-x-auto">
+                <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-line-strong text-fg-muted">
+                      <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.nome}</th>
+                      <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.email}</th>
+                      <th scope="col" className="py-2 pr-4 font-normal">{t.reajuste.colunas.ate}</th>
+                      <th scope="col" className="py-2 font-normal">{t.reajuste.colunas.acao}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {reajustar.map((a) => (
+                      <tr key={a.id} className="border-b border-line">
+                        <td className="py-2 pr-4 text-fg">{a.nome}</td>
+                        <td className="py-2 pr-4 text-fg-muted">{a.email}</td>
+                        <td className="py-2 pr-4 tabular-nums text-fg">{(a.precoFundadorAte ?? "").split("-").reverse().join("/")}</td>
+                        <td className="py-2">
+                          <AcaoNoAsaas acao={reajustarAssinaturaAdmin} id={a.id} botao={t.reajuste.botao} falhas={t.reajuste.falha} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
 
