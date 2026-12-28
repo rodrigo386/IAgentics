@@ -108,4 +108,8 @@ Se o fornecedor for do Simples Nacional, a conta do crédito muda: veja
 e faça a conta com as suas cotações na
 [calculadora de custo líquido](/reforma-tributaria-compras).
 
+Até 2032 o ICMS segue na conta. Para ver quanto ele mudaria se IBS e CBS
+entrarem na base, tema ainda em discussão, use a
+[calculadora de ICMS com IBS e CBS](/ferramentas/icms-ibs-cbs).
+
 <!-- faq -->

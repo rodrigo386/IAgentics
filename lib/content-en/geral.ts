@@ -396,6 +396,7 @@ export const contact: Traducao<typeof pt.contact> = {
 
 export const footer: Traducao<typeof pt.footer> = {
   note: "AI agents for Procurement and Spend Management.",
+  ferramentas: "Tools",
   empresa: {
     razao: "IAgentics LTDA",
     cnpj: "CNPJ (Brazilian company ID) 56.920.339/0001-60",

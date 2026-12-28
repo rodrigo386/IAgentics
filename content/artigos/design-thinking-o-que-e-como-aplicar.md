@@ -51,7 +51,9 @@ sete, e observa que elas nem sempre acontecem em linha reta:
 1. **Formular a pergunta.** Uma pergunta que motive o time a buscar soluções
    criativas.
 2. **Buscar inspiração.** Descobrir do que as pessoas realmente precisam,
-   observando e conversando com elas.
+   observando e conversando com elas. O guia de
+   [pesquisa de mercado](/artigos/pesquisa-de-mercado-tipos-e-como-fazer) explica quando a conversa
+   basta e quando é preciso medir.
 3. **Sintetizar para agir.** Organizar o que foi coletado e escolher um foco.
 4. **Gerar ideias.** Ir além das soluções óbvias.
 5. **Tornar as ideias tangíveis.** Construir protótipos simples para aprender.

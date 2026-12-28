@@ -198,7 +198,9 @@ muitos times de Compras com IA aplicada a dados reais. Quando a empresa quer
 ir além do piloto, entra a pergunta de método: quais dados estão prontos, quais
 ferramentas estão em uso, quais casos de uso priorizar e com que governança.
 
-Para ter uma primeira visão antes de montar o projeto, o [Raio-x do gasto](/ferramentas/raio-x-do-gasto) mostra a curva ABC por fornecedor e por item a partir do relatório de compras, grátis e no navegador.
+Para ter uma primeira visão antes de montar o projeto, o [Raio-x do gasto](/ferramentas/raio-x-do-gasto) mostra a curva ABC por fornecedor e por item a partir do relatório de compras, grátis e no navegador. Para acompanhar isso no dia a dia, a Spend Análise do
+[Nexo](/nexo/compras) mostra o gasto por categoria e por unidade e o que foi comprado
+sem cotação.
 
 <!-- faq -->
 

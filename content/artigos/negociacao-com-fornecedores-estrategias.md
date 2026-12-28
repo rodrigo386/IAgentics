@@ -61,7 +61,8 @@ substituto ou a renovação do contrato atual. Se você não tem alternativa, a
 negociação começa em desvantagem, e o trabalho passa a ser construí-la, por
 exemplo com uma cotação paralela. O
 [mapa de cotação](/artigos/o-que-e-mapa-de-cotacao) ajuda a comparar as
-propostas lado a lado.
+propostas lado a lado. Se a compra admite mais de uma solução, peça as
+propostas com uma [RFP bem montada](/artigos/como-montar-uma-rfp-de-compras).
 
 ### Entenda interesses, não só posições
 
@@ -140,6 +141,9 @@ processo, não de mesa.
 - A **decisão de conceder ou exigir.**
 - A **conferência dos dados**: a IA pode errar um valor ou uma cláusula, então
   o que for para a mesa precisa ser verificado na fonte.
+
+No [Nexo](/nexo/compras), produto de Compras da IAgentics, a IA lê os anexos das
+propostas, monta o mapa comparativo e sugere a próxima mensagem de negociação.
 
 Para ver como começar a usar IA em Compras de forma simples, leia
 [como começar com IA em Compras](/artigos/como-comecar-com-ia-em-compras).

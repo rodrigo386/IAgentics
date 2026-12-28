@@ -123,6 +123,9 @@ trabalho que aparece nos [sete passos do processo de
 compras](/artigos/processo-de-compras-sete-passos-ia): a máquina monta e
 confere, a pessoa decide e responde pela decisão.
 
+No [Nexo](/nexo/compras), da IAgentics, o fornecedor responde por um link no e-mail
+e a proposta cai direto no mapa comparativo.
+
 Se você ainda monta o mapa à mão e quer acelerar a análise, o [prompt de mapa
 comparativo](/artigos/prompts-para-compras) é um começo — com a ressalva, que
 vale para qualquer prompt, de não colar ali dado que não pode sair da empresa.

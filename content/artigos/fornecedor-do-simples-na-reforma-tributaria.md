@@ -108,6 +108,9 @@ do Simples passa pouco. Por isso, até 2032 a vantagem do regime regular tende
 a ser maior do que a comparação só de IBS e CBS mostra. Some o efeito do ICMS
 ou valide com a contabilidade antes de trocar de fornecedor.
 
+Há ainda uma discussão sobre IBS e CBS entrarem ou não na base do ICMS. A
+[calculadora de ICMS com IBS e CBS](/ferramentas/icms-ibs-cbs) mostra o tamanho da diferença.
+
 ## Sete perguntas para o fornecedor do Simples
 
 1. Você vai recolher IBS e CBS dentro do DAS ou por fora, no regime regular?

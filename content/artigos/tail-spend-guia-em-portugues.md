@@ -169,6 +169,9 @@ cotação que dispara sozinha, comparativo que se monta sozinho. A cauda é o lu
 onde automação rende mais, justamente porque o valor unitário não paga atenção
 humana.
 
+No [Nexo Compras](/nexo/compras), da IAgentics, a IA busca fornecedores, dispara a
+cotação e monta o mapa comparativo. A decisão continua com o comprador.
+
 ## O erro comum
 
 Empresa que descobre tail spend costuma reagir com uma força-tarefa: um projeto

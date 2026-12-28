@@ -86,6 +86,8 @@ volume.
 ## 3. Seleção de fornecedores e RFQ
 
 **O que é.** Definir quem vai ser convidado a cotar e disparar a solicitação.
+Quando há mais de uma solução possível, o pedido vira uma
+[RFP](/artigos/como-montar-uma-rfp-de-compras), com escopo e critérios escritos.
 
 **Onde quebra.** O comprador convida quem ele conhece. Não por má-fé: por
 economia de esforço. Buscar fornecedor novo custa tempo — cadastro, homologação,

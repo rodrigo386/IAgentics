@@ -131,7 +131,8 @@ equipamento ser ligado.
 ### Passo 2: levantar os custos de operação
 
 Aqui entram dados que não vêm na proposta, e por isso o comprador precisa de
-quem conhece a operação:
+quem conhece a operação (o que depende do fornecedor pode ser pedido já na
+[RFP](/artigos/como-montar-uma-rfp-de-compras)):
 
 - **Energia.** Pela ficha técnica de cada modelo e pelas horas de uso da linha,
   a Manutenção estima R$ 30.000 por ano para o A e R$ 36.000 por ano para o B.

@@ -44,7 +44,8 @@ que poupa a folha em branco.
 **Pesquisa e síntese.** Entrevistas, pesquisas abertas e avaliações de clientes
 geram páginas de texto que ninguém tem tempo de ler inteiras. A IA agrupa os
 temas que se repetem e aponta as falas que representam cada grupo. Quem
-conduziu a pesquisa confere se o resumo faz sentido.
+conduziu a pesquisa confere se o resumo faz sentido. O planejamento vem antes,
+e está em [como fazer uma pesquisa de mercado](/artigos/pesquisa-de-mercado-tipos-e-como-fazer).
 
 **Análise de campanhas.** Com os números exportados da plataforma de anúncios,
 a IA ajuda a montar comparações, escrever o relatório e levantar hipóteses

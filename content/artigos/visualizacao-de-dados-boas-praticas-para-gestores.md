@@ -101,7 +101,8 @@ ideais, cada um com um uso específico, como no quadro acima.
 Se você monta painéis de gestão, o texto
 [Power BI para gestores](/artigos/power-bi-para-gestores) mostra um caminho. Para
 ligar os indicadores à estratégia, leia
-[OKR: o que é e como aplicar](/artigos/okr-o-que-e-como-aplicar).
+[OKR: o que é e como aplicar](/artigos/okr-o-que-e-como-aplicar) ou conheça as
+[quatro perspectivas do Balanced Scorecard](/artigos/balanced-scorecard-o-que-e-4-perspectivas).
 
 ## Cursos de dados e visualização na plataforma Solution
 

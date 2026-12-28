@@ -109,5 +109,7 @@ pode voltar como pedido de antecipação ou de prazo menor na negociação.
    pequenos devem trazer.
 6. Comparar as cotações pelo custo líquido, que já desconta o crédito: faça a
    conta na [calculadora de custo líquido da Reforma Tributária](/reforma-tributaria-compras).
+   Veja também [quanto o ICMS mudaria com IBS e CBS na base](/ferramentas/icms-ibs-cbs), ponto
+   ainda em discussão.
 
 <!-- faq -->

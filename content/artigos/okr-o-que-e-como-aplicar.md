@@ -125,7 +125,7 @@ Um ciclo simples, que cabe em uma área de negócio, tem quatro momentos:
 
 ## OKR e outros métodos de gestão
 
-O OKR convive com outros instrumentos. O Balanced Scorecard, por exemplo,
+O OKR convive com outros instrumentos. O [Balanced Scorecard](/artigos/balanced-scorecard-o-que-e-4-perspectivas), por exemplo,
 organiza indicadores em perspectivas da estratégia; os OKRs podem ser o
 recorte do que a empresa quer mudar em cada trimestre dentro dessa visão. Na
 prática, o importante é que as metas de cada área se liguem à estratégia e

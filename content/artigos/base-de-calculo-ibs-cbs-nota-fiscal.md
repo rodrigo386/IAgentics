@@ -99,9 +99,14 @@ R$ 90,48 de CBS e R$ 0,87 de IBS.
   sobre o valor com ICMS, o imposto está a mais, e o crédito da sua empresa
   depende de uma correção.
 
+O caminho inverso é outra conta. Se IBS e CBS entram na base do ICMS é tema em
+discussão entre fiscos estaduais e contribuintes; a [calculadora de ICMS com IBS
+e CBS](/ferramentas/icms-ibs-cbs) mostra quanto o ICMS de uma compra mudaria.
+
 Para comparar cotações pelo que sobra depois do crédito, use a
 [calculadora de custo líquido da Reforma Tributária](/reforma-tributaria-compras);
 para conferir a classificação de cada item, veja
-[o que é cClassTrib](/artigos/o-que-e-cclasstrib).
+[o que é cClassTrib](/artigos/o-que-e-cclasstrib) e use a
+[consulta de NCM](/consulta-ncm-cclasstrib).
 
 <!-- faq -->

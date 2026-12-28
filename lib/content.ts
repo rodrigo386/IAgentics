@@ -1403,6 +1403,8 @@ export const contact = {
 
 export const footer = {
   note: "Agentes de IA para Compras e Gestão de Gastos.",
+  /** Link para o índice de ferramentas. Só na versão em português. */
+  ferramentas: "Ferramentas",
   /** Dados da empresa no rodapé (2026-12-16, reunião de revisão do site), os
    *  mesmos da Política de Privacidade. */
   empresa: {
@@ -3483,10 +3485,11 @@ export const ferramentasHome = {
   itens: [
     { rota: "/reforma-tributaria-compras", etiqueta: "Reforma Tributária", titulo: "Calculadora de custo líquido", texto: "Compare cotações depois do crédito de IBS e CBS, de 2027 a 2033." },
     { rota: "/consulta-ncm-cclasstrib", etiqueta: "Reforma Tributária", titulo: "Consulta de NCM", texto: "cClassTrib, redução e Imposto Seletivo por item, com a base da Receita." },
+    { rota: "/ferramentas/icms-ibs-cbs", etiqueta: "Reforma Tributária", titulo: "ICMS com IBS e CBS", texto: "Quanto o ICMS de uma compra muda se IBS e CBS entrarem na base." },
     { rota: "/diagnose-compras", etiqueta: "IAgentics Academy", titulo: "Diagnose de Compras", texto: "A maturidade da sua área em 7 pilares e 38 processos, com o radar no final." },
   ],
   abrir: "Abrir",
-  /** Link para o índice (2026-12-03): são seis ferramentas e a home mostra três. */
+  /** Link para o índice (2026-12-03): são seis ferramentas e a home mostra quatro. */
   todas: "Ver todas as ferramentas",
 } as const;
 
