@@ -65,6 +65,9 @@ const nextConfig = {
       /* Endereço truncado que o Google guardou para o artigo de "como
          começar" (2026-10-09). */
       { source: "/artigos/como-comecar-como-primeiro-", destination: "/artigos/como-comecar-com-ia-em-compras", statusCode: 301 },
+      /* Endereços antigos que o Google ainda tenta abrir (2026-12-28). */
+      { source: "/academy/ai-spend-lab", destination: "/academy", statusCode: 301 },
+      { source: "/acodemy", destination: "/academy", statusCode: 301 },
     ];
   },
   async headers() {

@@ -51,6 +51,36 @@ export async function avisarIndexNow(urls: string[]): Promise<void> {
     // 200 e 202 são os aceites do protocolo; o resto vira uma linha de log e
     // nada mais - sem URL de conteúdo sensível, só o status e a contagem.
     if (!resposta.ok) console.warn(`[indexnow] status ${resposta.status} para ${urls.length} url(s)`);
+    else console.log(`[indexnow] ${urls.length} url(s) avisadas (status ${resposta.status})`);
+  } catch (e) {
+    console.warn(`[indexnow] falhou: ${e instanceof Error ? e.message : "erro desconhecido"}`);
+  }
+}
+
+/** Endereços do sitemap alterados nos últimos `dias`, pela data `lastmod`. */
+export function urlsRecentes(xml: string, agora: Date, dias: number): string[] {
+  const limite = agora.getTime() - dias * 86_400_000;
+  return [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(([, bloco]) => {
+    const url = bloco.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const data = bloco.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    return url && data && Date.parse(data) >= limite ? [url] : [];
+  });
+}
+
+/**
+ * Lê o sitemap do próprio servidor e avisa o que mudou na última semana.
+ * Chamada em instrumentation.ts quando uma versão nova entra no ar; um
+ * reinício só repete o aviso das mesmas páginas. Como `avisarIndexNow`, nunca
+ * lança.
+ */
+export async function avisarPaginasRecentes(origem: string, dias = 7): Promise<void> {
+  try {
+    const resposta = await fetch(`${origem}/sitemap.xml`, { signal: AbortSignal.timeout(8000) });
+    if (!resposta.ok) {
+      console.warn(`[indexnow] sitemap respondeu ${resposta.status}`);
+      return;
+    }
+    await avisarIndexNow(urlsRecentes(await resposta.text(), new Date(), dias));
   } catch (e) {
     console.warn(`[indexnow] falhou: ${e instanceof Error ? e.message : "erro desconhecido"}`);
   }

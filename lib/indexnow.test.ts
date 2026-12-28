@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { CHAVE_INDEXNOW, URL_CATALOGO, corpoIndexNow, avisarIndexNow } from "@/lib/indexnow";
+import { CHAVE_INDEXNOW, URL_CATALOGO, corpoIndexNow, avisarIndexNow, urlsRecentes } from "@/lib/indexnow";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -73,5 +73,18 @@ describe("aviso ao IndexNow", () => {
 
     await expect(avisarIndexNow([URL_CATALOGO])).resolves.toBeUndefined();
     expect(aviso).toHaveBeenCalled();
+  });
+});
+
+describe("páginas recentes do sitemap", () => {
+  const item = (loc: string, data: string) => `<url>\n<loc>${loc}</loc>\n<lastmod>${data}</lastmod>\n</url>`;
+  const xml = item("https://iagentics.com.br/a", "2026-12-27") + item("https://iagentics.com.br/b", "2026-11-06");
+
+  it("só entra o que mudou dentro da janela", () => {
+    expect(urlsRecentes(xml, new Date("2026-12-28T12:00:00Z"), 7)).toEqual(["https://iagentics.com.br/a"]);
+  });
+
+  it("sitemap vazio não gera aviso", () => {
+    expect(urlsRecentes("", new Date("2026-12-28T12:00:00Z"), 7)).toEqual([]);
   });
 });
