@@ -68,12 +68,13 @@ export function urlsRecentes(xml: string, agora: Date, dias: number): string[] {
 }
 
 /**
- * Lê o sitemap do próprio servidor e avisa o que mudou na última semana.
+ * Lê o sitemap do próprio servidor e avisa o que mudou nos últimos 2 dias (o Bing
+ * prefere receber só o que mudou há pouco).
  * Chamada em instrumentation.ts quando uma versão nova entra no ar; um
  * reinício só repete o aviso das mesmas páginas. Como `avisarIndexNow`, nunca
  * lança.
  */
-export async function avisarPaginasRecentes(origem: string, dias = 7): Promise<void> {
+export async function avisarPaginasRecentes(origem: string, dias = 2): Promise<void> {
   try {
     const resposta = await fetch(`${origem}/sitemap.xml`, { signal: AbortSignal.timeout(8000) });
     if (!resposta.ok) {
