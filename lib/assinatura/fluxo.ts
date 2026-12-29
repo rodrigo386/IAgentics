@@ -1,5 +1,5 @@
 import type { StatusAssinatura } from "@/lib/db/schema";
-import { acaoDoAdmin, hojeSP } from "./regras";
+import { acaoDoAdmin, hojeSP, podeCancelar } from "./regras";
 
 /**
  * O fluxo do cliente no /admin/cursos (2026-10-16): em que etapa cada
@@ -58,15 +58,17 @@ export const ETAPAS: Etapa[] = ["pagamento", "liberar", "com-acesso", "atrasada"
  * A etapa da assinatura. O que pede ação (liberar, revogar) vem primeiro,
  * pela mesma regra da coluna Fazer do /admin (`acaoDoAdmin`); o resto segue o
  * status. Uma atrasada que ainda tem mês pago fica em "atrasada"; quando o
- * mês acaba, vira "revogar".
+ * mês acaba, vira "revogar". Estornada ou contestada fica em "revogar", com ou
+ * sem acesso, até a cobrança ser cancelada: em "encerrada" ninguém a veria.
  */
 export function etapaDoCliente(
-  a: { status: StatusAssinatura; pagoAte: string | null; acessoLiberadoEm: Date | null; acessoRevogadoEm: Date | null },
+  a: { status: StatusAssinatura; pagoAte: string | null; acessoLiberadoEm: Date | null; acessoRevogadoEm: Date | null; canceladaEm: Date | null },
   hoje: string = hojeSP(),
 ): Etapa {
   const acao = acaoDoAdmin(a, hoje);
   if (acao === "liberar") return "liberar";
   if (acao === "revogar") return "revogar";
+  if ((a.status === "estornada" || a.status === "contestada") && podeCancelar(a)) return "revogar";
   if (a.status === "pendente") return "pagamento";
   if (a.status === "atrasada") return "atrasada";
   const temAcesso = a.acessoLiberadoEm !== null && a.acessoRevogadoEm === null;

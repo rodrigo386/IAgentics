@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { like } from "drizzle-orm";
+import { eq, like } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { assinaturas } from "@/lib/db/schema";
 import { buscarAssinatura, cancelarAssinatura, reajustarAssinatura } from "./assinaturas";
@@ -74,6 +74,32 @@ describe("cancelarAssinatura", () => {
     responde(recusa, aceita({ deleted: true, value: 29.9 }));
     expect(await cancelarAssinatura(id)).toBeNull();
     expect((await buscarAssinatura(id))?.status).toBe("cancelada");
+  });
+
+  it.each(["estornada", "contestada"] as const)("%s: cancela no Asaas e o status fica, porque é ele que manda revogar o acesso", async (status) => {
+    const id = await nova({ status });
+    responde(aceita({ deleted: true }));
+    expect(await cancelarAssinatura(id)).toBeNull();
+    expect(asaas).toHaveBeenCalledTimes(1);
+    expect(await buscarAssinatura(id)).toMatchObject({ status, canceladaEm: expect.any(Date) });
+  });
+
+  it("o estorno chega enquanto o Asaas cancela: vale o estorno, e o cancelamento fica registrado", async () => {
+    const id = await nova();
+    asaas.mockImplementation(async () => {
+      await db.update(assinaturas).set({ status: "estornada" }).where(eq(assinaturas.id, id));
+      return aceita({ deleted: true });
+    });
+    expect(await cancelarAssinatura(id)).toBeNull();
+    expect(await buscarAssinatura(id)).toMatchObject({ status: "estornada", canceladaEm: expect.any(Date) });
+  });
+
+  it("cancelada antes do estorno: não pede de novo nem muda a data", async () => {
+    const canceladaEm = new Date("2026-12-01T12:00:00Z");
+    const id = await nova({ status: "estornada", canceladaEm });
+    expect(await cancelarAssinatura(id)).toBeNull();
+    expect(asaas).not.toHaveBeenCalled();
+    expect((await buscarAssinatura(id))?.canceladaEm).toEqual(canceladaEm);
   });
 
   it("sem assinatura no Asaas, cancela só aqui", async () => {

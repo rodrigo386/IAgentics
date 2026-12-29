@@ -146,6 +146,12 @@ test.describe("fluxo completo", () => {
     await page.reload();
     await expect(linha().getByText("Contestada")).toBeVisible();
     await expect(linha().getByRole("button", { name: "Marcar acesso revogado" })).toBeVisible();
+    // Parar a cobrança não apaga a contestação: o acesso ainda precisa sair.
+    await linha().getByRole("button", { name: "Cancelar e parar de cobrar" }).click({ delay: 2300 });
+    await expect(linha().getByText(/Cancelada em/)).toBeVisible();
+    expect((await estado(request)).cancelamentos).toContain(sub.id);
+    await expect(linha().getByText("Contestada")).toBeVisible();
+    await expect(linha().getByRole("button", { name: "Marcar acesso revogado" })).toBeVisible();
 
     const csv = await (await page.request.get("/admin/assinaturas.csv")).text();
     expect(csv).toContain(nome);
@@ -201,6 +207,37 @@ test.describe("fluxo completo", () => {
     await segurar(cartao);
     await expect(page.getByRole("row", { name: new RegExp(nome) })).toContainText("Cancelada");
     await expect(cartao.getByRole("alert")).toHaveCount(0);
+  });
+
+  /* Até 2026-12-29 o botão de cancelar sumia com o estorno, e a assinatura
+     seguia ativa no Asaas: quem recebeu o dinheiro de volta podia ser cobrado. */
+  test("depois do estorno, a assinatura só vai para Encerradas com a cobrança cancelada", async ({ page, request }) => {
+    const nome = `Assinante Estorno ${Date.now()}`;
+    await request.post("/cursos/assinar", { data: dados({ nome, cpf: cpfValido(Date.now() + 37) }) });
+    const sub = (await estado(request)).assinaturas.at(-1);
+    const evento = (event: string) =>
+      request.post("/api/asaas/webhook", {
+        headers: { "asaas-access-token": tokenWebhook! },
+        data: { event, payment: { id: `pay_${sub.id}_1`, subscription: sub.id, dueDate: sub.nextDueDate } },
+      });
+    const cartaoEm = (etapa: string) => page.getByRole("region", { name: etapa }).getByRole("article").filter({ hasText: nome });
+
+    await evento("PAYMENT_RECEIVED");
+    await page.goto(`/admin/cursos?q=${encodeURIComponent(nome)}`);
+    await cartaoEm("Pago · liberar acesso").getByRole("button", { name: "Marcar acesso liberado" }).click();
+    await expect(cartaoEm("Com acesso")).toBeVisible();
+
+    await evento("PAYMENT_REFUNDED");
+    await page.reload();
+    // Tirar o acesso primeiro não esconde a cobrança que falta parar.
+    const cartao = cartaoEm("Revogar acesso");
+    await cartao.getByRole("button", { name: "Marcar acesso revogado" }).click();
+    await expect(cartao.getByRole("button")).toHaveText(["Cancelar e parar de cobrar"]);
+    await cartao.getByRole("button").click({ delay: 2300 });
+    await expect(cartaoEm("Encerradas").getByText(/Cancelada em/)).toBeVisible();
+    expect((await estado(request)).cancelamentos).toContain(sub.id);
+    // O status fica: é ele que conta que o dinheiro voltou.
+    await expect(page.getByRole("row", { name: new RegExp(nome) })).toContainText("Estornada");
   });
 });
 

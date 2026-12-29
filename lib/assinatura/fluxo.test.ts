@@ -33,7 +33,7 @@ describe("prazoDeLiberacao", () => {
 });
 
 describe("etapaDoCliente", () => {
-  const base = { status: "ativa" as const, pagoAte: "2026-11-16", acessoLiberadoEm: null, acessoRevogadoEm: null };
+  const base = { status: "ativa" as const, pagoAte: "2026-11-16", acessoLiberadoEm: null, acessoRevogadoEm: null, canceladaEm: null };
   const hoje = "2026-10-20";
   it("cada situação cai na sua coluna", () => {
     expect(etapaDoCliente({ ...base, status: "pendente", pagoAte: null }, hoje)).toBe("pagamento");
@@ -46,5 +46,13 @@ describe("etapaDoCliente", () => {
   });
   it("cancelada que ainda tem mês pago continua com acesso", () => {
     expect(etapaDoCliente({ ...base, status: "cancelada", acessoLiberadoEm: new Date() }, hoje)).toBe("com-acesso");
+  });
+  it.each(["estornada", "contestada"] as const)("%s só encerra sem acesso e com a cobrança cancelada", (status) => {
+    const agora = new Date();
+    const semAcesso = { ...base, status };
+    const comAcesso = { ...semAcesso, acessoLiberadoEm: agora };
+    const revogada = { ...comAcesso, acessoRevogadoEm: agora };
+    for (const a of [semAcesso, comAcesso, revogada, { ...comAcesso, canceladaEm: agora }]) expect(etapaDoCliente(a, hoje)).toBe("revogar");
+    for (const a of [semAcesso, revogada]) expect(etapaDoCliente({ ...a, canceladaEm: agora }, hoje)).toBe("encerrada");
   });
 });

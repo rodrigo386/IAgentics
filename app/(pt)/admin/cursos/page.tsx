@@ -10,7 +10,7 @@ import { cursos as cursosTextos } from "@/lib/content";
 import { CAMPOS_CURSOS, MOTIVOS_CURSOS } from "@/lib/eventos";
 import { listarAssinaturas, type Assinatura } from "@/lib/assinatura/assinaturas";
 import { ETAPAS, etapaDoCliente, prazoDeLiberacao, type Etapa } from "@/lib/assinatura/fluxo";
-import { hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
+import { acaoDoAdmin, hojeSP, podeCancelar, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
 import { formatarReais } from "@/lib/catalogo/preco";
 import { assinaturasPorDia, funilCursos, funilInterno, origensCursos, resumoCursos, visitasCursosPorDia } from "@/lib/admin/cursos";
 import { filtrarAssinaturas, lerFiltros, PERIODOS, type Filtros } from "@/lib/admin/filtros";
@@ -58,13 +58,13 @@ function Acoes({ a, etapa }: { a: Assinatura; etapa: Etapa }) {
           <BotaoAcao className="w-full rounded-control bg-accent px-3 py-1.5 text-xs font-medium text-accent-on">{s.botaoLiberar}</BotaoAcao>
         </form>
       ) : null}
-      {etapa === "revogar" ? (
+      {acaoDoAdmin(a) === "revogar" ? (
         <form action={revogarAcessoAssinatura}>
           <input type="hidden" name="id" value={a.id} />
           <BotaoAcao className="w-full rounded-control border border-line-strong px-3 py-1.5 text-xs font-medium text-fg">{s.botaoRevogar}</BotaoAcao>
         </form>
       ) : null}
-      {["pendente", "ativa", "atrasada", "falhou"].includes(a.status) ? (
+      {podeCancelar(a) ? (
         <AcaoNoAsaas acao={cancelarAssinaturaAdmin} id={a.id} botao={s.cancelar} falhas={s.falhaCancelar} />
       ) : null}
     </div>
@@ -521,6 +521,7 @@ export default async function PaginaCursos({ searchParams }: { searchParams: Pro
                           </a>
                           <p className="mt-2 text-fg-muted">{t.fluxo.assinouEm(dataHora.format(a.criadaEm))}</p>
                           {a.pagoAte ? <p className="text-fg-muted">{t.fluxo.pagoAte(dataCompleta(a.pagoAte))}</p> : null}
+                          {a.canceladaEm ? <p className="text-fg-muted">{admin.assinaturas.canceladaEm(dataHora.format(a.canceladaEm))}</p> : null}
                           {a.boasVindasEm ? <p className="text-fg-muted">✓ {t.fluxo.boasVindas}</p> : null}
                           {prazo ? (
                             <p className={`mt-2 inline-block rounded-control border px-2 py-0.5 font-medium ${COR_PRAZO[prazo.situacao]}`}>

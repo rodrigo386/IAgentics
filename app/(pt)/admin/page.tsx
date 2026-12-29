@@ -12,7 +12,7 @@ import { MarcadorInterno } from "@/components/admin/MarcadorInterno";
 import { BotaoAcao } from "@/components/ui/BotaoAcao";
 import { cancelarAssinaturaAdmin, liberarAcesso, liberarAcessoAssinatura, revogarAcessoAssinatura } from "./acoes";
 import { listarAssinaturas } from "@/lib/assinatura/assinaturas";
-import { acaoDoAdmin, hojeSP, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
+import { acaoDoAdmin, hojeSP, podeCancelar, VALOR_ASSINATURA_CENTAVOS } from "@/lib/assinatura/regras";
 import { formatarReais } from "@/lib/catalogo/preco";
 import {
   conversaoCursos,
@@ -334,7 +334,7 @@ export default async function PaginaAdmin({ searchParams }: { searchParams: Prom
                           {x.acessoRevogadoEm ? <span className="block">{a.revogadoEm(dataHora.format(x.acessoRevogadoEm))}</span> : null}
                           {x.canceladaEm ? (
                             <span className="block">{a.canceladaEm(dataHora.format(x.canceladaEm))}</span>
-                          ) : ["pendente", "ativa", "atrasada", "falhou"].includes(x.status) ? (
+                          ) : podeCancelar(x) ? (
                             <AcaoNoAsaas acao={cancelarAssinaturaAdmin} id={x.id} botao={a.cancelar} falhas={a.falhaCancelar} className="mt-1" />
                           ) : null}
                         </td>

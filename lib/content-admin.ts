@@ -392,7 +392,7 @@ export const admin = {
         liberar: { nome: "Pago · liberar acesso", ajuda: "Pedir ao Pecege a liberação e marcar aqui. Prazo prometido: 24 horas úteis." },
         "com-acesso": { nome: "Com acesso", ajuda: "Pago e liberado na Solution." },
         atrasada: { nome: "Pagamento atrasado", ajuda: "Fatura vencida; o acesso vale até o fim do mês pago." },
-        revogar: { nome: "Revogar acesso", ajuda: "Sem mês pago, contestado ou estornado: pedir ao Pecege para tirar o acesso." },
+        revogar: { nome: "Revogar acesso", ajuda: "Sem mês pago, contestado ou estornado: pedir ao Pecege para tirar o acesso. Estornado e contestado só saem daqui com a cobrança cancelada." },
         encerrada: { nome: "Encerradas", ajuda: "Canceladas sem acesso, estornadas ou que falharam." },
       } as Record<string, { nome: string; ajuda: string }>,
       vazio: "Ninguém nesta etapa.",

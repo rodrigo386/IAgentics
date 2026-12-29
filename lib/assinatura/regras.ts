@@ -99,6 +99,15 @@ export function hojeSP(agora: Date = new Date()): string {
 }
 
 /**
+ * Ainda dá para parar a cobrança? Vale também depois de estorno e contestação
+ * (2026-12-29): eles devolvem uma fatura, e a assinatura segue ativa no Asaas,
+ * gerando a do mês seguinte, até alguém cancelar.
+ */
+export function podeCancelar(a: { status: StatusAssinatura; canceladaEm: Date | null }): boolean {
+  return a.status !== "cancelada" && a.canceladaEm === null;
+}
+
+/**
  * O que o /admin pode afirmar quando uma mudança pedida ao Asaas não deu certo
  * (2026-12-28). "recusado": o Asaas confirmou que nada mudou. "incerto": ele não
  * respondeu, e a mudança pode ou não ter chegado lá.

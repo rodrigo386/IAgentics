@@ -5,7 +5,7 @@ import { assinaturas } from "@/lib/db/schema";
 import { cancelarAssinaturaAsaas, reajustarAssinaturaAsaas, situacaoNoAsaas } from "@/lib/asaas/cliente";
 import { emailBoasVindas, enviarEmail, RESPONDER_ASSINATURA } from "@/lib/email";
 import { enviarCompraGa, lerReferencia } from "@/lib/ga-servidor";
-import { EVENTOS_PAGO, pagoAteDaFatura, transicaoAssinatura, type FalhaAsaas } from "./regras";
+import { EVENTOS_PAGO, pagoAteDaFatura, podeCancelar, transicaoAssinatura, type FalhaAsaas } from "./regras";
 
 /**
  * Banco da assinatura da Solution (2026-10-14). Mesmo desenho de
@@ -166,21 +166,27 @@ async function pedirAoAsaas(
 /**
  * Cancela a pedido da pessoa (WhatsApp ou e-mail, decisão do Rodrigo): para de
  * cobrar no Asaas e marca aqui. O acesso continua até `pagoAte`; quando ele
- * passar, o /admin manda revogar. Devolve null quando a cobrança parou.
+ * passar, o /admin manda revogar. Estornada e contestada guardam o status, que
+ * é o que manda revogar já; nelas, só `canceladaEm` conta que a cobrança parou.
+ * Devolve null quando a cobrança parou.
  */
 export async function cancelarAssinatura(id: string): Promise<FalhaAsaas | null> {
   const a = await buscarAssinatura(id);
   if (!a) return "incerto";
-  if (a.status === "cancelada") return null;
+  if (!podeCancelar(a)) return null;
   const asaasId = a.asaasAssinaturaId;
   if (asaasId) {
     const falha = await pedirAoAsaas(() => cancelarAssinaturaAsaas(asaasId), asaasId, (s) => s.removida);
     if (falha) return falha;
   }
+  // O status é decidido no banco: o estorno pode chegar enquanto o Asaas responde.
   await db
     .update(assinaturas)
-    .set({ status: "cancelada", canceladaEm: sql`now()` })
-    .where(and(eq(assinaturas.id, id), inArray(assinaturas.status, ["pendente", "ativa", "atrasada", "falhou"])));
+    .set({
+      status: sql`case when ${assinaturas.status} in ('estornada', 'contestada') then ${assinaturas.status} else 'cancelada' end`,
+      canceladaEm: sql`now()`,
+    })
+    .where(and(eq(assinaturas.id, id), isNull(assinaturas.canceladaEm)));
   return null;
 }
 
