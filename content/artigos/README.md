@@ -171,8 +171,9 @@ Só entrou número rastreado até a fonte primária ou institucional:
 
 - **Gartner** (90% da compra B2B intermediada por agentes até 2028, US$ 15 tri) —
   release oficial de 21/10/2025, citado nos artigos 2.
-- **APQC** (maverick buying em 1,8% do valor anual; US$ 2,58 por US$ 1.000) —
-  publicação da própria APQC, citada nos artigos 2 e 3.
+- **APQC** (maverick buying: mediana de 1,8% em 2021 e 2022, artigo de Marisa
+  Brown no SCMR em 2023; 2,5% nas piores e US$ 2,58 por US$ 1.000, blog da APQC
+  de 2019, empresas com receita a partir de US$ 500 milhões).
 - **Pareto/ABC** (classe C ≈ 5% do gasto, ≈ 50% dos fornecedores) — literatura
   de procurement, citada no artigo 3.
 

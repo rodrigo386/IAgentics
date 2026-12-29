@@ -656,7 +656,7 @@ function Rodape({ r, linkNexo }: { r: BuscaResultado; linkNexo: string }) {
     <footer className={s.foot}>
       <div>
         <h3 className={s.footTitle}>Quer isso dentro do seu processo de compras?</h3>
-        <p className={s.muted}>No Nexo, a MIA busca, homologa e cota fornecedores para toda a sua carteira de itens, com aprovação e histórico.</p>
+        <p className={s.muted}>No Nexo, a MIA busca e cota fornecedores para toda a sua carteira de itens, com aprovação e histórico.</p>
       </div>
       <a className={`aperta ${s.secondary}`} href={linkNexo}>Conhecer o Nexo</a>
       <p className={s.small}>

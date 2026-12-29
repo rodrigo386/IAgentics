@@ -67,11 +67,13 @@ que escolheu aquele, não é um avanço.
 
 Vale insistir nisso, porque é o ponto que se perde. O *maverick buying* — a
 compra feita fora do processo, por fora do canal aprovado — é um dos problemas
-crônicos da função Compras. Segundo os benchmarks da APQC, ele representa em
-torno de **1,8% do valor anual de compras** das organizações medidas, e passa de
-**2,5% nas de pior desempenho**. Empresas com 2% ou mais de compras por essa via
-gastam **US$ 2,58 a mais por US$ 1.000 comprados** só em custo de processo,
-comparadas às que ficam abaixo de 1%.
+crônicos da função Compras. Nos dados da APQC, a mediana foi de **1,8% do valor
+anual de compras** em 2021 e 2022, ante 1,2% antes da pandemia
+([SCMR, 2023](https://www.scmr.com/article/tackling_sustainability_in_procurement)). Num recorte anterior, de empresas com receita a partir de
+US$ 500 milhões, as de pior desempenho chegam a **2,5% ou mais**, e quem tem 2%
+ou mais de compras por essa via gasta **US$ 2,58 a mais por US$ 1.000 comprados**
+só em custo de processo, comparado a quem fica abaixo de 1%
+([APQC, 2019](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)).
 
 Compras passou trinta anos construindo processo para reduzir esse número. Instalar
 um agente que compra sozinho, otimizando conveniência, é reintroduzir o problema
@@ -160,10 +162,11 @@ ignorando cadastro está automatizando o atalho, não o processo.
 ---
 
 *A IAgentics desenvolve agentes de IA para o processo de compras. O
-[Nexo](/nexo/compras) implementa os cinco agentes descritos acima dentro do Desk
-Manager.*
+[Nexo](/nexo/compras) conduz a compra do pedido à ordem de compra, com cotação,
+negociação com suporte de IA e análise de gastos, integrado ao ERP da empresa.*
 
 ## Fontes
 
 - Gartner, [Top Predictions for IT Organizations and Users in 2026 and Beyond](https://www.gartner.com/en/newsroom/press-releases/2025-10-21-gartner-unveils-top-predictions-for-it-organizations-and-users-in-2026-and-beyond) (21/10/2025)
 - APQC, [Maverick Purchasing Means Slower, More Costly Purchases](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)
+- Marisa Brown (APQC), [Tackling sustainability in procurement](https://www.scmr.com/article/tackling_sustainability_in_procurement), Supply Chain Management Review (01/05/2023)

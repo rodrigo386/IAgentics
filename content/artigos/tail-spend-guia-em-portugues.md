@@ -85,7 +85,7 @@ cauda, então use como ponto de partida e não como meta.
 | Participação da cauda nas transações | ~80% das transações; 80% a 90% dos itens comprados | BCG; McKinsey |
 | Custo de processar um pedido de compra, de qualquer valor | US$ 13,85 (melhores), US$ 29,59 (mediana), US$ 54,50 (piores) | APQC |
 | Economia ao gerir a cauda | 5% a 15% onde ela nunca foi gerida; 5% a 10% com ferramentas digitais | McKinsey; BCG |
-| Maverick buying sobre o valor anual de compras | ~1,8% (2,5% ou mais nas de pior desempenho) | APQC |
+| Maverick buying sobre o valor anual de compras | 1,8% (mediana de 2021 e 2022); 2,5% ou mais nas de pior desempenho (dado de 2019, receita a partir de US$ 500 milhões) | APQC |
 
 A linha do custo por pedido explica por que a cauda pesa: um pedido de R$ 300
 passa pelo mesmo fluxo de requisição, aprovação, nota e pagamento que um de
@@ -108,11 +108,13 @@ pequena, e compra pequena costuma escapar do processo —, mas tratá-los como
 sinônimos leva ao erro de diagnóstico. Quem acha que tem um problema de tail
 spend quando tem um problema de conformidade vai comprar a solução errada.
 
-Sobre o segundo, existe medida. Os benchmarks da **APQC** apontam o maverick
-buying em torno de **1,8% do valor anual de compras**, chegando a **2,5% ou mais
-nas organizações de pior desempenho**. E o custo não está só no preço pago: há
-uma diferença de **US$ 2,58 no custo de procurement por US$ 1.000 comprados**
-entre quem tem 2% ou mais de compras maverick e quem tem menos de 1%.
+Sobre o segundo, existe medida. Nos dados da **APQC**, a mediana do maverick
+buying foi de **1,8% do valor anual de compras** em 2021 e 2022, ante 1,2% antes
+da pandemia ([SCMR, 2023](https://www.scmr.com/article/tackling_sustainability_in_procurement)). E o custo não está só no preço pago: num
+recorte anterior, de empresas com receita a partir de US$ 500 milhões, as de
+pior desempenho têm **2,5% ou mais**, e há uma diferença de **US$ 2,58 no custo
+de compras por US$ 1.000 comprados** entre quem tem 2% ou mais de compras
+maverick e quem tem menos de 1% ([APQC, 2019](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)).
 
 ## Por que a cauda é ignorada — e por que isso custa caro
 
@@ -195,6 +197,7 @@ pode ser medido, e o método está no guia de [como calcular saving](/artigos/sa
 ## Fontes
 
 - APQC, [Maverick Purchasing Means Slower, More Costly Purchases](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)
+- Marisa Brown (APQC), [Tackling sustainability in procurement](https://www.scmr.com/article/tackling_sustainability_in_procurement), Supply Chain Management Review (01/05/2023)
 - Manutan, [Class C purchases: definition](https://www.manutan.com/blog/en/glossary/class-c-purchases-definition) e [The Pareto Principle in procurement](https://www.manutan.com/blog/en/glossary/the-pareto-principle-and-its-role-in-procurement-strategy)
 - Precoro, [Tail Spend](https://precoro.com/blog/tail-spend/) e [Maverick Spend](https://precoro.com/blog/maverick-spend/)
 - BCG, [Taming Tail Spend](https://www.bcg.com/publications/2019/taming-tail-spend)

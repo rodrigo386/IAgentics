@@ -65,11 +65,13 @@ português](/artigos/tail-spend-guia-em-portugues) trata da cauda em detalhe.
 
 ## Quanto o maverick buying custa
 
-Existe medida de mercado. Os benchmarks da **APQC** apontam o maverick buying
-em torno de **1,8% do valor anual de compras**, chegando a **2,5% ou mais nas
-organizações de pior desempenho**. A mesma fonte mostra uma diferença de **US$
-2,58 no custo de procurement por US$ 1.000 comprados** entre organizações com
-2% ou mais de compras maverick e as que ficam abaixo de 1%.
+Existe medida de mercado. Nos dados da **APQC**, entidade de benchmarking, a
+mediana do maverick buying foi de **1,8% do valor anual de compras** em 2021 e
+2022, ante 1,2% antes da pandemia ([SCMR, 2023](https://www.scmr.com/article/tackling_sustainability_in_procurement)). Um recorte anterior,
+de empresas com receita a partir de US$ 500 milhões, mostra as de pior
+desempenho com **2,5% ou mais** e uma diferença de **US$ 2,58 no custo de
+compras por US$ 1.000 comprados** entre quem tem 2% ou mais de maverick e quem
+tem menos de 1% ([APQC, 2019](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)).
 
 O custo aparece em quatro lugares:
 
@@ -207,9 +209,8 @@ Compras. Na triagem, a IA classifica o pedido por categoria e define a cadeia
 de aprovação por alçada. A aprovação final é de uma pessoa, e o sistema
 registra quem aprovou e por quê, com a trilha no histórico. Os fornecedores
 recebem convite para cotar por link, sem senha e sem conta, e a ordem de compra
-nasce consolidada, pronta para o ERP do cliente. Tudo isso roda dentro do Desk
-Manager que a empresa já usa, então o time não precisa aprender mais um
-sistema.
+nasce consolidada, pronta para o ERP do cliente. Tudo isso
+se integra ao ERP que a empresa já usa, e o pedido final sai no próprio ERP.
 
 O efeito sobre o maverick é indireto e é o que importa: quando o caminho
 oficial fica mais curto que o atalho, a maior causa do problema perde força.
@@ -219,3 +220,8 @@ oficial fica mais curto que o atalho, a maior causa do problema perde força.
 Se o maverick buying da sua empresa ainda não tem número, ou tem número e não
 tem dono, podemos olhar o seu processo de compras junto com você.
 [Vamos conversar](/#contato)
+
+## Fontes
+
+- Marisa Brown (APQC), [Tackling sustainability in procurement](https://www.scmr.com/article/tackling_sustainability_in_procurement), Supply Chain Management Review (01/05/2023)
+- APQC, [Maverick Purchasing Means Slower, More Costly Purchases](https://www.apqc.org/blog/maverick-purchasing-means-slower-more-costly-purchases)
