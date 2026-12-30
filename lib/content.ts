@@ -186,6 +186,7 @@ export const privacidade = {
         { termo: "Google Analytics", texto: "Medição de uso das páginas públicas." },
         { termo: "Metricool", texto: "Medição das visitas às páginas públicas e da origem delas nas redes sociais." },
         { termo: "Railway e Cloudflare", texto: "Hospedagem da aplicação e entrega do site, com tráfego sempre em HTTPS." },
+        { termo: "Dados fora do Brasil", texto: "Google, Metricool, Resend, Anthropic, Railway e Cloudflare são empresas de outros países, e os dados que passam por elas podem ser tratados fora do Brasil. Cada uma recebe só o que está descrito nesta lista." },
       ],
     },
     {
@@ -588,8 +589,8 @@ export const nexo = {
   platforms: [
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
   ],
-  /* Os selos ISO/IEC 27001 e ITIL da Desk Manager saíram em 2026-12-30 (decisão
-     do Rodrigo) até ela enviar o certificado ISO vigente e o selo ITIL certo. */
+  /* Os selos ISO/IEC 27001 e ITIL da Desk Manager saíram de vez em 2026-12-30
+     (decisão do Rodrigo), com as imagens. */
   /** Captura real do Nexo. Fora de uso: o time vai fornecer prints melhores. */
   product: {
     src: "/nexo-deskmanager.jpg",

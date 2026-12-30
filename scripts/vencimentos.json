@@ -13,6 +13,7 @@
     { "termo": "NVIDIA Inception", "motivo": "Saiu do site" },
     { "termo": "\\[VALIDAR\\]", "motivo": "Marca de rascunho em página publicada" },
     { "termo": "iagentics-production\\.up\\.railway\\.app", "motivo": "Endereço morto" },
-    { "termo": "[Ss]em licença de plataforma|12 a 18 meses de implantação", "motivo": "Saiu do site em 2026-12-30: o Nexo tem implantação e assinatura, e o prazo não tinha fonte" }
+    { "termo": "[Ss]em licença de plataforma|12 a 18 meses de implantação", "motivo": "Saiu do site em 2026-12-30: o Nexo tem implantação e assinatura, e o prazo não tinha fonte" },
+    { "termo": "ISO/IEC 27001|ISO ?27001|\\bITIL\\b", "motivo": "Selos retirados de vez em 2026-12-30" }
   ]
 }

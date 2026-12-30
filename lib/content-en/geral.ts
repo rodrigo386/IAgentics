@@ -148,6 +148,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         { termo: "Google Analytics", texto: "Measures usage of the public pages." },
         { termo: "Metricool", texto: "Measures visits to the public pages and their origin on social media." },
         { termo: "Railway and Cloudflare", texto: "Application hosting and website delivery, with all traffic over HTTPS." },
+        { termo: "Data outside Brazil", texto: "Google, Metricool, Resend, Anthropic, Railway and Cloudflare are companies from other countries, and the data that passes through them may be processed outside Brazil. Each one receives only what is described in this list." },
       ],
     },
     {

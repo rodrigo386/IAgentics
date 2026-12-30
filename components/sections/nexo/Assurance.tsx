@@ -7,8 +7,8 @@ import { textos } from "@/lib/textos";
  * Where the data stays - the first thing after the cover.
  *
  * The claim, where the data goes when the AI answers, and the platform the
- * claim is made about. The ISO/IEC 27001 and ITIL seals left on 2026-12-30,
- * until Desk Manager sends the current certificate and the right ITIL seal.
+ * claim is made about. The ISO/IEC 27001 and ITIL seals left for good on
+ * 2026-12-30.
  *
  * Right column is a spec-sheet colophon: a mono label with hairline rules and
  * the Desk Manager plate with the periodic sheen (.selo-plataforma).
