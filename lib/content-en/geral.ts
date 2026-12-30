@@ -10,7 +10,7 @@ export const site: Traducao<typeof pt.site> = {
   domain: "iagentics.com.br",
   url: "https://iagentics.com.br",
   tagline: "AI Agents for Procurement and Spend Management",
-  titulo: "IAgentics · AI Agents for Procurement and Spend Management",
+  titulo: "AI Agents for Procurement in Brazil | IAgentics",
   description:
     "IAgentics runs AI agents across Procurement and Spend Management, integrated with the ERP your company already uses. Operational data stays on your company's servers.",
 };
@@ -213,13 +213,18 @@ export const nav: Traducao<typeof pt.nav> = {
 };
 
 export const hero: Traducao<typeof pt.hero> = {
-  headline: ["AI Agents for", "Procurement & Spend Management"],
-  subtext:
-    "Nexo takes purchasing out of spreadsheets and email: it carries the request through to the purchase order in the ERP you already use, and the final decision stays with your team.",
+  titulo: "AI agents for Procurement, built for Brazil",
+  texto:
+    "Nexo takes purchasing and spend management out of spreadsheets and email: it carries the request through to the purchase order in the ERP you already use, and the final decision stays with your team.",
+  demo: "Try the demo, no sign-up",
+  erps: "Integrates with SAP, Oracle, TOTVS and Sankhya",
+  premio: {
+    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
+    titulo: "IAgentics project with Grupo Petrópolis, awarded in the 2026 Desafio Brasileiro de IA (Brazilian AI Challenge)",
+    apoio: "Supported by Agência Inova and ABDI",
+  },
   descricao:
-    "Nexo orchestrates AI agents for Procurement and Asset Management, integrated with the ERP your company already uses. Data stays on your company's servers.",
-  imageAlt:
-    "Corporate building lit up at night, with dozens of workstations visible through the windows",
+    "Nexo takes a purchase from request to purchase order in the ERP your company already uses: SAP, Oracle, TOTVS or Sankhya. Try the demo, no sign-up.",
 };
 
 export const problema: Traducao<typeof pt.problema> = {
@@ -422,26 +427,7 @@ export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
 
 /* The home hero (2026-12-16): the MIA panel inside Nexo. Suppliers and items
    are the fictional ones from the Nexo Demo. */
-export const heroDividida: Traducao<typeof pt.heroDividida> = {
-  meta: {
-    titulo: "AI Agents for Procurement in Brazil | IAgentics",
-    descricao:
-      "Nexo takes a purchase from request to purchase order in the ERP your company already uses: SAP, Oracle, TOTVS or Sankhya. Try the demo, no sign-up.",
-  },
-  titulo: "AI agents for Procurement, built for Brazil",
-  texto:
-    "Nexo takes purchasing and spend management out of spreadsheets and email: it carries the request through to the purchase order in the ERP you already use, and the final decision stays with your team.",
-  demo: "Try the demo, no sign-up",
-  erps: "Integrates with SAP, Oracle, TOTVS and Sankhya",
-  premio: {
-    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
-    titulo: "IAgentics project with Grupo Petrópolis, awarded in the 2026 Desafio Brasileiro de IA (Brazilian AI Challenge)",
-    apoio: "Supported by Agência Inova and ABDI",
-  },
-};
-
 export const heroPalco: Traducao<typeof pt.heroPalco> = {
-  ctaDemo: "Try the Nexo Demo (in Portuguese)",
   painel: {
     rotulo: "Ask MIA",
     nome: "MIA",

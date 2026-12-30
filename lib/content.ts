@@ -23,8 +23,9 @@ export const site = {
   tagline: "Agentes de IA para Compras e Gestão de Gastos",
   /** O título da home na busca (2026-11-24, auditoria de SEO). "IAgentics ·
    *  tagline" dava 67 caracteres e era cortado perto dos 60 que o Google
-   *  mostra; a tagline continua na manchete e no og. */
-  titulo: "IAgentics · Agentes de IA para Compras e Gestão de Gastos",
+   *  mostra; a tagline continua na imagem de compartilhamento. Trocado em
+   *  2026-12-30, junto com a primeira tela. */
+  titulo: "Agentes de IA para Compras no Brasil | IAgentics",
   description:
     "A IAgentics coloca agentes de IA em Compras e Gestão de Gastos, integrados ao ERP que sua empresa já usa. Os dados da operação ficam no servidor da sua empresa.",
 } as const;
@@ -308,34 +309,28 @@ export const nav = {
   ],
 } as const;
 
+/**
+ * A primeira tela da home (2026-12-30, plano da análise do Jesse; título, lado
+ * a lado e prêmio decididos pelo Rodrigo, promovida no mesmo dia).
+ *
+ * O PRÊMIO: o projeto premiado é da IAgentics com o Grupo Petrópolis, e NÃO é o
+ * Nexo: não ligue um ao outro no texto. O contrato do Desafio manda citar o
+ * apoio da Agência Inova e da ABDI sempre que o projeto for divulgado.
+ */
 export const hero = {
-  /** Split so both lines are close in length, which keeps the hero at exactly 2 lines. */
-  headline: ["Agentes de IA para", "Compras e Gestão de Gastos"],
-  /* Reescrito em 2026-09-22, ditado pelo Rodrigo. Passou de 19 para 34 palavras
-     e de uma afirmação de produto para uma de POSIÇÃO DE MERCADO ("primeira
-     empresa brasileira"), que é uma reivindicação que alguém pode cobrar —
-     diferente de "nove módulos", que se verifica na própria página.
-
-     Três correções de concordância sobre o ditado: "multi agêntica" →
-     "multiagênticas", "integrado" → "integradas" (concordam com "soluções") e
-     "ISO27001" → "ISO/IEC 27001", que é como o resto do site escreve. */
-  /* Trocado em 2026-12-30 (plano da análise do Jesse, aprovado pelo Rodrigo):
-     "primeira empresa brasileira" não tinha fonte. */
-  subtext:
-    "O Nexo tira a compra da planilha e do e-mail: leva o pedido até a ordem de compra no ERP que você já usa, e a decisão final fica com o seu time.",
-  /** Description da home (title vem do layout: nome · tagline, que é o título do pitch).
-   *
-   *  CABE NO QUE O BUSCADOR MOSTRA. A versão anterior tinha 192 caracteres e
-   *  terminava em "certificação ISO/IEC 27001" — que era exatamente a parte
-   *  cortada nos ~160 que o Google e o Bing exibem. O selo continua na página,
-   *  onde a pessoa chega; aqui fica o que a faz clicar. */
+  titulo: "Agentes de IA para Compras, feitos para o Brasil",
+  texto:
+    "O Nexo tira as compras e a gestão de gastos da planilha e do e-mail: leva o pedido até a ordem de compra no ERP que você já usa, e a decisão final fica com o seu time.",
+  demo: "Testar a demo sem cadastro",
+  erps: "Integra com SAP, Oracle, TOTVS e Sankhya",
+  premio: {
+    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
+    titulo: "Projeto da IAgentics com o Grupo Petrópolis premiado no Desafio Brasileiro de IA 2026",
+    apoio: "Com apoio da Agência Inova e da ABDI",
+  },
+  /** Description da home (o título é `site.titulo`). Cabe nos ~160 caracteres que o Google e o Bing mostram. */
   descricao:
-    "O Nexo orquestra agentes de IA em Compras e Gestão de Ativos, integrados ao ERP que sua empresa já usa. Dados no servidor da sua empresa.",
-  imageAlt:
-    "Edifício corporativo iluminado à noite, com dezenas de estações de trabalho visíveis pelas janelas",
-  /* O "NEXO APP" sob o grafo SAIU em 2026-09-22, a pedido do Rodrigo. Com ele
-     foi embora o único link da hero para /nexo — o caminho para o produto
-     agora é o "Nexo" do menu e o cartão em "Ver as soluções". */
+    "O Nexo leva a compra do pedido à ordem de compra no ERP que sua empresa já usa: SAP, Oracle, TOTVS ou Sankhya. Teste a demo sem cadastro.",
 } as const;
 
 /**
@@ -3629,33 +3624,6 @@ export { ferramentas } from "./ferramentas/textos";
 export { interacao } from "./content-interacao";
 
 /**
- * PRÉVIA da primeira tela nova (2026-12-30, plano da análise do Jesse; título,
- * lado a lado e prêmio decididos pelo Rodrigo). Aprovada, entra no lugar de
- * `hero` e o `meta` vai para `site.titulo` e `hero.descricao`.
- *
- * O PRÊMIO: o projeto premiado é da IAgentics com o Grupo Petrópolis, e NÃO é o
- * Nexo: não ligue um ao outro no texto. O contrato do Desafio manda citar o
- * apoio da Agência Inova e da ABDI sempre que o projeto for divulgado.
- */
-export const heroDividida = {
-  meta: {
-    titulo: "Agentes de IA para Compras no Brasil | IAgentics",
-    descricao:
-      "O Nexo leva a compra do pedido à ordem de compra no ERP que sua empresa já usa: SAP, Oracle, TOTVS ou Sankhya. Teste a demo sem cadastro.",
-  },
-  titulo: "Agentes de IA para Compras, feitos para o Brasil",
-  texto:
-    "O Nexo tira as compras e a gestão de gastos da planilha e do e-mail: leva o pedido até a ordem de compra no ERP que você já usa, e a decisão final fica com o seu time.",
-  demo: "Testar a demo sem cadastro",
-  erps: "Integra com SAP, Oracle, TOTVS e Sankhya",
-  premio: {
-    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
-    titulo: "Projeto da IAgentics com o Grupo Petrópolis premiado no Desafio Brasileiro de IA 2026",
-    apoio: "Com apoio da Agência Inova e da ABDI",
-  },
-} as const;
-
-/**
  * Hero da home no molde da exa.ai (prévia em 2026-12-15, versão de fundo branco
  * promovida em 2026-12-16): sala em perspectiva com documentos de Compras
  * flutuando e o painel da MIA, com a pergunta digitada e a resposta com
@@ -3663,7 +3631,6 @@ export const heroDividida = {
  * Os casos usam os fornecedores e itens inventados do Nexo Demo.
  */
 export const heroPalco = {
-  ctaDemo: "Testar o Nexo Demo",
   /** O painel no desenho da MIA dentro do Nexo (2026-12-15, pedido do Rodrigo:
       "o design do chat deve ser similar ao da MIA ... para gerar familiaridade"),
       com um gráfico em cada resposta. Fornecedores e itens são os do Nexo Demo. */

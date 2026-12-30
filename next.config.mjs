@@ -32,6 +32,9 @@ const nextConfig = {
       /* Ferramentas gratuitas promovidas em 2026-12-03 (a prévia ficou no ar
          por horas): temporário, sem gravar nada no Google. */
       { source: "/preview/ferramentas/:caminho*", destination: "/ferramentas/:caminho*", permanent: false },
+      /* A primeira tela nova virou a home em 2026-12-30, horas depois da prévia. */
+      { source: "/preview/primeira-tela", destination: "/", permanent: false },
+      { source: "/en/preview/primeira-tela", destination: "/en", permanent: false },
       /* Nexo Demo promovido em 2026-11-30: os e-mails de acesso enviados na
          prévia levam este endereço (a query `?acesso=` segue junto). */
       { source: "/preview/nexo-demo", destination: "/nexo/demo", permanent: true },

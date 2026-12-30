@@ -3,21 +3,14 @@ import { test, expect } from "@playwright/test";
 /* Home alinhada ao pitch Hacktown (2026-09-04). Nasceu como /preview/home e
    virou oficial depois de aprovada. */
 
-/* Hero no molde da exa.ai desde 2026-12-16 (prévia em /preview/hero, versão de
-   fundo branco aprovada): PRIMEIRO o painel da MIA, depois a manchete e o texto. */
-test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ page }) => {
+/* A primeira tela desde 2026-12-30 (prévia em /preview/primeira-tela, aprovada):
+   o texto à esquerda, o painel da MIA à direita e o prêmio embaixo dos botões. */
+test("a primeira tela traz a manchete, o painel da MIA, os botões e os clientes", async ({ page }) => {
   await page.goto("/");
+  await expect(page).toHaveTitle("Agentes de IA para Compras no Brasil | IAgentics");
   const topo = page.locator("section#topo");
   await expect(topo).toHaveClass(/palco-branco/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Agentes de IA para\s+Compras e Gestão de Gastos/);
-  /* A ordem pedida na promoção: a animação vem antes do texto. */
-  expect(
-    await topo.evaluate((t) => {
-      const painel = t.querySelector(".palco-painel")!.getBoundingClientRect();
-      const h1 = t.querySelector("h1")!.getBoundingClientRect();
-      return painel.bottom <= h1.top;
-    }),
-  ).toBe(true);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Agentes de IA para Compras, feitos para o Brasil");
 
   const abas = page.getByRole("tab");
   await expect(abas).toHaveText(["Requisição", "Cotação", "Gastos", "Relatório", "Fornecedores", "Ativos"]);
@@ -38,15 +31,15 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   await expect(painel).toContainText("Primeiros 10% dos fornecedores: 66% do gasto");
   await expect(page.getByRole("button", { name: /Pausar a demonstração|Continuar a demonstração/ })).toBeVisible();
 
-  await expect(topo).toContainText("tira a compra da planilha e do e-mail");
+  await expect(topo).toContainText("tira as compras e a gestão de gastos da planilha e do e-mail");
   await expect(topo).not.toContainText("Primeira empresa");
   /* ISO e Desk Manager só nos logos de parceiros (2026-12-16). */
   await expect(topo).not.toContainText("ISO");
   await expect(topo).not.toContainText("Desk Manager");
-  await expect(topo.getByRole("link", { name: "Testar o Nexo Demo" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(topo.getByRole("link", { name: "Testar a demo sem cadastro" })).toHaveAttribute("href", "/nexo/demo");
   await expect(topo.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute("href", "#contato");
   /* A demo é o botão principal (2026-12-22): vem primeiro e é o cheio. */
-  await expect(topo.locator('a[href="/nexo/demo"], a[href="#contato"]')).toHaveText(["Testar o Nexo Demo", "Vamos conversar"]);
+  await expect(topo.locator('a[href="/nexo/demo"], a[href="#contato"]')).toHaveText(["Testar a demo sem cadastro", "Vamos conversar"]);
   await expect(topo.locator('a[href="/nexo/demo"]')).toHaveClass(/bg-brand-violet/);
   /* A faixa de parcerias saiu do hero com esta versão. */
   await expect(page.locator('#topo ul[aria-label="Parcerias"]')).toHaveCount(0);
@@ -61,26 +54,52 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   }
 });
 
-test("no celular a manchete e o botão da demo aparecem sem rolar; no computador o painel vem primeiro", async ({ page }) => {
-  const topo = async (seletor: string) => (await page.locator(seletor).first().boundingBox())!;
-  const DEMO = '#topo a[href="/nexo/demo"]';
+/* O contrato do Desafio exige o crédito, e o projeto premiado não é o Nexo. */
+for (const v of [
+  { rota: "/", apoio: "Com apoio da Agência Inova e da ABDI" },
+  { rota: "/en", apoio: "Supported by Agência Inova and ABDI" },
+]) {
+  test(`o prêmio em ${v.rota} traz o logo, o parceiro e o apoio, sem citar o Nexo`, async ({ page }) => {
+    await page.goto(v.rota);
+    const premio = page.locator("#topo p", { hasText: v.apoio });
+    await expect(premio).toContainText("Grupo Petrópolis");
+    await expect(premio).not.toContainText("Nexo");
+    const logo = page.locator("#topo").getByRole("img", { name: /Desafio Brasileiro de IA/ });
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  });
+}
+
+test("no celular a manchete e o botão da demo aparecem sem rolar; no computador o painel fica ao lado", async ({ page }) => {
+  const caixa = async (seletor: string) => (await page.locator(seletor).first().boundingBox())!;
   for (const rota of ["/", "/en"]) {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto(rota);
-    const demo = await topo(DEMO);
+    const demo = await caixa('#topo a[href="/nexo/demo"]');
     expect(demo.y + demo.height).toBeLessThan(640);
-    expect((await topo("#topo [role=tabpanel]")).y).toBeGreaterThan(demo.y);
+    expect((await caixa("#topo [role=tabpanel]")).y).toBeGreaterThan(demo.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.setViewportSize({ width: 1280, height: 900 });
-    expect((await topo("#topo [role=tabpanel]")).y).toBeLessThan((await topo("#topo h1")).y);
+    const h1 = await caixa("#topo h1");
+    expect((await caixa("#topo .palco-painel")).x).toBeGreaterThan(h1.x + h1.width - 1);
   }
 });
 
-test("a hero em inglês traz o painel da MIA em inglês", async ({ page }) => {
+test("a primeira tela em inglês traz a manchete e o painel da MIA em inglês", async ({ page }) => {
   await page.goto("/en");
+  await expect(page).toHaveTitle("AI Agents for Procurement in Brazil | IAgentics");
   await expect(page.locator("section#topo")).toHaveClass(/palco-branco/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI agents for Procurement, built for Brazil");
   await expect(page.getByRole("tab")).toHaveText(["Requisition", "Quote", "Spend", "Report", "Suppliers", "Assets"]);
   await expect(page.getByRole("tabpanel")).toContainText("I need 20 laptops for the sales team by the 20th");
-  await expect(page.locator("#topo").getByRole("link", { name: "Try the Nexo Demo (in Portuguese)" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(page.locator("#topo").getByRole("link", { name: "Try the demo, no sign-up" })).toHaveAttribute("href", "/nexo/demo");
+});
+
+test("a prévia da primeira tela leva para a home, nos dois idiomas", async ({ page }) => {
+  for (const [previa, destino] of [["/preview/primeira-tela", "/"], ["/en/preview/primeira-tela", "/en"]]) {
+    await page.goto(previa);
+    await expect(page).toHaveURL(new RegExp(`:\\d+${destino}$`));
+  }
 });
 
 test("'O problema' traz os dois números do pitch e a fonte da McKinsey", async ({ page }) => {

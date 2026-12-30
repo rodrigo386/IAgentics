@@ -52,12 +52,13 @@ test("toda página indexada tem título e descrição com tamanho útil", async 
 });
 
 /* Auditoria de SEO de 2026-11-24: "IAgentics · tagline" tinha 67 caracteres
-   e o Google corta perto de 60. */
+   e o Google corta perto de 60. Desde 2026-12-30 a busca vem primeiro e o
+   nome fecha o título. */
 test("o título da home cabe no resultado da busca, nos dois idiomas", async ({ request }) => {
   for (const rota of ["/", "/en"]) {
     const { titulo } = await cabeca(request, rota);
     expect(titulo.length, `${rota}: "${titulo}"`).toBeLessThanOrEqual(60);
-    expect(titulo).toMatch(/^IAgentics · /);
+    expect(titulo).toMatch(/ \| IAgentics$/);
   }
 });
 
