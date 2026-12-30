@@ -5,8 +5,8 @@ import { CornersIn, CornersOut, X } from "@phosphor-icons/react";
 import { NumeroVivo } from "@/components/ui/NumeroVivo";
 import { TrocaIcone } from "@/components/ui/TrocaIcone";
 import { CURVA, menosMovimento } from "@/lib/movimento";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import type { Acao, Estado, Tela } from "@/lib/nexo-demo/regras";
+import { useDemo } from "./useDemo";
 
 /** Peças comuns das telas do Nexo Demo (2026-11-27). As cores vêm dos tokens redefinidos em `.nexo-demo` (globals.css). */
 export type { Tela };
@@ -119,17 +119,18 @@ export function Barra({ nome, valor, fracao, acao }: { nome: string; valor: stri
 }
 
 /** Colunas por mês. O valor aparece no topo a partir de `sm` e sempre para o leitor de tela. */
-export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { nome: string; valor: string; fracao: number }[]; clicar?: (nome: string) => void; ativa?: string; rotuloAcao?: (nome: string) => string }) {
+export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { /** O código, quando o nome na tela é outro (inglês). */ id?: string; nome: string; valor: string; fracao: number }[]; clicar?: (nome: string) => void; ativa?: string; rotuloAcao?: (nome: string) => string }) {
   return (
     <ol className="grid h-48 items-end gap-1.5 sm:gap-2.5" style={{ gridTemplateColumns: `repeat(${itens.length}, minmax(0, 1fr))` }}>
       {itens.map((i) => {
+        const id = i.id ?? i.nome;
         const dentro = (
           <>
             <span className="text-[10px] tabular-nums text-fg-muted max-sm:hidden" aria-hidden="true">
               {i.valor.replace("R$", "").trim()}
             </span>
-            <span className={`w-full rounded-t transition-[height] duration-500 motion-reduce:transition-none ${ativa && ativa !== i.nome ? "bg-[#b9c6ff]" : "bg-accent"}`} style={{ height: `${Math.max(1, i.fracao * 76)}%` }} aria-hidden="true" />
-            <span className={`text-[11px] ${ativa === i.nome ? "font-semibold text-accent" : "text-fg-muted"}`}>
+            <span className={`w-full rounded-t transition-[height] duration-500 motion-reduce:transition-none ${ativa && ativa !== id ? "bg-[#b9c6ff]" : "bg-accent"}`} style={{ height: `${Math.max(1, i.fracao * 76)}%` }} aria-hidden="true" />
+            <span className={`text-[11px] ${ativa === id ? "font-semibold text-accent" : "text-fg-muted"}`}>
               {i.nome}
               <span className="sr-only">: {i.valor}</span>
             </span>
@@ -139,7 +140,7 @@ export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { nome: s
         return (
           <li key={i.nome} className="h-full">
             {clicar ? (
-              <button type="button" aria-pressed={ativa === i.nome} title={rotuloAcao?.(i.nome)} onClick={() => clicar(i.nome)} className={`${coluna} rounded hover:bg-bg`}>
+              <button type="button" aria-pressed={ativa === id} title={rotuloAcao?.(id)} onClick={() => clicar(id)} className={`${coluna} rounded hover:bg-bg`}>
                 {dentro}
               </button>
             ) : (
@@ -152,8 +153,6 @@ export function Colunas({ itens, clicar, ativa, rotuloAcao }: { itens: { nome: s
   );
 }
 
-export const dataCurta = (iso: string) => iso.split("-").reverse().join("/");
-
 /** O tempo da saída em app/interacao.css (`dialog.janela`): só depois dele a janela sai do estado de quem a abriu. */
 const SAIDA_MS = 240;
 
@@ -164,6 +163,7 @@ const SAIDA_MS = 240;
  * cartão ou da linha de onde foi aberta (`data-cartao`, regra 25).
  */
 export function Janela({ titulo, sobre, selos, fechar, children, larga = true }: { titulo: string; sobre?: string; selos?: ReactNode; fechar: () => void; children: ReactNode; larga?: boolean }) {
+  const { t } = useDemo();
   const ref = useRef<HTMLDialogElement>(null);
   const [cheia, setCheia] = useState(false);
   useEffect(() => {

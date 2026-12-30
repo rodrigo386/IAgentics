@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { EnvelopeSimple, LinkSimple, X } from "@phosphor-icons/react";
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { menosMovimento } from "@/lib/movimento";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { FILME_PROPOSTA_MS, RITMO_FILME, codigoRfq, fornecedorDe, itemDoCatalogo, reais, type Cotacao, type Estado } from "@/lib/nexo-demo/regras";
+import { FILME_PROPOSTA_MS, RITMO_FILME, codigoRfq, fornecedorDe, itemDoCatalogo, type Cotacao, type Estado } from "@/lib/nexo-demo/regras";
 import { botaoLinha, rotulo, secao } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * O outro lado do convite (2026-11-27, pedido do Rodrigo: "mostrar uma
@@ -20,13 +20,13 @@ import { botaoLinha, rotulo, secao } from "./pecas";
  * Sob reduced motion não anima: mostra as três etapas escritas de uma vez.
  * O palco é `aria-hidden`; quem usa leitor de tela recebe a descrição.
  */
-const f = t.cotacoes.filme;
 const CENA = { portal: 2800, enviada: 7000 } as const;
-const semCifra = (centavos: number) => reais(centavos).replace(/^R\$\s/, "");
 /** Quantos caracteres de `texto` já foram "digitados" entre `de` e `ate`. */
 const digitado = (texto: string, ms: number, de: number, ate: number) => texto.slice(0, Math.max(0, Math.min(texto.length, Math.ceil(((ms - de) / (ate - de)) * texto.length))));
 
 export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: { e: Estado; numero: string; cotacao: Cotacao; outros: number; pular?: () => void; fechar?: () => void }) {
+  const { t, reais, nomeItem } = useDemo();
+  const f = t.cotacoes.filme;
   const [parado] = useState(menosMovimento);
   const [ms, setMs] = useState(0);
   useEffect(() => {
@@ -41,12 +41,12 @@ export function FilmeFornecedor({ e, numero, cotacao, outros, pular, fechar }: {
   }, [parado]);
 
   const fornecedor = fornecedorDe(e, cotacao.fornecedor)!;
-  const linhas = e.rc!.itens.filter((l) => cotacao.linhas[l.item]).map((l) => ({ nome: itemDoCatalogo(l.item)!.nome, qtd: l.qtd, preco: semCifra(cotacao.linhas[l.item]!.unitarioCentavos) }));
+  const linhas = e.rc!.itens.filter((l) => cotacao.linhas[l.item]).map((l) => ({ nome: nomeItem(l.item), qtd: l.qtd, preco: reais(cotacao.linhas[l.item]!.unitarioCentavos).replace(/^R\$\s*/, "") }));
   const campos = [...linhas.map((l) => ({ nome: `${l.qtd} × ${l.nome}`, valor: l.preco, sufixo: "" })), { nome: t.cotacoes.portal.prazo, valor: String(cotacao.prazoDias), sufixo: "" }];
   const cena = parado ? 3 : ms < CENA.portal ? 0 : ms < CENA.enviada ? 1 : 2;
   /* A digitação ocupa de 3,3 s a 6,1 s, um campo depois do outro. */
   const fatia = 2800 / campos.length;
-  const endereco = `portal.nexo.example/convite/${cotacao.fornecedor}`;
+  const endereco = t.cotacoes.portal.link(cotacao.fornecedor);
 
   const email = (aberto: boolean, apertado: boolean) => (
     <div className="flex flex-col gap-3">

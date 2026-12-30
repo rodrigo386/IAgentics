@@ -2,12 +2,12 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight } from "@phosphor-icons/react";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { CHAVE_LOCAL, ESTADO_INICIAL, estadoGuardado, type Estado } from "@/lib/nexo-demo/regras";
 import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
 import { Aplicativo, type Acesso } from "./Aplicativo";
 import { MEDICAO_DEMO, MedidorPagina } from "@/components/site/MedidorPagina";
 import { registrarEvento } from "@/lib/eventos-cliente";
+import { useDemo } from "./useDemo";
 
 /**
  * Nexo Demo (2026-11-27, pedido do Rodrigo): uma réplica clicável do fluxo de
@@ -62,6 +62,7 @@ export function NexoDemo({
   nav: ReactNode;
   rodape: ReactNode;
 }) {
+  const { t } = useDemo();
   const [acesso, setAcesso] = useState<Acesso | null>(null);
   const [inicial, setInicial] = useState<Estado>(ESTADO_INICIAL);
   const [avisoAcesso, setAvisoAcesso] = useState(false);
@@ -157,6 +158,7 @@ function Entrada({
   saida: ReactNode;
   comecar: () => void;
 }) {
+  const { t } = useDemo();
   const f = t.formulario;
   const c = t.entrada.comecar;
   return (

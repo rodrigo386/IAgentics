@@ -2,11 +2,12 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { RCS_NA_FILA, SEMENTES, CATALOGO, SALA } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
+import type { nexoDemo } from "@/lib/nexo-demo/textos";
 import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
-import { alcadaDe, codigoRc, codigoRfq, cotacoes, estadoDaSemente, estimadoCentavos, faseDe, itemDoCatalogo, milhoes, reais, totalSelecionado, type Estado, type Requisicao, type Tela } from "@/lib/nexo-demo/regras";
+import { alcadaDe, codigoRfq, cotacoes, estadoDaSemente, estimadoCentavos, faseDe, itemDoCatalogo, totalSelecionado, type Estado, type Requisicao, type Tela } from "@/lib/nexo-demo/regras";
 import { useDesliza } from "@/lib/movimento";
 import { Selo, TOM_URGENCIA, cartao, linque } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * O início do Nexo Demo (2026-12-22, como no Nexo 1.8): os números da
@@ -14,8 +15,7 @@ import { Selo, TOM_URGENCIA, cartao, linque } from "./pecas";
  * com a MIA. Tudo sai da operação fictícia e do estado da pessoa; cada
  * alerta e cada linha leva à tela onde se resolve.
  */
-const i = t.inicio;
-type Papel = keyof typeof i.papeis;
+type Papel = keyof typeof nexoDemo.inicio.papeis;
 type Props = { e: Estado; hoje: Date; ir: (tela: Tela) => void; verAgente: () => void; abrirRfq: (numero: string) => void; perguntar: (texto: string) => void };
 
 function Quadro({ titulo, vazio, children }: { titulo: string; vazio?: string; children?: ReactNode[] }) {
@@ -46,10 +46,12 @@ function Linha({ titulo, sub, lado, acao }: { titulo: string; sub?: string; lado
 }
 
 export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props) {
+  const { t, codigoRc, reais, milhoes, nomeItem, dado } = useDemo();
+  const i = t.inicio;
   const [papel, setPapel] = useState<Papel>("comprador");
   const papeis = useDesliza<HTMLDivElement>(papel);
   const abertas = useMemo(() => SEMENTES.filter((s) => s.ate !== "oc").sort((a, b) => b.diasAberto - a.diasAberto).map((s) => ({ ...s, estado: estadoDaSemente(s, hoje) })), [hoje]);
-  const nomeItem = (s: { itens: readonly { item: string }[] }) => itemDoCatalogo(s.itens[0].item)!.nome;
+  const itemDe = (s: { itens: readonly { item: string }[] }) => nomeItem(s.itens[0].item);
   const fase = faseDe(e);
   const suaAberta = Boolean(e.rc) && !e.ocGerada;
   const suaRfq = suaAberta && e.rcAprovada;
@@ -85,7 +87,7 @@ export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props
     solicitante: (
       <>
         <Quadro titulo={i.quadros.minhas} vazio={i.quadros.minhasVazio}>
-          {e.rc ? [<Linha key="sua" titulo={`${codigoRc()} · ${nomeItem(e.rc)}`} sub={reais(estimadoCentavos(e.rc))} lado={<Selo tom="violeta">{t.guia.fases[fase].nome}</Selo>} acao={() => ir("minhas")} />] : []}
+          {e.rc ? [<Linha key="sua" titulo={`${codigoRc()} · ${itemDe(e.rc)}`} sub={reais(estimadoCentavos(e.rc))} lado={<Selo tom="violeta">{t.guia.fases[fase].nome}</Selo>} acao={() => ir("minhas")} />] : []}
         </Quadro>
         <Quadro titulo={i.quadros.comprarDeNovo}>
           {t.conversa.oQueOpcoes.map((o) => (
@@ -98,13 +100,13 @@ export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props
       <>
         <Quadro titulo={i.quadros.pendencias} vazio={i.quadros.pendenciasVazio}>
           {aguardando.map((r) => (
-            <Linha key={r.numero} titulo={`${codigoRc(r.numero)} · ${nomeItem(r)}`} sub={`${r.solicitante} · ${reais(estimadoCentavos({ itens: [...r.itens] } as unknown as Requisicao))}`} lado={<Selo tom={TOM_URGENCIA[r.urgencia]}>{r.urgencia}</Selo>} acao={() => ir("requisicoes")} />
+            <Linha key={r.numero} titulo={`${codigoRc(r.numero)} · ${itemDe(r)}`} sub={`${r.solicitante} · ${reais(estimadoCentavos({ itens: [...r.itens] } as unknown as Requisicao))}`} lado={<Selo tom={TOM_URGENCIA[r.urgencia]}>{dado(r.urgencia)}</Selo>} acao={() => ir("requisicoes")} />
           ))}
         </Quadro>
         <Quadro titulo={i.quadros.selecoes} vazio={i.quadros.selecoesVazio}>
           {[
-            ...(e.selecaoEnviada && !e.ocGerada ? [<Linha key="sua" titulo={`${codigoRfq()} · ${nomeItem(e.rc!)}`} sub={`${reais(totalSelecionado(e))} · ${alcadaDe(totalSelecionado(e)).aprovador}`} acao={() => ir("aprovacoes")} />] : []),
-            ...abertas.filter((s) => s.ate === "aprovacao").map((s) => <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${nomeItem(s)}`} sub={`${reais(totalSelecionado(s.estado))} · ${alcadaDe(totalSelecionado(s.estado)).aprovador}`} acao={() => abrirRfq(s.numero)} />),
+            ...(e.selecaoEnviada && !e.ocGerada ? [<Linha key="sua" titulo={`${codigoRfq()} · ${itemDe(e.rc!)}`} sub={`${reais(totalSelecionado(e))} · ${dado(alcadaDe(totalSelecionado(e)).aprovador)}`} acao={() => ir("aprovacoes")} />] : []),
+            ...abertas.filter((s) => s.ate === "aprovacao").map((s) => <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${itemDe(s)}`} sub={`${reais(totalSelecionado(s.estado))} · ${dado(alcadaDe(totalSelecionado(s.estado)).aprovador)}`} acao={() => abrirRfq(s.numero)} />),
           ]}
         </Quadro>
       </>
@@ -113,17 +115,17 @@ export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props
       <>
         <Quadro titulo={i.quadros.fila}>
           {filaPorCategoria.map((x) => (
-            <Linha key={x.categoria} titulo={x.categoria} sub={reais(x.valor)} lado={i.rcs(x.n)} />
+            <Linha key={x.categoria} titulo={dado(x.categoria)} sub={reais(x.valor)} lado={i.rcs(x.n)} />
           ))}
         </Quadro>
         <Quadro titulo={i.quadros.semResposta} vazio={i.quadros.semRespostaVazio}>
           {semResposta.map((s) => (
-            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${nomeItem(s)}`} sub={i.dias(s.diasAberto)} acao={() => abrirRfq(s.numero)} />
+            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${itemDe(s)}`} sub={i.dias(s.diasAberto)} acao={() => abrirRfq(s.numero)} />
           ))}
         </Quadro>
         <Quadro titulo={i.quadros.analisar}>
           {abertas.filter((s) => s.ate === "propostas").map((s) => (
-            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${nomeItem(s)}`} sub={i.dias(s.diasAberto)} acao={() => abrirRfq(s.numero)} />
+            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${itemDe(s)}`} sub={i.dias(s.diasAberto)} acao={() => abrirRfq(s.numero)} />
           ))}
         </Quadro>
       </>
@@ -132,13 +134,13 @@ export function InicioMia({ e, hoje, ir, verAgente, abrirRfq, perguntar }: Props
       <>
         <Quadro titulo={i.quadros.criticos}>
           {abertas.filter((s) => s.urgencia === "Crítica" || s.diasAberto > 7).map((s) => (
-            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${nomeItem(s)}`} sub={s.comprador} lado={<Selo tom={s.diasAberto > 10 || s.urgencia === "Crítica" ? "vermelho" : "ambar"}>{i.dias(s.diasAberto)}</Selo>} acao={() => abrirRfq(s.numero)} />
+            <Linha key={s.numero} titulo={`${codigoRfq(s.numero)} · ${itemDe(s)}`} sub={s.comprador} lado={<Selo tom={s.diasAberto > 10 || s.urgencia === "Crítica" ? "vermelho" : "ambar"}>{i.dias(s.diasAberto)}</Selo>} acao={() => abrirRfq(s.numero)} />
           ))}
         </Quadro>
         <Quadro titulo={i.quadros.carteiras}>
           {SALA.compradores.map((c) => {
             const dele = abertas.filter((s) => s.comprador === c.nome);
-            return <Linha key={c.nome} titulo={c.nome} sub={c.carteira} lado={`${i.rcs(dele.length)} · ${milhoes(dele.reduce((x, s) => x + estimadoCentavos(s.estado.rc!), 0))}`} />;
+            return <Linha key={c.nome} titulo={c.nome} sub={dado(c.carteira)} lado={`${i.rcs(dele.length)} · ${milhoes(dele.reduce((x, s) => x + estimadoCentavos(s.estado.rc!), 0))}`} />;
           })}
         </Quadro>
       </>

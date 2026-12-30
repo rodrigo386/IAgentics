@@ -4,6 +4,7 @@ import { cadastrar, marcarEmailEnviado } from "@/lib/nexo-demo/leads";
 import { emailAvisoNexoDemo, emailNexoDemo, enviarEmail } from "@/lib/email";
 import { enderecoDe, permitir } from "@/lib/assinatura/limite";
 import { site } from "@/lib/content";
+import { rotaEm, type Lingua } from "@/lib/i18n";
 import { PASSO_FINAL } from "@/lib/nexo-demo/regras";
 import { AVISO_PADRAO, ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 
@@ -46,9 +47,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "falha" }, { status: 502 });
   }
 
-  const url = `${site.url}${ROTA_NEXO_DEMO}?acesso=${lead.token}`;
+  /* O link e o e-mail saem no idioma da página em que a pessoa se cadastrou; o aviso ao comercial é sempre em português. */
+  const lingua: Lingua = (corpo as { lingua?: unknown }).lingua === "en" ? "en" : "pt";
+  const url = `${site.url}${rotaEm(lingua, ROTA_NEXO_DEMO)}?acesso=${lead.token}`;
   const [acesso] = await Promise.all([
-    enviarEmail({ para: v.dados.email, responderPara: "contato@iagentics.com.br", ...emailNexoDemo(v.dados.nome, url) }),
+    enviarEmail({ para: v.dados.email, responderPara: "contato@iagentics.com.br", ...emailNexoDemo(v.dados.nome, url, lingua) }),
     enviarEmail({ para: process.env.NEXO_DEMO_PARA ?? AVISO_PADRAO, responderPara: v.dados.email, ...emailAvisoNexoDemo(v.dados, passo >= PASSO_FINAL ? "cadastrouNoFim" : "entrou") }),
   ]);
   if (acesso.ok) await marcarEmailEnviado(lead.id).catch(() => undefined);

@@ -50,7 +50,7 @@ export function normalizarRota(bruta: unknown, slugsDeArtigo: readonly string[] 
   /* A versão em inglês (2026-11-06): cada página vira rota própria, para o
      painel mostrar se a tradução traz alguém. */
   if (primeiroSegmento === "/en") {
-    const rota = partes[2] ? `/en/${partes[2]}` : "/en";
+    const rota = "/en" + partes.slice(2, 4).filter(Boolean).map((p) => `/${p}`).join("");
     return (Object.values(ROTAS_EN) as string[]).includes(rota) ? rota : ROTA_OUTRAS;
   }
 

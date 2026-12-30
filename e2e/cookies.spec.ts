@@ -76,7 +76,7 @@ test("no celular o aviso não cobre o botão da demo nem alarga a página, e os 
   for (const [rota, sim, nao] of [["/", "Aceitar", "Recusar"], ["/en", "Accept", "Decline"]]) {
     await page.goto(rota);
     const aviso = (await page.locator(AVISO).boundingBox())!;
-    const demo = (await page.locator('#topo a[href="/nexo/demo"]').boundingBox())!;
+    const demo = (await page.locator('#topo a[href$="/nexo/demo"]').boundingBox())!;
     expect(demo.y + demo.height).toBeLessThan(aviso.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const a = page.locator(AVISO).getByRole("button", { name: sim });
@@ -89,6 +89,8 @@ test("no celular o aviso não cobre o botão da demo nem alarga a página, e os 
 test("a política explica o aviso, nos dois idiomas", async ({ page }) => {
   await page.goto("/privacidade");
   await expect(page.locator("main")).toContainText("Se você recusar ou não responder, nenhum dos dois é carregado");
+  await expect(page.locator("main")).toContainText("também informamos a compra ao Google Analytics, uma vez");
   await page.goto("/en/privacy");
   await expect(page.locator("main")).toContainText("If you decline or do not answer, neither is loaded");
+  await expect(page.locator("main")).toContainText("we also tell Google Analytics about the purchase, once");
 });

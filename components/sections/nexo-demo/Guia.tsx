@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowsClockwise } from "@phosphor-icons/react";
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { Desfazer, type useDesfazer } from "@/components/ui/desfazer";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { FASES, faseDe, proximaAcao, type Estado } from "@/lib/nexo-demo/regras";
 import { botao, botaoLinha, proximo } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * O guia do Nexo Demo (refeito em 2026-11-27, pedido do Rodrigo: "crie uma
@@ -23,9 +23,10 @@ import { botao, botaoLinha, proximo } from "./pecas";
  * A janela da cotação é modal e cobre o guia: lá dentro vai o `GuiaJanela`,
  * com o mesmo "Agora".
  */
-const g = t.guia;
 
 function Passo({ i, atual, lista = false }: { i: number; atual: number; lista?: boolean }) {
+  const { t } = useDemo();
+  const g = t.guia;
   const feito = i < atual;
   const aqui = i === atual;
   const nome = g.fases[FASES[i]].nome;
@@ -53,6 +54,8 @@ function Passo({ i, atual, lista = false }: { i: number; atual: number; lista?: 
 }
 
 export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar, recomeco }: { e: Estado; noDestino: boolean; /** O "Desfazer" de quem acabou de recomeçar. */ recomeco: ReturnType<typeof useDesfazer>; /** Na tela inicial, a requisição também se abre conversando. */ naMia?: boolean; irDestino: () => void; reiniciar: () => void }) {
+  const { t } = useDemo();
+  const g = t.guia;
   const fase = faseDe(e);
   const atual = FASES.indexOf(fase);
   const f = g.fases[fase];
@@ -119,6 +122,8 @@ export function Guia({ e, noDestino, naMia = false, irDestino, reiniciar, recome
  * seguinte é fora da janela (a aprovação), oferece sair.
  */
 export function GuiaJanela({ e, aba, irAba, sair, nomeAba }: { e: Estado; aba: string; irAba: (a: "fornecedores" | "propostas" | "selecao") => void; sair: (para: "aprovacoes" | "fecho") => void; nomeAba: (a: string) => string }) {
+  const { t } = useDemo();
+  const g = t.guia;
   const fase = faseDe(e);
   const atual = FASES.indexOf(fase);
   const p = proximaAcao(e);

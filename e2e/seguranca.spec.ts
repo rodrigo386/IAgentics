@@ -4,7 +4,7 @@ import { ROTAS_SITEMAP } from "@/lib/seo";
 /* Os cabeçalhos de proteção (2026-12-30, next.config.mjs). A política de
    conteúdo recusa em silêncio o que não está na lista: estes testes é que
    acusam quando uma página passa a precisar de algo novo. */
-const ROTAS = [...ROTAS_SITEMAP, "/en", "/en/academy", "/en/privacy", "/artigos", "/artigos/estatisticas-compras", "/preview/buscador-de-fornecedores", "/preview/comprar-tem-nexo", "/pagina-que-nao-existe"];
+const ROTAS = [...ROTAS_SITEMAP, "/en", "/en/academy", "/en/nexo/demo", "/en/privacy", "/artigos", "/artigos/estatisticas-compras", "/preview/buscador-de-fornecedores", "/preview/comprar-tem-nexo", "/pagina-que-nao-existe"];
 
 /** Guarda o que o navegador recusou por causa da política. */
 async function ouvirRecusas(page: Page) {

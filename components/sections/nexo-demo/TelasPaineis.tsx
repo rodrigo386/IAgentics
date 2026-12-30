@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { ALCADAS, CATALOGO, FORNECEDORES, RCS_NA_FILA, SALA, SEMENTES } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { nomeDaCompra, pedidoDaCompra, pendentesDoAgente } from "@/lib/nexo-demo/agentes";
-import { alcadaDe, codigoRc, codigoRfq, disponiveis, economiaCentavos, estimadoCentavos, itemDoCatalogo, milhoes, porcento, reais, semAcento, totalSelecionado } from "@/lib/nexo-demo/regras";
+import { alcadaDe, codigoRfq, disponiveis, economiaCentavos, estimadoCentavos, itemDoCatalogo, semAcento, totalSelecionado } from "@/lib/nexo-demo/regras";
 import { Barra, Selo, TituloTela, Vazio, campo, cartao, rotulo, type PropsTela, type Tom } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Sala de comando, Fornecedores e Alçada de compra do Nexo Demo
@@ -13,7 +13,6 @@ import { Barra, Selo, TituloTela, Vazio, campo, cartao, rotulo, type PropsTela, 
  * da pessoa entra onde faz sentido (economia, fila, faixa de alçada).
  * Gráficos em CSS puro, com o valor sempre escrito.
  */
-const p = t.paineis;
 
 const TOM_SITUACAO: Record<string, Tom> = { ok: "verde", atencao: "ambar", fora: "vermelho" };
 const BORDA: Record<string, string> = { ok: "!border-t-[#0f8a4b]", atencao: "!border-t-[#c77700]", fora: "!border-t-[#c8281f]" };
@@ -30,6 +29,8 @@ function Tendencia({ serie }: { serie: readonly number[] }) {
 }
 
 function Meta({ nome, valor, detalhe, variacao, melhora, meta, situacao, serie }: { nome: string; valor: string; detalhe: string; variacao: string; melhora?: boolean; meta?: string | null; situacao?: string | null; serie?: readonly number[] }) {
+  const { t } = useDemo();
+  const p = t.paineis;
   return (
     <div className={`${cartao} flex flex-col gap-1 !p-4 ${situacao ? `!border-t-[3px] ${BORDA[situacao]}` : ""}`}>
       <div className="flex flex-wrap items-start justify-between gap-1.5">
@@ -46,6 +47,8 @@ function Meta({ nome, valor, detalhe, variacao, melhora, meta, situacao, serie }
 }
 
 export function TelaSala({ e, nome }: PropsTela) {
+  const { t, codigoRc, porcento, milhoes, reais, nomeItem, dado } = useDemo();
+  const p = t.paineis;
   const s = p.sala;
   const abertas = SEMENTES.filter((x) => x.ate !== "oc");
   const sua = e.rc && e.rcAprovada && !e.ocGerada ? 1 : 0;
@@ -54,19 +57,19 @@ export function TelaSala({ e, nome }: PropsTela) {
   const rcs = RCS_NA_FILA.filter((r) => r.situacao === "aguardando").length;
   /* O que está parado hoje: a vez da pessoa, o agente, as críticas e o que passou de 7 dias. */
   const decisoes: { tipo: keyof typeof s.decisaoTipos; tom: Tom; codigo: string; item: string; quem: string; dias: number }[] = [
-    ...(e.rc && !e.ocGerada ? [{ tipo: "sua" as const, tom: "violeta" as const, codigo: e.rcAprovada ? codigoRfq() : codigoRc(), item: itemDoCatalogo(e.rc.itens[0].item)!.nome, quem: nome, dias: 0 }] : []),
-    ...pendentesDoAgente(e).map((c) => ({ tipo: "agente" as const, tom: "violeta" as const, codigo: pedidoDaCompra(c), item: nomeDaCompra(c), quem: nome, dias: c.situacao === "devolvida" ? 3 : 1 })),
+    ...(e.rc && !e.ocGerada ? [{ tipo: "sua" as const, tom: "violeta" as const, codigo: e.rcAprovada ? codigoRfq() : codigoRc(), item: nomeItem(e.rc.itens[0].item), quem: nome, dias: 0 }] : []),
+    ...pendentesDoAgente(e).map((c) => ({ tipo: "agente" as const, tom: "violeta" as const, codigo: dado(pedidoDaCompra(c)), item: dado(nomeDaCompra(c)), quem: nome, dias: c.situacao === "devolvida" ? 3 : 1 })),
     ...abertas
       .filter((x) => x.urgencia === "Crítica" || x.diasAberto > 7)
       .sort((a, b) => b.diasAberto - a.diasAberto)
-      .map((x) => ({ tipo: x.urgencia === "Crítica" ? ("critica" as const) : ("sla" as const), tom: "vermelho" as const, codigo: codigoRfq(x.numero), item: itemDoCatalogo(x.itens[0].item)!.nome, quem: x.comprador, dias: x.diasAberto })),
+      .map((x) => ({ tipo: x.urgencia === "Crítica" ? ("critica" as const) : ("sla" as const), tom: "vermelho" as const, codigo: codigoRfq(x.numero), item: nomeItem(x.itens[0].item), quem: x.comprador, dias: x.diasAberto })),
   ];
   return (
     <>
       <TituloTela titulo={s.titulo} sub={s.sub} />
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {SALA.metas.map((m) => (
-          <Meta key={m.id} nome={s.metas[m.id]} valor={m.valor} detalhe={m.detalhe} variacao={s.anterior(`${m.variacao > 0 ? "+" : "−"}${porcento(Math.abs(m.variacao))}`)} melhora={m.variacao > 0 === m.bom} meta={m.meta} situacao={m.situacao} serie={m.serie} />
+          <Meta key={m.id} nome={s.metas[m.id]} valor={dado(m.valor)} detalhe={dado(m.detalhe)} variacao={s.anterior(`${m.variacao > 0 ? "+" : "−"}${porcento(Math.abs(m.variacao))}`)} melhora={m.variacao > 0 === m.bom} meta={m.meta && dado(m.meta)} situacao={m.situacao} serie={m.serie} />
         ))}
         <Meta nome={s.metas.backlog} valor={String(rcs + abertas.length + sua)} detalhe={s.backlog(rcs, abertas.length + sua)} variacao={s.hoje} />
         <Meta nome={s.metas.economia} valor={milhoes(SALA.savingAnoCentavos + seuSaving)} detalhe={s.acumulada} variacao={seuSaving > 0 ? s.suaParte(reais(seuSaving)) : ""} melhora={seuSaving > 0 ? true : undefined} />
@@ -110,7 +113,7 @@ export function TelaSala({ e, nome }: PropsTela) {
           <h2 className="text-sm font-semibold text-fg">{s.funil}</h2>
           <ul className="flex flex-col gap-3">
             {SALA.funil.map(([nome, n]) => (
-              <Barra key={nome} nome={nome} valor={`${n} · ${porcento(n / maiorFunil)}`} fracao={n / maiorFunil} />
+              <Barra key={nome} nome={dado(nome)} valor={`${n} · ${porcento(n / maiorFunil)}`} fracao={n / maiorFunil} />
             ))}
           </ul>
         </section>
@@ -133,7 +136,7 @@ export function TelaSala({ e, nome }: PropsTela) {
                     <th scope="row" className="px-2 py-2.5 font-medium text-fg">
                       {c.nome}
                     </th>
-                    <td className="px-2 py-2.5 text-fg-muted">{c.carteira}</td>
+                    <td className="px-2 py-2.5 text-fg-muted">{dado(c.carteira)}</td>
                     <td className="px-2 py-2.5 tabular-nums text-fg">{abertas.filter((x) => x.comprador === c.nome).length}</td>
                     <td className="px-2 py-2.5 tabular-nums text-fg">{porcento(c.saving)}</td>
                   </tr>
@@ -148,6 +151,8 @@ export function TelaSala({ e, nome }: PropsTela) {
 }
 
 export function TelaFornecedores({ e }: PropsTela) {
+  const { t, dado } = useDemo();
+  const p = t.paineis;
   const b = p.base;
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
@@ -164,7 +169,9 @@ export function TelaFornecedores({ e }: PropsTela) {
         <select value={categoria} onChange={(ev) => setCategoria(ev.target.value)} aria-label={b.todasCategorias} className={campo}>
           <option value="">{b.todasCategorias}</option>
           {[...new Set(CATALOGO.map((i) => i.categoria))].map((c) => (
-            <option key={c}>{c}</option>
+            <option key={c} value={c}>
+              {dado(c)}
+            </option>
           ))}
         </select>
       </div>
@@ -200,7 +207,7 @@ export function TelaFornecedores({ e }: PropsTela) {
                       <ul className="flex flex-wrap gap-1.5">
                         {categoriasDe(f.id).map((c) => (
                           <li key={c}>
-                            <Selo>{c}</Selo>
+                            <Selo>{dado(c)}</Selo>
                           </li>
                         ))}
                       </ul>
@@ -209,7 +216,7 @@ export function TelaFornecedores({ e }: PropsTela) {
                       <Selo tom={f.homologado ? "verde" : "ambar"}>{f.homologado ? b.homologadoSelo : b.semFicha}</Selo>
                     </td>
                     <td className="px-4 py-3">{f.homologado ? <Selo tom="verde">{b.liberado}</Selo> : <span className="text-fg-muted">{b.naoLiberado}</span>}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-fg">{f.pagamento}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-fg">{dado(f.pagamento)}</td>
                     <td className="px-4 py-3 text-fg">{f.homologado ? b.emDia : "—"}</td>
                   </tr>
                 ))}
@@ -223,6 +230,8 @@ export function TelaFornecedores({ e }: PropsTela) {
 }
 
 export function TelaAlcada({ e }: PropsTela) {
+  const { t, reais, dado } = useDemo();
+  const p = t.paineis;
   const a = p.alcada;
   const total = e.rc ? (e.selecaoEnviada ? totalSelecionado(e) : estimadoCentavos(e.rc)) : null;
   const atual = total === null ? null : alcadaDe(total);
@@ -247,10 +256,10 @@ export function TelaAlcada({ e }: PropsTela) {
               {ALCADAS.map((x) => (
                 <tr key={x.aprovador} className={`border-t border-line ${atual === x ? "bg-[#f4f1ff]" : ""}`}>
                   <th scope="row" className="px-3 py-3 font-medium text-fg">
-                    {x.faixa}
+                    {dado(x.faixa)}
                   </th>
                   <td className="px-3 py-3 text-fg">
-                    {x.aprovador} {atual === x ? <Selo tom="violeta">{`${a.atual}: ${reais(total!)}`}</Selo> : null}
+                    {dado(x.aprovador)} {atual === x ? <Selo tom="violeta">{`${a.atual}: ${reais(total!)}`}</Selo> : null}
                   </td>
                 </tr>
               ))}

@@ -157,7 +157,7 @@ export const privacidade = {
         {
           termo: "Google Analytics",
           texto:
-            "Se você aceitar no aviso de cookies, usamos o Google Analytics nas páginas públicas para entender o uso do site. Ele grava cookies no seu navegador e trata dados conforme a política do Google.",
+            "Se você aceitar no aviso de cookies, usamos o Google Analytics nas páginas públicas para entender o uso do site. Ele grava cookies no seu navegador e trata dados conforme a política do Google. Se você já tinha aceitado ao assinar a Solution, também informamos a compra ao Google Analytics, uma vez, quando o primeiro pagamento é confirmado: enviamos o código do cookie do Google Analytics no seu navegador, o número interno da assinatura e o valor dela. Esse código acompanha a cobrança no Asaas até a confirmação. Seu nome, e-mail, CPF e dados de pagamento não são enviados ao Google Analytics.",
         },
         {
           termo: "Metricool",
@@ -183,7 +183,7 @@ export const privacidade = {
         },
         { termo: "Resend", texto: "Envio dos e-mails do site: a mensagem do formulário de contato, as respostas da Diagnose de Compras, os e-mails do Desafio Prova Real, o número da sorte do sorteio no Case 2026, o acesso ao Nexo Demo e o comparativo da calculadora da Reforma Tributária." },
         { termo: "Anthropic", texto: "Modelo Claude, usado pela MIA no buscador de fornecedores: recebe só o texto do item que você digitou, para identificar a atividade de quem o fornece, e o texto do pedido de cotação que você pede para escrever. Não recebe o seu nome nem o seu e-mail." },
-        { termo: "Google Analytics", texto: "Medição de uso das páginas públicas." },
+        { termo: "Google Analytics", texto: "Medição de uso das páginas públicas e, de quem aceitou os cookies, das compras da Solution." },
         { termo: "Metricool", texto: "Medição das visitas às páginas públicas e da origem delas nas redes sociais." },
         { termo: "Railway e Cloudflare", texto: "Hospedagem da aplicação e entrega do site, com tráfego sempre em HTTPS." },
         { termo: "Dados fora do Brasil", texto: "Google, Metricool, Resend, Anthropic, Railway e Cloudflare são empresas de outros países, e os dados que passam por elas podem ser tratados fora do Brasil. Cada uma recebe só o que está descrito nesta lista." },

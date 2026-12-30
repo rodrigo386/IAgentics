@@ -5,10 +5,10 @@ import { useState } from "react";
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
 import { COMPRAS_AGENTE, FORNECEDORES, type CompraAgente } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { esperaDecisao, nomeDaCompra, pedidoDaCompra, situacaoDe, totalDaCompra, type SituacaoAgente } from "@/lib/nexo-demo/agentes";
-import { isoEm, itemDoCatalogo, reais } from "@/lib/nexo-demo/regras";
-import { Selo, TituloTela, botaoLinha, botaoVerde, cartao, dataCurta, rotulo, type PropsTela, type Tom } from "./pecas";
+import { isoEm, itemDoCatalogo } from "@/lib/nexo-demo/regras";
+import { Selo, TituloTela, botaoLinha, botaoVerde, cartao, rotulo, type PropsTela, type Tom } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Agente Autônomo do Nexo Demo (2026-12-22, como no Nexo 1.8): as compras
@@ -16,11 +16,12 @@ import { Selo, TituloTela, botaoLinha, botaoVerde, cartao, dataCurta, rotulo, ty
  * que ele fez e o que espera a pessoa. O agente nunca aprova: a decisão é
  * uma ação da pessoa (`decidirAgente`, regras.ts).
  */
-const a = t.agente;
 const TOM: Record<SituacaoAgente, Tom> = { aguardando: "ambar", devolvida: "vermelho", andamento: "azul", concluida: "neutro", aprovada: "verde", reprovada: "neutro" };
 const fornecedor = (c: CompraAgente) => FORNECEDORES.find((f) => f.id === c.fornecedor)!.nome;
 
 export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: () => void }) {
+  const { t, reais, dataCurta, dado } = useDemo();
+  const a = t.agente;
   const [ligado, setLigado] = useState(true);
   return (
     <>
@@ -65,9 +66,9 @@ export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: ()
                 return (
                   <tr key={c.id} className="border-t border-line align-top">
                     <th scope="row" className="px-2 py-3 font-medium text-fg">
-                      {nomeDaCompra(c)}
+                      {dado(nomeDaCompra(c))}
                       <span className="mt-1 block text-xs font-normal text-fg-muted">
-                        {a.modos[c.modo]} · {c.qtd} {itemDoCatalogo(c.item)!.unidade}
+                        {a.modos[c.modo]} · {c.qtd} {dado(itemDoCatalogo(c.item)!.unidade)}
                       </span>
                     </th>
                     <td className="px-2 py-3 text-fg">{fornecedor(c)}</td>
@@ -76,7 +77,7 @@ export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: ()
                       <span className="block text-xs text-fg-muted">{a.maximo(reais(c.maximoCentavos))}</span>
                     </td>
                     <td className="px-2 py-3 text-fg">
-                      {c.frequencia}
+                      {dado(c.frequencia)}
                       <span className="block text-xs text-fg-muted">{a.proximo(dataCurta(isoEm(hoje, c.proximoEm)))}</span>
                     </td>
                     <td className="px-2 py-3">
@@ -109,6 +110,8 @@ export function TelaAgente({ e, hoje, verCompras }: PropsTela & { verCompras: ()
 
 /** As compras do agente, com a linha do tempo e a decisão. Quem espera a pessoa vem primeiro. */
 export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despachar">) {
+  const { t, reais, dado } = useDemo();
+  const a = t.agente;
   /** Reprovar acontece na hora; a volta fica na própria compra até a pessoa decidir outra. */
   const volta = useDesfazer();
   const [reprovada, setReprovada] = useState<string | null>(null);
@@ -132,11 +135,11 @@ export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despach
             <li key={c.id} className={`${cartao} flex flex-col gap-3 ${espera ? "!border-accent" : ""}`} data-compra={c.id}>
               <div className="flex flex-wrap items-center gap-2">
                 <Selo tom={TOM[s]}>{a.situacao[s]}</Selo>
-                <h2 className="text-sm font-semibold text-fg">{nomeDaCompra(c)}</h2>
-                <span className="text-xs text-fg-muted">· {c.frequencia}</span>
+                <h2 className="text-sm font-semibold text-fg">{dado(nomeDaCompra(c))}</h2>
+                <span className="text-xs text-fg-muted">· {dado(c.frequencia)}</span>
               </div>
               <p className="text-sm text-fg">
-                {fornecedor(c)} · <span className="tabular-nums">{a.linha(`${c.qtd} ${itemDoCatalogo(c.item)!.unidade}`, reais(c.precoCentavos))}</span> = <strong className="font-semibold tabular-nums">{reais(totalDaCompra(c))}</strong>
+                {fornecedor(c)} · <span className="tabular-nums">{a.linha(`${c.qtd} ${dado(itemDoCatalogo(c.item)!.unidade)}`, reais(c.precoCentavos))}</span> = <strong className="font-semibold tabular-nums">{reais(totalDaCompra(c))}</strong>
               </p>
               {s === "andamento" ? null : (
                 <p className={`rounded-lg px-4 py-2.5 text-sm ${acima ? "bg-[#fde4e1] text-[#a1201a]" : "bg-[#e9f8ef] text-[#0b6b3a]"}`}>
@@ -149,7 +152,7 @@ export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despach
               ) : (
                 <div role="status" className="flex items-center gap-1.5 text-sm font-medium text-fg empty:hidden">
                   {s === "aprovada" ? <CheckDesenhado size={16} traco={3} className="shrink-0 text-[#0b6b3a]" /> : null}
-                  {s === "aprovada" || s === "concluida" ? a.pedido(pedidoDaCompra(c)) : s === "reprovada" ? a.reprovadaTexto : null}
+                  {s === "aprovada" || s === "concluida" ? a.pedido(dado(pedidoDaCompra(c))) : s === "reprovada" ? a.reprovadaTexto : null}
                 </div>
               )}
               <details className="group">
@@ -157,18 +160,18 @@ export function ComprasDoAgente({ e, despachar }: Pick<PropsTela, "e" | "despach
                 <ol className="mt-3 flex flex-col gap-3 border-l-2 border-line pl-4">
                   {c.passos.map((p) => (
                     <li key={p.quando + p.texto} className="text-sm text-fg">
-                      <span className="block text-xs text-fg-muted">{p.quando}</span>
-                      {p.texto}
+                      <span className="block text-xs text-fg-muted">{dado(p.quando)}</span>
+                      {dado(p.texto)}
                     </li>
                   ))}
                 </ol>
               </details>
               {espera ? (
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => decidir(c.id, "aprovada")} className={`${botaoVerde} !py-2`} aria-label={`${a.aprovar}: ${nomeDaCompra(c)}`}>
+                  <button type="button" onClick={() => decidir(c.id, "aprovada")} className={`${botaoVerde} !py-2`} aria-label={`${a.aprovar}: ${dado(nomeDaCompra(c))}`}>
                     {a.aprovar}
                   </button>
-                  <button type="button" onClick={() => decidir(c.id, "reprovada")} className={`${botaoLinha} !py-2`} aria-label={`${a.reprovar}: ${nomeDaCompra(c)}`}>
+                  <button type="button" onClick={() => decidir(c.id, "reprovada")} className={`${botaoLinha} !py-2`} aria-label={`${a.reprovar}: ${dado(nomeDaCompra(c))}`}>
                     {a.reprovar}
                   </button>
                 </div>

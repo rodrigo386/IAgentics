@@ -3,7 +3,6 @@
 import { useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ChartBar, ChatCircleDots, CheckCircle, ClipboardText, Gauge, PaperPlaneTilt, Plus, Presentation, Robot, ShieldCheck, SignOut, Sparkle, Stack, Truck, type Icon } from "@phosphor-icons/react";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { turno, type Conversa } from "@/lib/nexo-demo/conversa";
 import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
 import { FASES, FILME_PROPOSTA_MS, NUMERO, duracaoReal, cotacoes, faseDe, reduzir, type Acao, type Estado, type Tela } from "@/lib/nexo-demo/regras";
@@ -21,6 +20,7 @@ import { botao, botaoLinha } from "./pecas";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import { useDesliza } from "@/lib/movimento";
 import { useDesfazer } from "@/components/ui/desfazer";
+import { useDemo } from "./useDemo";
 
 /**
  * A moldura do Nexo Demo (2026-11-27): topo, menu, guia, a MIA flutuante e a
@@ -32,6 +32,7 @@ import { useDesfazer } from "@/components/ui/desfazer";
 export type Acesso = { token: string | null; nome: string; empresa: string };
 
 export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { acesso: Acesso; cadastrou: (a: Acesso) => void; inicial: Estado; sair: () => void; guardar: (e: Estado) => void }) {
+  const { t, l } = useDemo();
   const [e, despacharBase] = useReducer(reduzir, inicial);
   const fase = faseDe(e);
   const [tela, setTela] = useState<Tela>(fase === "fim" ? "fecho" : fase === "inicio" ? "mia" : (t.guia.fases[fase].tela as Tela));
@@ -157,14 +158,14 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
   /** Devolve se a resposta levou a pessoa a uma tela: o painel flutuante fecha para não cobrir o que a MIA fez. */
   const perguntar = (texto: string) => {
     recomeco.retirar();
-    const { resposta: r, conversa: seguinte, abrir, formulario } = turno(texto, e, conversa, hoje);
+    const { resposta: r, conversa: seguinte, abrir, formulario } = turno(texto, e, conversa, hoje, l);
     setConversa(seguinte);
     setMensagens((ms) => [...ms, { de: "voce", texto }, { de: "mia", texto: r.texto, bloco: r.bloco, opcoes: r.opcoes, requisicao: r.requisicao }]);
     const preencher = formulario ?? r.preencher;
     if (preencher) setPrefill((p) => ({ chave: p.chave + 1, valor: preencher }));
     if (r.relatorio !== undefined) setRelatorio((x) => ({ chave: x.chave + 1, pedido: r.relatorio! }));
     if (r.ir) ir(r.ir);
-    if (abrir) despachar({ tipo: "abrirRc", form: abrir });
+    if (abrir) despachar({ tipo: "abrirRc", form: abrir, lingua: l });
     return Boolean(r.ir || abrir);
   };
   /* O pedido da MIA vale uma vez: o formulário o consome ao montar, senão voltar à tela preencheria de novo. */
@@ -272,6 +273,7 @@ export function Aplicativo({ acesso, inicial, sair, guardar, cadastrou }: { aces
 const ICONES: Record<Tela, Icon> = { mia: Sparkle, abrir: Plus, minhas: ClipboardText, aprovacoes: CheckCircle, requisicoes: Stack, cotacoes: PaperPlaneTilt, fornecedores: Truck, agente: Robot, spend: ChartBar, relatorios: Presentation, sala: Gauge, alcada: ShieldCheck, fecho: CheckCircle };
 
 function ItemMenu({ id, ativo, rotulo, selo = 0, onClick, compacto = false }: { id: Tela; ativo: boolean; rotulo: string; selo?: number; onClick: () => void; compacto?: boolean }) {
+  const { t } = useDemo();
   const Icone = ICONES[id];
   return (
     <button

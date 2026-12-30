@@ -3,16 +3,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, PaperPlaneRight, Sparkle } from "@phosphor-icons/react";
 import { useDesliza } from "@/lib/movimento";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { gerarRelatorio, type BlocoRelatorio, type Formato, type Relatorio } from "@/lib/nexo-demo/agentes";
 import { Barra, Colunas, Selo, TituloTela, Vazio, botaoLinha, botaoMia, cartao, rotulo } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Agente de Relatórios do Nexo Demo (2026-12-22, como no Nexo 1.8): a pessoa
  * escreve o que quer ver e a MIA monta um painel ou uma apresentação com os
  * dados fictícios. A leitura do pedido é por regras (lib/nexo-demo/agentes.ts).
  */
-const r = t.relatorios;
 
 function Bloco({ b, grande = false }: { b: BlocoRelatorio; grande?: boolean }) {
   if (b.tipo === "numeros") {
@@ -44,6 +43,8 @@ function Bloco({ b, grande = false }: { b: BlocoRelatorio; grande?: boolean }) {
 }
 
 function Slides({ rel }: { rel: Relatorio }) {
+  const { t } = useDemo();
+  const r = t.relatorios;
   const [{ n, sentido }, setSlide] = useState({ n: 0, sentido: "" });
   const total = rel.blocos.length;
   return (
@@ -74,17 +75,19 @@ function Slides({ rel }: { rel: Relatorio }) {
 
 /** `pedido`: o que a MIA mandou gerar ao trazer a pessoa para cá. */
 export function TelaRelatorios({ pedido, consumirPedido }: { pedido: string | null; consumirPedido: () => void }) {
+  const { t, l } = useDemo();
+  const r = t.relatorios;
   const [texto, setTexto] = useState(pedido ?? "");
   const [formato, setFormato] = useState<Formato>("auto");
   const formatos = useDesliza<HTMLDivElement>(formato);
-  const [rel, setRel] = useState<{ chave: number; valor: Relatorio } | null>(() => (pedido === null ? null : { chave: 0, valor: gerarRelatorio(pedido) }));
+  const [rel, setRel] = useState<{ chave: number; valor: Relatorio } | null>(() => (pedido === null ? null : { chave: 0, valor: gerarRelatorio(pedido, "auto", l) }));
   useEffect(() => {
     consumirPedido();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao montar: o pedido da MIA vale uma vez.
   }, []);
   const gerar = (p: string, f: Formato) => {
     setTexto(p);
-    setRel((x) => ({ chave: (x?.chave ?? 0) + 1, valor: gerarRelatorio(p, f) }));
+    setRel((x) => ({ chave: (x?.chave ?? 0) + 1, valor: gerarRelatorio(p, f, l) }));
   };
   const enviar = (ev: FormEvent) => {
     ev.preventDefault();

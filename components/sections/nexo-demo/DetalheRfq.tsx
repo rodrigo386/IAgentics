@@ -8,12 +8,11 @@ import { ErroCampo, useErrosPacientes } from "@/components/ui/erros";
 import { menosMovimento, useDesliza } from "@/lib/movimento";
 import { numeroBr } from "@/lib/numero";
 import { FORNECEDORES } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
+import type { nexoDemo } from "@/lib/nexo-demo/textos";
 import {
   AJUSTE_MAX,
   alcadaDe,
   centavosDe,
-  codigoRc,
   codigoRfq,
   cotacoes,
   disponiveis,
@@ -24,9 +23,7 @@ import {
   itemDoCatalogo,
   melhores,
   ordensDeCompra,
-  porcento,
   quemNaoResponde,
-  reais,
   rodadaDe,
   selecaoCompleta,
   semAcento,
@@ -41,7 +38,8 @@ import {
 import { OrdemCompra } from "./OrdemCompra";
 import { GuiaJanela } from "./Guia";
 import { FilmeFornecedor } from "./FilmeFornecedor";
-import { Dado, Janela, Selo, Vazio, botao, botaoLinha, botaoMia, botaoVerde, caixa, campo, dataCurta, destaque, erroTexto, linque, rotulo, type Tom } from "./pecas";
+import { Dado, Janela, Selo, Vazio, botao, botaoLinha, botaoMia, botaoVerde, caixa, campo, destaque, erroTexto, linque, rotulo, type Tom } from "./pecas";
+import { useDemo, type Demo } from "./useDemo";
 
 /**
  * O detalhe da cotação no Nexo Demo (2026-11-27): a janela que abre sobre a
@@ -49,15 +47,14 @@ import { Dado, Janela, Selo, Vazio, botao, botaoLinha, botaoMia, botaoVerde, cai
  * cotação da pessoa e às da operação de exemplo (`leitura`: só olhar).
  * Propostas, insights e ordens de compra saem de lib/nexo-demo/regras.ts.
  */
-const c = t.cotacoes;
-export type Aba = keyof typeof c.abas;
+export type Aba = keyof typeof nexoDemo.cotacoes.abas;
 export type Rfq = { numero: string; e: Estado; solicitante: string; comprador: string; diasAberto: number; sua: boolean };
 type Props = { rfq: Rfq; despachar: (a: Acao) => void; leitura: boolean; hoje: Date };
 
 export const TOM_RFQ: Record<string, Tom> = { setup: "ambar", convites: "azul", aguardando: "ambar", propostas: "azul", aprovacao: "ambar", concluida: "verde" };
 
 /** Como está cada aba: a segunda linha do rótulo e se aquela etapa já foi feita. */
-function andamentoDasAbas(e: Estado, numero: string): Record<Aba, { sub: string; feita: boolean }> {
+function andamentoDasAbas(c: Demo["t"]["cotacoes"], e: Estado, numero: string): Record<Aba, { sub: string; feita: boolean }> {
   const s = c.abasSub;
   const n = cotacoes(e).length;
   const ocs = e.ocGerada ? ordensDeCompra(e, numero).length : 0;
@@ -71,11 +68,13 @@ function andamentoDasAbas(e: Estado, numero: string): Record<Aba, { sub: string;
   };
 }
 /** A ordem das abas é a do processo: ir adiante desliza para um lado, voltar desliza para o outro. */
-const ORDEM = Object.keys(c.abas) as Aba[];
+const ORDEM: Aba[] = ["fornecedores", "propostas", "mapa", "selecao", "rodada", "oc"];
 type Lugar = { aba: Aba; sentido: "" | "vai-adiante" | "vai-atras"; /** Aberta pelo botão que acabou de gerar o conteúdo. */ nova: boolean };
 export const abaDaVez = (e: Estado): Aba => (e.ocGerada ? "oc" : e.selecaoEnviada ? "selecao" : e.mapaGerado ? "mapa" : e.convitesEnviados ? "propostas" : "fornecedores");
 
 export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Props & { fechar: () => void; sair: (para: "aprovacoes" | "fecho") => void }) {
+  const { t, codigoRc, reais, dataCurta, nomeItem, dado, centroCurto } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   const [{ aba, sentido, nova }, setLugar] = useState<Lugar>({ aba: abaDaVez(e), sentido: "", nova: false });
   const setAba = (para: Aba, gerada = false) => setLugar((l) => (l.aba === para ? l : { aba: para, sentido: ORDEM.indexOf(para) > ORDEM.indexOf(l.aba) ? "vai-adiante" : "vai-atras", nova: gerada }));
@@ -84,8 +83,8 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
   const [portal, setPortal] = useState<string | null>(null);
   const rc = e.rc!;
   const status = statusDaRfq(e);
-  const andamento = andamentoDasAbas(e, rfq.numero);
-  const primeiro = itemDoCatalogo(rc.itens[0].item)!.nome;
+  const andamento = andamentoDasAbas(c, e, rfq.numero);
+  const primeiro = nomeItem(rc.itens[0].item);
   const props = { rfq, despachar, leitura, hoje, nova, irPara: setAba, abrirPortal: setPortal };
   return (
     <Janela
@@ -111,14 +110,14 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
             <ul className="mt-1 flex flex-col gap-0.5 text-sm font-medium text-fg">
               {rc.itens.map((l) => (
                 <li key={l.item}>
-                  {l.qtd} {itemDoCatalogo(l.item)!.unidade} · {itemDoCatalogo(l.item)!.nome} <span className="font-normal text-fg-muted">· {itemDoCatalogo(l.item)!.categoria}</span>
+                  {l.qtd} {dado(itemDoCatalogo(l.item)!.unidade)} · {nomeItem(l.item)} <span className="font-normal text-fg-muted">· {dado(itemDoCatalogo(l.item)!.categoria)}</span>
                 </li>
               ))}
             </ul>
           </dd>
         </div>
         <Dado nome={c.cabecalho.estimado} valor={<span className="tabular-nums">{reais(estimadoCentavos(rc))}</span>} />
-        <Dado nome={c.cabecalho.centro} valor={rc.centro.split(" · ")[0]} />
+        <Dado nome={c.cabecalho.centro} valor={centroCurto(rc.centro)} />
         <Dado nome={c.cabecalho.necessario} valor={dataCurta(rc.necessarioAte)} />
         <Dado nome={c.cabecalho.propostas} valor={<NumeroVivo valor={cotacoes(e).length} texto={`${cotacoes(e).length} / ${e.convitesEnviados ? e.convidados.length : 0}`} />} />
       </dl>
@@ -168,17 +167,19 @@ export function DetalheRfq({ rfq, despachar, leitura, hoje, fechar, sair }: Prop
 type PropsAba = Props & { nova: boolean; irPara: (a: Aba, gerada?: boolean) => void; abrirPortal: (id: string) => void };
 /** Um fornecedor por linha, cada um no seu cartão. */
 const linhaFornecedor = "flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface px-4 py-3 shadow-cartao";
-type NovoCampo = keyof typeof c.novoErros;
-const conferirNovo = (nome: NovoCampo, valor: string) => ((nome === "nome" ? valor.trim().length >= 2 : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor.trim())) ? null : c.novoErros[nome]);
+type NovoCampo = keyof typeof nexoDemo.cotacoes.novoErros;
+const serveNovo = (nome: NovoCampo, valor: string) => (nome === "nome" ? valor.trim().length >= 2 : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor.trim()));
 
 /* ---------- Fornecedores ---------- */
 
 function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba) {
+  const { t, dataCurta, dado, nomeItem } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   const [modo, setModo] = useState<keyof typeof c.modos>("cadastro");
   const [filtro, setFiltro] = useState("");
   const [buscando, setBuscando] = useState(false);
-  const erroNovo = useErrosPacientes<NovoCampo>(conferirNovo);
+  const erroNovo = useErrosPacientes<NovoCampo>((nome, valor) => (serveNovo(nome, valor) ? null : c.novoErros[nome]));
   const modos = useDesliza<HTMLDivElement>(modo);
   const rc = e.rc!;
   const nomeDe = (id: string) => fornecedorDe(e, id)?.nome ?? id;
@@ -365,7 +366,7 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
             {c.emailPara}: {e.convidados.length > 0 ? e.convidados.map((id) => fornecedorDe(e, id)!.email).join(", ") : "—"}
           </p>
           <p className="font-semibold">{c.emailAssunto(codigoRfq(rfq.numero))}</p>
-          {c.emailCorpo(rc.itens.map((l) => `${l.qtd} ${itemDoCatalogo(l.item)!.unidade} de ${itemDoCatalogo(l.item)!.nome}`).join("; "), dataCurta(rc.necessarioAte)).map((p) => (
+          {c.emailCorpo(rc.itens.map((l) => c.emailItem(l.qtd, dado(itemDoCatalogo(l.item)!.unidade), nomeItem(l.item))).join("; "), dataCurta(rc.necessarioAte)).map((p) => (
             <p key={p}>{p}</p>
           ))}
           <p className="self-start rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white">{c.emailLink}</p>
@@ -394,24 +395,26 @@ function AbaFornecedores({ rfq, despachar, leitura, irPara, abrirPortal }: Props
 
 /** O prazo em dias, do jeito que a pessoa escrever: "9", "9 dias", " 12 ". Fora de 1 a 365, nada. */
 function prazoDe(texto: string): number | null {
-  const n = numeroBr(texto.replace(/dias?/i, ""));
+  const n = numeroBr(texto.replace(/dias?|days?/i, ""));
   return n !== null && Number.isInteger(n) && n > 0 && n <= 365 ? n : null;
 }
 
 function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: string; despachar: (a: Acao) => void; fechar: () => void }) {
+  const { t, dataCurta, l, dado, decimal } = useDemo();
+  const c = t.cotacoes;
   const p = c.portal;
   const { e } = rfq;
   const f = fornecedorDe(e, fornecedor)!;
   const [sugestao] = useState(() => sugestaoPortal(e, fornecedor));
   /* Os campos já nascem com a sugestão: sair de um deles vazio também é erro. */
-  const paciente = useErrosPacientes<string>((nome, valor) => (nome === "prazo" ? (prazoDe(valor) ? null : p.erroPrazo) : centavosDe(valor) > 0 ? null : p.erroPreco), { vazioConta: true });
+  const paciente = useErrosPacientes<string>((nome, valor) => (nome === "prazo" ? (prazoDe(valor) ? null : p.erroPrazo) : centavosDe(valor, l) > 0 ? null : p.erroPreco), { vazioConta: true });
   const rc = e.rc!;
   const enviar = (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
     const d = new FormData(ev.currentTarget);
     const escrito = Object.fromEntries([...rc.itens.map((l) => `preco-${l.item}`), "prazo"].map((n) => [n, String(d.get(n) ?? "")]));
     if (paciente.conferirTudo(ev.currentTarget, escrito)) return;
-    const precos = Object.fromEntries(rc.itens.map((l) => [l.item, centavosDe(escrito[`preco-${l.item}`])]));
+    const precos = Object.fromEntries(rc.itens.map(({ item }) => [item, centavosDe(escrito[`preco-${item}`], l)]));
     despachar({ tipo: "responderPortal", fornecedor, resposta: { precos, prazoDias: prazoDe(escrito.prazo)! } });
     fechar();
   };
@@ -440,10 +443,10 @@ function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: 
             <div key={l.item} className="flex flex-col gap-1">
               <label className="flex flex-col gap-1">
                 <span className="text-sm text-fg">
-                  {l.qtd} {item.unidade} · {item.nome}
+                  {l.qtd} {dado(item.unidade)} · {dado(item.nome)}
                 </span>
-                <span className="sr-only">{p.preco(item.nome)}</span>
-                <input name={`preco-${l.item}`} inputMode="decimal" autoComplete="off" defaultValue={(sugestao.precos[l.item] / 100).toFixed(2).replace(".", ",")} aria-label={p.preco(item.nome)} {...paciente.campo(`preco-${l.item}`)} className={`${campo} max-w-[200px] tabular-nums`} />
+                <span className="sr-only">{p.preco(dado(item.nome))}</span>
+                <input name={`preco-${l.item}`} inputMode="decimal" autoComplete="off" defaultValue={decimal(sugestao.precos[l.item])} aria-label={p.preco(dado(item.nome))} {...paciente.campo(`preco-${l.item}`)} className={`${campo} max-w-[200px] tabular-nums`} />
               </label>
               <ErroCampo id={paciente.idDe(`preco-${l.item}`)} className={erroTexto}>
                 {paciente.erros[`preco-${l.item}`]}
@@ -479,6 +482,8 @@ function Portal({ rfq, fornecedor, despachar, fechar }: { rfq: Rfq; fornecedor: 
 type Painel = "proposta" | "historico" | "negociar" | "insights";
 
 function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba) {
+  const { t, porcento, reais, dado } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   const [aberto, setAberto] = useState<{ id: string; painel: Painel } | null>(null);
   const [recado, setRecado] = useState<string | null>(null);
@@ -564,7 +569,7 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
                 <NumeroVivo valor={x.totalCentavos} texto={reais(x.totalCentavos)} className="text-base font-semibold text-fg" />
               </div>
               <p className="text-xs text-fg-muted">
-                {c.colunas.prazo}: {c.dias(x.prazoDias)} · {c.colunas.pagamento}: {x.pagamento}
+                {c.colunas.prazo}: {c.dias(x.prazoDias)} · {c.colunas.pagamento}: {dado(x.pagamento)}
               </p>
               <div className="flex flex-wrap gap-2">
                 {(
@@ -662,6 +667,8 @@ function AbaPropostas({ rfq, despachar, leitura, irPara, abrirPortal }: PropsAba
 }
 
 function LinhasDaProposta({ x, e }: { x: Cotacao; e: Estado }) {
+  const { t, reais, nomeItem } = useDemo();
+  const c = t.cotacoes;
   return (
     <div className="flex flex-col gap-2">
       <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
@@ -681,7 +688,7 @@ function LinhasDaProposta({ x, e }: { x: Cotacao; e: Estado }) {
               return (
                 <tr key={l.item} className="border-t border-line">
                   <th scope="row" className="px-3 py-2.5 font-medium text-fg">
-                    {itemDoCatalogo(l.item)!.nome}
+                    {nomeItem(l.item)}
                   </th>
                   <td className="px-3 py-2.5 tabular-nums text-fg">{l.qtd}</td>
                   <td className="px-3 py-2.5 tabular-nums text-fg">{p ? reais(p.unitarioCentavos) : c.naoCotou}</td>
@@ -703,35 +710,41 @@ function LinhasDaProposta({ x, e }: { x: Cotacao; e: Estado }) {
 
 /* ---------- Mapa ---------- */
 
-function baixarCsv(rfq: Rfq) {
+function baixarCsv(rfq: Rfq, { l: lingua, t, dado, nomeItem, decimal }: Demo) {
+  const c = t.cotacoes;
   const k = c.csv;
+  /* O Excel em português abre ponto e vírgula; em inglês, vírgula. */
+  const sepCol = lingua === "en" ? "," : ";";
   const sep = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-  const linhas = [[k.item, k.qtd, k.fornecedor, k.unitario, k.total, k.prazo, k.pagamento].join(";")];
+  const linhas = [[k.item, k.qtd, k.fornecedor, k.unitario, k.total, k.prazo, k.pagamento].join(sepCol)];
   for (const l of rfq.e.rc!.itens)
     for (const x of cotacoes(rfq.e)) {
       const p = x.linhas[l.item];
-      if (p) linhas.push([itemDoCatalogo(l.item)!.nome, l.qtd, x.nome, (p.unitarioCentavos / 100).toFixed(2).replace(".", ","), (p.totalCentavos / 100).toFixed(2).replace(".", ","), x.prazoDias, x.pagamento].map(sep).join(";"));
+      if (p) linhas.push([nomeItem(l.item), l.qtd, x.nome, decimal(p.unitarioCentavos), decimal(p.totalCentavos), x.prazoDias, dado(x.pagamento)].map(sep).join(sepCol));
     }
   const url = URL.createObjectURL(new Blob(["﻿" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: `mapa-${codigoRfq(rfq.numero)}.csv` });
+  const a = Object.assign(document.createElement("a"), { href: url, download: `${k.arquivo}-${codigoRfq(rfq.numero)}.csv` });
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function AbaMapa({ rfq, despachar, leitura, nova, irPara }: PropsAba) {
+  const demo = useDemo();
+  const { t, reais, nomeItem, dado } = demo;
+  const c = t.cotacoes;
   const { e } = rfq;
   if (!e.mapaGerado) return <Vazio>{c.mapaVazio}</Vazio>;
   const rc = e.rc!;
   const cs = cotacoes(e);
   const m = melhores(cs, rc);
-  const i = insights(e);
+  const i = insights(e, demo.l);
   const podeNegociar = cs.filter((x) => !e.negociados.includes(x.fornecedor)).map((x) => x.fornecedor);
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-fg">{c.mapaTitulo}</h3>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => baixarCsv(rfq)} className={`${botaoLinha} !py-2`}>
+          <button type="button" onClick={() => baixarCsv(rfq, demo)} className={`${botaoLinha} !py-2`}>
             <DownloadSimple size={14} aria-hidden="true" />
             {c.exportar}
           </button>
@@ -762,7 +775,7 @@ function AbaMapa({ rfq, despachar, leitura, nova, irPara }: PropsAba) {
             {rc.itens.map((l) => (
               <tr key={l.item} className="border-t border-line align-top">
                 <th scope="row" className="px-3 py-3 font-medium text-fg">
-                  {itemDoCatalogo(l.item)!.nome}
+                  {nomeItem(l.item)}
                   <span className="block text-xs font-normal text-fg-muted">
                     {c.colunas.qtd} {l.qtd}
                   </span>
@@ -779,7 +792,7 @@ function AbaMapa({ rfq, despachar, leitura, nova, irPara }: PropsAba) {
                             {c.colunas.total}: <NumeroVivo valor={p.totalCentavos} texto={reais(p.totalCentavos)} />
                           </span>
                           <span className="block text-xs text-fg-muted">
-                            {c.dias(x.prazoDias)} · {x.pagamento}
+                            {c.dias(x.prazoDias)} · {dado(x.pagamento)}
                           </span>
                         </>
                       ) : (
@@ -842,6 +855,8 @@ function AbaMapa({ rfq, despachar, leitura, nova, irPara }: PropsAba) {
 /* ---------- Seleção ---------- */
 
 function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
+  const { t, reais, porcento, dado } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   /** O desconto que a pessoa pediu em cada linha (para dizer se o fornecedor aceitou tudo ou só parte). */
   const [pedidos, setPedidos] = useState<Record<string, number>>({});
@@ -865,7 +880,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
       </div>
       {e.selecaoEnviada ? (
         <p role="status" className="rounded-lg border-l-2 border-accent bg-bg px-4 py-2.5 text-sm text-fg">
-          {e.ocGerada ? c.aprovada(ocs.map((o) => o.codigo).join(" e ")) : c.emAprovacao(reais(total), alcadaDe(total).aprovador)}
+          {e.ocGerada ? c.aprovada(ocs.map((o) => dado(o.codigo)).join(c.listaE)) : c.emAprovacao(reais(total), dado(alcadaDe(total).aprovador))}
         </p>
       ) : null}
       {rc.itens.map((l) => {
@@ -875,10 +890,10 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
         const pedido = pedidos[l.item];
         return (
           <fieldset key={l.item} className="flex flex-col gap-3 rounded-xl bg-surface p-4 shadow-cartao" data-linha={l.item}>
-            <legend className="sr-only">{item.nome}</legend>
+            <legend className="sr-only">{dado(item.nome)}</legend>
             <div className="flex flex-wrap items-center justify-between gap-2" aria-hidden="true">
               <p className="text-sm font-semibold text-fg">
-                {item.nome} <span className="font-normal text-fg-muted">· {c.linha(l.qtd, item.unidade)}</span>
+                {dado(item.nome)} <span className="font-normal text-fg-muted">· {c.linha(l.qtd, dado(item.unidade))}</span>
               </p>
               <Selo tom={escolhido ? "verde" : "neutro"}>{c.alocado(Boolean(escolhido))}</Selo>
             </div>
@@ -904,7 +919,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
                         </span>
                         <span className="flex flex-col gap-0.5 text-xs text-fg-muted">
                           <span>{c.entregaEm(x.prazoDias)}</span>
-                          <span>{c.pagamentoEm(x.pagamento)}</span>
+                          <span>{c.pagamentoEm(dado(x.pagamento))}</span>
                           <span>
                             {c.totalPara(l.qtd)}: <strong className="font-semibold tabular-nums text-fg">{reais(p.totalCentavos)}</strong>
                           </span>
@@ -916,7 +931,7 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
             </ul>
             {escolhido ? (
               <Ajuste
-                item={item.nome}
+                item={dado(item.nome)}
                 qtd={l.qtd}
                 precoCentavos={escolhido.linhas[l.item]!.unitarioCentavos}
                 aceito={aceito}
@@ -970,6 +985,8 @@ function AbaSelecao({ rfq, despachar, leitura, irPara }: PropsAba) {
 
 /** O pedido de desconto de uma linha já escolhida. */
 function Ajuste({ item, qtd, precoCentavos, aceito, resposta, travada, pedir }: { item: string; qtd: number; precoCentavos: number; aceito?: number; resposta: string | null; travada: boolean; pedir: (pct: number) => void }) {
+  const { t, reais } = useDemo();
+  const c = t.cotacoes;
   const pctDe = (texto: string) => {
     const n = numeroBr(texto);
     return n !== null && n > 0 && n <= AJUSTE_MAX ? n : null;
@@ -1019,6 +1036,8 @@ function Ajuste({ item, qtd, precoCentavos, aceito, resposta, travada, pedir }: 
 /* ---------- Rodada e OC ---------- */
 
 function AbaRodada({ rfq }: PropsAba) {
+  const { t, reais } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   const cs = cotacoes(e);
   if (cs.length === 0) return <Vazio>{c.propostasVazio}</Vazio>;
@@ -1054,6 +1073,8 @@ function AbaRodada({ rfq }: PropsAba) {
 }
 
 function AbaOc({ rfq, hoje }: PropsAba) {
+  const { t } = useDemo();
+  const c = t.cotacoes;
   const { e } = rfq;
   if (!e.ocGerada) return <Vazio>{c.oc.vazia}</Vazio>;
   return (

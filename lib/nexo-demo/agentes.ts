@@ -1,6 +1,7 @@
 import { COMPRAS_AGENTE, SALA, type CompraAgente } from "./dados";
-import { nexoDemo } from "./textos";
-import { itemDoCatalogo, milhoes, porcento, semAcento, type Estado } from "./regras";
+import type { Lingua } from "@/lib/i18n";
+import { dadoEm, milhoes as milhoesEm, porcento as porcentoEm, textosDemo } from "./lingua";
+import { itemDoCatalogo, semAcento, type Estado } from "./regras";
 import { VALORES, lider, recortar, type Dimensao, type Filtro } from "./spend";
 
 /**
@@ -25,8 +26,6 @@ export type BlocoRelatorio =
   | { tipo: "barras" | "colunas"; titulo: string; itens: { nome: string; valor: string; fracao: number }[] };
 export type Relatorio = { titulo: string; formato: "painel" | "slides"; recorte: string | null; blocos: BlocoRelatorio[] };
 
-const t = nexoDemo.relatorios;
-
 /** Os nomes que a pessoa usa para cada valor filtrável ("TI", "manutenção", "Alfa"). */
 function lerFiltro(n: string): Filtro {
   const palavras = n.split(" ");
@@ -42,20 +41,64 @@ function lerFiltro(n: string): Filtro {
   return filtro;
 }
 
-const PEDE: Record<Dimensao, string[]> = {
-  categoria: ["categoria", "concentrad", "concentra"],
-  fornecedor: ["fornecedor", "concentrad", "concentra"],
-  unidade: ["unidade", "filial", "planta"],
-  mes: ["mes", "mensal", "evolucao", "tendencia"],
+/** Os mesmos nomes em inglês, sobre o texto como veio: "IT" em maiúsculas é a categoria, "it" não. */
+const FILTRO_EN: Record<Exclude<Dimensao, "mes">, [RegExp, string][]> = {
+  categoria: [
+    [/\bIT\b|\bequipment\b/, "TI e Equipamentos"],
+    [/\bmaintenance\b/i, "Manutenção"],
+    [/\b(admin\w*|office)\b/i, "Administrativo e Escritório"],
+    [/\b(software|licen[sc]es?)\b/i, "Software e Licenças"],
+    [/\b(ppe|safety)\b/i, "EPI e Segurança"],
+    [/\b(freight|shipping)\b/i, "Fretes"],
+  ],
+  unidade: [
+    [/\b(s[aã]o paulo|headquarters)\b/i, "Matriz São Paulo"],
+    [/\bcampinas\b/i, "Filial Campinas"],
+    [/\bcontagem\b/i, "Filial Contagem"],
+    [/\bjundia[ií]/i, "CD Jundiaí"],
+  ],
+  fornecedor: [
+    [/\balfa\b/i, "Alfa Suprimentos Ltda"],
+    [/\bprisma\b/i, "Prisma Comércio e Serviços"],
+    [/\bhorizonte\b/i, "Distribuidora Horizonte"],
+    [/\bnorte sul\b/i, "Norte Sul Atacado"],
+    [/\bother suppliers\b/i, "Outros 308 fornecedores"],
+  ],
+};
+function lerFiltroEn(pedido: string): Filtro {
+  const filtro: Filtro = {};
+  for (const d of ["categoria", "unidade", "fornecedor"] as const) {
+    const achado = FILTRO_EN[d].find(([re]) => re.test(pedido))?.[1];
+    if (achado) filtro[d] = achado;
+  }
+  return filtro;
+}
+
+const LER: Record<Lingua, { pede: Record<Dimensao, RegExp>; slides: RegExp; compradores: RegExp }> = {
+  pt: {
+    pede: { categoria: /categoria|concentra/, fornecedor: /fornecedor|concentra/, unidade: /unidade|filial|planta/, mes: /mes|mensal|evolucao|tendencia/ },
+    slides: /\b(slides?|apresentac\w*|diretoria)\b/,
+    compradores: /\b(comprador\w*|quem compra|equipe)\b/,
+  },
+  en: {
+    pede: { categoria: /categor|concentrat/, fornecedor: /supplier|vendor|concentrat/, unidade: /\b(sites?|branch\w*|plants?|locations?)\b/, mes: /\b(by|per|each) month|monthly|month by month|trend|evolution|over time/ },
+    slides: /\b(slides?|presentations?|board)\b/,
+    compradores: /\b(buyers?|who buys|team)\b/,
+  },
 };
 
-export function gerarRelatorio(pedido: string, formato: Formato = "auto"): Relatorio {
+export function gerarRelatorio(pedido: string, formato: Formato = "auto", lingua: Lingua = "pt"): Relatorio {
+  const t = textosDemo(lingua).relatorios;
+  const dado = (v: string) => dadoEm(lingua, v);
+  const milhoes = (centavos: number) => milhoesEm(centavos, lingua);
+  const porcento = (fracao: number) => porcentoEm(fracao, lingua);
+  const ler = LER[lingua];
   const n = semAcento(pedido);
-  const filtro = lerFiltro(n);
+  const filtro = lingua === "en" ? lerFiltroEn(pedido) : lerFiltro(n);
   const r = recortar(filtro);
-  const fim: Relatorio["formato"] = formato === "auto" ? (/\b(slides?|apresentac\w*|diretoria)\b/.test(n) ? "slides" : "painel") : formato;
-  const compradores = /\b(comprador\w*|quem compra|equipe)\b/.test(n);
-  const pedidas = (Object.keys(PEDE) as Dimensao[]).filter((d) => !filtro[d] && PEDE[d].some((k) => n.includes(k)));
+  const fim: Relatorio["formato"] = formato === "auto" ? (ler.slides.test(n) ? "slides" : "painel") : formato;
+  const compradores = ler.compradores.test(n);
+  const pedidas = (Object.keys(ler.pede) as Dimensao[]).filter((d) => !filtro[d] && ler.pede[d].test(n));
   /* Sem recorte nomeado no pedido, a visão executiva: categoria, mês e fornecedor. */
   const dims = pedidas.length > 0 || compradores ? pedidas : (["categoria", "mes", "fornecedor"] as Dimensao[]).filter((d) => !filtro[d]);
   const maiorMes = lider(r, "mes");
@@ -65,7 +108,7 @@ export function gerarRelatorio(pedido: string, formato: Formato = "auto"): Relat
     itens: [
       { nome: t.kpis.total, valor: milhoes(r.total) },
       { nome: t.kpis.cotado, valor: porcento(1 - r.semCotacao / r.total) },
-      { nome: t.kpis.maior, valor: `${maiorMes.nome}, ${milhoes(maiorMes.centavos)}` },
+      { nome: t.kpis.maior, valor: `${dado(maiorMes.nome)}, ${milhoes(maiorMes.centavos)}` },
     ],
   };
   const bloco = (d: Dimensao): BlocoRelatorio => {
@@ -73,16 +116,16 @@ export function gerarRelatorio(pedido: string, formato: Formato = "auto"): Relat
     const maior = Math.max(...r.por[d].map((f) => f.centavos));
     return {
       tipo: d === "mes" ? "colunas" : "barras",
-      titulo: d === "mes" ? t.frases.mes(l.nome, milhoes(l.centavos)) : t.frases[d](l.nome, porcento(l.fracao)),
-      itens: r.por[d].map((f) => ({ nome: f.nome, valor: d === "mes" ? milhoes(f.centavos) : `${milhoes(f.centavos)} · ${porcento(f.fracao)}`, fracao: f.centavos / maior })),
+      titulo: d === "mes" ? t.frases.mes(dado(l.nome), milhoes(l.centavos)) : t.frases[d](dado(l.nome), porcento(l.fracao)),
+      itens: r.por[d].map((f) => ({ nome: dado(f.nome), valor: d === "mes" ? milhoes(f.centavos) : `${milhoes(f.centavos)} · ${porcento(f.fracao)}`, fracao: f.centavos / maior })),
     };
   };
   const blocos: BlocoRelatorio[] = compradores && Object.keys(filtro).length === 0 ? [] : [numeros];
   if (compradores) {
     const ordem = [...SALA.compradores].sort((a, b) => b.saving - a.saving);
-    blocos.push({ tipo: "barras", titulo: t.frases.comprador(ordem[0].nome, porcento(ordem[0].saving)), itens: ordem.map((c) => ({ nome: `${c.nome} (${c.carteira})`, valor: porcento(c.saving), fracao: c.saving / ordem[0].saving })) });
+    blocos.push({ tipo: "barras", titulo: t.frases.comprador(ordem[0].nome, porcento(ordem[0].saving)), itens: ordem.map((c) => ({ nome: `${c.nome} (${dado(c.carteira)})`, valor: porcento(c.saving), fracao: c.saving / ordem[0].saving })) });
   }
   blocos.push(...dims.map(bloco));
-  const recorte = Object.values(filtro).join(" · ") || null;
+  const recorte = Object.values(filtro).map(dado).join(" · ") || null;
   return { titulo: recorte ? t.titulos.recorte(recorte) : compradores ? t.titulos.compradores : fim === "slides" ? t.titulos.slides : t.titulos.executivo, formato: fim, recorte, blocos };
 }

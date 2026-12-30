@@ -50,4 +50,4 @@ IAgentics LTDA, CNPJ 56.920.339/0001-60, Jundiaí/SP. Contato: contato@iagentics
 
 ## English
 
-- [IAgentics in English](https://iagentics.com.br/en): the home page and [IAgentics Academy](https://iagentics.com.br/en/academy), plus the [Privacy Policy](https://iagentics.com.br/en/privacy) translated into English. Articles, the online course subscription and campaigns are in Portuguese only.
+- [IAgentics in English](https://iagentics.com.br/en): the home page and [IAgentics Academy](https://iagentics.com.br/en/academy), the [Nexo Demo](https://iagentics.com.br/en/nexo/demo) (a purchase from request to purchase order in the browser, with fictional data and no sign-up), plus the [Privacy Policy](https://iagentics.com.br/en/privacy) translated into English. Articles, the online course subscription and campaigns are in Portuguese only.

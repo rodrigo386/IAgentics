@@ -11,7 +11,7 @@ import { TrocaIcone } from "@/components/ui/TrocaIcone";
 import { nav as navPt, cta as ctaPt, ui as uiPt } from "@/lib/content";
 import { nav as navEn, cta as ctaEn } from "@/lib/content-en/geral";
 import { ui as uiEn } from "@/lib/content-en/ui";
-import { rotaNoOutroIdioma } from "@/lib/i18n";
+import { rotaEm, rotaNoOutroIdioma } from "@/lib/i18n";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { useLingua } from "@/lib/lingua-cliente";
 
@@ -33,7 +33,8 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
   const contato = contatoPedido ?? (lingua === "en" ? "/en#contato" : "/#contato");
   const [nav, cta, ui] = lingua === "en" ? [navEn, ctaEn, uiEn] : [navPt, ctaPt, uiPt];
   /* Na própria entrada da demo o botão não levaria a lugar nenhum. */
-  const mostraDemo = rota !== ROTA_NEXO_DEMO;
+  const demo = rotaEm(lingua, ROTA_NEXO_DEMO);
+  const mostraDemo = rota !== demo;
   /* null: ainda não abriu nesta página. A folha só entra no HTML na primeira
      abertura e depois fica, escondida, para também poder fechar com movimento. */
   const [open, setOpen] = useState<boolean | null>(null);
@@ -101,7 +102,7 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
 
           {mostraDemo ? (
             <LinkMedido
-              href={ROTA_NEXO_DEMO}
+              href={demo}
               evento="demo_convite_menu"
               aria-label={cta.demoNome}
               className="hidden whitespace-nowrap rounded-control border border-line-strong px-4 py-2.5 text-sm font-medium text-fg hover:border-fg lg:inline-block"
@@ -155,7 +156,7 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           <div className="mx-auto max-w-[1400px] px-5 pb-6 pt-5 sm:px-8">
             {mostraDemo ? (
               <LinkMedido
-                href={ROTA_NEXO_DEMO}
+                href={demo}
                 evento="demo_convite_menu"
                 onClick={() => setOpen(false)}
                 className="mb-3 block rounded-control border border-line-strong px-5 py-3 text-center font-medium text-fg"

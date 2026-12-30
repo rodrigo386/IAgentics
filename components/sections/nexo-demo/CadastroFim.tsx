@@ -7,13 +7,13 @@ import { BotaoStatus, VER_FEITO_MS, type EstadoBotao } from "@/components/ui/Bot
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { ErroCampo, useErrosPacientes } from "@/components/ui/erros";
 import { tremer } from "@/lib/movimento";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import { PASSO_FINAL } from "@/lib/nexo-demo/regras";
 import { CAMPOS_DEMO, MOTIVOS_DEMO } from "@/lib/eventos";
 import { registrarEvento } from "@/lib/eventos-cliente";
 import type { Acesso } from "./Aplicativo";
 import { botao, campo, cartao, erroTexto, rotulo } from "./pecas";
 import { conversaoGa } from "@/lib/ga";
+import { useDemo } from "./useDemo";
 
 /**
  * O cadastro do Nexo Demo, opcional e no fecho desde 2026-12-22 (pedido do
@@ -21,29 +21,29 @@ import { conversaoGa } from "@/lib/ga";
  * então o passo enviado é o final: o painel e o aviso ao comercial já saem com
  * a demonstração concluída.
  */
-const f = t.formulario;
 
 const CAMPOS = [
-  { nome: "nome", rotulo: f.nome, tipo: "text", completar: "name" },
-  { nome: "email", rotulo: f.email, tipo: "email", completar: "email" },
-  { nome: "empresa", rotulo: f.empresa, tipo: "text", completar: "organization" },
-  { nome: "celular", rotulo: f.celular, tipo: "tel", completar: "tel" },
+  { nome: "nome", tipo: "text", completar: "name" },
+  { nome: "email", tipo: "email", completar: "email" },
+  { nome: "empresa", tipo: "text", completar: "organization" },
+  { nome: "celular", tipo: "tel", completar: "tel" },
 ] as const;
 type Campo = (typeof CAMPOS)[number]["nome"];
 
 /** As regras do servidor (lib/nexo-demo/cadastro.ts), para o erro sair ao lado do campo antes do envio. O celular aceita espaço, traço e parêntese. */
-function conferir(nome: Campo, valor: string) {
+function serve(nome: Campo, valor: string) {
   const v = valor.trim();
   const digitos = v.replace(/\D/g, "").length;
-  const serve = nome === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : nome === "celular" ? digitos >= 10 && digitos <= 13 : v.length >= 2;
-  return serve ? null : f.erros[nome];
+  return nome === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : nome === "celular" ? digitos >= 10 && digitos <= 13 : v.length >= 2;
 }
 
 export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
+  const { t, l } = useDemo();
+  const f = t.formulario;
   const [estado, setEstado] = useState<EstadoBotao>("parado");
   const [erro, setErro] = useState<string | null>(null);
   const [semCiencia, setSemCiencia] = useState(false);
-  const paciente = useErrosPacientes<Campo>(conferir);
+  const paciente = useErrosPacientes<Campo>((nome, valor) => (serve(nome, valor) ? null : f.erros[nome]));
   const [isca, setIsca] = useState("");
   const [pronto, setPronto] = useState<string | null>(null);
   const confirmacao = useRef<HTMLDivElement>(null);
@@ -103,6 +103,7 @@ export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
           linkedin: d.get("linkedin"),
           ciencia: d.get("ciencia") === "on",
           passo: PASSO_FINAL,
+          lingua: l,
           site: isca,
         }),
       });
@@ -121,7 +122,7 @@ export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
       if (recusado) {
         paciente.marcar(recusado, f.erros[recusado]);
         form.querySelector<HTMLInputElement>(`[name="${recusado}"]`)?.focus();
-      } else setErro(f.erros[corpo.error] ?? f.erros.falha);
+      } else setErro((f.erros as Record<string, string>)[corpo.error] ?? f.erros.falha);
     } catch {
       recusa("falha");
       setEstado("parado");
@@ -152,7 +153,7 @@ export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
         {CAMPOS.map((c) => (
           <div key={c.nome} className="flex flex-col gap-1.5">
             <label className="flex flex-col gap-1.5">
-              <span className={rotulo}>{c.rotulo}</span>
+              <span className={rotulo}>{f[c.nome]}</span>
               <input name={c.nome} type={c.tipo} required autoComplete={c.completar} {...paciente.campo(c.nome)} className={`${campo} !text-base`} />
             </label>
             {/* Fora do <label>: dentro dele o erro viraria parte do nome do campo. */}
@@ -188,7 +189,7 @@ export function CadastroFim({ cadastrou }: { cadastrou: (a: Acesso) => void }) {
             />
             <span>
               {f.ciencia}{" "}
-              <Link href="/privacidade" className="text-fg underline" prefetch={false} target="_blank">
+              <Link href={f.privacidadeHref} className="text-fg underline" prefetch={false} target="_blank">
                 {f.privacidade}
               </Link>
               .

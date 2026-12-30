@@ -1,27 +1,28 @@
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { alcadaDe, codigoRc, reais, totalSelecionado, type Estado, type OrdemDeCompra } from "@/lib/nexo-demo/regras";
+import { alcadaDe, totalSelecionado, type Estado, type OrdemDeCompra } from "@/lib/nexo-demo/regras";
 import { Dado, rotulo } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * O documento da ordem de compra no Nexo Demo (2026-11-27): o que fecha o
  * processo com algo concreto. Fornecedor, itens, condições, quem aprovou e o
  * registro do envio ao ERP. Tudo fictício, saído da seleção que a pessoa fez.
  */
-const o = t.cotacoes.oc;
-const data = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
 export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { oc: OrdemDeCompra; e: Estado; numero: string; hoje: Date; comprador: string; solicitante: string }) {
+  const { t, codigoRc, reais, dado, dataHora } = useDemo();
+  const o = t.cotacoes.oc;
   const c = t.cotacoes.colunas;
+  const codigo = dado(oc.codigo);
   const alcada = alcadaDe(totalSelecionado(e));
   return (
-    <article className="flex flex-col gap-5 rounded-xl bg-surface p-5 shadow-cartao sm:p-6" aria-label={`${o.titulo} ${oc.codigo}`}>
+    <article className="flex flex-col gap-5 rounded-xl bg-surface p-5 shadow-cartao sm:p-6" aria-label={`${o.titulo} ${codigo}`}>
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
         <div>
           <p className={rotulo}>{o.titulo}</p>
-          <h3 className="text-xl font-semibold tracking-[-0.01em] text-fg">{oc.codigo}</h3>
+          <h3 className="text-xl font-semibold tracking-[-0.01em] text-fg">{codigo}</h3>
           <p className="text-xs text-fg-muted">
-            {codigoRc(numero)} · {o.emitida} {data.format(hoje)}
+            {codigoRc(numero)} · {o.emitida} {dataHora(hoje)}
           </p>
         </div>
         <p className="flex items-center gap-1.5 rounded-full bg-[#dcf5e7] px-3 py-1 text-xs font-medium text-[#0b6b3a]">
@@ -39,9 +40,9 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
             </>
           }
         />
-        <Dado nome={o.pagamento} valor={oc.fornecedor.pagamento} />
+        <Dado nome={o.pagamento} valor={dado(oc.fornecedor.pagamento)} />
         <Dado nome={o.entrega} valor={o.entregaEm(oc.prazoDias)} />
-        <Dado nome={o.centro} valor={e.rc!.centro} />
+        <Dado nome={o.centro} valor={dado(e.rc!.centro)} />
       </dl>
       <div className="esmaece-x overflow-x-auto rounded-lg border border-line">
         <table className="w-full min-w-[520px] text-left text-sm">
@@ -58,10 +59,10 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
             {oc.linhas.map((l) => (
               <tr key={l.item.id} className="border-t border-line">
                 <th scope="row" className="px-3 py-3 font-medium text-fg">
-                  {l.item.nome}
+                  {dado(l.item.nome)}
                 </th>
                 <td className="px-3 py-3 tabular-nums text-fg">
-                  {l.qtd} {l.item.unidade}
+                  {l.qtd} {dado(l.item.unidade)}
                 </td>
                 <td className="px-3 py-3 tabular-nums text-fg">{reais(l.unitarioCentavos)}</td>
                 <td className="px-3 py-3 font-medium tabular-nums text-fg">{reais(l.totalCentavos)}</td>
@@ -90,7 +91,7 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
               [o.solicitante, solicitante],
               [o.gestor, o.aprovado],
               [o.comprador, comprador],
-              [alcada.aprovador, o.aprovado],
+              [dado(alcada.aprovador), o.aprovado],
             ].map(([papel, quem]) => (
               <li key={papel} className="flex justify-between gap-3 border-b border-line py-1">
                 <span className="text-fg-muted">{papel}</span>
@@ -101,7 +102,7 @@ export function OrdemCompra({ oc, e, numero, hoje, comprador, solicitante }: { o
         </div>
         <div className="flex flex-col gap-2">
           <h4 className={rotulo}>{o.erp}</h4>
-          <p className="text-sm text-fg">{o.protocolo(oc.codigo)}</p>
+          <p className="text-sm text-fg">{o.protocolo(codigo)}</p>
           <ul className="flex list-disc flex-col gap-0.5 pl-5 text-sm text-fg-muted">
             {t.cotacoes.condicoes.map((x) => (
               <li key={x}>{x}</li>

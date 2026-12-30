@@ -7,6 +7,7 @@ import { PASSOS } from "@/lib/nexo-demo/regras";
 import { funilInterno } from "@/lib/admin/cursos";
 import { hojeSP } from "@/lib/assinatura/regras";
 import { CAMPOS_DEMO, EVENTOS_DEMO, MOTIVOS_DEMO } from "@/lib/eventos";
+import { ROTAS_EN } from "@/lib/i18n";
 import { nexoDemo as textosDemo } from "@/lib/nexo-demo/textos";
 
 const t = admin.nexoDemo;
@@ -21,7 +22,7 @@ export default async function AdminNexoDemo() {
   const [resumo, linhas, dentro] = await Promise.all([
     resumoLeads(),
     listarLeads(),
-    funilInterno({ de: "2026-12-03", ate: hojeSP() }, "/nexo/demo", EVENTOS_DEMO),
+    funilInterno({ de: "2026-12-03", ate: hojeSP() }, ["/nexo/demo", ROTAS_EN["/nexo/demo"]], EVENTOS_DEMO),
   ]);
   const d = t.dentro;
   const porcento = (n: number, base: number) => (base > 0 ? ((n / base) * 100).toFixed(base >= 100 ? 0 : 1).replace(".", ",") : "0");

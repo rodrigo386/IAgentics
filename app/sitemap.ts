@@ -16,7 +16,7 @@ const ARQUIVOS_DA_ROTA: Record<string, string[]> = {
   "/": [...pt("page.tsx"), "components/paginas/Home.tsx", "components/sections/hero-palco", "components/sections/Problema.tsx", "components/sections/SolucaoNexo.tsx", "public/solucoes"],
   "/nexo/compras": [...pt("nexo/compras"), "components/paginas/NexoCompras.tsx", "components/sections/nexo", "components/sections/nexo-paginas", "lib/nexo-paginas.ts", "public/nexo"],
   "/nexo/gestao-de-ativos": [...pt("nexo/gestao-de-ativos"), "components/paginas/NexoAtivos.tsx", "components/sections/nexo-paginas", "lib/nexo-paginas.ts", "public/nexo"],
-  "/nexo/demo": [...pt("nexo/demo"), "components/sections/nexo-demo", "lib/nexo-demo"],
+  "/nexo/demo": [...pt("nexo/demo"), "components/paginas/NexoDemo.tsx", "components/sections/nexo-demo", "lib/nexo-demo"],
   "/academy": [...pt("academy"), "components/paginas/Academy.tsx", "components/sections/academy"],
   "/cursos": [...pt("cursos"), "components/sections/cursos"],
   "/ferramentas": [...pt("ferramentas/page.tsx"), "lib/ferramentas/textos.ts"],

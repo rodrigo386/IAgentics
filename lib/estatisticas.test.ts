@@ -131,6 +131,7 @@ describe("normalizarRota na versão em inglês", () => {
     expect(normalizarRota("/en/academy?x=1")).toBe("/en/academy");
     /* /en/nexo saiu em 2026-12-03 (o Nexo não tem mais página em inglês). */
     expect(normalizarRota("/en/nexo")).toBe("/outras");
+    expect(normalizarRota("/en/nexo/demo?acesso=abc")).toBe("/en/nexo/demo");
     expect(normalizarRota("/en/privacy")).toBe("/en/privacy");
     expect(normalizarRota("/en/cursos")).toBe("/outras");
   });

@@ -5,7 +5,8 @@ import { LinkMedido } from "@/components/site/LinkMedido";
 import { Reveal } from "@/components/ui/Reveal";
 import { PalcoTelas } from "@/components/sections/nexo-paginas/Paginas";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
-import { textos } from "@/lib/textos";
+import { rotaEm } from "@/lib/i18n";
+import { linguaAtual, textos } from "@/lib/textos";
 
 /**
  * O Nexo como UM produto na home (2026-12-16, reunião de revisão do site:
@@ -48,7 +49,7 @@ export function SolucaoNexo() {
                 </div>
                 <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
                   <LinkMedido
-                    href={ROTA_NEXO_DEMO}
+                    href={rotaEm(linguaAtual(), ROTA_NEXO_DEMO)}
                     evento="demo_convite_home"
                     className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-6 py-3 font-medium text-white hover:bg-brand-indigo"
                   >

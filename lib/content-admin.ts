@@ -229,7 +229,7 @@ export const admin = {
     dentro: {
       titulo: "Da entrada ao cadastro, desde 03/12/2026",
       etapas: [
-        { rotulo: "Visitas na /nexo/demo", eventos: [] as string[] },
+        { rotulo: "Visitas na demonstração (português e inglês)", eventos: [] as string[] },
         { rotulo: "Rolaram até a metade", eventos: ["demo_rolagem_50"] },
         { rotulo: "Rolaram até o fim", eventos: ["demo_rolagem_100"] },
         { rotulo: "Começaram a demonstração (desde 22/12)", eventos: ["demo_comecou"] },

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { LinkMedido } from "@/components/site/LinkMedido";
 import { ClientesRow } from "@/components/ui/ClientesRow";
+import { rotaEm } from "@/lib/i18n";
+import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { linguaAtual, textos } from "@/lib/textos";
 import { PainelNexo } from "./PainelNexo";
 import { Sala } from "./Sala";
@@ -40,7 +42,7 @@ export function HeroPalco() {
 
             <div className="hero-fade mt-7 flex flex-wrap items-center gap-3 sm:mt-8" style={{ animationDelay: "160ms" }}>
               <LinkMedido
-                href="/nexo/demo"
+                href={rotaEm(linguaAtual(), ROTA_NEXO_DEMO)}
                 evento="demo_convite_home"
                 className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-6 py-3 font-medium text-brand-paper hover:bg-brand-indigo"
               >

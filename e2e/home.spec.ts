@@ -75,7 +75,7 @@ test("no celular a manchete e o botão da demo aparecem sem rolar; no computador
   for (const rota of ["/", "/en"]) {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto(rota);
-    const demo = await caixa('#topo a[href="/nexo/demo"]');
+    const demo = await caixa('#topo a[href$="/nexo/demo"]');
     expect(demo.y + demo.height).toBeLessThan(640);
     expect((await caixa("#topo [role=tabpanel]")).y).toBeGreaterThan(demo.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -92,7 +92,7 @@ test("a primeira tela em inglês traz a manchete e o painel da MIA em inglês", 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI agents for Procurement, built for Brazil");
   await expect(page.getByRole("tab")).toHaveText(["Requisition", "Quote", "Spend", "Report", "Suppliers", "Assets"]);
   await expect(page.getByRole("tabpanel")).toContainText("I need 20 laptops for the sales team by the 20th");
-  await expect(page.locator("#topo").getByRole("link", { name: "Try the demo, no sign-up" })).toHaveAttribute("href", "/nexo/demo");
+  await expect(page.locator("#topo").getByRole("link", { name: "Try the demo, no sign-up" })).toHaveAttribute("href", "/en/nexo/demo");
 });
 
 test("a prévia da primeira tela leva para a home, nos dois idiomas", async ({ page }) => {
@@ -347,13 +347,13 @@ test("a FAQ da home é um acordeão que abre no clique, com a resposta no HTML",
 
 /* A demo no menu (2026-12-22): botão de contorno no computador, dentro do menu no celular. */
 test("o menu do topo leva à demo em toda página e cabe em uma linha", async ({ page }) => {
-  for (const [rota, menu, nome] of [["/", "Principal", "Testar a demo do Nexo"], ["/en", "Main", "Try the demo of Nexo (in Portuguese)"], ["/artigos", "Principal", "Testar a demo do Nexo"]]) {
+  for (const [rota, menu, nome] of [["/", "Principal", "Testar a demo do Nexo"], ["/en", "Main", "Try the demo of Nexo"], ["/artigos", "Principal", "Testar a demo do Nexo"]]) {
     for (const largura of [1024, 1280]) {
       await page.setViewportSize({ width: largura, height: 800 });
       await page.goto(rota);
       const nav = page.getByRole("navigation", { name: menu, exact: true });
       await expect(nav.getByRole("link", { name: nome })).toBeVisible();
-      await expect(nav.getByRole("link", { name: nome })).toHaveAttribute("href", "/nexo/demo");
+      await expect(nav.getByRole("link", { name: nome })).toHaveAttribute("href", rota === "/en" ? "/en/nexo/demo" : "/nexo/demo");
       const cabe = await nav.evaluate((n) => {
         const r = [...n.querySelectorAll("a, button")].filter((e) => e.checkVisibility({ visibilityProperty: true })).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
         return n.scrollWidth <= n.clientWidth && r.every((x, i) => i === 0 || x.left >= r[i - 1].right);

@@ -4,12 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { NUMERO, cotacoes, economiaCentavos, estimadoCentavos, ordensDeCompra, porcento, reais, rodadaDe } from "@/lib/nexo-demo/regras";
+import { NUMERO, cotacoes, economiaCentavos, estimadoCentavos, ordensDeCompra, rodadaDe } from "@/lib/nexo-demo/regras";
 import type { Acesso } from "./Aplicativo";
 import { CadastroFim } from "./CadastroFim";
 import { OrdemCompra } from "./OrdemCompra";
 import { Indicador, Vazio, botao, botaoLinha, cartao, type PropsTela } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Fecho do Nexo Demo (2026-11-27, decisão do Rodrigo: "agendar conversa"):
@@ -19,6 +19,7 @@ import { Indicador, Vazio, botao, botaoLinha, cartao, type PropsTela } from "./p
  * opcional, para quem entrou sem ele.
  */
 export function TelaFecho({ e, despachar, ir, nome, hoje, acesso, cadastrou }: PropsTela & { acesso: Acesso; cadastrou: (a: Acesso) => void }) {
+  const { t, reais, porcento } = useDemo();
   const f = t.fecho;
   /* Decidido ao montar: depois do envio o acesso já tem token, e a confirmação precisa continuar na tela. */
   const [ofereceCadastro] = useState(!acesso.token);

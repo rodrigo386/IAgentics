@@ -23,7 +23,7 @@ Enquanto trabalha, rode só os testes do que mudou. A bateria completa roda uma 
 1. **Build**: `npx next build`, sem `next dev` nem servidor de pé (os dois dividem o `.next`). O e2e testa o build que estiver no disco.
 2. **Tipos**: `npx tsc --noEmit`, depois do build. Junto com ele dá erro falso, porque o build apaga `.next/types`.
 3. **Unidade**: `npm run test:unit`. Parte grava no banco: `npm run db:local` antes, e `DATABASE_URL` tem de apontar para o banco local.
-4. **E2E completo**: `bash .claude/skills/verify/scripts/e2e-paralelo.sh $T` (cerca de 2 minutos, 4 grupos). Um spec só: `npx playwright test e2e/arquivo.spec.ts`.
+4. **E2E completo**: `bash .claude/skills/verify/scripts/e2e-paralelo.sh $T` (cerca de 2 minutos, 5 grupos). Um spec só: `npx playwright test e2e/arquivo.spec.ts`.
 5. **Fotos e rolagem lateral**: suba o servidor e fotografe as páginas mexidas.
 
    ```sh

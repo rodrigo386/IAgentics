@@ -1,7 +1,7 @@
 /**
  * Textos curtos dos controles que se repetem pelo site (2026-12-27): desfazer,
- * segurar para confirmar e a resposta que aparece dentro do botão. Só em
- * português: as telas em inglês usam os textos do próprio formulário.
+ * segurar para confirmar e a resposta que aparece dentro do botão. Em
+ * inglês só existe o "Desfazer" (lib/content-en/ui.ts), que o Nexo Demo usa.
  */
 export const interacao = {
   desfazer: "Desfazer",

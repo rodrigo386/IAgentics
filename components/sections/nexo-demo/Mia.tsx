@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { PaperPlaneRight, Plus, Sparkle, X } from "@phosphor-icons/react";
 import { ALCADAS, FORNECEDORES, SEMENTES, SPEND } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
 import type { Bloco } from "@/lib/nexo-demo/mia";
-import { codigoRc, codigoRfq, estimadoCentavos, estimadoDoForm, itemDoCatalogo, reais, type Estado, type Formulario } from "@/lib/nexo-demo/regras";
-import { Barra, Dado, Selo, TOM_URGENCIA, botaoLinha, cartao, dataCurta, type PropsTela } from "./pecas";
+import { codigoRfq, estimadoCentavos, estimadoDoForm, itemDoCatalogo, type Estado, type Formulario } from "@/lib/nexo-demo/regras";
+import { Barra, Dado, Selo, TOM_URGENCIA, botaoLinha, cartao, type PropsTela } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * A MIA no Nexo Demo (2026-11-27): a conversa da tela inicial e o botão roxo
@@ -16,9 +16,10 @@ import { Barra, Dado, Selo, TOM_URGENCIA, botaoLinha, cartao, dataCurta, type Pr
 export type Mensagem = { de: "voce" | "mia"; texto: string; bloco?: Bloco; /** Respostas prontas para tocar; só valem na última mensagem. */ opcoes?: readonly string[]; /** A requisição que a MIA montou conversando. */ requisicao?: Formulario };
 export type PropsMia = { e: Estado; mensagens: Mensagem[]; perguntar: (texto: string) => boolean; novoChat: () => void };
 
-const m = t.mia;
 
 function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
+  const { t, reais, codigoRc, nomeItem, dado } = useDemo();
+  const m = t.mia;
   if (bloco === "ajuda") {
     return (
       <ul className="flex flex-col gap-1 text-sm">
@@ -35,7 +36,7 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
     return (
       <ul className="flex flex-col gap-3">
         {SPEND.categorias.map((c) => (
-          <Barra key={c.nome} nome={c.nome} valor={reais(c.centavos)} fracao={c.centavos / maior} />
+          <Barra key={c.nome} nome={dado(c.nome)} valor={reais(c.centavos)} fracao={c.centavos / maior} />
         ))}
       </ul>
     );
@@ -45,9 +46,9 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
     return (
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-semibold text-fg">{codigoRc()}</span>
-        <Selo tom={TOM_URGENCIA[e.rc.urgencia]}>{e.rc.urgencia}</Selo>
+        <Selo tom={TOM_URGENCIA[e.rc.urgencia]}>{dado(e.rc.urgencia)}</Selo>
         <span className="text-fg-muted">
-          {e.rc.itens.map((l) => `${l.qtd} × ${itemDoCatalogo(l.item)!.nome}`).join(" · ")} · {reais(estimadoCentavos(e.rc))}
+          {e.rc.itens.map((l) => `${l.qtd} × ${nomeItem(l.item)}`).join(" · ")} · {reais(estimadoCentavos(e.rc))}
         </span>
       </div>
     );
@@ -62,9 +63,9 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
           .map((s) => (
             <li key={s.numero} className="flex flex-wrap items-center gap-2">
               <span className="font-medium text-fg">{codigoRfq(s.numero)}</span>
-              <Selo tom={TOM_URGENCIA[s.urgencia]}>{s.urgencia}</Selo>
+              <Selo tom={TOM_URGENCIA[s.urgencia]}>{dado(s.urgencia)}</Selo>
               <span className="text-fg-muted">
-                {itemDoCatalogo(s.itens[0].item)!.nome} · {t.cotacoes.diasAberto(s.diasAberto)}
+                {nomeItem(s.itens[0].item)} · {t.cotacoes.diasAberto(s.diasAberto)}
               </span>
             </li>
           ))}
@@ -84,8 +85,8 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
     <ul className="flex flex-col gap-1 text-sm">
       {ALCADAS.map((a) => (
         <li key={a.aprovador} className="flex flex-wrap gap-x-2">
-          <span className="text-fg-muted">{a.faixa}:</span>
-          <span className="font-medium text-fg">{a.aprovador}</span>
+          <span className="text-fg-muted">{dado(a.faixa)}:</span>
+          <span className="font-medium text-fg">{dado(a.aprovador)}</span>
         </li>
       ))}
     </ul>
@@ -94,6 +95,7 @@ function BlocoMia({ bloco, e }: { bloco: Bloco; e: Estado }) {
 
 /** A requisição montada na conversa, antes do "pode abrir". */
 function RequisicaoMontada({ f }: { f: Formulario }) {
+  const { t, reais, dataCurta, l, dado } = useDemo();
   const k = t.conversa.cartao;
   return (
     <section aria-label={k.titulo} className="flex flex-col gap-3 rounded-lg border border-[#5b21e6]/25 bg-[#f4f1ff] p-4">
@@ -106,10 +108,10 @@ function RequisicaoMontada({ f }: { f: Formulario }) {
         ))}
       </ul>
       <dl className="grid grid-cols-2 gap-3">
-        <Dado nome={k.total} valor={<span className="tabular-nums">{reais(estimadoDoForm(f.linhas))}</span>} />
-        <Dado nome={k.urgencia} valor={f.urgencia} />
+        <Dado nome={k.total} valor={<span className="tabular-nums">{reais(estimadoDoForm(f.linhas, l))}</span>} />
+        <Dado nome={k.urgencia} valor={dado(f.urgencia)} />
         <Dado nome={k.data} valor={dataCurta(f.necessarioAte)} />
-        <Dado nome={k.centro} valor={f.centro} />
+        <Dado nome={k.centro} valor={dado(f.centro)} />
       </dl>
     </section>
   );
@@ -117,6 +119,8 @@ function RequisicaoMontada({ f }: { f: Formulario }) {
 
 /** A conversa: mensagens, atalhos e o campo. Usada na tela inicial e no painel flutuante. */
 export function ChatMia({ e, mensagens, perguntar, novoChat, compacto = false }: PropsMia & { compacto?: boolean }) {
+  const { t } = useDemo();
+  const m = t.mia;
   const [texto, setTexto] = useState("");
   /** Quantas mensagens já estavam aqui ao abrir a tela: só as seguintes se revelam. */
   const [jaEstavam] = useState(mensagens.length);
@@ -187,6 +191,8 @@ export function ChatMia({ e, mensagens, perguntar, novoChat, compacto = false }:
 
 /** `nova`: acabou de chegar. A resposta da MIA se revela de cima para baixo; a fala da pessoa sobe. */
 function Fala({ de, texto, nova = false, children }: { de: "voce" | "mia"; texto: string; nova?: boolean; children?: ReactNode }) {
+  const { t } = useDemo();
+  const m = t.mia;
   if (de === "voce") {
     return (
       <p className={`max-w-[85%] self-end rounded-xl bg-accent px-4 py-2.5 text-sm text-white ${nova ? "em-ordem" : ""}`}>
@@ -213,6 +219,8 @@ function Fala({ de, texto, nova = false, children }: { de: "voce" | "mia"; texto
 
 /** Com a conversa vazia, `inicio` (números, alertas e quadros por papel) vem acima dela; conversando, a tela é da conversa. */
 export function TelaMia({ nome, inicio, ...mia }: Pick<PropsTela, "nome"> & PropsMia & { inicio: ReactNode }) {
+  const { t } = useDemo();
+  const m = t.mia;
   return (
     <>
       <header className="flex items-start gap-4">
@@ -232,6 +240,8 @@ export function TelaMia({ nome, inicio, ...mia }: Pick<PropsTela, "nome"> & Prop
 
 /** O botão roxo que acompanha as telas e o painel que ele abre. */
 export function MiaFlutuante(mia: PropsMia) {
+  const { t } = useDemo();
+  const m = t.mia;
   /** Nulo até a primeira vez; depois o painel fica montado e só se esconde, para poder fechar com animação. */
   const [aberta, setAberta] = useState<boolean | null>(null);
   return (

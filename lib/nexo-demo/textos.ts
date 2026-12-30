@@ -16,6 +16,7 @@
  * do produto. Empresas, pessoas, itens e valores são INVENTADOS.
  */
 
+import { interacao } from "@/lib/content-interacao";
 import { textosAgentes } from "./textos-agentes";
 
 export const nexoDemo = {
@@ -59,6 +60,7 @@ export const nexoDemo = {
     linkedinExemplo: "linkedin.com/in/seu-nome ou só o nome de usuário",
     ciencia: "Estou ciente de que os meus dados e o meu avanço na demonstração serão usados pela IAgentics para enviar o link de acesso e para contato comercial, conforme a",
     privacidade: "Política de Privacidade",
+    privacidadeHref: "/privacidade",
     botao: "Enviar os meus dados",
     enviando: "Enviando",
     enviado: "Enviado",
@@ -274,6 +276,8 @@ export const nexoDemo = {
     rascunhoSalvo: "Rascunho salvo",
     descartado: "Rascunho descartado.",
     trocadoRascunho: "O que você tinha escrito foi trocado pelo rascunho.",
+    trocadoExemplo: interacao.trocado,
+    apagado: interacao.apagado,
     rascunhos: "Rascunho salvo:",
     retomar: "retomar",
     descartar: "descartar",
@@ -466,6 +470,7 @@ export const nexoDemo = {
     previa: "Prévia do convite",
     emailPara: "Para",
     emailAssunto: (rfq: string) => `Convite para cotação ${rfq}`,
+    emailItem: (qtd: number, unidade: string, item: string) => `${qtd} ${unidade} de ${item}`,
     emailCorpo: (itens: string, data: string) => [
       "Olá,",
       `Você foi convidado a cotar: ${itens}.`,
@@ -587,7 +592,7 @@ export const nexoDemo = {
     entregaEm: (dias: number) => `Entrega em ${dias} dias`,
     pagamentoEm: (p: string) => `Pagamento em ${p}`,
     totalPara: (qtd: number) => `Total para ${qtd}`,
-    alocado: (ok: boolean) => (ok ? "alocado 1/1" : "sem vencedor"),
+    alocado: (ok: boolean): string => (ok ? "alocado 1/1" : "sem vencedor"),
     qtd: "Qtd",
     desc: "% desc.",
     precoNeg: "Preço neg.",
@@ -603,6 +608,8 @@ export const nexoDemo = {
     escolha: "Escolha o vencedor de cada linha para concluir.",
     emAprovacao: (total: string, aprovador: string) => `Seleção concluída (em aprovação). Total: ${total}. Aguardando aprovação por alçada: ${aprovador}.`,
     aprovada: (ocs: string) => `Seleção aprovada. ${ocs} enviada ao ERP.`,
+    /** O que junta os códigos das ordens e os itens da MIA: "OC-1 e OC-2". */
+    listaE: " e ",
 
     rodadaTitulo: "Rodada de Negociação",
     rodadaSub: "Acompanhe em qual rodada de negociação cada fornecedor está nesta cotação.",
@@ -629,7 +636,7 @@ export const nexoDemo = {
       protocolo: (codigo: string) => `Protocolo de integração ERP-${codigo.replace("OC-", "")}`,
       aprovado: "aprovado",
     },
-    csv: { item: "item", qtd: "qtd", fornecedor: "fornecedor", unitario: "preco_unitario", total: "total", prazo: "prazo_dias", pagamento: "pagamento" },
+    csv: { item: "item", qtd: "qtd", fornecedor: "fornecedor", unitario: "preco_unitario", total: "total", prazo: "prazo_dias", pagamento: "pagamento", arquivo: "mapa" },
   },
 
   paineis: {

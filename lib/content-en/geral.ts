@@ -17,7 +17,7 @@ export const site: Traducao<typeof pt.site> = {
 
 export const cta: Traducao<typeof pt.cta> = {
   demo: "Try the demo",
-  demoNome: "Try the demo of Nexo (in Portuguese)",
+  demoNome: "Try the demo of Nexo",
   contact: "Let's talk",
   solutions: "See the solutions",
 };
@@ -119,7 +119,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "Google Analytics",
           texto:
-            "If you accept in the cookie notice, we use Google Analytics on public pages to understand how the website is used. It sets cookies in your browser and processes data under Google's policy.",
+            "If you accept in the cookie notice, we use Google Analytics on public pages to understand how the website is used. It sets cookies in your browser and processes data under Google's policy. If you had already accepted when you subscribed to Solution, we also tell Google Analytics about the purchase, once, when the first payment is confirmed: we send the code of the Google Analytics cookie in your browser, the internal number of the subscription and its price. The code travels with the charge at Asaas until that confirmation. Your name, email, CPF and payment details are not sent to Google Analytics.",
         },
         {
           termo: "Metricool",
@@ -145,7 +145,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         },
         { termo: "Anthropic", texto: "Claude model, used by MIA in the supplier finder: it receives only the text of the item you typed, to identify the activity of those who supply it, and the text of the quotation request you ask it to write. It does not receive your name or email." },
         { termo: "Resend", texto: "Sends the website's emails: contact form messages, Procurement Diagnostic answers, the Prova Real Challenge emails, the Case 2026 lucky numbers, the Nexo Demo access link and the Tax Reform calculator comparison." },
-        { termo: "Google Analytics", texto: "Measures usage of the public pages." },
+        { termo: "Google Analytics", texto: "Measures usage of the public pages and, for those who accepted cookies, Solution purchases." },
         { termo: "Metricool", texto: "Measures visits to the public pages and their origin on social media." },
         { termo: "Railway and Cloudflare", texto: "Application hosting and website delivery, with all traffic over HTTPS." },
         { termo: "Data outside Brazil", texto: "Google, Metricool, Resend, Anthropic, Railway and Cloudflare are companies from other countries, and the data that passes through them may be processed outside Brazil. Each one receives only what is described in this list." },
@@ -289,13 +289,13 @@ export const solutions: Traducao<typeof pt.solutions> = {
     cta: "Online courses (in Portuguese)",
   },
   demoNexo: {
-    cta: "Try the demo (in Portuguese)",
+    cta: "Try the demo",
   },
   nexo: {
     titulo: "Nexo",
     promessa: "AI agents for Procurement and Asset Management, integrated with your ERP.",
     texto: "One platform with two fronts. The agents work inside the process your company already has, and the final decision stays with your team.",
-    ctaDemo: "Try the Nexo Demo (in Portuguese)",
+    ctaDemo: "Try the Nexo Demo",
     ctaContato: "Let's talk",
     academy: {
       texto: "Also from IAgentics: the Academy, an AI business school, In Company and online.",

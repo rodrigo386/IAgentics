@@ -4,19 +4,19 @@ import { useState } from "react";
 import { X } from "@phosphor-icons/react";
 import { NumeroVivo } from "@/components/ui/NumeroVivo";
 import { SPEND } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { milhoes, porcento } from "@/lib/nexo-demo/regras";
 import { lider, recortar, type Dimensao, type Filtro } from "@/lib/nexo-demo/spend";
 import { Barra, Colunas, Lista, TituloTela, cartao, linque, rotulo } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Spend Análise do Nexo Demo (refeito em 2026-12-22, como no Nexo 1.8): os
  * títulos dizem o achado e clicar numa barra filtra a tela inteira. Os
  * números saem do cubo de lib/nexo-demo/spend.ts.
  */
-const s = t.spendAnalise;
 
 export function TelaSpend() {
+  const { milhoes, porcento, t, dado } = useDemo();
+  const s = t.spendAnalise;
   const [filtro, setFiltro] = useState<Filtro>({});
   const r = recortar(filtro);
   const alternar = (d: Dimensao, nome: string) =>
@@ -35,7 +35,7 @@ export function TelaSpend() {
     return (
       <ul className="flex flex-col gap-1.5">
         {r.por[d].map((f) => (
-          <Barra key={f.nome} nome={f.nome} valor={`${milhoes(f.centavos)} · ${porcento(f.fracao)}`} fracao={f.centavos / maior} acao={{ rotulo: s.filtrar(f.nome), ativa: filtro[d] === f.nome, apagada: Boolean(filtro[d]) && filtro[d] !== f.nome, clicar: () => alternar(d, f.nome) }} />
+          <Barra key={f.nome} nome={dado(f.nome)} valor={`${milhoes(f.centavos)} · ${porcento(f.fracao)}`} fracao={f.centavos / maior} acao={{ rotulo: s.filtrar(dado(f.nome)), ativa: filtro[d] === f.nome, apagada: Boolean(filtro[d]) && filtro[d] !== f.nome, clicar: () => alternar(d, f.nome) }} />
         ))}
       </ul>
     );
@@ -48,8 +48,8 @@ export function TelaSpend() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-fg-muted">{s.filtrando}</span>
           {ativos.map(([d, nome]) => (
-            <button key={d} type="button" onClick={() => alternar(d, nome)} aria-label={s.tirar(nome)} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-sm font-medium text-white hover:bg-accent-hover">
-              {nome}
+            <button key={d} type="button" onClick={() => alternar(d, nome)} aria-label={s.tirar(dado(nome))} className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-sm font-medium text-white hover:bg-accent-hover">
+              {dado(nome)}
               <X size={12} weight="bold" aria-hidden="true" />
             </button>
           ))}
@@ -62,11 +62,11 @@ export function TelaSpend() {
         <dl className="flex flex-wrap items-end gap-x-10 gap-y-4">
           <Numero nome={s.numeros.total} valor={milhoes(r.total)} n={r.total} grande />
           <Numero nome={s.numeros.semCotacao} valor={porcento(1 - cotado)} n={1 - cotado} />
-          <Numero nome={s.numeros.maior} valor={forn.nome} />
+          <Numero nome={s.numeros.maior} valor={dado(forn.nome)} />
           {ativos.length === 0 ? <Numero nome={s.numeros.tail} valor={porcento(SPEND.tailSpend)} /> : null}
         </dl>
         <p key={JSON.stringify(filtro)} className="revela border-l-2 border-accent pl-4 text-sm leading-relaxed text-fg">
-          {s.leitura(cat.nome, porcento(cat.fracao), forn.nome, porcento(forn.fracao), uni.nome, porcento(uni.fracao)).map(([nome, resto]) => (
+          {s.leitura(dado(cat.nome), porcento(cat.fracao), dado(forn.nome), porcento(forn.fracao), dado(uni.nome), porcento(uni.fracao)).map(([nome, resto]) => (
             <span key={resto}>
               <strong className="font-semibold">{nome}</strong>
               {resto}{" "}
@@ -76,8 +76,8 @@ export function TelaSpend() {
       </section>
       <div className="grid gap-5 *:min-w-0 lg:grid-cols-[2fr_1fr]">
         <section className={`${cartao} flex flex-col gap-4`}>
-          <h2 className="text-sm font-semibold text-fg">{s.mensal(mes.nome, milhoes(mes.centavos))}</h2>
-          <Colunas itens={r.por.mes.map((m) => ({ nome: m.nome, valor: milhoes(m.centavos), fracao: m.centavos / maiorMes }))} clicar={(nome) => alternar("mes", nome)} ativa={filtro.mes} rotuloAcao={s.filtrar} />
+          <h2 className="text-sm font-semibold text-fg">{s.mensal(dado(mes.nome), milhoes(mes.centavos))}</h2>
+          <Colunas itens={r.por.mes.map((m) => ({ id: m.nome, nome: dado(m.nome), valor: milhoes(m.centavos), fracao: m.centavos / maiorMes }))} clicar={(nome) => alternar("mes", nome)} ativa={filtro.mes} rotuloAcao={(nome) => s.filtrar(dado(nome))} />
         </section>
         <section className={`${cartao} flex flex-col gap-4`}>
           <div>
@@ -104,12 +104,12 @@ export function TelaSpend() {
       </div>
       <div className="grid items-start gap-5 *:min-w-0 lg:grid-cols-2">
         <section className={`${cartao} flex flex-col gap-4`}>
-          <h2 className="text-sm font-semibold text-fg">{s.categoria(cat.nome, porcento(cat.fracao))}</h2>
+          <h2 className="text-sm font-semibold text-fg">{s.categoria(dado(cat.nome), porcento(cat.fracao))}</h2>
           {barras("categoria")}
         </section>
         <div className="flex flex-col gap-5">
           <section className={`${cartao} flex flex-col gap-4`}>
-            <h2 className="text-sm font-semibold text-fg">{s.unidade(uni.nome, porcento(uni.fracao))}</h2>
+            <h2 className="text-sm font-semibold text-fg">{s.unidade(dado(uni.nome), porcento(uni.fracao))}</h2>
             {barras("unidade")}
           </section>
           <section className={`${cartao} flex flex-col gap-4`}>

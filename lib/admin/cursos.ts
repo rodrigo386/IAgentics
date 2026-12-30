@@ -112,7 +112,7 @@ export type FunilInterno = {
  *  começou, para as porcentagens compararem a mesma janela. Serve à /cursos
  *  e, desde 2026-11-23, à /bolsas: `daPagina` diz quais eventos são da página (a
  *  tabela é a mesma), `rota` de onde vêm as visitas. */
-export async function funilInterno(i: Intervalo, rota = "/cursos", daPagina: readonly string[] = EVENTOS_CURSOS): Promise<FunilInterno> {
+export async function funilInterno(i: Intervalo, rota: string | readonly string[] = "/cursos", daPagina: readonly string[] = EVENTOS_CURSOS): Promise<FunilInterno> {
   const lista = sql.join(daPagina.map((e) => sql`${e}`), sql`, `);
   const eventos = linhas(
     await db.execute<{ evento: string; total: number }>(sql`
@@ -129,7 +129,7 @@ export async function funilInterno(i: Intervalo, rota = "/cursos", daPagina: rea
     const [v] = linhas(
       await db.execute<{ visitas: number }>(sql`
         select coalesce(sum(visitas), 0)::int as visitas from page_views
-        where rota = ${rota} and dia between ${inicio}::date and ${ATE(i)}`),
+        where rota in (${sql.join([rota].flat().map((r) => sql`${r}`), sql`, `)}) and dia between ${inicio}::date and ${ATE(i)}`),
     );
     visitas = v?.visitas ?? 0;
   }

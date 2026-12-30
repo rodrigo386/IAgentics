@@ -6,10 +6,9 @@ import { BotaoStatus, VER_FEITO_MS } from "@/components/ui/BotaoStatus";
 import { NumeroVivo } from "@/components/ui/NumeroVivo";
 import { Desfazer, useDesfazer } from "@/components/ui/desfazer";
 import { depoisDoClique, ErroCampo, useErrosPacientes } from "@/components/ui/erros";
-import { interacao } from "@/lib/content";
 import { menosMovimento, sumir, useDesliza } from "@/lib/movimento";
 import { CATALOGO, CENTROS, FORNECEDORES, RCS_NA_FILA, URGENCIAS } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
+import type { nexoDemo } from "@/lib/nexo-demo/textos";
 import {
   LINHAS_MAX,
   QTD_MAX,
@@ -17,7 +16,6 @@ import {
   alcadaDe,
   buscarCatalogo,
   classificar,
-  codigoRc,
   codigoRfq,
   cotacoes,
   economiaCentavos,
@@ -27,8 +25,6 @@ import {
   isoEm,
   itemDoCatalogo,
   ordensDeCompra,
-  porcento,
-  reais,
   riscosDaRc,
   semAcento,
   totalSelecionado,
@@ -37,9 +33,11 @@ import {
   type LinhaForm,
   type Requisicao,
 } from "@/lib/nexo-demo/regras";
-import { numeroBr } from "@/lib/numero";
+import type { Lingua } from "@/lib/i18n";
+import { numeroEm } from "@/lib/nexo-demo/lingua";
 import { FilmeAprovacao } from "./FilmeAprovacao";
-import { Dado, Janela, Lista, Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, botaoMia, botaoVerde, campo, cartao, dataCurta, destaque, erroTexto, linque, rotulo, secao, type PropsTela, type Tom } from "./pecas";
+import { Dado, Janela, Lista, Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, botaoMia, botaoVerde, campo, cartao, destaque, erroTexto, linque, rotulo, secao, type PropsTela, type Tom } from "./pecas";
+import { useDemo, type Demo } from "./useDemo";
 
 /**
  * Telas do lado da requisição no Nexo Demo (2026-11-27): a abertura da RC
@@ -50,21 +48,19 @@ import { Dado, Janela, Lista, Selo, TOM_URGENCIA, TituloTela, Vazio, botao, bota
 
 const VAZIO: Formulario = { linhas: [{ texto: "", qtd: 1 }], urgencia: "", necessarioAte: "", centro: "", justificativa: "" };
 
-function statusDaRc(e: Estado): { texto: string; tom: Tom } {
-  const s = t.minhas.status;
+function statusDaRc(e: Estado, s: Demo["t"]["minhas"]["status"]): { texto: string; tom: Tom } {
   if (e.ocGerada) return { texto: s.aprovado, tom: "verde" };
   if (e.selecaoEnviada) return { texto: s.selecao, tom: "ambar" };
   if (e.rcAprovada) return { texto: s.cotacao, tom: "azul" };
   return e.analiseVista ? { texto: s.aguardando, tom: "ambar" } : { texto: s.analise, tom: "azul" };
 }
 
-const descreve = (rc: Pick<Requisicao, "itens">) => rc.itens.map((l) => `${l.qtd} ${itemDoCatalogo(l.item)!.unidade} · ${itemDoCatalogo(l.item)!.nome}`);
-
 function ItensDaRc({ rc }: { rc: Pick<Requisicao, "itens"> }) {
+  const { dado, nomeItem } = useDemo();
   return (
     <ul className="flex flex-col gap-0.5 text-sm text-fg">
-      {descreve(rc).map((d) => (
-        <li key={d}>{d}</li>
+      {rc.itens.map((l) => (
+        <li key={l.item}>{`${l.qtd} ${dado(itemDoCatalogo(l.item)!.unidade)} · ${nomeItem(l.item)}`}</li>
       ))}
     </ul>
   );
@@ -74,9 +70,9 @@ function ItensDaRc({ rc }: { rc: Pick<Requisicao, "itens"> }) {
 
 export type Prefill = LinhaForm[] | Formulario | "padrao" | null;
 
-function formDoPrefill(prefill: Prefill, hoje: Date): Formulario {
+function formDoPrefill(prefill: Prefill, hoje: Date, padrao: Demo["t"]["preenchimentoMia"]): Formulario {
   if (prefill === "padrao") {
-    const p = t.preenchimentoMia;
+    const p = padrao;
     return { linhas: p.linhas.map((l) => ({ ...l })), urgencia: p.urgencia, centro: p.centro, necessarioAte: isoEm(hoje, p.diasAteNecessario), justificativa: p.justificativa };
   }
   if (prefill && !Array.isArray(prefill)) return { ...prefill, linhas: prefill.linhas.length > 0 ? prefill.linhas : VAZIO.linhas };
@@ -89,11 +85,11 @@ type FormTela = Omit<Formulario, "linhas"> & { linhas: LinhaTela[] };
 let ultimaChave = 0;
 const linhaNova = (l: LinhaForm): LinhaTela => ({ id: ++ultimaChave, texto: l.texto, qtd: Number.isNaN(l.qtd) ? "" : String(l.qtd) });
 const naTela = (f: Formulario): FormTela => ({ ...f, linhas: f.linhas.map(linhaNova) });
-function qtdDe(texto: string): number {
-  const n = numeroBr(texto);
+function qtdDe(texto: string, l: Lingua): number {
+  const n = numeroEm(l, texto);
   return n !== null && Number.isInteger(n) ? n : Number.NaN;
 }
-const semChave = (f: FormTela): Formulario => ({ ...f, linhas: f.linhas.map((l) => ({ texto: l.texto, qtd: qtdDe(l.qtd) })) });
+const semChave = (f: FormTela, lingua: Lingua): Formulario => ({ ...f, linhas: f.linhas.map((l) => ({ texto: l.texto, qtd: qtdDe(l.qtd, lingua) })) });
 
 /** As escolhas em pílula: o destaque desliza até a escolhida. */
 const pilulas = "desliza flex flex-wrap gap-2 [--destaque-recuo:-1px] [--destaque-sombra:inset_0_0_0_1px_var(--accent)] [--destaque:#e8ecff]";
@@ -101,8 +97,9 @@ const pilula = (marcada: boolean) =>
   `cursor-pointer border px-3.5 py-1.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-accent-text ${marcada ? "border-transparent font-medium text-accent" : "border-line bg-surface text-fg hover:border-line-strong"}`;
 
 export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }: PropsTela & { prefill: Prefill; consumirPrefill: () => void }) {
+  const { t, codigoRc, reais, dataCurta, l: lingua, dado, centroCurto } = useDemo();
   const r = t.rc;
-  const [form, setForm] = useState<FormTela>(() => naTela(formDoPrefill(prefill, hoje)));
+  const [form, setForm] = useState<FormTela>(() => naTela(formDoPrefill(prefill, hoje, t.preenchimentoMia)));
   /** Quantas vezes a MIA preencheu o pedido padrão: 0 = nenhuma. Cada vez refaz o clarão dos campos e o aviso. */
   const [vezMia, setVezMia] = useState(prefill === "padrao" ? 1 : 0);
   const [tipo, setTipo] = useState<string | null>(null);
@@ -112,7 +109,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
   const [onde, setOnde] = useState<"itens" | "form" | "rascunho" | "mia">("form");
   const [salvo, setSalvo] = useState(false);
   const paciente = useErrosPacientes<string>((nome, valor) =>
-    nome === "data" ? valor !== "" && valor < isoEm(hoje, 0) && r.erros.data : nome.startsWith("qtd") ? !(qtdDe(valor) >= 1 && qtdDe(valor) <= QTD_MAX) && r.erros.qtd(QTD_MAX) : valor.trim().length < 2 && r.erros.item,
+    nome === "data" ? valor !== "" && valor < isoEm(hoje, 0) && r.erros.data : nome.startsWith("qtd") ? !(qtdDe(valor, lingua) >= 1 && qtdDe(valor, lingua) <= QTD_MAX) && r.erros.qtd(QTD_MAX) : valor.trim().length < 2 && r.erros.item,
   );
   const tipos = useDesliza<HTMLDivElement>(tipo);
   const urgencias = useDesliza<HTMLDivElement>(form.urgencia);
@@ -182,7 +179,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             <p className="mt-1 text-sm leading-relaxed text-fg">{e.devolvida.motivo === "vaga" ? d.vaga(e.devolvida.descricao) : d.fora(e.devolvida.descricao)}</p>
           </div>
           <Lista titulo={d.pendenciasRotulo} itens={d.pendencias} />
-          <Lista titulo={d.sugestao} itens={CATALOGO.map((i) => i.nome)} />
+          <Lista titulo={d.sugestao} itens={CATALOGO.map((i) => dado(i.nome))} />
           <button
             type="button"
             onClick={() => {
@@ -198,11 +195,11 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
     );
   }
 
-  const dados = semChave(form);
+  const dados = semChave(form, lingua);
   const faltas = faltasDoForm(dados, isoEm(hoje, 0));
   const emBranco = form.linhas.every((l) => l.texto.trim() === "") && !form.urgencia && !form.necessarioAte && !form.centro;
   const clarao = vezMia > 0 ? "nexo-demo-preenchido" : "";
-  const total = estimadoDoForm(dados.linhas);
+  const total = estimadoDoForm(dados.linhas, lingua);
   const linha = (id: number, parte: Partial<LinhaTela>) => setForm({ ...form, linhas: form.linhas.map((l) => (l.id === id ? { ...l, ...parte } : l)) });
   /** Troca o formulário inteiro e, se havia algo escrito, guarda a volta. */
   const trocar = (novo: FormTela, vez: number, lugar: typeof onde, texto: string) => {
@@ -228,8 +225,8 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
   const desfazer = (lugar: typeof onde) => (onde === lugar ? <Desfazer oferta={volta.oferta} retirar={volta.retirar} /> : null);
   const enviar = () => {
     if (faltas.length > 0) return;
-    const valida = form.linhas.every((l) => "item" in classificar(l.texto));
-    despachar({ tipo: "abrirRc", form: dados });
+    const valida = form.linhas.every((x) => "item" in classificar(x.texto, lingua));
+    despachar({ tipo: "abrirRc", form: dados, lingua });
     /* Válida, a moldura leva à aprovação do gestor (Aplicativo, `despachar`). */
     if (!valida) {
       setCorrigindo(false);
@@ -245,7 +242,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
           <button
             type="button"
             onClick={() => {
-              trocar(naTela(formDoPrefill("padrao", hoje)), vezMia + 1, "mia", interacao.trocado);
+              trocar(naTela(formDoPrefill("padrao", hoje, t.preenchimentoMia)), vezMia + 1, "mia", r.trocadoExemplo);
               mostrarAbrir();
             }}
             className={`${botaoMia} ${destaque(emBranco)}`}
@@ -302,7 +299,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
               {[null, ...TIPOS].map((tp) => (
                 <label key={tp ?? "todos"} data-aba="" data-ativa={tipo === tp ? "" : undefined} className={`rounded-full ${pilula(tipo === tp)}`}>
                   <input type="radio" name="tipo" checked={tipo === tp} onChange={() => setTipo(tp)} className="sr-only" />
-                  <span>{tp ?? r.tipoTodos}</span>
+                  <span>{tp ? dado(tp) : r.tipoTodos}</span>
                 </label>
               ))}
             </div>
@@ -314,11 +311,11 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
               <Numero n={2} /> {r.passo2}
             </p>
             {form.linhas.map((l, i) => {
-              const c = classificar(l.texto);
+              const c = classificar(l.texto, lingua);
               const item = "item" in c ? itemDoCatalogo(c.item)! : null;
-              const exato = item && semAcento(item.nome) === semAcento(l.texto);
-              const sugestoes = ativa === l.id && !exato ? buscarCatalogo(l.texto, tipo).slice(0, 5) : [];
-              const qtd = qtdDe(l.qtd);
+              const exato = item && semAcento(dado(item.nome)) === semAcento(l.texto);
+              const sugestoes = ativa === l.id && !exato ? buscarCatalogo(l.texto, tipo, lingua).slice(0, 5) : [];
+              const qtd = qtdDe(l.qtd, lingua);
               const valor = item && qtd > 0 ? item.referenciaCentavos * qtd : 0;
               return (
                 <div key={l.id} data-item="" className="em-ordem flex flex-col gap-2 rounded-lg bg-bg p-3">
@@ -341,13 +338,13 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                         onChange={(ev) => linha(l.id, { qtd: ev.target.value })}
                         {...paciente.campo(`qtd-${l.id}`)}
                         // A quantidade já nasce com 1: sair do campo vazio também é erro.
-                        onBlur={({ target }) => depoisDoClique(() => paciente.marcar(`qtd-${l.id}`, !(qtdDe(target.value) >= 1 && qtdDe(target.value) <= QTD_MAX) && r.erros.qtd(QTD_MAX)))}
+                        onBlur={({ target }) => depoisDoClique(() => paciente.marcar(`qtd-${l.id}`, !(qtdDe(target.value, lingua) >= 1 && qtdDe(target.value, lingua) <= QTD_MAX) && r.erros.qtd(QTD_MAX)))}
                         className={`${campo} tabular-nums`}
                       />
                     </label>
                     <div className="flex flex-col gap-1 max-sm:hidden">
                       <span className={rotulo}>{r.unidade}</span>
-                      <p className={`${campo} bg-transparent`}>{item?.unidade ?? "UN"}</p>
+                      <p className={`${campo} bg-transparent`}>{dado(item?.unidade ?? "UN")}</p>
                     </div>
                     <div className="flex flex-col gap-1 max-sm:hidden">
                       <span className={rotulo}>{r.valor}</span>
@@ -376,8 +373,8 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                       <ul className="flex flex-wrap gap-1.5">
                         {sugestoes.map((s) => (
                           <li key={s.id}>
-                            <button type="button" onClick={() => linha(l.id, { texto: s.nome })} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg hover:border-accent">
-                              {s.nome}
+                            <button type="button" onClick={() => linha(l.id, { texto: dado(s.nome) })} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-fg hover:border-accent">
+                              {dado(s.nome)}
                             </button>
                           </li>
                         ))}
@@ -387,7 +384,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                   {item ? (
                     <p className="flex items-center gap-1.5 text-xs text-[#0b6b3a]">
                       <Sparkle size={12} weight="fill" aria-hidden="true" />
-                      {r.reconhecido(item.categoria, item.tipo)}
+                      {r.reconhecido(dado(item.categoria), dado(item.tipo))}
                     </p>
                   ) : l.texto.trim().length >= 2 ? (
                     <p className="text-xs text-[#8a5200]">{r.naoReconhecido}</p>
@@ -419,7 +416,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                 {URGENCIAS.map((u) => (
                   <label key={u} data-aba="" data-ativa={form.urgencia === u ? "" : undefined} className={`rounded-lg ${pilula(form.urgencia === u)}`}>
                     <input type="radio" name="urgencia" value={u} checked={form.urgencia === u} onChange={() => setForm({ ...form, urgencia: u })} className="sr-only" />
-                    <span>{u}</span>
+                    <span>{dado(u)}</span>
                   </label>
                 ))}
               </div>
@@ -442,7 +439,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
                   </option>
                   {CENTROS.map((c) => (
                     <option key={c} value={c}>
-                      {c}
+                      {dado(c)}
                     </option>
                   ))}
                 </select>
@@ -470,9 +467,9 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             {dados.linhas.map((l, i) => (
               <LinhaResumo key={form.linhas[i].id} nome={r.itemN(i + 1)} valor={l.texto.trim() ? `${Number.isNaN(l.qtd) ? 0 : l.qtd} × ${l.texto.trim()}` : r.semDescricao} />
             ))}
-            <LinhaResumo nome={r.urgencia} valor={form.urgencia || "—"} />
+            <LinhaResumo nome={r.urgencia} valor={dado(form.urgencia) || "—"} />
             <LinhaResumo nome={r.necessarioAte} valor={form.necessarioAte ? dataCurta(form.necessarioAte) : "—"} />
-            <LinhaResumo nome={r.centro} valor={form.centro.split(" · ")[0] || "—"} />
+            <LinhaResumo nome={r.centro} valor={centroCurto(form.centro) || "—"} />
           </dl>
           {faltas.length > 0 ? (
             <div className="flex flex-col gap-1">
@@ -491,7 +488,7 @@ export function TelaAbrirRc({ e, despachar, ir, hoje, prefill, consumirPrefill }
             <button ref={abrirBotao} type="submit" disabled={faltas.length > 0} className={`${botao} flex-1 ${destaque(faltas.length === 0)}`}>
               {r.abrir}
             </button>
-            <button type="button" onClick={() => trocar(naTela(VAZIO), 0, "form", interacao.apagado)} className={linque}>
+            <button type="button" onClick={() => trocar(naTela(VAZIO), 0, "form", r.apagado)} className={linque}>
               {r.limpar}
             </button>
           </div>
@@ -524,11 +521,12 @@ const LinhaResumo = ({ nome, valor }: { nome: string; valor: string }) => (
 /* ---------- Minhas requisições ---------- */
 
 function Cadeia({ e }: { e: Estado }) {
+  const { t, dado } = useDemo();
   const c = t.minhas.cadeiaPassos;
   const total = e.selecaoEnviada ? totalSelecionado(e) : e.rc ? estimadoCentavos(e.rc) : 0;
   const passos = [
     { nome: c.gestor, feito: e.rcAprovada, vez: !e.rcAprovada },
-    { nome: c.alcada(alcadaDe(total).aprovador), feito: e.ocGerada, vez: e.selecaoEnviada && !e.ocGerada },
+    { nome: c.alcada(dado(alcadaDe(total).aprovador)), feito: e.ocGerada, vez: e.selecaoEnviada && !e.ocGerada },
   ];
   return (
     <ol className="flex flex-col gap-2">
@@ -543,6 +541,7 @@ function Cadeia({ e }: { e: Estado }) {
 }
 
 export function TelaMinhas({ e, ir }: PropsTela) {
+  const { t, codigoRc, reais, centroCurto } = useDemo();
   const m = t.minhas;
   return (
     <>
@@ -551,10 +550,10 @@ export function TelaMinhas({ e, ir }: PropsTela) {
         <article className={`${cartao} flex flex-col gap-3`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-fg">{codigoRc()}</h2>
-            <Selo tom={statusDaRc(e).tom}>{statusDaRc(e).texto}</Selo>
+            <Selo tom={statusDaRc(e, m.status).tom}>{statusDaRc(e, m.status).texto}</Selo>
           </div>
           <p className="text-xs text-fg-muted">
-            {m.abertaEm} · {t.rc.centro} {e.rc.centro.split(" · ")[0]} · {reais(estimadoCentavos(e.rc))}
+            {m.abertaEm} · {t.rc.centro} {centroCurto(e.rc.centro)} · {reais(estimadoCentavos(e.rc))}
           </p>
           <ItensDaRc rc={e.rc} />
           {e.rc.justificativa ? <p className="text-sm text-fg-muted">{e.rc.justificativa}</p> : null}
@@ -584,10 +583,9 @@ export function TelaMinhas({ e, ir }: PropsTela) {
 
 /* ---------- Requisições (fila do comprador) ---------- */
 
-type NaFila = { numero: string; itens: readonly { item: string; qtd: number }[] | null; descricao?: string; urgencia: string; centro: string; solicitante: string; status: keyof typeof t.requisicoes.status; sua: boolean };
+type NaFila = { numero: string; itens: readonly { item: string; qtd: number }[] | null; descricao?: string; urgencia: string; centro: string; solicitante: string; status: keyof typeof nexoDemo.requisicoes.status; sua: boolean };
 
 function fila(e: Estado, nome: string): NaFila[] {
-  const q = t.requisicoes;
   const outras: NaFila[] = RCS_NA_FILA.map((r) => ({
     numero: r.numero,
     itens: "itens" in r ? r.itens : null,
@@ -599,13 +597,14 @@ function fila(e: Estado, nome: string): NaFila[] {
     sua: false,
   }));
   if (!e.rc) return outras;
-  const status: keyof typeof q.status = e.rcAprovada ? "cotacao" : e.analiseVista ? "aguardando" : "analise";
+  const status: NaFila["status"] = e.rcAprovada ? "cotacao" : e.analiseVista ? "aguardando" : "analise";
   return [{ numero: "", itens: e.rc.itens, urgencia: e.rc.urgencia, centro: e.rc.centro, solicitante: nome, status, sua: true }, ...outras];
 }
 
 const TOM_STATUS: Record<string, Tom> = { analise: "azul", aguardando: "ambar", cotacao: "verde", devolvida: "vermelho" };
 
 export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
+  const { t, codigoRc, reais, nomeItem, dado, centroCurto } = useDemo();
   const q = t.requisicoes;
   const [busca, setBusca] = useState("");
   const [urgencia, setUrgencia] = useState("");
@@ -613,7 +612,7 @@ export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
   const [aberta, setAberta] = useState<NaFila | null>(null);
   const todas = fila(e, nome);
   const n = semAcento(busca);
-  const texto = (r: NaFila) => semAcento([r.descricao ?? r.itens!.map((l) => itemDoCatalogo(l.item)!.nome).join(" "), r.solicitante, r.centro, codigoRc(r.numero || undefined)].join(" "));
+  const texto = (r: NaFila) => semAcento([r.descricao ? dado(r.descricao) : r.itens!.map((l) => nomeItem(l.item)).join(" "), r.solicitante, dado(r.centro), codigoRc(r.numero || undefined)].join(" "));
   const visiveis = todas.filter((r) => (!urgencia || r.urgencia === urgencia) && (!status || r.status === status) && (n === "" || texto(r).includes(n)));
   return (
     <>
@@ -623,7 +622,9 @@ export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
         <select value={urgencia} onChange={(ev) => setUrgencia(ev.target.value)} aria-label={q.todasUrgencias} className={campo}>
           <option value="">{q.todasUrgencias}</option>
           {URGENCIAS.map((u) => (
-            <option key={u}>{u}</option>
+            <option key={u} value={u}>
+              {dado(u)}
+            </option>
           ))}
         </select>
         <select value={status} onChange={(ev) => setStatus(ev.target.value)} aria-label={q.todosStatus} className={campo}>
@@ -661,14 +662,14 @@ export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
                   <Selo tom={TOM_STATUS[r.status]}>{q.status[r.status]}</Selo>
                   {r.sua ? <Selo tom="violeta">{q.sua}</Selo> : null}
                 </div>
-                <h2 className="text-sm font-semibold text-fg">{r.descricao ?? itemDoCatalogo(r.itens![0].item)!.nome}</h2>
+                <h2 className="text-sm font-semibold text-fg">{r.descricao ? dado(r.descricao) : nomeItem(r.itens![0].item)}</h2>
                 {r.itens && r.itens.length > 1 ? <p className="text-xs text-fg-muted">{t.cotacoes.maisItens(r.itens.length - 1)}</p> : null}
                 <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
                   {r.itens ? <span className="font-semibold tabular-nums">{reais(estimadoCentavos({ itens: [...r.itens] } as Requisicao))}</span> : null}
-                  <Selo tom={TOM_URGENCIA[r.urgencia]}>{r.urgencia}</Selo>
+                  <Selo tom={TOM_URGENCIA[r.urgencia]}>{dado(r.urgencia)}</Selo>
                 </p>
                 <p className="text-xs text-fg-muted">
-                  {r.solicitante} · {r.centro.split(" · ")[0]}
+                  {r.solicitante} · {centroCurto(r.centro)}
                 </p>
                 <button
                   type="button"
@@ -693,6 +694,7 @@ export function TelaRequisicoes({ e, despachar, nome, hoje }: PropsTela) {
 
 /** O relatório de classificação da MIA, na janela que abre sobre a fila. */
 function Relatorio({ r, e, hoje, fechar }: { r: NaFila; e: Estado; hoje: Date; fechar: () => void }) {
+  const { t, codigoRc, reais, dado, l } = useDemo();
   const q = t.requisicoes;
   const codigo = codigoRc(r.numero || undefined);
   if (!r.itens) {
@@ -701,7 +703,7 @@ function Relatorio({ r, e, hoje, fechar }: { r: NaFila; e: Estado; hoje: Date; f
         <p className="text-xs text-fg-muted">{q.classificacao}</p>
         <div className="rounded-lg border-l-2 border-[#d92d20] bg-[#fde4e1] p-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#a1201a]">{t.rc.devolvida.motivoRotulo}</p>
-          <p className="mt-1 text-sm leading-relaxed text-fg">{t.rc.devolvida.vaga(r.descricao ?? "")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-fg">{t.rc.devolvida.vaga(dado(r.descricao ?? ""))}</p>
         </div>
         <Lista titulo={q.sugeridos} itens={[q.semSugeridos]} />
         <Lista titulo={q.riscos} itens={q.riscosDevolvida} alerta />
@@ -722,11 +724,11 @@ function Relatorio({ r, e, hoje, fechar }: { r: NaFila; e: Estado; hoje: Date; f
       <p className="text-xs text-fg-muted">{q.classificacao}</p>
       <ItensDaRc rc={rc} />
       <dl className="grid gap-4 border-y border-line py-4 sm:grid-cols-2">
-        <Dado nome={q.categoria} valor={categorias.join(" · ")} />
-        <Dado nome={q.urgenciaAvaliada} valor={<Selo tom={TOM_URGENCIA[rc.urgencia]}>{rc.urgencia}</Selo>} />
+        <Dado nome={q.categoria} valor={categorias.map(dado).join(" · ")} />
+        <Dado nome={q.urgenciaAvaliada} valor={<Selo tom={TOM_URGENCIA[rc.urgencia]}>{dado(rc.urgencia)}</Selo>} />
       </dl>
       <Lista titulo={q.sugeridos} itens={sugeridos} />
-      <Lista titulo={q.riscos} itens={riscosDaRc(rc, hoje)} alerta />
+      <Lista titulo={q.riscos} itens={riscosDaRc(rc, hoje, l)} alerta />
       <Lista titulo={q.pendencias} itens={q.pendenciasItens} />
       <div className="flex flex-col gap-2">
         <h3 className={secao}>{q.resumo}</h3>
@@ -740,7 +742,7 @@ function Relatorio({ r, e, hoje, fechar }: { r: NaFila; e: Estado; hoje: Date; f
             <Selo tom={aprovada ? "verde" : "ambar"}>{aprovada ? t.minhas.cadeiaPassos.aprovado : t.minhas.cadeiaPassos.pendente}</Selo>
           </li>
           <li className="flex items-center justify-between gap-3 rounded-lg border-l-2 border-accent bg-bg px-3 py-2 text-sm">
-            <span className="text-fg">{t.minhas.cadeiaPassos.alcada(alcadaDe(estimadoCentavos(rc)).aprovador)}</span>
+            <span className="text-fg">{t.minhas.cadeiaPassos.alcada(dado(alcadaDe(estimadoCentavos(rc)).aprovador))}</span>
             <Selo>{t.minhas.cadeiaPassos.naFila}</Selo>
           </li>
         </ol>
@@ -761,6 +763,7 @@ export function TelaAprovacoes({
   filmeRc = false,
   consumirFilmeRc = () => {},
 }: PropsTela & { abrirRfq: () => void; filmeRc?: boolean; consumirFilmeRc?: () => void }) {
+  const { t, reais, porcento, codigoRc, dataCurta, dado } = useDemo();
   const a = t.aprovacoes;
   const [aviso, setAviso] = useState(false);
   /** A animação da aprovação que a pessoa acabou de dar (ou pediu para rever). `fim`: já tocou até o fim.
@@ -836,7 +839,7 @@ export function TelaAprovacoes({
               />
             </dl>
             <p className="rounded-lg bg-[#f4f1ff] px-3 py-2 text-sm text-fg">
-              {a.porQue(reais(total), alcada.faixa, alcada.aprovador)}{" "}
+              {a.porQue(reais(total), dado(alcada.faixa), dado(alcada.aprovador))}{" "}
               <button type="button" onClick={() => ir("alcada")} className={linque}>
                 {a.verAlcada}
               </button>
@@ -865,11 +868,11 @@ export function TelaAprovacoes({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-fg">{codigoRc()}</span>
               <Selo tom="ambar">{t.minhas.cadeiaPassos.pendente}</Selo>
-              <Selo tom={TOM_URGENCIA[e.rc.urgencia]}>{e.rc.urgencia}</Selo>
+              <Selo tom={TOM_URGENCIA[e.rc.urgencia]}>{dado(e.rc.urgencia)}</Selo>
             </div>
             <ItensDaRc rc={e.rc} />
             <p className="text-xs text-fg-muted">
-              {e.rc.centro} · {t.rc.necessarioAte} {dataCurta(e.rc.necessarioAte)} · {reais(estimadoCentavos(e.rc))}
+              {dado(e.rc.centro)} · {t.rc.necessarioAte} {dataCurta(e.rc.necessarioAte)} · {reais(estimadoCentavos(e.rc))}
             </p>
             {e.rc.justificativa ? <p className="text-sm text-fg-muted">{e.rc.justificativa}</p> : null}
             <div className="flex flex-wrap gap-2">

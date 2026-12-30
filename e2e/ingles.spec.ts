@@ -4,6 +4,7 @@ import { test, expect } from "@playwright/test";
    hreflang dos dois lados e o seletor de idioma no menu. */
 const PARES = [
   ["/", "/en"],
+  ["/nexo/demo", "/en/nexo/demo"],
   ["/academy", "/en/academy"],
   ["/privacidade", "/en/privacy"],
 ] as const;

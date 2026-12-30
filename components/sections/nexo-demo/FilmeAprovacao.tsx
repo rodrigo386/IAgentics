@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Check, EnvelopeSimple, X } from "@phosphor-icons/react";
 import { CheckDesenhado } from "@/components/ui/CheckDesenhado";
 import { menosMovimento } from "@/lib/movimento";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
-import { FILME_APROVACAO_MS, RITMO_FILME, alcadaDe, codigoRc, codigoRfq, economiaCentavos, estimadoCentavos, itemDoCatalogo, ordensDeCompra, reais, totalSelecionado, type Estado } from "@/lib/nexo-demo/regras";
+import { FILME_APROVACAO_MS, RITMO_FILME, alcadaDe, codigoRfq, economiaCentavos, estimadoCentavos, itemDoCatalogo, ordensDeCompra, totalSelecionado, type Estado } from "@/lib/nexo-demo/regras";
 import { Selo, TOM_URGENCIA, botaoLinha, rotulo, secao } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * As duas aprovações vistas de fora (2026-11-27, pedido do Rodrigo: "faça uma
@@ -23,10 +23,11 @@ import { Selo, TOM_URGENCIA, botaoLinha, rotulo, secao } from "./pecas";
  * `aria-hidden` com descrição para leitor de tela, e sob reduced motion as
  * três etapas vêm escritas de uma vez. `aoFim` é chamado quando termina.
  */
-const f = t.aprovacoes.filme;
 const CENA = { aprova: 2500, depois: 5300 } as const;
 
 export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { tipo: "rc" | "oc"; e: Estado; nome: string; hoje: Date; aoFim?: () => void; pular?: () => void; fechar?: () => void }) {
+  const { t, codigoRc, reais, nomeItem, dado, horaCurta, centroCurto } = useDemo();
+  const f = t.aprovacoes.filme;
   const [parado] = useState(menosMovimento);
   const [ms, setMs] = useState(0);
   const fim = useRef(aoFim);
@@ -47,16 +48,16 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
 
   const rc = e.rc!;
   const x = f[tipo];
-  const itens = rc.itens.map((l) => `${l.qtd} × ${itemDoCatalogo(l.item)!.nome}`);
+  const itens = rc.itens.map((l) => `${l.qtd} × ${nomeItem(l.item)}`);
   const total = totalSelecionado(e);
   const alcada = alcadaDe(total);
   const ocs = tipo === "oc" ? ordensDeCompra(e) : [];
-  const papel = tipo === "rc" ? t.minhas.cadeiaPassos.gestor : alcada.aprovador;
+  const papel = tipo === "rc" ? t.minhas.cadeiaPassos.gestor : dado(alcada.aprovador);
   const codigo = tipo === "rc" ? codigoRc() : codigoRfq();
   const valor = tipo === "rc" ? reais(estimadoCentavos(rc)) : reais(total);
-  const hora = hoje.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const corpo = tipo === "rc" ? f.rc.corpo(nome, itens.join("; "), valor, rc.centro.split(" · ")[0]) : f.oc.corpo(valor, alcada.faixa, alcada.aprovador);
-  const depois: string[] = tipo === "rc" ? f.rc.depois(codigoRc(), codigoRfq()) : [...ocs.map((o) => f.oc.ordem(o.codigo, o.fornecedor.nome, reais(o.totalCentavos))), ...f.oc.depois];
+  const hora = horaCurta(hoje);
+  const corpo = tipo === "rc" ? f.rc.corpo(nome, itens.join("; "), valor, centroCurto(rc.centro)) : f.oc.corpo(valor, dado(alcada.faixa), papel);
+  const depois: string[] = tipo === "rc" ? f.rc.depois(codigoRc(), codigoRfq()) : [...ocs.map((o) => f.oc.ordem(dado(o.codigo), o.fornecedor.nome, reais(o.totalCentavos))), ...f.oc.depois];
   const cena = parado ? 3 : ms < CENA.aprova ? 0 : ms < CENA.depois ? 1 : 2;
   const carimbado = ms >= 3900;
 
@@ -97,14 +98,14 @@ export function FilmeAprovacao({ tipo, e, nome, hoje, aoFim, pular, fechar }: { 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-fg">{codigo}</span>
           {carimbado ? <Selo tom="verde">{f.seloAprovada}</Selo> : <Selo tom="ambar">{t.minhas.cadeiaPassos.pendente}</Selo>}
-          {tipo === "rc" ? <Selo tom={TOM_URGENCIA[rc.urgencia]}>{rc.urgencia}</Selo> : null}
+          {tipo === "rc" ? <Selo tom={TOM_URGENCIA[rc.urgencia]}>{dado(rc.urgencia)}</Selo> : null}
         </div>
         <ul className="flex flex-col gap-0.5 text-sm text-fg">
           {(tipo === "rc" ? itens : ocs.map((o) => `${o.fornecedor.nome} · ${reais(o.totalCentavos)}`)).map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <p className="text-sm tabular-nums text-fg-muted">{tipo === "rc" ? f.rc.resumo(valor, rc.centro.split(" · ")[0]) : f.oc.resumo(valor, economiaCentavos(e) >= 0 ? t.aprovacoes.economia : t.cotacoes.acima, reais(Math.abs(economiaCentavos(e))))}</p>
+        <p className="text-sm tabular-nums text-fg-muted">{tipo === "rc" ? f.rc.resumo(valor, centroCurto(rc.centro)) : f.oc.resumo(valor, economiaCentavos(e) >= 0 ? t.aprovacoes.economia : t.cotacoes.acima, reais(Math.abs(economiaCentavos(e))))}</p>
         <div className="flex min-h-[52px] flex-wrap items-center gap-3">
           {carimbado ? (
             carimbo

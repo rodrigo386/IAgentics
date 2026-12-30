@@ -15,6 +15,9 @@ export const ui: Traducao<typeof pt.ui> = {
   idioma: { rotulo: "PT", nome: "Ler esta página em português", lingua: "pt-BR" },
 };
 
+/** Só o que as páginas em inglês usam. */
+export const interacao: Pick<Traducao<typeof pt.interacao>, "desfazer"> = { desfazer: "Undo" };
+
 export const cookies: Traducao<typeof pt.cookies> = {
   titulo: "Cookie notice",
   texto: "May we use Google Analytics and Metricool cookies to measure visits? If you decline, the website works just the same.",

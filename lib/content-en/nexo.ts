@@ -89,8 +89,8 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
   demo: {
     eyebrow: "Nexo Demo",
     titulo: "Try Nexo Procurement now",
-    texto: "Take a purchase from request to purchase order, with fictional data, right in your browser, with no sign-up. The demo is in Portuguese.",
-    cta: "Try the Nexo Demo (in Portuguese)",
+    texto: "Take a purchase from request to purchase order, with fictional data, right in your browser, with no sign-up.",
+    cta: "Try the Nexo Demo",
   },
   differentiators: {
     title: "What makes Nexo different",
@@ -156,7 +156,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       "Two modules of AI agents, Procurement and Asset Management, running inside your company's environment, with governance, security and data management.",
     platform: "Embedded delivery, integrated with the client's ERP.",
     ctaSecundario: "See it in action",
-    ctaDemo: "Try the Nexo Demo (in Portuguese)",
+    ctaDemo: "Try the Nexo Demo",
     grafoAlt: "Nexo, the orchestrator, connected to two modules: Procurement and Asset Management.",
   },
 

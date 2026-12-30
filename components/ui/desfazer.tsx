@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { interacao as t } from "@/lib/content";
+import { interacao as pt } from "@/lib/content";
+import { interacao as en } from "@/lib/content-en/ui";
+import { useLingua } from "@/lib/lingua-cliente";
 
 export type Oferta = { texto: string; voltar: () => void; focar: boolean; vez: number };
 
@@ -23,6 +25,7 @@ export function useDesfazer() {
 }
 
 export function Desfazer({ oferta, retirar, className = "text-sm" }: { oferta: Oferta | null; retirar: () => void; className?: string }) {
+  const t = useLingua() === "en" ? en : pt;
   const id = useId();
   const botao = useRef<HTMLButtonElement>(null);
   useEffect(() => {

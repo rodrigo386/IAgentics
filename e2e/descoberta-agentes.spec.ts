@@ -46,7 +46,9 @@ test("o llms.txt descreve o site atual, não o desligado", async ({ request }) =
   // O que o site é hoje.
   expect(txt).toContain("dois produtos: Compras e Gestão de Ativos");
   expect(txt).toContain("https://iagentics.com.br/nexo/compras");
-  expect(txt).not.toContain("/en/nexo");
+  /* A demo é a única página do Nexo em inglês. */
+  expect(txt).toContain("https://iagentics.com.br/en/nexo/demo");
+  expect(txt).not.toMatch(/\/en\/nexo(?!\/demo)/);
   expect(txt).not.toContain("seis módulos");
   expect(txt).toContain("plataformasolution.com.br");
   expect(txt).toContain("/artigos");

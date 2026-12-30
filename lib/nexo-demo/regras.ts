@@ -1,5 +1,7 @@
 import { ALCADAS, CATALOGO, CENTROS, COMPRAS_AGENTE, FORNECEDORES, FORNECEDORES_IA, NOVO, PADRAO_NOVO, URGENCIAS, type Cotado, type Fornecedor, type ItemCatalogo, type Semente } from "./dados";
-import { nexoDemo } from "./textos";
+import type { Lingua } from "@/lib/i18n";
+import { CHAVES_EN, GENERICAS_EN } from "./ingles";
+import { dadoEm, porcento, reais, textosDemo } from "./lingua";
 
 /**
  * Regras do Nexo Demo (2026-11-27; segunda versão no mesmo dia, com os doze
@@ -89,7 +91,8 @@ export const ESTADO_INICIAL: Estado = {
 export type Acao =
   | { tipo: "salvarRascunho"; form: Formulario }
   | { tipo: "descartarRascunho" }
-  | { tipo: "abrirRc"; form: Formulario }
+  /** `lingua`: a dos textos do formulário (o item é reconhecido pelas palavras dela). */
+  | { tipo: "abrirRc"; form: Formulario; lingua?: Lingua }
   | { tipo: "verAnalise" }
   | { tipo: "aprovarRc" }
   | { tipo: "buscarIa" }
@@ -129,10 +132,12 @@ export function itemDoCatalogo(id: string): ItemCatalogo | undefined {
 
 export const TIPOS = [...new Set(CATALOGO.map((i) => i.tipo))];
 
+const chavesDe = (i: ItemCatalogo, l: Lingua) => (l === "en" ? CHAVES_EN[i.id] : i.chaves);
+
 /** Sugestões do catálogo enquanto a pessoa digita (e por tipo, se ela escolheu um). */
-export function buscarCatalogo(texto: string, tipo?: string | null): ItemCatalogo[] {
+export function buscarCatalogo(texto: string, tipo?: string | null, l: Lingua = "pt"): ItemCatalogo[] {
   const n = semAcento(texto);
-  return CATALOGO.filter((i) => (!tipo || i.tipo === tipo) && (n === "" || semAcento(`${i.nome} ${i.categoria}`).includes(n) || i.chaves.some((k) => n.includes(k))));
+  return CATALOGO.filter((i) => (!tipo || i.tipo === tipo) && (n === "" || semAcento(`${dadoEm(l, i.nome)} ${dadoEm(l, i.categoria)}`).includes(n) || chavesDe(i, l).some((k) => n.includes(k))));
 }
 
 const GENERICAS = ["material", "materiais", "item", "itens", "coisa", "produto", "produtos", "diversos", "geral", "teste", "urgente", "compra"];
@@ -141,14 +146,15 @@ const GENERICAS = ["material", "materiais", "item", "itens", "coisa", "produto",
  * A classificação que a MIA faz de um texto livre: reconhece um item do
  * catálogo, ou devolve. "vaga" = descrição genérica demais para cotar (é o
  * caso que o Nexo real devolve ao solicitante); "fora" = descrição clara, mas
- * de um item que o catálogo desta demonstração não tem.
+ * de um item que o catálogo desta demonstração não tem. O nome completo vale
+ * nos dois idiomas (rascunho guardado antes de trocar); as palavras, só no `l`.
  */
-export function classificar(texto: string): { item: string } | { motivo: "vaga" | "fora" } {
+export function classificar(texto: string, l: Lingua = "pt"): { item: string } | { motivo: "vaga" | "fora" } {
   const n = semAcento(texto);
-  const achado = CATALOGO.find((i) => semAcento(i.nome) === n) ?? CATALOGO.find((i) => i.chaves.some((k) => n.split(" ").some((p) => p.startsWith(k))));
+  const achado = CATALOGO.find((i) => semAcento(i.nome) === n || semAcento(dadoEm("en", i.nome)) === n) ?? CATALOGO.find((i) => chavesDe(i, l).some((k) => n.split(" ").some((p) => p.startsWith(k))));
   if (achado) return { item: achado.id };
   const palavras = n.split(" ").filter((p) => p.length > 2);
-  return palavras.length < 3 || palavras.some((p) => GENERICAS.includes(p)) ? { motivo: "vaga" } : { motivo: "fora" };
+  return palavras.length < 3 || palavras.some((p) => (l === "en" ? GENERICAS_EN : GENERICAS).includes(p)) ? { motivo: "vaga" } : { motivo: "fora" };
 }
 
 export type Falta = "item" | "qtd" | "urgencia" | "data" | "dataPassada" | "centro";
@@ -176,10 +182,10 @@ export function estimadoCentavos(rc: Requisicao): number {
 }
 
 /** Estimado de um formulário em preenchimento: só as linhas que a MIA reconhece. */
-export function estimadoDoForm(linhas: LinhaForm[]): number {
-  return linhas.reduce((s, l) => {
-    const c = classificar(l.texto);
-    return s + ("item" in c && Number.isInteger(l.qtd) && l.qtd > 0 ? itemDoCatalogo(c.item)!.referenciaCentavos * l.qtd : 0);
+export function estimadoDoForm(linhas: LinhaForm[], l: Lingua = "pt"): number {
+  return linhas.reduce((s, x) => {
+    const c = classificar(x.texto, l);
+    return s + ("item" in c && Number.isInteger(x.qtd) && x.qtd > 0 ? itemDoCatalogo(c.item)!.referenciaCentavos * x.qtd : 0);
   }, 0);
 }
 
@@ -349,7 +355,7 @@ export function reduzir(e: Estado, a: Acao): Estado {
       if (e.rc || faltasDoForm(a.form).length > 0) return e;
       const itens: Linha[] = [];
       for (const l of a.form.linhas) {
-        const c = classificar(l.texto);
+        const c = classificar(l.texto, a.lingua);
         if ("motivo" in c) return { ...e, rascunho: a.form, devolvida: { descricao: l.texto.trim(), motivo: c.motivo } };
         const igual = itens.find((x) => x.item === c.item);
         if (igual) igual.qtd = Math.min(QTD_MAX, igual.qtd + l.qtd);
@@ -445,25 +451,23 @@ export function reduzir(e: Estado, a: Acao): Estado {
 
 /* ---------- textos montados com os números ---------- */
 
-export const reais = (centavos: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(centavos / 100);
-export const porcento = (fracao: number) => new Intl.NumberFormat("pt-BR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(fracao);
-export const milhoes = (centavos: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(centavos / 100);
+export { milhoes, porcento, reais } from "./lingua";
 
 /** Os riscos que a análise da MIA aponta para a RC. */
-export function riscosDaRc(rc: Requisicao, hoje: Date): string[] {
-  const t = nexoDemo.requisicoes.risco;
+export function riscosDaRc(rc: Requisicao, hoje: Date, lingua: Lingua = "pt"): string[] {
+  const t = textosDemo(lingua).requisicoes.risco;
   const riscos: string[] = [t.concentracao];
   const dias = Math.round((new Date(`${rc.necessarioAte}T12:00:00`).getTime() - hoje.getTime()) / 86_400_000);
   const prazos = rc.itens.flatMap((l) => Object.values(itemDoCatalogo(l.item)!.fornecedores).flatMap((f) => (f ? [f.prazoDias] : [])));
   if (dias < prazos.reduce((s, p) => s + p, 0) / prazos.length) riscos.push(t.prazoCurto);
   if (rc.itens.some((l) => Object.values(itemDoCatalogo(l.item)!.fornecedores).includes(null))) riscos.push(t.semCobertura);
-  riscos.push(t.alcada(alcadaDe(estimadoCentavos(rc)).aprovador));
+  riscos.push(t.alcada(dadoEm(lingua, alcadaDe(estimadoCentavos(rc)).aprovador)));
   return riscos;
 }
 
 /** Os insights da MIA sobre o mapa, montados com os números das propostas. */
-export function insights(e: Estado): { melhor: string[]; outliers: string[]; riscos: string[] } {
-  const t = nexoDemo.insightsTextos;
+export function insights(e: Estado, lingua: Lingua = "pt"): { melhor: string[]; outliers: string[]; riscos: string[] } {
+  const t = textosDemo(lingua).insightsTextos;
   const cs = cotacoes(e, false);
   if (!e.rc || cs.length === 0) return { melhor: [], outliers: [], riscos: [] };
   const m = melhores(cs, e.rc);
@@ -475,10 +479,10 @@ export function insights(e: Estado): { melhor: string[]; outliers: string[]; ris
     const vencedor = cs.find((c) => c.fornecedor === m.porLinha[l.item]);
     if (!vencedor) continue;
     const base = vencedor.linhas[l.item]!.unitarioCentavos;
-    melhor.push(t.melhor(item.nome, vencedor.nome, reais(base)));
+    melhor.push(t.melhor(dadoEm(lingua, item.nome), vencedor.nome, reais(base, lingua)));
     for (const c of cs) {
       const p = c.linhas[l.item];
-      if (p && p.unitarioCentavos > base * 1.08) outliers.push(t.outlier(c.nome, item.nome, porcento(p.unitarioCentavos / base - 1)));
+      if (p && p.unitarioCentavos > base * 1.08) outliers.push(t.outlier(c.nome, dadoEm(lingua, item.nome), porcento(p.unitarioCentavos / base - 1, lingua)));
     }
   }
   const vencedores = [...new Set(Object.values(m.porLinha).filter(Boolean))];
@@ -665,10 +669,12 @@ export function sugestaoPortal(e: Estado, id: string): RespostaPortal {
  * "6.782,40" → 678240. Devolve NaN para o que não é preço. Ponto seguido de
  * um ou dois dígitos no fim, sem vírgula, é decimal ("1300.50"): no teste de
  * uso de 2026-11-27 ele era lido como milhar e o preço saía cem vezes maior.
+ * Em inglês, "6,782.40" (milhar com vírgula) vale antes da leitura brasileira.
  */
-export function centavosDe(texto: string): number {
+export function centavosDe(texto: string, l: Lingua = "pt"): number {
   /* Espaço no meio ("6 782,40") também é jeito de escrever milhar. */
-  const cru = texto.replace(/\s/g, "").replace(/^R\$/i, "");
+  let cru = texto.replace(/\s/g, "").replace(/^R\$/i, "");
+  if (l === "en" && /^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(cru)) cru = cru.replace(/,/g, "");
   const limpo = /^\d+\.\d{1,2}$/.test(cru) ? cru : cru.replace(/\./g, "").replace(",", ".");
   return /^\d+(\.\d{1,2})?$/.test(limpo) ? Math.round(Number(limpo) * 100) : Number.NaN;
 }

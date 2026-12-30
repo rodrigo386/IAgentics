@@ -1,5 +1,5 @@
 #!/bin/bash
-# E2E completo em 4 grupos paralelos, contra um servidor só. Uso: e2e-paralelo.sh <pasta-de-logs>
+# E2E completo em 5 grupos paralelos, contra um servidor só. Uso: e2e-paralelo.sh <pasta-de-logs>
 # Grupo 1: specs que gravam no banco, em fila (dividem o mesmo Postgres local).
 set -u
 T=${1:?diga a pasta dos logs}; mkdir -p "$T"
@@ -22,14 +22,15 @@ for _ in $(seq 120); do curl -sf -o /dev/null localhost:3000 && curl -sf -o /dev
 
 G1="e2e/admin.spec.ts e2e/analytics.spec.ts e2e/assinatura.spec.ts e2e/bolsas.spec.ts e2e/cursos.spec.ts e2e/reforma.spec.ts e2e/sorteio.spec.ts e2e/voucher.spec.ts"
 G4="e2e/nexo-demo.spec.ts"
+G5="e2e/nexo-demo-ingles.spec.ts"
 G2=""; G3=""; i=0
 for f in e2e/*.spec.ts; do
-  case " $G1 $G4 " in *" $f "*) continue;; esac
+  case " $G1 $G4 $G5 " in *" $f "*) continue;; esac
   if [ $((i % 2)) = 0 ]; then G2="$G2 $f"; else G3="$G3 $f"; fi; i=$((i + 1))
 done
 PIDS=""
 roda() { n=$1; shift; npx playwright test "$@" --reporter=line --output="$T/pw$n" > "$T/g$n.log" 2>&1 & PIDS="$PIDS $!"; }
-roda 1 $G1; roda 2 $G2; roda 3 $G3; roda 4 $G4
+roda 1 $G1; roda 2 $G2; roda 3 $G3; roda 4 $G4; roda 5 $G5
 FALHOU=0; n=0
 for p in $PIDS; do
   n=$((n + 1)); wait "$p"; c=$?; [ $c = 0 ] || FALHOU=1

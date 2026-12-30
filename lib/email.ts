@@ -1,5 +1,7 @@
 import "server-only";
 import { site, diagnose, bolsas, reforma, sorteio, PRECO_FUNDADOR, nexoDemo as nexoDemoTextos } from "@/lib/content";
+import type { Lingua } from "@/lib/i18n";
+import { textosDemo } from "@/lib/nexo-demo/lingua";
 import { calcular, pct, reais, type Cenario } from "@/lib/reforma";
 import { chave, decimal, maiorSalto, nivel, resumir, type EnvioValido } from "@/lib/diagnose";
 
@@ -81,8 +83,8 @@ function marcas(): string {
 }
 
 /** `comMarcas: false` tira a faixa IAgentics + Pecege + Solution (e-mail que não fala da plataforma). */
-function moldura(conteudo: string, comMarcas = true): string {
-  return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#131723">
+function moldura(conteudo: string, comMarcas = true, lingua: Lingua = "pt"): string {
+  return `<!doctype html><html lang="${lingua === "en" ? "en" : "pt-BR"}"><body style="margin:0;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#131723">
 <div style="max-width:560px;margin:0 auto;padding:32px 20px">
 <div style="background:#ffffff;border-radius:12px;padding:32px 28px">
 ${comMarcas ? marcas() : `<p style="margin:0 0 24px;font-size:20px;font-weight:bold;letter-spacing:-0.02em;color:#131723">IAgentics</p>`}
@@ -484,10 +486,9 @@ export function emailSorteio(nome: string, numero: string) {
 }
 
 /** Acesso ao Nexo Demo (2026-11-27), ao próprio cadastrado: o link traz o token, para voltar quando quiser. */
-export function emailNexoDemo(nome: string, url: string) {
-  const ola = nexoDemoTextos.email.ola(nome.trim().split(/\s+/)[0]);
-  const t = nexoDemoTextos.email;
-  const f = nexoDemoTextos.fecho;
+export function emailNexoDemo(nome: string, url: string, lingua: Lingua = "pt") {
+  const { email: t, fecho: f } = textosDemo(lingua);
+  const ola = t.ola(nome.trim().split(/\s+/)[0]);
   const e = escapeHtml;
   const paragrafo = (conteudo: string) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3c4250">${conteudo}</p>`;
   return {
@@ -500,6 +501,7 @@ export function emailNexoDemo(nome: string, url: string) {
         paragrafo(e(t.volta)) +
         paragrafo(`${e(t.conversa)} <a href="${e(f.whatsappHref)}" style="color:#7607e8;text-decoration:underline">${e(f.whatsapp)}</a>`),
       false,
+      lingua,
     ),
   };
 }

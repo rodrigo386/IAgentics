@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { diagnose } from "@/lib/content";
-import { emailBoasVindas, emailDiagnose, emailInscricaoBolsa, emailResultadoBolsa, emailVoucherBolsa, RESPONDER_ASSINATURA } from "./email";
+import { emailBoasVindas, emailDiagnose, emailInscricaoBolsa, emailNexoDemo, emailResultadoBolsa, emailVoucherBolsa, RESPONDER_ASSINATURA } from "./email";
 
 /* E-mail de boas-vindas de quem pagou a assinatura (2026-10-16). O prazo de
    24 horas úteis é a promessa que o Rodrigo pediu; se mudar, muda aqui, no
@@ -108,5 +108,20 @@ describe("emailVoucherBolsa", () => {
   it("o bolsista ouve que a bolsa terminou; o não selecionado, que é o voucher prometido", () => {
     expect(emailVoucherBolsa("Ana", { url, validoAte: "x", bolsista: true }).texto).toContain("bolsa no Desafio Prova Real terminou");
     expect(emailVoucherBolsa("Ana", { url, validoAte: "x", bolsista: false }).texto).toContain("voucher exclusivo");
+  });
+});
+
+/* O acesso ao Nexo Demo sai no idioma da página do cadastro (2026-12-30). */
+describe("emailNexoDemo", () => {
+  it("em inglês não sobra português; sem idioma, continua em português", () => {
+    const en = emailNexoDemo("Ana Souza", "https://iagentics.com.br/en/nexo/demo?acesso=x", "en");
+    expect(en.assunto).toBe("Your access to the Nexo Demo");
+    expect(en.html).toContain('<html lang="en">');
+    expect(en.html).toContain('href="https://iagentics.com.br/en/nexo/demo?acesso=x"');
+    expect(en.texto).toMatch(/^Hello, Ana\./);
+    expect(en.texto + en.html).not.toMatch(/[ãõçáéíóúâêô]|Olá/);
+    const pt = emailNexoDemo("Ana Souza", "https://iagentics.com.br/nexo/demo?acesso=x");
+    expect(pt.html).toContain('<html lang="pt-BR">');
+    expect(pt.texto).toMatch(/^Olá, Ana\./);
   });
 });

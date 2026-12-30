@@ -5,12 +5,13 @@ import { ArrowRight } from "@phosphor-icons/react";
 import { NumeroVivo } from "@/components/ui/NumeroVivo";
 import { useDesliza } from "@/lib/movimento";
 import { SEMENTES } from "@/lib/nexo-demo/dados";
-import { nexoDemo as t } from "@/lib/nexo-demo/textos";
+import type { nexoDemo } from "@/lib/nexo-demo/textos";
 import { pendentesDoAgente } from "@/lib/nexo-demo/agentes";
-import { NUMERO, codigoRfq, cotacoes, estadoDaSemente, estimadoCentavos, faseDe, itemDoCatalogo, milhoes, reais, semAcento, statusDaRfq, type Estado, type StatusRfq } from "@/lib/nexo-demo/regras";
+import { NUMERO, codigoRfq, cotacoes, estadoDaSemente, estimadoCentavos, faseDe, itemDoCatalogo, semAcento, statusDaRfq, type Estado, type StatusRfq } from "@/lib/nexo-demo/regras";
 import { DetalheRfq, type Rfq } from "./DetalheRfq";
 import { ComprasDoAgente } from "./TelaAgente";
 import { Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, campo, cartao, destaque, rotulo, type PropsTela } from "./pecas";
+import { useDemo } from "./useDemo";
 
 /**
  * Cotações do Nexo Demo (2026-11-27; funil, chips de atenção, próxima ação e
@@ -18,18 +19,17 @@ import { Selo, TOM_URGENCIA, TituloTela, Vazio, botao, botaoLinha, campo, cartao
  * uma operação que já existe (`SEMENTES`, mais a da pessoa), nas visões
  * Lista, Cartões e Kanban. O detalhe abre em janela (DetalheRfq).
  */
-const c = t.cotacoes;
 
 /** Todas as cotações na tela: a da pessoa (quando a RC já foi aprovada) na frente das da operação. */
-export function todasAsRfqs(e: Estado, nome: string, hoje: Date): Rfq[] {
+export function todasAsRfqs(e: Estado, nome: string, hoje: Date, voce: string): Rfq[] {
   const outras: Rfq[] = SEMENTES.map((s) => ({ numero: s.numero, e: estadoDaSemente(s, hoje), solicitante: s.solicitante, comprador: s.comprador, diasAberto: s.diasAberto, sua: false }));
-  return e.rc && e.rcAprovada ? [{ numero: NUMERO, e, solicitante: nome, comprador: c.voce, diasAberto: 0, sua: true }, ...outras] : outras;
+  return e.rc && e.rcAprovada ? [{ numero: NUMERO, e, solicitante: nome, comprador: voce, diasAberto: 0, sua: true }, ...outras] : outras;
 }
 
 const COLUNAS: StatusRfq[][] = [["setup"], ["convites", "aguardando"], ["propostas"], ["aprovacao"], ["concluida"]];
 
 /** As etapas do funil: "andamento" é tudo o que ainda não virou ordem de compra. */
-type Etapa = keyof typeof c.funil;
+type Etapa = keyof typeof nexoDemo.cotacoes.funil;
 const etapaDaRfq = (r: Rfq): Exclude<Etapa, "andamento"> => {
   const st = statusDaRfq(r.e);
   return st === "convites" ? "aguardando" : st;
@@ -38,13 +38,13 @@ const COR: Record<Etapa, string> = { andamento: "#1238f5", setup: "#767c8c", agu
 const ANDOU: Record<Exclude<Etapa, "andamento">, number> = { setup: 1, aguardando: 2, propostas: 3, aprovacao: 4, concluida: 5 };
 const estimado = (r: Rfq) => estimadoCentavos(r.e.rc!);
 const semResposta = (r: Rfq) => r.e.convitesEnviados && cotacoes(r.e).length === 0;
-const CHIPS: Record<keyof typeof c.chips, (r: Rfq) => boolean> = {
+const CHIPS: Record<keyof typeof nexoDemo.cotacoes.chips, (r: Rfq) => boolean> = {
   criticas: (r) => r.e.rc!.urgencia === "Crítica" && !r.e.ocGerada,
   atrasadas: (r) => r.diasAberto > 10 && !r.e.ocGerada,
   semResposta,
   analisar: (r) => statusDaRfq(r.e) === "propostas",
 };
-const ORDEM: Record<keyof typeof c.ordens, (a: Rfq, b: Rfq) => number> = {
+const ORDEM: Record<keyof typeof nexoDemo.cotacoes.ordens, (a: Rfq, b: Rfq) => number> = {
   antigas: (a, b) => b.diasAberto - a.diasAberto,
   recentes: (a, b) => a.diasAberto - b.diasAberto,
   valor: (a, b) => estimado(b) - estimado(a),
@@ -63,6 +63,8 @@ function Tracos({ r }: { r: Rfq }) {
 }
 
 export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agente, verAgente }: PropsTela & { aberta: string | null; abrir: (numero: string | null) => void; agente: boolean; verAgente: (v: boolean) => void }) {
+  const { t, reais, milhoes, nomeItem, dado } = useDemo();
+  const c = t.cotacoes;
   const [visao, setVisao] = useState<keyof typeof c.visoes>("lista");
   const [busca, setBusca] = useState("");
   const [etapa, setEtapa] = useState<Etapa>("andamento");
@@ -70,7 +72,7 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
   const [ordem, setOrdem] = useState<keyof typeof c.ordens>("antigas");
   const [comprador, setComprador] = useState("");
   const [categoria, setCategoria] = useState("");
-  const sementes = useMemo(() => todasAsRfqs({ rc: null } as Estado, nome, hoje), [nome, hoje]);
+  const sementes = useMemo(() => todasAsRfqs({ rc: null } as Estado, nome, hoje, c.voce), [nome, hoje, c.voce]);
   const rfqs: Rfq[] = e.rc && e.rcAprovada ? [{ numero: NUMERO, e, solicitante: nome, comprador: c.voce, diasAberto: 0, sua: true }, ...sementes] : sementes;
   const categoriasDe = (r: Rfq) => r.e.rc!.itens.map((l) => itemDoCatalogo(l.item)!.categoria);
   const naEtapa = (r: Rfq, x: Etapa) => (x === "andamento" ? !r.e.ocGerada : etapaDaRfq(r) === x);
@@ -83,7 +85,7 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
         (!chip || CHIPS[chip](r)) &&
         (!comprador || r.comprador === comprador) &&
         (!categoria || categoriasDe(r).includes(categoria)) &&
-        (n === "" || semAcento([codigoRfq(r.numero), r.solicitante, ...r.e.rc!.itens.map((l) => itemDoCatalogo(l.item)!.nome)].join(" ")).includes(n)),
+        (n === "" || semAcento([codigoRfq(r.numero), r.solicitante, ...r.e.rc!.itens.map((l) => nomeItem(l.item))].join(" ")).includes(n)),
     )
     /* A da pessoa vem sempre na frente: é a que o guia manda abrir. */
     .sort((a, b) => Number(b.sua) - Number(a.sua) || ORDEM[ordem](a, b));
@@ -105,10 +107,10 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
     );
   };
   const dias = (r: Rfq) => <Selo tom={r.diasAberto > 10 ? "vermelho" : "neutro"}>{c.diasAberto(r.diasAberto)}</Selo>;
-  const urgencia = (r: Rfq) => <Selo tom={TOM_URGENCIA[r.e.rc!.urgencia]}>{r.e.rc!.urgencia}</Selo>;
+  const urgencia = (r: Rfq) => <Selo tom={TOM_URGENCIA[r.e.rc!.urgencia]}>{dado(r.e.rc!.urgencia)}</Selo>;
   const titulo = (r: Rfq) => (
     <h3 className="text-sm font-semibold text-fg">
-      {itemDoCatalogo(r.e.rc!.itens[0].item)!.nome}
+      {nomeItem(r.e.rc!.itens[0].item)}
       {r.e.rc!.itens.length > 1 ? <span className="font-normal text-fg-muted"> {c.maisItens(r.e.rc!.itens.length - 1)}</span> : null}
     </h3>
   );
@@ -229,7 +231,9 @@ export function TelaCotacoes({ e, despachar, ir, nome, hoje, aberta, abrir, agen
             <select value={categoria} onChange={(ev) => setCategoria(ev.target.value)} aria-label={c.todasCategorias} className={`${campo} flex-1 basis-40 sm:max-w-52`}>
               <option value="">{c.todasCategorias}</option>
               {[...new Set(rfqs.flatMap(categoriasDe))].map((x) => (
-                <option key={x}>{x}</option>
+                <option key={x} value={x}>
+                  {dado(x)}
+                </option>
               ))}
             </select>
             <select value={ordem} onChange={(ev) => setOrdem(ev.target.value as keyof typeof c.ordens)} aria-label={c.ordemRotulo} className={`${campo} flex-1 basis-40 sm:max-w-52`}>
