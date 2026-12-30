@@ -115,6 +115,9 @@ Os critérios mais comuns em Compras:
 - **Risco do fornecedor**: saúde financeira, dependência de um só cliente,
   conformidade.
 
+Se a RFP é para contratar um sistema, os critérios mudam: veja
+[como escolher uma plataforma de compras](/artigos/como-escolher-plataforma-de-compras).
+
 Para cada critério, escreva o que vale nota alta e o que vale nota baixa. "Nota
 de 0 a 10 para capacidade técnica" deixa a avaliação na mão de quem avalia;
 "10 para quem atende todos os itens do escopo com equipe própria, 5 para quem

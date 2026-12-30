@@ -225,3 +225,14 @@ Um por dia, pelo `scripts/publicar-agendado.sh` (ver CLAUDE.md):
 12/10 TCO · 13/10 homologação · 14/10 RFP · 15/10 lead time.
 Para mudar a ordem, troque os `publicarEm`; para tirar um da fila, volte o
 status para `rascunho`.
+
+### `como-escolher-plataforma-de-compras` (escrito em 2026-12-30)
+
+Guia de critérios pedido na análise do Jesse (item 16), escrito por mim. Sem
+marcas de concorrentes, por regra do site, e com a declaração de que a IAgentics
+vende uma plataforma. As duas fontes foram abertas antes de citar: o resumo de
+McCue e Roman (2012), no registro do DOI, e o guia da Open Contracting
+Partnership. A tabela de notas é fictícia, está rotulada, e as contas fecham.
+
+O critério 7 pergunta se o sistema compara propostas depois do crédito de IBS e
+CBS. O Nexo ainda não faz essa conta: quando passar a fazer, o texto pode dizer.

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { NexoDemo } from "@/components/sections/nexo-demo/NexoDemo";
 import { rotaEm, type Lingua } from "@/lib/i18n";
 import { textosDemo } from "@/lib/nexo-demo/lingua";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
-import { alternatesDe, ogDaPagina } from "@/lib/seo";
+import { alternatesDe, calculadoraJsonLd, ogDaPagina, trilhaJsonLd } from "@/lib/seo";
 import { definirLingua } from "@/lib/textos";
 
 /**
@@ -33,5 +34,13 @@ export function metadataNexoDemo(lingua: Lingua): Metadata {
 
 export function PaginaNexoDemo({ lingua }: { lingua: Lingua }) {
   definirLingua(lingua);
-  return <NexoDemo nav={<Nav />} rodape={<Footer />} />;
+  const { meta, entrada } = textosDemo(lingua);
+  const pagina = { nome: entrada.eyebrow, caminho: rotaEm(lingua, ROTA_NEXO_DEMO) };
+  return (
+    <>
+      <JsonLd dados={trilhaJsonLd([pagina], lingua)} />
+      <JsonLd dados={calculadoraJsonLd({ ...pagina, descricao: meta.descricao }, lingua)} />
+      <NexoDemo nav={<Nav />} rodape={<Footer />} />
+    </>
+  );
 }

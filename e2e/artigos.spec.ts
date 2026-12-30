@@ -21,7 +21,7 @@ test("a listagem abre, está no menu e leva ao artigo", async ({ page }) => {
   const categorias = page.locator("main").getByRole("heading", { level: 2 });
   await expect(categorias).toHaveText(["Sourcing e cotação", "Reforma Tributária", "Spend e tail spend", "IA e agentes em Compras", "ROI e business case", "IA nos negócios", "Dados e indicadores", "Gestão e estratégia"]);
   const titulos = page.getByRole("heading", { level: 3 });
-  await expect(titulos.first()).toContainText("Negociação com fornecedores");
+  await expect(titulos.first()).toContainText("Como escolher uma plataforma de compras");
 
   const primeiro = page.getByRole("link", { name: /ROI de IA em Compras/ });
   await primeiro.click();
@@ -122,7 +122,9 @@ test("o artigo traz Article com autor e dateModified, e a trilha de navegação"
   const artigo = blocos.find((b) => b["@type"] === "Article");
   expect(artigo.author).toEqual({ "@type": "Person", name: "Rodrigo Costa" });
   expect(artigo.dateModified >= artigo.datePublished).toBe(true);
-  expect(artigo.image).toMatch(/opengraph-image/);
+  // Imagem própria do artigo (2026-12-30), a mesma no cartão de compartilhamento e no JSON-LD.
+  expect(artigo.image).toMatch(/\/og\/artigo-tail-spend-guia-em-portugues\.jpg\?v=/);
+  expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toBe(artigo.image);
   const trilha = blocos.find((b) => b["@type"] === "BreadcrumbList");
   expect(trilha.itemListElement.map((i: { name: string }) => i.name)).toEqual(["Início", "Artigos", "Tail spend: o guia em português"]);
 });

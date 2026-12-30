@@ -3,8 +3,10 @@ import { ArrowDown } from "@phosphor-icons/react/dist/ssr";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Diagnose } from "@/components/sections/diagnose/Diagnose";
-import { diagnose } from "@/lib/content";
-import { ogDaPagina } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { diagnose, ferramentas } from "@/lib/content";
+import { BASE_FERRAMENTAS } from "@/lib/ferramentas/rotas";
+import { calculadoraJsonLd, ogDaPagina, trilhaJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: diagnose.meta.titulo,
@@ -24,8 +26,11 @@ export const metadata: Metadata = {
  */
 export default function Page() {
   const { capa } = diagnose;
+  const pagina = { nome: ferramentas.indice.itens.find((i) => i.id === "diagnose")!.titulo, caminho: "/diagnose-compras" };
   return (
     <>
+      <JsonLd dados={trilhaJsonLd([{ nome: ferramentas.comum.todas, caminho: BASE_FERRAMENTAS }, pagina])} />
+      <JsonLd dados={calculadoraJsonLd({ ...pagina, descricao: diagnose.meta.descricao })} />
       <Nav />
       <main id="conteudo" className="pt-16">
         <section className="border-b border-line py-20 sm:py-24">

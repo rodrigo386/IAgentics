@@ -10,7 +10,9 @@ produto: "nexo"
 status: "publicado"
 faq:
   - pergunta: "O que é saving em compras?"
-    resposta: "Saving em compras é a redução de custo obtida por uma ação de Compras, medida contra um preço de referência (o baseline) e multiplicada pelo volume efetivamente comprado. Saving que o CFO reconhece é o que aparece como custo menor no resultado do período."
+    resposta: "Saving significa economia, em inglês. Em compras, é a redução de custo obtida por uma ação de Compras, medida contra um preço de referência (o baseline) e multiplicada pelo volume efetivamente comprado. Saving que o CFO reconhece é o que aparece como custo menor no resultado do período."
+  - pergunta: "O que é saving financeiro?"
+    resposta: "É o saving que o financeiro reconhece: reduz o gasto em relação ao que a empresa já pagava e aparece como custo menor no resultado. Algumas empresas usam o mesmo nome para o ganho de caixa com prazo de pagamento maior, que não muda o custo. Vale escrever a definição antes de reportar o número."
   - pergunta: "Qual a diferença entre saving e cost avoidance?"
     resposta: "Saving reduz o custo em relação ao que a empresa já pagava. Cost avoidance evita um aumento que ainda não tinha acontecido, como um reajuste pedido pelo fornecedor e recusado em parte. Os dois têm valor, mas só o saving baixa o custo contra o período anterior, e por isso eles entram no relatório em linhas separadas."
   - pergunta: "Qual baseline usar para calcular saving?"
@@ -30,7 +32,8 @@ faq:
 ---
 
 **Saving em compras é a redução de custo obtida em relação a uma referência
-(baseline), como o último preço pago.** Fórmula básica: saving = (preço de
+(baseline), como o último preço pago.** A palavra vem do inglês e significa
+economia. Fórmula básica: saving = (preço de
 referência − preço negociado) × quantidade. Só é saving realizado quando o
 desconto aparece no resultado financeiro.
 
@@ -121,6 +124,28 @@ diferente:
   período, como prazo de pagamento maior ou horas do time liberadas.
 - **Custo evitado (cost avoidance):** um aumento que deixou de acontecer,
   inteiro ou em parte. Muitas empresas o tratam como um tipo de soft saving.
+
+A mesma negociação pode gerar os três. A tabela mostra o que separa um do outro:
+
+| Tipo | Exemplo | O custo caiu contra o período anterior? | Onde entra no relatório |
+|---|---|---|---|
+| Hard saving | Item que custava R$ 10,00 passa a custar R$ 9,20 | Sim | Resultado |
+| Soft saving | Pagamento passa de 30 para 60 dias, ao mesmo preço | Não, o ganho é de caixa | Linha própria |
+| Custo evitado | Reajuste pedido de 12% fecha em 4% | Não, o custo subiu 4% | Linha própria |
+
+### O que é saving financeiro
+
+**Saving financeiro** é o nome que se dá ao saving que o financeiro reconhece: o
+hard saving medido com o volume comprado e conferido pela controladoria. Na
+fórmula, é a mesma conta, com os pedidos e as notas do período no lugar da
+previsão.
+
+O termo também aparece com outro sentido, o de ganho de caixa, como um prazo de
+pagamento maior. Esse ganho interessa ao CFO, mas não reduz o custo do item. Se a
+sua empresa usa a expressão, escreva qual dos dois sentidos vale, para que
+Compras e Financeiro não somem coisas diferentes na mesma linha.
+
+### Hard saving e custo evitado em linhas separadas
 
 A separação que mais pesa na conversa com o CFO é entre o hard saving e o custo
 evitado. **Saving** reduz o custo em relação ao que já se pagava. **Cost avoidance** evita

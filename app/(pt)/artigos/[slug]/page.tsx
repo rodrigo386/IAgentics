@@ -42,7 +42,7 @@ export async function generateMetadata({
     description: artigo.descricao,
     alternates: { canonical: `/artigos/${artigo.slug}` },
     openGraph: ogDoArtigo(
-      `/artigos/${artigo.slug}`,
+      artigo,
       artigo.tituloSeo ?? `${artigo.titulo} · IAgentics`,
       artigo.descricao,
       artigo.data,

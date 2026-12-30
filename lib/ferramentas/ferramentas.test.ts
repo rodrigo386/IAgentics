@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { numeroBr } from "@/lib/numero";
+import { aliquotasDoAno } from "@/lib/reforma";
 import { acharColunas, analisar, chaveFornecedor, lerLinhas, lerTabela } from "./gasto";
 import { calcularIcms, entradaValida } from "./icms";
 import { RFQ_VAZIO, dataBr, montarRfq, validarRfq } from "./rfq";
@@ -112,6 +113,13 @@ describe("ICMS com IBS e CBS na base", () => {
     expect(r.cbs).toBe(87);
     expect(r.ibs).toBe(1);
     expect(r.totalCom - r.totalSem).toBeCloseTo(r.diferenca, 2);
+  });
+  it("o exemplo da FAQ é o que a calculadora dá em 2027", () => {
+    const { cbs, ibs } = aliquotasDoAno(2027);
+    const r = calcularIcms({ valor: 1000, icms: 18, cbs, ibs });
+    const { resposta } = ferramentas.icms.faq.itens.find((i) => i.pergunta.startsWith("Como fica um exemplo"))!;
+    for (const n of [r.icmsSem, 1000 + r.icmsSem, r.icmsCom, r.diferenca]) expect(resposta).toContain(n.toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+    expect(resposta).toContain(`CBS de ${cbs.toLocaleString("pt-BR")}% e o IBS de ${ibs.toLocaleString("pt-BR")}%`);
   });
   it("sem IBS e CBS as duas regras coincidem", () => {
     const r = calcularIcms({ valor: 500, icms: 12, cbs: 0, ibs: 0 });

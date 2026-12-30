@@ -1,6 +1,7 @@
 import { ROTAS_EN, type Lingua, type RotaComIngles } from "@/lib/i18n";
 import { site, contact, privacidade } from "@/lib/content";
 import { site as siteEn } from "@/lib/content-en/geral";
+import { caminhoDaImagem, imagemDoArtigo, IMAGENS_DE_PAGINA, type ImagemDePagina } from "@/lib/og/imagens";
 
 /**
  * Dados estruturados (JSON-LD) e o inventário de rotas do sitemap.
@@ -64,8 +65,9 @@ export function ogDaPagina(caminho: string, title: string, description: string, 
     locale: lingua === "en" ? "en_US" : "pt_BR",
     type: "website" as const,
     /* Declarada aqui (2026-11-24): o openGraph da página substitui o do
-       layout inteiro, e só a home ganhava a imagem pela convenção de arquivo. */
-    images: [imagemOg(lingua)],
+       layout inteiro, e só a home ganhava a imagem pela convenção de arquivo.
+       Desde 2026-12-30, cada página da lista de lib/og/imagens.ts tem a sua. */
+    images: [IMAGENS_DE_PAGINA[caminho] ? imagemPropria(IMAGENS_DE_PAGINA[caminho]) : imagemOg(lingua)],
   };
 }
 
@@ -88,17 +90,22 @@ export function imagemOg(lingua: Lingua = "pt") {
     : IMAGEM_OG_COMPLETA;
 }
 
-export function ogDoArtigo(caminho: string, title: string, description: string, dataISO: string, modificadoISO?: string) {
+/** A imagem de uma página ou artigo com desenho próprio (lib/og). */
+function imagemPropria(i: ImagemDePagina) {
+  return { url: `${site.url}${caminhoDaImagem(i)}`, width: 1200, height: 630, alt: `${i.titulo} · ${site.name}` };
+}
+
+export function ogDoArtigo(artigo: { slug: string; titulo: string; categoria: string }, title: string, description: string, dataISO: string, modificadoISO?: string) {
   return {
     title,
     description,
-    url: absoluta(caminho),
+    url: absoluta(`/artigos/${artigo.slug}`),
     siteName: site.name,
     locale: "pt_BR",
     type: "article" as const,
     publishedTime: dataISO,
     modifiedTime: modificadoISO ?? dataISO,
-    images: [{ url: IMAGEM_OG, width: 1200, height: 630 }],
+    images: [imagemPropria(imagemDoArtigo(artigo))],
   };
 }
 
@@ -117,6 +124,7 @@ export function artigoJsonLd(artigo: {
   data: string;
   atualizado: string;
   autor: string;
+  categoria: string;
 }) {
   const url = absoluta(`/artigos/${artigo.slug}`);
   return {
@@ -127,7 +135,7 @@ export function artigoJsonLd(artigo: {
     datePublished: artigo.data,
     /* Último commit no .md (lib/datas-git.ts), nunca antes da publicação. */
     dateModified: artigo.atualizado,
-    image: IMAGEM_OG,
+    image: imagemPropria(imagemDoArtigo(artigo)).url,
     /* Pessoa, não organização (Prompt 3 de SEO, 2026-10-09, decisão do
        Rodrigo: "Rodrigo Costa" em todos). Sem `url`: o LinkedIn pessoal dele
        não está no código — quando estiver, entra aqui. */
@@ -317,9 +325,10 @@ export function nexoServicoJsonLd(t: { titulo: string; descricao: string; nome?:
 /**
  * A calculadora da Reforma Tributária (2026-11-27): WebApplication gratuita,
  * para o buscador e as IAs entenderem a página como ferramenta. O FAQPage
- * continua saindo do mesmo `reforma.faq` que a página mostra.
+ * continua saindo do mesmo `reforma.faq` que a página mostra. Vale também para
+ * a Nexo Demo e a Diagnose (2026-12-30), que abrem no navegador, de graça.
  */
-export function calculadoraJsonLd(t: { nome: string; descricao: string; caminho: string }) {
+export function calculadoraJsonLd(t: { nome: string; descricao: string; caminho: string }, lingua: Lingua = "pt") {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -327,9 +336,9 @@ export function calculadoraJsonLd(t: { nome: string; descricao: string; caminho:
     description: t.descricao,
     url: absoluta(t.caminho),
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Qualquer, no navegador",
-    browserRequirements: "Requer JavaScript",
-    inLanguage: "pt-BR",
+    operatingSystem: lingua === "en" ? "Any, in the browser" : "Qualquer, no navegador",
+    browserRequirements: lingua === "en" ? "Requires JavaScript" : "Requer JavaScript",
+    inLanguage: lingua === "en" ? "en" : "pt-BR",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
     provider: { "@type": "Organization", "@id": ORGANIZACAO_ID, name: site.name, url: site.url },

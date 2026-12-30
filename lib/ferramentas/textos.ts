@@ -148,11 +148,11 @@ export const ferramentas = {
 
   icms: {
     meta: {
-      titulo: "ICMS com IBS e CBS na base: calculadora | IAgentics",
+      titulo: "IBS e CBS na base de cálculo do ICMS: calculadora",
       descricao: "Veja quanto o ICMS de uma compra muda quando IBS e CBS entram na base de cálculo, com a alíquota de ICMS e o ano da transição à sua escolha. Grátis.",
     },
     kicker: "Reforma Tributária",
-    titulo: "O ICMS muda quando IBS e CBS entram na base.",
+    titulo: "IBS e CBS na base de cálculo do ICMS: quanto muda na compra.",
     leituras: {
       titulo: "Para aprofundar",
       itens: [
@@ -205,7 +205,10 @@ export const ferramentas = {
       texto: "Se IBS e CBS integram a base do ICMS a partir de 2027 é um tema em discussão entre fiscos estaduais, contribuintes e tribunais, e a resposta pode variar com o estado e com a decisão que a empresa tenha. A calculadora não escolhe lado: mostra as duas contas. Confirme a regra da sua operação com a contabilidade ou a consultoria tributária antes de decidir preço.",
     },
     /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que a
-       própria ferramenta já diz na tela. O mesmo array alimenta o FAQPage. */
+       própria ferramenta já diz na tela. O mesmo array alimenta o FAQPage. O exemplo
+       e a pergunta sobre a base do IBS vieram das buscas do Search Console em
+       2026-12-30: o exemplo é conferido em ferramentas.test.ts, e a regra tem a lei
+       no artigo da base de cálculo. */
     faq: {
       titulo: "Perguntas frequentes",
       itens: [
@@ -218,6 +221,16 @@ export const ferramentas = {
           pergunta: "Como a conta é feita?",
           resposta:
             "O ICMS é calculado por dentro: sem a inclusão, ICMS = valor × a ÷ (1 − a), com a a alíquota. IBS e CBS são calculados por fora, cada um como alíquota vezes o valor. Com IBS e CBS na base, o ICMS é multiplicado por (1 + IBS + CBS).",
+        },
+        {
+          pergunta: "Como fica um exemplo com ICMS de 18% em 2027?",
+          resposta:
+            "Em uma mercadoria de R$ 1.000,00, o ICMS por dentro é de R$ 219,51, porque ele faz parte da própria base: 18% de R$ 1.219,51. Com a CBS de 10,4% e o IBS de 0,1% na base, o ICMS passa a R$ 242,56, ou R$ 23,05 a mais.",
+        },
+        {
+          pergunta: "O ICMS entra na base do IBS e da CBS?",
+          resposta:
+            "Não. De 2026 a 2032, o ICMS que incide na operação fica fora da base do IBS e da CBS (LC 214/2025, art. 12, § 2º, V). A discussão desta calculadora é a contrária: se IBS e CBS entram na base do ICMS.",
         },
         {
           pergunta: "IBS e CBS vão mesmo entrar na base do ICMS?",

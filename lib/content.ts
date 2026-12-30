@@ -3071,9 +3071,9 @@ export const bolsas = {
  */
 export const reforma = {
   meta: {
-    titulo: "Calculadora da Reforma Tributária para Compras | IAgentics",
+    titulo: "Calculadora da Reforma Tributária: IBS e CBS em Compras",
     descricao:
-      "Compare cotações de fornecedores do Simples e do regime regular pelo custo líquido de IBS e CBS, de 2027 a 2033. Grátis, com fontes oficiais.",
+      "Simulador gratuito: compare cotações de fornecedores do Simples e do regime regular pelo custo líquido de IBS e CBS, de 2027 a 2033, com fontes oficiais.",
   },
   capa: {
     kicker: "Reforma Tributária · Compras · IBS e CBS",
@@ -3278,6 +3278,13 @@ export const reforma = {
   },
   faqTitulo: "Perguntas frequentes",
   faq: [
+    /* As buscas "como calcular IBS e CBS" e "cálculo IBS e CBS" chegavam à página de ICMS (Search
+       Console, 2026-12-30). Os números são os de lib/reforma.ts; lib/reforma.test.ts confere. */
+    {
+      pergunta: "Como calcular IBS e CBS em uma compra?",
+      resposta:
+        "Multiplique a base pela alíquota de cada um, por fora. Em 2027, com CBS de 10,4% e IBS de 0,1%, uma base de R$ 1.000,00 dá R$ 104,00 de CBS e R$ 1,00 de IBS. Se você só tem o total da nota, a calculadora faz o caminho de volta: em uma nota de R$ 10.000,00 do regime regular, o crédito é de R$ 950,22 e o custo líquido, de R$ 9.049,78.",
+    },
     {
       pergunta: "Fornecedor do Simples vai ficar mais caro com a Reforma Tributária?",
       resposta:
@@ -3358,13 +3365,13 @@ export const reforma = {
 export const consultaNcm = {
   rota: "/consulta-ncm-cclasstrib",
   meta: {
-    titulo: "Consulta de NCM: cClassTrib e redução de IBS e CBS | IAgentics",
+    titulo: "Consulta de cClassTrib por NCM: IBS e CBS | IAgentics",
     descricao:
-      "Digite o NCM ou o nome do produto e veja se ele tem redução de IBS e CBS, o cClassTrib, a condição do anexo da LC 214 e se paga Imposto Seletivo.",
+      "Digite o NCM ou o nome do produto e veja o cClassTrib, a redução de IBS e CBS, a condição do anexo da LC 214 e se paga Imposto Seletivo. Grátis.",
   },
   capa: {
     kicker: "Reforma Tributária · NCM · cClassTrib",
-    titulo: "Consulta de NCM na Reforma Tributária",
+    titulo: "Consulta de cClassTrib por NCM",
     lead: "Veja se o item tem redução de IBS e CBS, qual cClassTrib a nota pode usar, a condição do anexo da LC 214 e se ele paga Imposto Seletivo. Os dados são da tabela da calculadora oficial da Receita Federal.",
     rotulo: "NCM ou nome do produto",
     placeholder: "ex.: 3401.11.90 ou sabão",
@@ -3405,6 +3412,18 @@ export const consultaNcm = {
   },
   faqTitulo: "Perguntas frequentes",
   faq: [
+    /* As buscas que mais mostram esta página são "consulta cClassTrib por NCM" e variações
+       (Search Console, 2026-12-30). */
+    {
+      pergunta: "Como consultar o cClassTrib por NCM?",
+      resposta:
+        "Digite os oito dígitos do NCM, ou o nome do produto, no campo do topo. O resultado mostra cada cClassTrib com tratamento especial ligado àquele NCM, a redução de IBS e CBS e a condição do anexo da LC 214. Se não houver nenhum, a regra geral é o 000001, de tributação integral.",
+    },
+    {
+      pergunta: "Existe uma tabela de cClassTrib por NCM?",
+      resposta:
+        "Não há um código único para cada NCM, porque o cClassTrib depende também da operação e do comprador. O que existe é a ligação entre os produtos dos anexos da LC 214 e as classificações com redução, que está na base da calculadora oficial da Receita. É essa base que a consulta usa.",
+    },
     {
       pergunta: "Como saber se um produto tem redução de IBS e CBS?",
       resposta:
@@ -3636,6 +3655,7 @@ export { nexoDemo } from "./nexo-demo/textos";
 export { comprarTemNexo } from "./comprar-tem-nexo/textos";
 export { ferramentas } from "./ferramentas/textos";
 export { interacao } from "./content-interacao";
+export { imagensOg } from "./content-og";
 
 /**
  * Hero da home no molde da exa.ai (prévia em 2026-12-15, versão de fundo branco
