@@ -25,6 +25,9 @@ O conteúdo público, o código e os dados fictícios das demos não são segred
 | CPF vazando em log | Vai direto ao Asaas, nunca é gravado, e a mensagem de erro é mascarada | `lib/asaas/cliente.ts`, `lib/catalogo/cpf.ts` |
 | Fórmula maliciosa em CSV exportado | Campos que começam com `=`, `+`, `-` ou `@` são neutralizados | `lib/admin/csv.ts` |
 | E-mail real saindo de teste | `RESEND_API_KEY` vazia no e2e | `playwright.config.ts` |
+| Página carregando script, imagem ou moldura de fora | Lista do que o navegador pode carregar (`Content-Security-Policy`), mais HTTPS obrigatório e bloqueio de câmera, microfone e localização | `next.config.mjs`, `e2e/seguranca.spec.ts` |
+| Outro site exibindo o nosso para enganar o visitante | `frame-ancestors` e `X-Frame-Options` | `next.config.mjs` |
+| Medidor de terceiro sem permissão | Google Analytics e Metricool só carregam depois do aceite | `lib/cookies.ts` |
 
 ## Regras
 
@@ -50,6 +53,8 @@ O conteúdo público, o código e os dados fictícios das demos não são segred
 - Rota pública que grava, manda e-mail ou chama serviço pago tem limite por endereço.
 - Na falta de configuração, falhe fechado: recuse e registre o erro.
 - Compare token e senha em tempo constante.
+- Serviço novo no navegador (script, imagem, chamada ou vídeo de outro endereço) entra na lista de `next.config.mjs` e na política de privacidade. Sem isso, o navegador o recusa em silêncio.
+- Todo mês, rode `npm audit --omit=dev`. Correção dentro da mesma versão principal entra com `npm update <pacote>` e a bateria completa. O aviso do `postcss` dentro do `next` pode ficar: ele só lê o nosso CSS, no build.
 
 ## Escolhas de propósito
 

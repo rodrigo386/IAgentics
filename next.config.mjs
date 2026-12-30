@@ -5,9 +5,49 @@
    npm a cada partida, falhava na primeira e só ligava na segunda; com o npm
    fora do ar, não ligava (corrigido em 2026-12-27). */
 
+/* O que cada página pode carregar (2026-12-30). Tudo vem do próprio site; de
+   fora, só o Google Analytics e a Metricool, e só depois do aceite no aviso de
+   cookies. Serviço novo no navegador? O endereço dele entra aqui, senão a
+   página o recusa em silêncio (o e2e/seguranca.spec.ts acusa).
+
+   `'unsafe-inline'` em script fica porque as páginas são estáticas: o Next põe
+   os dados delas em scripts no HTML, e um código por visita (nonce) obrigaria a
+   montar cada página na hora. */
+const dev = process.env.NODE_ENV === "development";
+const GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+const politicaDeConteudo = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: https://tracker.metricool.com ${GOOGLE}`,
+  "font-src 'self'",
+  "media-src 'self'",
+  `connect-src 'self' ${GOOGLE}${dev ? " ws:" : ""}`,
+  "worker-src 'self' blob:",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+const protecoes = [
+  { key: "Content-Security-Policy", value: politicaDeConteudo },
+  /* Só este endereço: sem `includeSubDomains`, porque os outros subdomínios não
+     são deste projeto. */
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  /* O mesmo que `frame-ancestors`, para navegador antigo. */
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   /* Dois layouts raiz desde 2026-11-24 (app/(pt) e app/en, cada um com o seu
      <html lang>). Com mais de um raiz, o app/not-found.tsx não alcança URL
      que não casa com rota nenhuma: quem responde é app/global-not-found.tsx. */
@@ -110,6 +150,7 @@ const nextConfig = {
     ];
 
     return [
+      { source: "/:caminho*", headers: protecoes },
       { source: "/", headers: descoberta },
       { source: "/:caminho((?!_next/|api/)[^.]*)", headers: descoberta },
       {
