@@ -25,6 +25,7 @@ export function linguaAtual(): Lingua {
 
 const PT = {
   ui: pt.ui,
+  cookies: pt.cookies,
   paginas: pt.paginas,
   site: pt.site,
   cta: pt.cta,
@@ -49,6 +50,7 @@ const PT = {
 /* O inglês tem de ter exatamente as mesmas chaves (o tipo confere). */
 const EN: { [K in keyof typeof PT]: (typeof en)[K] } = {
   ui: en.ui,
+  cookies: en.cookies,
   paginas: en.paginas,
   site: en.site,
   cta: en.cta,

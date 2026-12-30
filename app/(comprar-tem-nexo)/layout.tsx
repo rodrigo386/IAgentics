@@ -18,7 +18,7 @@ import "@/components/comprar-tem-nexo/base.css";
  * e só escreve o que uma PESSOA decide: a assinatura.
  *
  * Sem contador de visitas, Analytics nem pixel, porque é prévia. Se a página
- * for promovida, entram aqui <Beacon />, <GoogleAnalytics /> e
+ * for promovida, entram aqui <Beacon />, <AvisoCookies />, <GoogleAnalytics /> e
  * <MetricoolPixel />, como em components/site/Documento.tsx.
  */
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--fonte-nexo" });

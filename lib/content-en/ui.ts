@@ -15,6 +15,16 @@ export const ui: Traducao<typeof pt.ui> = {
   idioma: { rotulo: "PT", nome: "Ler esta página em português", lingua: "pt-BR" },
 };
 
+export const cookies: Traducao<typeof pt.cookies> = {
+  titulo: "Cookie notice",
+  texto: "May we use Google Analytics and Metricool cookies to measure visits? If you decline, the website works just the same.",
+  atual: { aceitou: "You currently accept.", recusou: "You currently decline." },
+  politica: "Privacy Policy",
+  aceitar: "Accept",
+  recusar: "Decline",
+  rever: "Cookie preferences",
+};
+
 export const paginas: Traducao<typeof pt.paginas> = {
   nexo: {
     titulo: "Nexo: AI agents for Procurement and spend management",

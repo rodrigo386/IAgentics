@@ -6,7 +6,13 @@ export default defineConfig({
   // (ex.: admin-conteudo publica/despublica um curso enquanto painel conta
   // cards). Um worker = determinístico.
   workers: 1,
-  use: { baseURL: "http://localhost:3000", channel: "chrome" },
+  /* O aviso de cookies já respondido (2026-12-30): sem isto ele apareceria em
+     todo teste. O e2e/cookies.spec.ts começa sem escolha. */
+  use: {
+    baseURL: "http://localhost:3000",
+    channel: "chrome",
+    storageState: { cookies: [], origins: [{ origin: "http://localhost:3000", localStorage: [{ name: "iagentics:cookies", value: "recusou" }] }] },
+  },
   /* Dois servidores: o Asaas falso e o site. ASAAS_URL_BASE vai só no env do
      `next start` que o Playwright sobe — o .env.local não a define, e o
      cliente do Asaas não tem valor padrão, então um servidor subido à mão sem

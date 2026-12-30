@@ -119,12 +119,12 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "Google Analytics",
           texto:
-            "We use Google Analytics on public pages to understand how the website is used. It sets cookies in your browser and processes data under Google's policy.",
+            "If you accept in the cookie notice, we use Google Analytics on public pages to understand how the website is used. It sets cookies in your browser and processes data under Google's policy.",
         },
         {
           termo: "Metricool",
           texto:
-            "Public pages load an invisible image from Metricool, which we use to measure where visits come from and match them with our social media. When the image loads, your browser sends Metricool technical data about the visit, such as IP address, browser and the page you came from, processed under Metricool's policy.",
+            "If you accept in the cookie notice, public pages load an invisible image from Metricool, which we use to measure where visits come from and match them with our social media. When the image loads, your browser sends Metricool technical data about the visit, such as IP address, browser and the page you came from, processed under Metricool's policy.",
         },
       ],
     },
@@ -175,7 +175,8 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
     {
       titulo: "Cookies",
       paragrafos: [
-        "On public pages, Google Analytics sets cookies, and Metricool, whose measurement image is loaded from its own domain, may set its own. There is no login area and therefore no session cookie. You can block cookies in your browser settings without any loss in using the website.",
+        "On your first visit, a notice asks whether you accept measurement cookies. Only after you accept do public pages load Google Analytics, which sets cookies, and Metricool, whose measurement image comes from its own domain and may set its own. If you decline or do not answer, neither is loaded, and the website works just the same.",
+        "Your choice is stored only in your browser. To change it, use \"Cookie preferences\" in the footer: when you decline, we delete the Google Analytics cookies left by this website. There is no login area and therefore no session cookie.",
       ],
       itens: [],
     },

@@ -157,12 +157,12 @@ export const privacidade = {
         {
           termo: "Google Analytics",
           texto:
-            "Usamos o Google Analytics nas páginas públicas para entender o uso do site. Ele grava cookies no seu navegador e trata dados conforme a política do Google.",
+            "Se você aceitar no aviso de cookies, usamos o Google Analytics nas páginas públicas para entender o uso do site. Ele grava cookies no seu navegador e trata dados conforme a política do Google.",
         },
         {
           termo: "Metricool",
           texto:
-            "As páginas públicas carregam uma imagem invisível da Metricool, que usamos para medir de onde vêm as visitas e cruzar com as nossas redes sociais. Ao carregar a imagem, o seu navegador envia à Metricool dados técnicos da visita, como endereço IP, navegador e a página de onde você veio, tratados conforme a política da Metricool.",
+            "Se você aceitar no aviso de cookies, as páginas públicas carregam uma imagem invisível da Metricool, que usamos para medir de onde vêm as visitas e cruzar com as nossas redes sociais. Ao carregar a imagem, o seu navegador envia à Metricool dados técnicos da visita, como endereço IP, navegador e a página de onde você veio, tratados conforme a política da Metricool.",
         },
       ],
     },
@@ -213,7 +213,8 @@ export const privacidade = {
     {
       titulo: "Cookies",
       paragrafos: [
-        "Nas páginas públicas, o Google Analytics grava cookies, e a Metricool, cuja imagem de medição é carregada do domínio dela, pode gravar os seus. Não existe área de login e, portanto, nenhum cookie de sessão. Você pode bloquear cookies nas configurações do seu navegador, sem prejuízo algum ao uso do site.",
+        "Na primeira visita, um aviso pergunta se você aceita os cookies de medição. Só depois do aceite as páginas públicas carregam o Google Analytics, que grava cookies, e a Metricool, cuja imagem de medição vem do domínio dela e pode gravar os seus. Se você recusar ou não responder, nenhum dos dois é carregado, e o site funciona do mesmo jeito.",
+        "Sua escolha fica guardada só no seu navegador. Para mudá-la, use \"Preferências de cookies\" no rodapé: ao recusar, apagamos os cookies do Google Analytics deixados por este site. Não existe área de login e, portanto, nenhum cookie de sessão.",
       ],
       itens: [],
     },
@@ -281,6 +282,18 @@ export const ui = {
   temaEscuro: "Ativar tema escuro",
   /** O seletor de idioma: o texto do botão é o idioma de DESTINO. */
   idioma: { rotulo: "EN", nome: "Read this page in English", lingua: "en" },
+} as const;
+
+/** O aviso de cookies (2026-12-30). A política de privacidade descreve o mesmo:
+ *  mudou aqui, mude a seção "Cookies" dela, em pt e en. */
+export const cookies = {
+  titulo: "Aviso de cookies",
+  texto: "Podemos usar cookies do Google Analytics e da Metricool para medir as visitas? Se você recusar, o site funciona do mesmo jeito.",
+  atual: { aceitou: "Hoje você aceita.", recusou: "Hoje você recusa." },
+  politica: "Política de Privacidade",
+  aceitar: "Aceitar",
+  recusar: "Recusar",
+  rever: "Preferências de cookies",
 } as const;
 
 export const nav = {

@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 import { site } from "@/lib/content";
 import { site as siteEn } from "@/lib/content-en/geral";
+import { AvisoCookies } from "@/components/site/AvisoCookies";
 import { Beacon } from "@/components/site/Beacon";
 import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { MetricoolPixel } from "@/components/site/MetricoolPixel";
 import { PularConteudo } from "@/components/site/PularConteudo";
-import type { Lingua } from "@/lib/i18n";
+import { rotaEm, type Lingua } from "@/lib/i18n";
 import { imagemOg } from "@/lib/seo";
+import { textosEm } from "@/lib/textos";
 import "@/app/globals.css";
 
 /**
@@ -98,6 +100,8 @@ export function Documento({ lingua, children }: { lingua: Lingua; children: Reac
       </head>
       <body>
         <PularConteudo />
+        {/* Sem o aceite dele, o Analytics e a Metricool não carregam. */}
+        <AvisoCookies textos={textosEm(lingua).cookies} politica={rotaEm(lingua, "/privacidade")} />
         {children}
         {/* Contador de visitas do site (só rotas públicas; ver o componente). */}
         <Beacon />

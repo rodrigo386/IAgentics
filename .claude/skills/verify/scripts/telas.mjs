@@ -10,7 +10,8 @@ const navegador = await chromium.launch({ channel: "chrome" });
 let problemas = 0;
 const confere = async (rota, nome, viewport) => {
   const contexto = await navegador.newContext({ viewport, reducedMotion: "reduce" });
-  await contexto.addInitScript(() => localStorage.setItem("iagentics:nao-contar", "1"));
+  /* Sem contar a visita e com os cookies recusados: o aviso não entra na foto e o Analytics não carrega. */
+  await contexto.addInitScript(() => { localStorage.setItem("iagentics:nao-contar", "1"); localStorage.setItem("iagentics:cookies", "recusou"); });
   const p = await contexto.newPage();
   const erros = [];
   p.on("pageerror", (e) => erros.push(e.message));

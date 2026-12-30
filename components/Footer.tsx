@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BotaoCookies } from "@/components/site/AvisoCookies";
 import { Logo } from "@/components/ui/Logo";
 import { linguaAtual, textos } from "@/lib/textos";
 import { rotaEm } from "@/lib/i18n";
 
 export function Footer() {
-  const { nav, contact, site, footer, privacidade, credenciais, ui } = textos();
+  const { nav, contact, site, footer, privacidade, credenciais, ui, cookies } = textos();
   const year = new Date().getFullYear();
 
   return (
@@ -111,6 +112,7 @@ export function Footer() {
           >
             {privacidade.meta.titulo}
           </Link>
+          <BotaoCookies rotulo={cookies.rever} />
         </div>
         {/* Dados da empresa (2026-12-16, reunião de revisão do site), os mesmos
             da Política de Privacidade. */}
