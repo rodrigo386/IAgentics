@@ -38,8 +38,8 @@ test("a hero abre com o painel da MIA e mantém a manchete do pitch", async ({ p
   await expect(painel).toContainText("Primeiros 10% dos fornecedores: 66% do gasto");
   await expect(page.getByRole("button", { name: /Pausar a demonstração|Continuar a demonstração/ })).toBeVisible();
 
-  await expect(topo).toContainText("Primeira empresa brasileira");
-  await expect(topo).toContainText("integradas ao seu ERP e com governança de dados");
+  await expect(topo).toContainText("tira a compra da planilha e do e-mail");
+  await expect(topo).not.toContainText("Primeira empresa");
   /* ISO e Desk Manager só nos logos de parceiros (2026-12-16). */
   await expect(topo).not.toContainText("ISO");
   await expect(topo).not.toContainText("Desk Manager");

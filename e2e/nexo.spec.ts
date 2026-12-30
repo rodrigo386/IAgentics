@@ -124,10 +124,10 @@ test("a seção de reports tem o filme e as quatro perguntas", async ({ page }) 
 test("a concorrência provoca sem nomear concorrentes, e fecha com as cinco perguntas", async ({ page }) => {
   await page.goto(ROTA);
   const sec = page.locator("#comparativo");
-  await expect(sec.getByRole("heading", { level: 2 })).toContainText("Seu SaaS de Compras cobra licença");
+  await expect(sec.getByRole("heading", { level: 2 })).toContainText("No Nexo, os agentes fazem o operacional.");
   await expect(sec.getByRole("table")).toBeVisible();
-  await expect(sec.getByRole("row")).toHaveCount(6); // cabeçalho + 5 critérios (a linha da ISO saiu em 2026-12-16)
-  await expect(sec.getByText("Agente operando em 90 dias")).toBeVisible();
+  await expect(sec.getByRole("row")).toHaveCount(4); // cabeçalho + 3 critérios (licença e prazo saíram em 2026-12-30)
+  await expect(sec.getByText(/meta de até 90 dias, conforme o escopo/)).toBeVisible();
   /* Travas que continuam: sem nomes de concorrentes (propaganda comparativa
      contestável) e sem "única". ISO e Desk Manager saíram do texto em
      2026-12-16 (ficam só nos logos de parceiros). */

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { Reveal } from "@/components/ui/Reveal";
 import { nexoPaginas as t } from "@/lib/nexo-paginas";
 import { borrao } from "@/lib/borroes";
@@ -14,10 +15,10 @@ const BOTAO = "group inline-flex items-center gap-2 rounded-control px-7 py-3.5 
 
 export function BotaoDemo({ escuro = false }: { escuro?: boolean }) {
   return (
-    <a href={ROTA_NEXO_DEMO} className={`${BOTAO} ${escuro ? "border border-white/40 text-brand-paper hover:border-white" : "bg-accent text-accent-on hover:bg-accent-hover"}`}>
+    <LinkMedido href={ROTA_NEXO_DEMO} evento="demo_convite_nexo" prefetch={false} className={`${BOTAO} ${escuro ? "border border-white/40 text-brand-paper hover:border-white" : "bg-accent text-accent-on hover:bg-accent-hover"}`}>
       <span className="whitespace-nowrap">{t.cta.demo}</span>
       <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-    </a>
+    </LinkMedido>
   );
 }
 
@@ -88,7 +89,7 @@ export function FaixaContato({ comDemo = false }: { comDemo?: boolean }) {
             <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           {comDemo ? (
-            <a href={ROTA_NEXO_DEMO} className={`${BOTAO} border border-white/50 hover:border-white`}><span className="whitespace-nowrap">{t.cta.demo}</span></a>
+            <LinkMedido href={ROTA_NEXO_DEMO} evento="demo_convite_nexo" prefetch={false} className={`${BOTAO} border border-white/50 hover:border-white`}><span className="whitespace-nowrap">{t.cta.demo}</span></LinkMedido>
           ) : null}
         </div>
       </Reveal>

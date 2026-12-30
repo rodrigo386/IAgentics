@@ -133,8 +133,8 @@ export const academy: Traducao<typeof pt.academy> = {
   },
 
   clients: {
-    title: "Companies that have already transformed their teams with IAgentics Academy",
-    lead: "More than 9 companies and hundreds of professionals reached",
+    title: "Some of the companies that have already transformed their teams with IAgentics Academy",
+    lead: "Hundreds of professionals reached",
     logos: [
       { name: "Tenda", src: "/academy/tenda.png", w: 600, h: 148 },
       { name: "Marluvas", src: "/academy/marluvas.png", w: 600, h: 96 },
@@ -294,7 +294,7 @@ export const academy: Traducao<typeof pt.academy> = {
 
   convite: {
     eyebrow: "Invitation",
-    titulo: "The school, in six minutes",
+    titulo: "Get to know the school",
     lead: "How IAgentics Academy builds a program with your company: the diagnosis with HR and leadership, the formats that come out of it, and what happens after class. Video in Portuguese, with Portuguese captions.",
     velocidade: 1.25,
     src: "/academy/academy-convite.mp4",

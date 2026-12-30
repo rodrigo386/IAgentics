@@ -4,26 +4,12 @@ import type { Traducao } from "@/lib/i18n";
 /** English version of `nexo` (lib/content.ts). Same shape; see lib/i18n.ts. */
 export const nexo: Traducao<typeof pt.nexo> = {
   kicker: "IAgentics Nexo",
-  assurance: "Your data stays protected on your company's own server.",
+  assurance: "Operational data stays on your company's server.",
+  assuranceDetalhe:
+    "To answer, Nexo sends only what is needed to Claude, in a closed instance of your company or on Amazon Bedrock.",
   platforms: [
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
   ],
-  certificacoes: {
-    selos: [
-      {
-        name: "Certified Company ISO/IEC 27001 · QMS Certification",
-        src: "/selo-iso27001-v1.jpg",
-        w: 800,
-        h: 1080,
-      },
-      {
-        name: "ITIL Accredited Tool Vendor Assessor · by PeopleCert",
-        src: "/selo-itil-v1.jpg",
-        w: 587,
-        h: 307,
-      },
-    ],
-  },
   product: {
     src: "/nexo-deskmanager.jpg",
     alt: "Nexo screen open inside Desk Manager, showing a new purchase requisition and the agents in the side navigation",
@@ -114,8 +100,8 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
         body: "The agents operate within the Desk Manager your company already uses. Your team has no new system to learn.",
       },
       {
-        title: "Sensitive data stays put",
-        body: "Information remains on your company's server throughout the agents' operation.",
+        title: "Data on your server",
+        body: "Operational data stays on your company's server. To answer, Nexo sends only what is needed to Claude, in a closed instance of your company or on Amazon Bedrock.",
       },
       {
         title: "Connects to what you already have",
@@ -168,7 +154,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
     headline: ["Nexo orchestrates", "all of spend management"],
     subtext:
       "Two modules of AI agents, Procurement and Asset Management, running inside your company's environment, with governance, security and data management.",
-    platform: "Embedded delivery, integrated with the client's ERP. ISO/IEC 27001 certified.",
+    platform: "Embedded delivery, integrated with the client's ERP.",
     ctaSecundario: "See it in action",
     ctaDemo: "Try the Nexo Demo (in Portuguese)",
     grafoAlt: "Nexo, the orchestrator, connected to two modules: Procurement and Asset Management.",
@@ -207,11 +193,10 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       {
         numero: "Layer 3",
         nome: "Client environment",
-        texto: "Embedded delivery, integrated with the client's ERP. ISO/IEC 27001 certified.",
+        texto: "Embedded delivery, integrated with the client's ERP.",
         placas: [
           { src: "/partner-microsoft-v2.png", alt: "Microsoft AI Cloud Partner", w: 888, h: 182 },
           { src: "/partner-deskmanager.png", alt: "Desk Manager", w: 640, h: 200 },
-          { src: "/selo-iso27001-v1.jpg", alt: "ISO/IEC 27001 certification", w: 400, h: 400 },
         ],
       },
     ],
@@ -274,10 +259,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
     colunas: ["Procurement SaaS", "IAgentics Nexo"],
     linhas: [
       { criterio: "Where the data lives", saas: "In the vendor's database, outside the company", nexo: "In the client's ERP and on the client's server" },
-      { criterio: "Entry cost", saas: "Annual license and a long implementation", nexo: "No platform license" },
-      { criterio: "Time to value", saas: "12 to 18 months of implementation", nexo: "Agent in operation within 90 days" },
       { criterio: "Proven ROI", saas: "Not demonstrated", nexo: "Hours of manual work eliminated" },
-      { criterio: "ISO/IEC 27001", saas: "No", nexo: "Certified" },
     ],
   },
 
@@ -322,7 +304,7 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       },
       {
         pergunta: "Which AI powers Nexo?",
-        resposta: "Nexo uses Claude, by Anthropic, and is integrated with the company's ERP.",
+        resposta: "Nexo uses Claude, by Anthropic, in a closed instance of your company or on Amazon Bedrock, and is integrated with the company's ERP.",
       },
       {
         pergunta: "How long does it take to implement Nexo?",
@@ -332,12 +314,12 @@ export const nexoPage: Traducao<typeof pt.nexoPage> = {
       {
         pergunta: "How is Nexo priced?",
         resposta:
-          "As a recurring subscription. The price depends on the scope, such as the modules contracted and the volume of operations, and comes in the proposal after the first conversation.",
+          "Nexo has an implementation fee and a monthly subscription. Both depend on the scope and come in the proposal.",
       },
       {
         pergunta: "Where is the data kept, and how does Nexo handle LGPD?",
         resposta:
-          "Operational data stays on your company's server, and personal data is processed in line with Brazil's data protection law (LGPD, Law 13,709/2018).",
+          "Operational data stays on your company's server. To answer, Nexo sends only what is needed to Claude, in a closed instance of your company or on Amazon Bedrock. Personal data is processed in line with Brazil's data protection law (LGPD, Law 13,709/2018).",
       },
       {
         pergunta: "Which ERPs does Nexo integrate with?",

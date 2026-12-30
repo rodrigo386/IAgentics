@@ -97,6 +97,9 @@ export const EVENTOS_DEMO = [
   "demo_convite_consulta", // clicou no convite para a demo na consulta de NCM
   "demo_convite_icms", // clicou no convite sob o resultado da calculadora de ICMS (2026-12-25)
   "demo_convite_reforma", // clicou no convite sob o resultado do comparador (2026-12-25)
+  "demo_convite_menu", // clicou em "Testar a demo" no menu (2026-12-30)
+  "demo_convite_home", // clicou num botão da demo na home (2026-12-30)
+  "demo_convite_nexo", // clicou num botão da demo nas páginas do Nexo (2026-12-30)
   "demo_formulario_inicio", // tocou num campo do cadastro
   "demo_formulario_envio", // o cadastro saiu do navegador para o servidor
   "demo_formulario_ok", // cadastro feito (até 2026-12-22, era a entrada; hoje é opcional, no fecho)

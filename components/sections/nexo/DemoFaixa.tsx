@@ -1,4 +1,5 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { Reveal } from "@/components/ui/Reveal";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
 import { textos } from "@/lib/textos";
@@ -24,13 +25,15 @@ export function NexoDemoFaixa() {
           <h2 className="mt-4 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">{t.titulo}</h2>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed opacity-90 sm:text-lg">{t.texto}</p>
         </div>
-        <a
+        <LinkMedido
           href={ROTA_NEXO_DEMO}
+          evento="demo_convite_nexo"
+          prefetch={false}
           className="group inline-flex shrink-0 items-center gap-2 self-start rounded-control bg-brand-paper px-7 py-3.5 font-medium text-brand-ink lg:self-center"
         >
           <span className="whitespace-nowrap">{t.cta}</span>
           <ArrowRight size={17} weight="regular" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-        </a>
+        </LinkMedido>
       </Reveal>
     </section>
   );

@@ -55,13 +55,13 @@ test("o vídeo e o poster respondem, e o poster é leve", async ({ request }) =>
 });
 
 /* A linha de duração e a nota das legendas saíram a pedido do Rodrigo
-   (2026-09-09). O título passou a ser a única pista do tamanho antes do clique,
-   já que com preload="none" o controle mostra 0:00 até alguém apertar play. */
-test("o título diz o tamanho, e as duas linhas removidas não voltaram", async ({ page }) => {
+   (2026-09-09), e os minutos do título em 2026-12-30: não batiam com o player. */
+test("o título não promete duração, e as duas linhas removidas não voltaram", async ({ page }) => {
   await page.goto("/academy");
   const secao = page.locator("#convite");
 
-  await expect(secao).toContainText("seis minutos");
+  await expect(secao).toContainText("Conheça a escola");
+  await expect(secao).not.toContainText("em seis minutos");
   await expect(secao).not.toContainText("1,25");
   await expect(secao).not.toContainText("reconhecimento de fala");
 });

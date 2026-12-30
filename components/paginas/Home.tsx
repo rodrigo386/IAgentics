@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
+import { HeroDividida } from "@/components/sections/hero-palco/HeroDividida";
 import { HeroPalco } from "@/components/sections/hero-palco/HeroPalco";
 import { Problema } from "@/components/sections/Problema";
 import { SolucaoNexo } from "@/components/sections/SolucaoNexo";
@@ -28,6 +29,18 @@ export function metadataHome(lingua: Lingua): Metadata {
   };
 }
 
+/* A prévia não é indexada, não tem canonical e fica fora do sitemap. */
+export function metadataPrevia(lingua: Lingua): Metadata {
+  const { meta } = textosEm(lingua).heroDividida;
+  const rota = lingua === "en" ? "/en/preview/primeira-tela" : "/preview/primeira-tela";
+  return {
+    title: { absolute: meta.titulo },
+    description: meta.descricao,
+    robots: { index: false, follow: false },
+    openGraph: ogDaPagina(rota, meta.titulo, meta.descricao, lingua),
+  };
+}
+
 /**
  * A FAQ da home (2026-11-24, auditoria de SEO): o que um comprador pergunta
  * antes da primeira conversa, tirado das FAQs das páginas de solução, sem
@@ -46,7 +59,8 @@ export function faqDaHome(lingua: Lingua) {
   return PERGUNTAS_DA_HOME.nexoPage.map((i) => t.nexoPage.faq.itens[i]);
 }
 
-export function PaginaHome({ lingua }: { lingua: Lingua }) {
+/** `dividida`: a primeira tela da prévia (/preview/primeira-tela, 2026-12-30). */
+export function PaginaHome({ lingua, dividida = false }: { lingua: Lingua; dividida?: boolean }) {
   definirLingua(lingua);
   const { solutions, partners } = textosEm(lingua);
   const faq = faqDaHome(lingua);
@@ -60,7 +74,7 @@ export function PaginaHome({ lingua }: { lingua: Lingua }) {
       <Nav contato="#contato" />
       <main id="conteudo">
         {/* Hero no molde da exa.ai, fundo branco, desde 2026-12-16. */}
-        <HeroPalco />
+        {dividida ? <HeroDividida /> : <HeroPalco />}
         <Problema />
         {/* O Nexo como um produto só, com as duas frentes (2026-12-16). */}
         <SolucaoNexo />

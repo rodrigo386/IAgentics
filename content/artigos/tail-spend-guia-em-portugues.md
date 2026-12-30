@@ -76,7 +76,9 @@ praticamente toda operação de compras.
 
 Os números abaixo são referências de mercado para comparar com a sua própria
 base de gastos. Eles variam por setor e pelo critério usado para definir a
-cauda, então use como ponto de partida e não como meta.
+cauda, então use como ponto de partida e não como meta. Para ver a curva ABC da
+sua empresa, cole o relatório de compras no [Raio-x do gasto](/ferramentas/raio-x-do-gasto):
+a conta roda no seu navegador, sem enviar os dados.
 
 | Indicador | Referência | Fonte |
 | --- | --- | --- |

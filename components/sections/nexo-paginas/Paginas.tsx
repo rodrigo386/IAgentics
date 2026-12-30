@@ -110,6 +110,13 @@ export function PaginaCompras() {
               </li>
             ))}
           </ol>
+          {/* A mesma curva com os dados da pessoa, grátis (2026-12-30). */}
+          <p className="mt-8 max-w-[60ch] text-pretty text-lg leading-relaxed text-fg-muted">
+            {c.reports.raioX.texto}{" "}
+            <Link href="/ferramentas/raio-x-do-gasto" className="font-medium text-accent-text underline decoration-accent-text/40 underline-offset-4 transition-colors hover:decoration-accent-text">
+              {c.reports.raioX.cta}
+            </Link>
+          </p>
           {/* O segundo filme: a MIA montando um painel na lousa (capturas
               reais em sequência, não gravação de tela). */}
           <div className="mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">

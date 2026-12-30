@@ -3,8 +3,8 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { ferramentasHome as t } from "@/lib/content";
 
 /**
- * As ferramentas gratuitas na home (2026-11-24): calculadoras da Reforma
- * (custo líquido e ICMS), consulta de NCM e Diagnose de Compras. A página mais forte do site passa a
+ * As seis ferramentas gratuitas na home (2026-11-24; Raio-x do gasto e Pedido
+ * de cotação entraram em 2026-12-30). A página mais forte do site passa a
  * apontar para as que trazem busca orgânica. Mesmo desenho dos artigos
  * relacionados, logo abaixo. Só na versão em português.
  */
@@ -16,7 +16,7 @@ export function FerramentasHome() {
         <h2 id="ferramentas-home" className="mt-4 max-w-[28ch] text-2xl font-medium tracking-[-0.03em] text-fg sm:text-3xl">
           {t.titulo}
         </h2>
-        <ul className="mt-10 grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
           {t.itens.map((f) => (
             <li key={f.rota} className="border-t border-line-strong">
               <Link href={f.rota} className="group flex h-full flex-col gap-3 py-8">

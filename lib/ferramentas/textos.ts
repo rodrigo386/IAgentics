@@ -29,8 +29,8 @@ export const ferramentas = {
     privacidade: "Tudo é calculado no seu navegador. Nada do que você digita ou cola é enviado ou guardado.",
     todas: "Todas as ferramentas",
     nexo: {
-      titulo: "Quer isso rodando dentro da sua operação?",
-      texto: "O Nexo faz essa conta em cada cotação, lê o seu ERP e leva a compra do pedido à ordem de compra, com aprovação por alçada.",
+      titulo: "Quer agentes de IA na sua operação de Compras?",
+      texto: "O Nexo compara as propostas de cada cotação, lê o seu ERP e leva a compra do pedido à ordem de compra, com aprovação por alçada.",
       cta: "Conhecer o Nexo",
       demo: "Testar o Nexo Demo",
     },

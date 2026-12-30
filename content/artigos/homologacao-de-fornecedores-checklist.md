@@ -135,7 +135,7 @@ balanço é trabalho perdido.
 ### 6. ESG e requisitos da categoria
 
 - [ ] Licença ambiental de operação, quando a atividade do fornecedor está entre
-  as sujeitas a licenciamento (Anexo I da [Resolução CONAMA 237/1997](https://www.ibama.gov.br/sophia/cnia/legislacao/MMA/RE0237-191297.PDF),
+  as sujeitas a licenciamento (Anexo I da [Resolução CONAMA 237/1997](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=237),
   mais as listas do estado e do município onde ele opera)
 - [ ] Política de saúde e segurança do trabalho, para serviços dentro das suas
   instalações

@@ -43,18 +43,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            {/* /ferramentas não tem versão em inglês. */}
-            {linguaAtual() === "pt" && (
-              <li>
-                <Link
-                  href="/ferramentas"
-                  prefetch={false}
-                  className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
-                >
-                  {footer.ferramentas}
-                </Link>
-              </li>
-            )}
           </ul>
         </nav>
 

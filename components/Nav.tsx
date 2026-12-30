@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { TrocaIcone } from "@/components/ui/TrocaIcone";
@@ -99,13 +100,14 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           <ThemeToggle />
 
           {mostraDemo ? (
-            <Link
+            <LinkMedido
               href={ROTA_NEXO_DEMO}
+              evento="demo_convite_menu"
               aria-label={cta.demoNome}
               className="hidden whitespace-nowrap rounded-control border border-line-strong px-4 py-2.5 text-sm font-medium text-fg hover:border-fg lg:inline-block"
             >
               {cta.demo}
-            </Link>
+            </LinkMedido>
           ) : null}
           <a
             href={contato}
@@ -152,13 +154,14 @@ export function Nav({ contato: contatoPedido }: { contato?: string } = {}) {
           </ul>
           <div className="mx-auto max-w-[1400px] px-5 pb-6 pt-5 sm:px-8">
             {mostraDemo ? (
-              <Link
+              <LinkMedido
                 href={ROTA_NEXO_DEMO}
+                evento="demo_convite_menu"
                 onClick={() => setOpen(false)}
                 className="mb-3 block rounded-control border border-line-strong px-5 py-3 text-center font-medium text-fg"
               >
                 {cta.demoNome}
-              </Link>
+              </LinkMedido>
             ) : null}
             <a
               href={contato}

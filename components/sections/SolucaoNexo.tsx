@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { Reveal } from "@/components/ui/Reveal";
 import { PalcoTelas } from "@/components/sections/nexo-paginas/Paginas";
 import { ROTA_NEXO_DEMO } from "@/lib/nexo-demo/rota";
@@ -46,13 +47,14 @@ export function SolucaoNexo() {
                   <p className="mt-4 max-w-[58ch] leading-relaxed text-white/75">{n.texto}</p>
                 </div>
                 <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-                  <Link
+                  <LinkMedido
                     href={ROTA_NEXO_DEMO}
+                    evento="demo_convite_home"
                     className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-6 py-3 font-medium text-white hover:bg-brand-indigo"
                   >
                     <span className="whitespace-nowrap">{n.ctaDemo}</span>
                     <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  </LinkMedido>
                   <a
                     href="#contato"
                     className="inline-flex items-center rounded-control border border-white/40 px-6 py-3 font-medium text-white hover:border-white"

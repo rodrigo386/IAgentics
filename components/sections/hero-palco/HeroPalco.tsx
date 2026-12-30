@@ -1,9 +1,10 @@
 import { Fragment } from "react";
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { LinkMedido } from "@/components/site/LinkMedido";
 import { ClientesRow } from "@/components/ui/ClientesRow";
 import { linguaAtual, textos } from "@/lib/textos";
 import { PainelNexo } from "./PainelNexo";
+import { Sala } from "./Sala";
 
 /**
  * Hero da home no molde da exa.ai (prévia em 2026-12-15; a versão de fundo
@@ -23,25 +24,8 @@ import { PainelNexo } from "./PainelNexo";
  * DESIGN.md não tem serifa (Manrope em tudo).
  */
 
-/* Onde cada documento mora (parede ou chão), a faixa em que corre e o tempo. */
-const DOCUMENTOS = [
-  { plano: "esq", topo: 18, dur: 26, atraso: -2 },
-  { plano: "esq", topo: 46, dur: 31, atraso: -15 },
-  { plano: "esq", topo: 64, dur: 23, atraso: -9 },
-  { plano: "esq", topo: 30, dur: 35, atraso: -24 },
-  { plano: "dir", topo: 22, dur: 29, atraso: -6 },
-  { plano: "dir", topo: 52, dur: 24, atraso: -18 },
-  { plano: "dir", topo: 70, dur: 33, atraso: -3 },
-  { plano: "dir", topo: 38, dur: 27, atraso: -21 },
-  { plano: "chao", topo: 30, dur: 30, atraso: -11 },
-  { plano: "chao", topo: 55, dur: 25, atraso: -4 },
-  { plano: "chao", topo: 72, dur: 34, atraso: -27 },
-  { plano: "chao", topo: 42, dur: 28, atraso: -16 },
-] as const;
-
 export function HeroPalco() {
   const { cta, clientes, hero, heroPalco } = textos();
-  const nomes = heroPalco.documentos;
   /* O inglês é mais largo e a manchete não quebra linha: desce um degrau. */
   const tamanho =
     linguaAtual() === "en"
@@ -49,29 +33,7 @@ export function HeroPalco() {
       : "text-[min(5.9vw,1.9rem)] sm:text-[min(5.2vw,2.8rem)] lg:text-[3.6rem]";
   return (
     <section id="topo" className="palco palco-branco relative isolate overflow-hidden bg-white text-brand-ink">
-      {/* A sala. */}
-      <div aria-hidden className="palco-sala pointer-events-none absolute inset-0 -z-10">
-        <div className="palco-caixa">
-          {(["esq", "dir", "chao"] as const).map((plano) => (
-            <div key={plano} className={`palco-plano palco-${plano}`}>
-              {DOCUMENTOS.map((d, i) =>
-                d.plano === plano ? (
-                  <span
-                    key={i}
-                    className="palco-doc"
-                    style={{ [plano === "chao" ? "left" : "top"]: `${d.topo}%`, animationDuration: `${d.dur}s`, animationDelay: `${d.atraso}s` }}
-                  >
-                    <span className="palco-doc-nome">{nomes[i % nomes.length]}</span>
-                    <span className="palco-doc-linha" />
-                    <span className="palco-doc-linha w-2/3" />
-                  </span>
-                ) : null,
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="palco-nevoa absolute inset-0" />
-      </div>
+      <Sala />
 
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-[1400px] flex-col items-center px-5 pb-14 pt-24 text-center sm:px-8 sm:pt-28">
         <div className="hero-fade flex w-full justify-center max-sm:order-1 max-sm:mt-12" style={{ animationDelay: "60ms" }}>
@@ -103,13 +65,14 @@ export function HeroPalco() {
 
         <div className="hero-fade mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "460ms" }}>
           {/* A demo é o botão principal desde 2026-12-22 (pedido do Rodrigo), depois de abrir sem cadastro. */}
-          <Link
+          <LinkMedido
             href="/nexo/demo"
+            evento="demo_convite_home"
             className="group inline-flex items-center gap-2 rounded-control bg-brand-violet px-4 py-3 text-[15px] font-medium sm:px-6 sm:text-base text-brand-paper hover:bg-brand-indigo"
           >
             <span className="whitespace-nowrap">{heroPalco.ctaDemo}</span>
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </LinkMedido>
           <a
             href="#contato"
             className="inline-flex items-center rounded-control border border-brand-ink/25 px-6 py-3 font-medium text-brand-ink hover:border-brand-ink"

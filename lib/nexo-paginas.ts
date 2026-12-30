@@ -40,9 +40,9 @@ export const nexoPaginas = {
     eyebrow: "Por que o Nexo",
     titulo: "Agentes operando dentro da sua empresa",
     itens: [
-      { numero: "90 dias", texto: "até o primeiro agente operando" },
+      { numero: "Até 90 dias", texto: "é a meta para o primeiro agente operando, conforme o escopo e a integração" },
       { numero: "Integrado ao ERP", texto: "que a empresa já usa, sem sistema novo para o time" },
-      { numero: "Sem licença", texto: "de plataforma para começar" },
+      { numero: "Preço por escopo", texto: "um valor de implantação e uma assinatura mensal, os dois na proposta" },
       { numero: "No seu servidor", texto: "os dados ficam no ERP e no ambiente do cliente" },
     ],
   },
@@ -158,6 +158,7 @@ export const nexoPaginas = {
         { pergunta: "Quantos fornecedores levam 80% do gasto?", texto: "A curva mostra a concentração e a cauda longa: centenas de fornecedores pequenos que ninguém negocia." },
         { pergunta: "Seu saving bate a meta ou só o PowerPoint?", texto: "A Sala de Comando põe valor comprado, saving realizado e compras fora do processo contra a meta." },
       ],
+      raioX: { texto: "Quer ver a curva ABC da sua empresa agora? Cole o relatório de compras no", cta: "Raio-x do gasto, grátis e no seu navegador" },
       video: {
         src: "/nexo/nexo-reports-v4.mp4",
         label: "Vídeo sem som do Nexo Compras: a Spend Análise por visão geral, categorias e fornecedores, e a Sala de Comando com os indicadores contra a meta.",
@@ -183,13 +184,11 @@ export const nexoPaginas = {
        (pedido do Rodrigo: ISO e Desk Manager só nos logos de parceiros). */
     guerra: {
       eyebrow: "Concorrência e diferenciais",
-      titulo: ["Seu SaaS de Compras cobra licença", "para o seu time continuar trabalhando."],
-      texto: "Eles vendem software e uma implantação de 12 a 18 meses. Nós entregamos agentes operando em 90 dias, dentro do seu ambiente.",
+      titulo: ["Seu time opera o SaaS de Compras.", "No Nexo, os agentes fazem o operacional."],
+      texto: "O Nexo trabalha dentro do seu ambiente, integrado ao ERP. O primeiro agente operando tem meta de até 90 dias, conforme o escopo e a integração.",
       colunas: ["SaaS de Compras", "Nexo Compras"],
       linhas: [
-        { criterio: "A conta", eles: "Licença anual antes do primeiro resultado", nos: "Sem licença de plataforma" },
         { criterio: "Seus dados", eles: "Na base do fornecedor, fora da sua empresa", nos: "No seu ERP e no seu servidor" },
-        { criterio: "O prazo", eles: "12 a 18 meses de implantação", nos: "Agente operando em 90 dias" },
         { criterio: "Quem trabalha", eles: "Seu time, em mais um sistema para aprender", nos: "Os agentes, na plataforma que o time já usa" },
         { criterio: "O resultado", eles: "ROI não demonstrado", nos: "Horas de trabalho manual a menos" },
       ],
@@ -300,7 +299,7 @@ export const nexoPaginas = {
         { tela: "ativosCusto", nome: "Colaboradores e custo", texto: "Quanto cada área custa por mês em equipamentos, linhas e serviços, com o orçamento e os termos pendentes." },
         { tela: "ativosDesligamento", nome: "Desligamento e recolhimento", texto: "O agente acompanha cada caso até o equipamento voltar ao estoque e mostra o valor em risco." },
         { tela: "ativosLeasing", nome: "Leasing e garantias", texto: "Contratos, mensalidades, fim de ciclo e garantias a vencer em um lugar só." },
-        { tela: "ativosInsights", nome: "IA: insights e copiloto", texto: "Recomendações com impacto estimado, como linhas sem uso e contratos perto do fim. Nenhum dado pessoal sai do ambiente." },
+        { tela: "ativosInsights", nome: "IA: insights e copiloto", texto: "Recomendações com impacto estimado, como linhas sem uso e contratos perto do fim." },
       ],
     },
     /* A FAQ da página (2026-12-03, pedido de SEO): cada resposta repete só o que
@@ -338,7 +337,7 @@ export const nexoPaginas = {
         {
           pergunta: "Os dados da empresa saem do ambiente dela?",
           resposta:
-            "Não. Os dados ficam no ambiente do cliente, e nenhum dado pessoal sai dele.",
+            "Os dados da operação ficam no servidor da sua empresa. Para responder, o Nexo envia o necessário somente ao Claude, em uma instância fechada da sua empresa ou no Amazon Bedrock.",
         },
       ],
     },

@@ -176,8 +176,8 @@ export const comprarTemNexo = {
     itens: [
       { forte: "90 dias", texto: "É a meta para o primeiro agente operando. O prazo de cada empresa depende do escopo e fica escrito na proposta." },
       { forte: "Seu ERP", texto: "SAP, Oracle, TOTVS e Sankhya. A ordem de compra sai pronta para o sistema que a empresa já usa." },
-      { forte: "Seu servidor", texto: "Os dados da operação ficam no servidor da sua empresa, e o tratamento de dados pessoais segue a LGPD." },
-      { forte: "Sem licença", texto: "Não há licença de plataforma para começar. A assinatura depende do escopo e vem na proposta." },
+      { forte: "Seu servidor", texto: "Os dados da operação ficam no servidor da sua empresa. Para responder, o Nexo envia o necessário somente ao Claude, em uma instância fechada da sua empresa ou no Amazon Bedrock." },
+      { forte: "Seu escopo", texto: "O Nexo tem um valor de implantação e uma assinatura mensal. Os dois dependem do escopo e vêm na proposta." },
     ],
   },
 

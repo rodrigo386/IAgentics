@@ -12,7 +12,7 @@ export const site: Traducao<typeof pt.site> = {
   tagline: "AI Agents for Procurement and Spend Management",
   titulo: "IAgentics · AI Agents for Procurement and Spend Management",
   description:
-    "IAgentics runs AI agents across Procurement and Spend Management, integrated with the ERP your company already uses. Your data stays on your company's servers.",
+    "IAgentics runs AI agents across Procurement and Spend Management, integrated with the ERP your company already uses. Operational data stays on your company's servers.",
 };
 
 export const cta: Traducao<typeof pt.cta> = {
@@ -38,7 +38,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
   hero: {
     eyebrow: "Privacy",
     titulo: "Privacy Policy",
-    atualizado: "Last updated December 22, 2026",
+    atualizado: "Last updated December 30, 2026",
     lead: "This is a translation; the Portuguese version prevails. This page explains which data IAgentics collects, why, who we share it with, and how you can ask us to delete it. It is written in plain language, without unnecessary legalese.",
   },
   secoes: [
@@ -114,7 +114,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
         {
           termo: "What happens on the courses, Challenge and Nexo Demo pages",
           texto:
-            "On the courses, Prova Real Challenge and Tax Reform calculator and Nexo Demo pages, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice, completes the sign-up or registration, starts or finishes the demo or returns to it. On the NCM lookup page, we count how many times someone clicks the invitation to the demo. On the Challenge and Nexo Demo forms, we also count which required field stopped the submission and why a submission was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
+            "On the courses, Prova Real Challenge and Tax Reform calculator and Nexo Demo pages, we count a few actions to learn where the page needs improvement: how many times someone scrolls halfway or to the end, clicks subscribe, join or compare quotes, builds a comparison (without keeping the values), starts or submits the form, is taken to the invoice, completes the sign-up or registration, starts or finishes the demo or returns to it. On the NCM lookup page, we count how many times someone clicks the invitation to the demo. We also count clicks on the demo buttons in the menu, on the home page and on the Nexo pages. On the Challenge and Nexo Demo forms, we also count which required field stopped the submission and why a submission was refused (for example, an invalid e-mail). Each action only adds one to the day's total: we do not keep who did it, what was typed, or anything that identifies you or your browser.",
         },
         {
           termo: "Google Analytics",
@@ -196,7 +196,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
 
 export const nav: Traducao<typeof pt.nav> = {
   links: [
-    { label: "Solutions", href: "/en#solucoes" },
+    { label: "Tools", href: "/ferramentas" },
     {
       label: "Nexo",
       href: "/nexo/compras",
@@ -215,7 +215,7 @@ export const nav: Traducao<typeof pt.nav> = {
 export const hero: Traducao<typeof pt.hero> = {
   headline: ["AI Agents for", "Procurement & Spend Management"],
   subtext:
-    "The first Brazilian company offering multi-agent AI solutions for spend management, integrated with your ERP and with data governance.",
+    "Nexo takes purchasing out of spreadsheets and email: it carries the request through to the purchase order in the ERP you already use, and the final decision stays with your team.",
   descricao:
     "Nexo orchestrates AI agents for Procurement and Asset Management, integrated with the ERP your company already uses. Data stays on your company's servers.",
   imageAlt:
@@ -270,7 +270,7 @@ export const credenciais: Traducao<typeof pt.credenciais> = {
     src: "/selo-claude-partner-v1.png",
     w: 600,
     h: 600,
-    alt: "Claude Partner (Claude Code) badge, issued by Anthropic to Jessé Guimarães, CEO of IAgentics",
+    alt: "Claude Partner (Claude Code) badge, issued by Anthropic to Jessé Guimarães, of IAgentics",
     legenda: "Team certified by Anthropic · Claude Partner (Claude Code)",
     verificar: "Verify on Credly",
     href: "https://www.credly.com/badges/a34b4c93-a461-4c7e-8484-ce1b2403a2f1/public_url",
@@ -396,7 +396,6 @@ export const contact: Traducao<typeof pt.contact> = {
 
 export const footer: Traducao<typeof pt.footer> = {
   note: "AI agents for Procurement and Spend Management.",
-  ferramentas: "Tools",
   empresa: {
     razao: "IAgentics LTDA",
     cnpj: "CNPJ (Brazilian company ID) 56.920.339/0001-60",
@@ -423,6 +422,24 @@ export const solucoesArquivadas: Traducao<typeof pt.solucoesArquivadas> = [
 
 /* The home hero (2026-12-16): the MIA panel inside Nexo. Suppliers and items
    are the fictional ones from the Nexo Demo. */
+export const heroDividida: Traducao<typeof pt.heroDividida> = {
+  meta: {
+    titulo: "AI Agents for Procurement in Brazil | IAgentics",
+    descricao:
+      "Nexo takes a purchase from request to purchase order in the ERP your company already uses: SAP, Oracle, TOTVS or Sankhya. Try the demo, no sign-up.",
+  },
+  titulo: "AI agents for Procurement, built for Brazil",
+  texto:
+    "Nexo takes purchasing and spend management out of spreadsheets and email: it carries the request through to the purchase order in the ERP you already use, and the final decision stays with your team.",
+  demo: "Try the demo, no sign-up",
+  erps: "Integrates with SAP, Oracle, TOTVS and Sankhya",
+  premio: {
+    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
+    titulo: "IAgentics project with Grupo Petrópolis, awarded in the 2026 Desafio Brasileiro de IA (Brazilian AI Challenge)",
+    apoio: "Supported by Agência Inova and ABDI",
+  },
+};
+
 export const heroPalco: Traducao<typeof pt.heroPalco> = {
   ctaDemo: "Try the Nexo Demo (in Portuguese)",
   painel: {

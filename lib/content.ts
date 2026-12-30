@@ -26,7 +26,7 @@ export const site = {
    *  mostra; a tagline continua na manchete e no og. */
   titulo: "IAgentics · Agentes de IA para Compras e Gestão de Gastos",
   description:
-    "A IAgentics coloca agentes de IA em Compras e Gestão de Gastos, integrados ao ERP que sua empresa já usa. Seus dados permanecem no servidor da sua empresa.",
+    "A IAgentics coloca agentes de IA em Compras e Gestão de Gastos, integrados ao ERP que sua empresa já usa. Os dados da operação ficam no servidor da sua empresa.",
 } as const;
 
 export const cta = {
@@ -75,7 +75,7 @@ export const privacidade = {
   hero: {
     eyebrow: "Privacidade",
     titulo: "Política de Privacidade",
-    atualizado: "Atualizada em 25 de dezembro de 2026",
+    atualizado: "Atualizada em 30 de dezembro de 2026",
     lead: "Esta página explica quais dados a IAgentics coleta, por que coleta, com quem compartilha e como você pede para removê-los. Está escrita em português direto, sem juridiquês desnecessário.",
   },
   secoes: [
@@ -151,7 +151,7 @@ export const privacidade = {
         {
           termo: "O que acontece nas páginas de cursos, do Desafio e do Nexo Demo",
           texto:
-            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Na consulta de NCM e nas calculadoras da Reforma Tributária e do ICMS, contamos também quantas vezes alguém copia o resultado ou clica no convite para a demonstração. O texto copiado não é enviado para nós. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
+            "Nas páginas de cursos, do Desafio Prova Real, da calculadora da Reforma Tributária e do Nexo Demo, contamos algumas ações para saber onde a página precisa melhorar: quantas vezes alguém rola até a metade ou até o fim, clica em assinar, em participar ou em comparar cotações, monta uma comparação (sem guardar os valores), começa ou envia o formulário, é levado à fatura, conclui a inscrição ou o cadastro, começa ou termina a demonstração ou volta para ela. Na consulta de NCM e nas calculadoras da Reforma Tributária e do ICMS, contamos também quantas vezes alguém copia o resultado ou clica no convite para a demonstração. Contamos ainda os cliques nos botões da demonstração no menu, na página inicial e nas páginas do Nexo. O texto copiado não é enviado para nós. Nos formulários da assinatura, do Desafio e do Nexo Demo, contamos também qual campo obrigatório impediu o envio e o motivo de um envio recusado (por exemplo, e-mail inválido); no da assinatura, contamos ainda em quais campos a pessoa tocou. Em nenhum deles guardamos o que foi digitado. Cada ação vira só mais um no total do dia: não guardamos quem fez, o que foi digitado, nem nada que identifique você ou o seu navegador.",
         },
         {
           termo: "Google Analytics",
@@ -270,8 +270,7 @@ export const ui = {
   inicio: "IAgentics, início",
   principal: "Principal",
   pularConteudo: "Ir para o conteúdo",
-  /* Estes três moravam escritos nos componentes (Assurance, Practice, Courses). */
-  certificacoes: "Certificações",
+  /* Estes dois moravam escritos nos componentes (Practice, Courses). */
   duracaoVideoSpendLab: "Vídeo · 2 min 37",
   turmaAcademy: "Diga qual formação interessa e montamos a turma para a sua equipe.",
   abrirMenu: "Abrir menu",
@@ -285,7 +284,9 @@ export const ui = {
 
 export const nav = {
   links: [
-    { label: "Soluções", href: "/#solucoes" },
+    /* No lugar de "Soluções" desde 2026-12-30 (decisão do Rodrigo): é por onde
+       chega a busca orgânica, e "Soluções" repetia o que o item Nexo já abre. */
+    { label: "Ferramentas", href: "/ferramentas" },
     /* Um item só que abre os dois produtos (2026-12-03, decisão do Rodrigo).
        `href` segue sendo o de Compras: é o que o rodapé, o JSON-LD e quem não
        abre o menu usam; `filhos` só existe no português. */
@@ -318,10 +319,10 @@ export const hero = {
      Três correções de concordância sobre o ditado: "multi agêntica" →
      "multiagênticas", "integrado" → "integradas" (concordam com "soluções") e
      "ISO27001" → "ISO/IEC 27001", que é como o resto do site escreve. */
-  /* Encurtado em 2026-12-02, ditado pelo Rodrigo: saiu "dentro do ambiente
-     Microsoft e do Space da Desk Manager". */
+  /* Trocado em 2026-12-30 (plano da análise do Jesse, aprovado pelo Rodrigo):
+     "primeira empresa brasileira" não tinha fonte. */
   subtext:
-    "Primeira empresa brasileira de soluções multiagênticas de IA para gestão de gastos, integradas ao seu ERP e com governança de dados.",
+    "O Nexo tira a compra da planilha e do e-mail: leva o pedido até a ordem de compra no ERP que você já usa, e a decisão final fica com o seu time.",
   /** Description da home (title vem do layout: nome · tagline, que é o título do pitch).
    *
    *  CABE NO QUE O BUSCADOR MOSTRA. A versão anterior tinha 192 caracteres e
@@ -415,7 +416,7 @@ export const clientes = {
 
 /**
  * Selo Claude Partner (Claude Code), emitido pela Anthropic em 2026-10-08 ao
- * Jessé Guimarães (CEO), verificável no Credly. Pedido do Rodrigo: em todas as
+ * Jessé Guimarães (sem cargo no texto, decisão do Rodrigo em 2026-12-30), verificável no Credly. Pedido do Rodrigo: em todas as
  * páginas (rodapé) e na faixa de parcerias.
  *
  * O SELO É DE UMA PESSOA, NÃO DA EMPRESA — por isso a legenda diz "time
@@ -430,7 +431,7 @@ export const credenciais = {
     src: "/selo-claude-partner-v1.png",
     w: 600,
     h: 600,
-    alt: "Selo Claude Partner (Claude Code), emitido pela Anthropic a Jessé Guimarães, CEO da IAgentics",
+    alt: "Selo Claude Partner (Claude Code), emitido pela Anthropic a Jessé Guimarães, da IAgentics",
     legenda: "Time certificado pela Anthropic · Claude Partner (Claude Code)",
     verificar: "Verificar no Credly",
     href: "https://www.credly.com/badges/a34b4c93-a461-4c7e-8484-ce1b2403a2f1/public_url",
@@ -571,30 +572,16 @@ export const solucoesArquivadas = [
 
 export const nexo = {
   kicker: "IAgentics Nexo",
-  assurance:
-    "Seus dados se mantêm protegidos dentro do servidor da sua empresa.",
+  assurance: "Os dados da operação ficam no servidor da sua empresa.",
+  /** Para onde os dados vão quando a IA responde (frase aprovada pelo Rodrigo em 2026-12-30). */
+  assuranceDetalhe:
+    "Para responder, o Nexo envia o necessário somente ao Claude, em uma instância fechada da sua empresa ou no Amazon Bedrock.",
   /** A plataforma onde o Nexo roda embarcado. Badge oficial do cliente. */
   platforms: [
     { name: "Desk Manager Partners", src: "/partner-deskmanager.png", w: 1057, h: 347 },
   ],
-  /** Certificações de segurança da informação da Desk Manager, a plataforma
-   *  onde o Nexo roda embarcado. Selos oficiais fornecidos pelo cliente. */
-  certificacoes: {
-    selos: [
-      {
-        name: "Certified Company ISO/IEC 27001 · QMS Certification",
-        src: "/selo-iso27001-v1.jpg",
-        w: 800,
-        h: 1080,
-      },
-      {
-        name: "ITIL Accredited Tool Vendor Assessor · by PeopleCert",
-        src: "/selo-itil-v1.jpg",
-        w: 587,
-        h: 307,
-      },
-    ],
-  },
+  /* Os selos ISO/IEC 27001 e ITIL da Desk Manager saíram em 2026-12-30 (decisão
+     do Rodrigo) até ela enviar o certificado ISO vigente e o selo ITIL certo. */
   /** Captura real do Nexo. Fora de uso: o time vai fornecer prints melhores. */
   product: {
     src: "/nexo-deskmanager.jpg",
@@ -867,8 +854,8 @@ export const academy = {
    */
   clients: {
     title:
-      "Empresas que já transformaram suas equipes com a IAgentics Academy",
-    lead: "Mais de 9 empresas e centenas de profissionais impactados",
+      "Algumas das empresas que já transformaram suas equipes com a IAgentics Academy",
+    lead: "Centenas de profissionais impactados",
     logos: [
       { name: "Tenda", src: "/academy/tenda.png", w: 600, h: 148 },
       { name: "Marluvas", src: "/academy/marluvas.png", w: 600, h: 96 },
@@ -1094,14 +1081,12 @@ export const academy = {
    * quem quiser o tempo devolvido à página tem só que devolver `duracao` aqui e
    * a linha correspondente em Convite.tsx.
    *
-   * O TÍTULO É O QUE SOBROU DIZENDO O TAMANHO: "em seis minutos". Sem a linha
-   * de duração, e com `preload="none"` fazendo o controle mostrar "0:00" até
-   * alguém apertar play, ele é a única pista de quanto o vídeo dura antes do
-   * clique. Quem mexer no título, saiba que está mexendo nisso também.
+   * O título também dizia o tamanho ("em seis minutos") até 2026-12-30: o vídeo
+   * nasce acelerado, então os minutos do título não batiam com os do controle.
    */
   convite: {
     eyebrow: "Convite",
-    titulo: "A escola, em seis minutos",
+    titulo: "Conheça a escola",
     lead: "Como a IAgentics Academy monta um programa com a sua empresa: o diagnóstico com RH e liderança, os formatos que saem disso, e o que acontece depois da aula.",
     /* O player nasce nesta velocidade; o visitante pode trocar no menu dele. */
     velocidade: 1.25,
@@ -1404,7 +1389,6 @@ export const contact = {
 export const footer = {
   note: "Agentes de IA para Compras e Gestão de Gastos.",
   /** Link para o índice de ferramentas. Só na versão em português. */
-  ferramentas: "Ferramentas",
   /** Dados da empresa no rodapé (2026-12-16, reunião de revisão do site), os
    *  mesmos da Política de Privacidade. */
   empresa: {
@@ -1587,8 +1571,8 @@ export const nexoPage = {
         body: "Os agentes operam no Desk Manager que sua empresa já usa. Não é mais um sistema para o time aprender.",
       },
       {
-        title: "Dados sensíveis não saem",
-        body: "As informações permanecem no servidor da sua empresa durante toda a operação dos agentes.",
+        title: "Dados no seu servidor",
+        body: "Os dados da operação ficam no servidor da sua empresa. Para responder, o Nexo envia o necessário somente ao Claude, em uma instância fechada da sua empresa ou no Amazon Bedrock.",
       },
       {
         title: "Integra ao que já existe",
@@ -1659,7 +1643,7 @@ export const nexoPage = {
        exceção — sem "Nexo" no subtexto a headline seria a única menção. */
     subtext:
       "Dois módulos de agentes de IA, Compras e Gestão de Ativos, operando dentro do ambiente da sua empresa, com governança, segurança e gestão dos dados.",
-    platform: "Entrega embarcada, integrada ao ERP do cliente. Certificação ISO/IEC 27001.",
+    platform: "Entrega embarcada, integrada ao ERP do cliente.",
     ctaSecundario: "Ver na prática",
     /** Botão para o Nexo Demo (/nexo/demo, promovido em 2026-11-30). */
     ctaDemo: "Testar o Nexo Demo",
@@ -1717,11 +1701,10 @@ export const nexoPage = {
       {
         numero: "Camada 3",
         nome: "Ambiente do cliente",
-        texto: "Entrega embarcada, integrada ao ERP do cliente. Certificação ISO/IEC 27001.",
+        texto: "Entrega embarcada, integrada ao ERP do cliente.",
         placas: [
           { src: "/partner-microsoft-v2.png", alt: "Microsoft AI Cloud Partner", w: 888, h: 182 },
           { src: "/partner-deskmanager.png", alt: "Desk Manager", w: 640, h: 200 },
-          { src: "/selo-iso27001-v1.jpg", alt: "Certificação ISO/IEC 27001", w: 400, h: 400 },
         ],
       },
     ],
@@ -1801,9 +1784,8 @@ export const nexoPage = {
    *  - a coluna da esquerda é "SaaS de Compras", sem nomear GEP, Coupa, Ariba,
    *    ME e Nimbi — afirmar "ROI não demonstrado" sobre empresa nomeada é
    *    propaganda comparativa contestável;
-   *  - ISO 27001 vira "Certificada", não "única no mercado" — exclusividade
-   *    pública é difícil de sustentar se um concorrente certificar amanhã.
-   * A linha "Tempo até valor" carrega o "90 dias", publicado como está.
+   *  - as linhas de licença, prazo e ISO saíram em 2026-12-30: a IAgentics
+   *    também cobra assinatura, e "12 a 18 meses" não tinha fonte.
    */
   comparativo: {
     eyebrow: "Concorrência e diferenciais",
@@ -1811,10 +1793,7 @@ export const nexoPage = {
     colunas: ["SaaS de Compras", "IAgentics Nexo"],
     linhas: [
       { criterio: "Onde ficam os dados", saas: "Na base do fornecedor, fora da empresa", nexo: "No ERP e no servidor do cliente" },
-      { criterio: "Custo de entrada", saas: "Licença anual e implantação longa", nexo: "Sem licença de plataforma" },
-      { criterio: "Tempo até valor", saas: "12 a 18 meses de implantação", nexo: "Agente operando em 90 dias" },
       { criterio: "ROI comprovado", saas: "Não demonstrado", nexo: "Horas de redução de trabalho manual" },
-      { criterio: "ISO/IEC 27001", saas: "Não", nexo: "Certificada" },
     ],
   },
 
@@ -1872,7 +1851,7 @@ export const nexoPage = {
       },
       {
         pergunta: "Qual IA está por trás do Nexo?",
-        resposta: "O Nexo usa o Claude, da Anthropic, e é integrado ao ERP da empresa.",
+        resposta: "O Nexo usa o Claude, da Anthropic, em uma instância fechada da sua empresa ou no Amazon Bedrock, e é integrado ao ERP da empresa.",
       },
       /* As quatro abaixo entraram em 2026-12-16 (reunião de revisão do site):
          prazo, preço, LGPD e ERPs. O "90 dias" é o do pitch do Hacktown. */
@@ -1884,12 +1863,12 @@ export const nexoPage = {
       {
         pergunta: "Como o Nexo é cobrado?",
         resposta:
-          "Por assinatura recorrente. O valor depende do escopo, como os módulos contratados e o volume da operação, e vem na proposta depois da primeira conversa.",
+          "O Nexo tem um valor de implantação e uma assinatura mensal. Os dois dependem do escopo e vêm na proposta.",
       },
       {
         pergunta: "Onde ficam os dados e como o Nexo trata a LGPD?",
         resposta:
-          "Os dados da operação ficam no servidor da sua empresa, e o tratamento de dados pessoais segue a LGPD (Lei 13.709/2018).",
+          "Os dados da operação ficam no servidor da sua empresa. Para responder, o Nexo envia o necessário somente ao Claude, em uma instância fechada da sua empresa ou no Amazon Bedrock. O tratamento de dados pessoais segue a LGPD (Lei 13.709/2018).",
       },
       {
         pergunta: "Com quais ERPs o Nexo se integra?",
@@ -3347,8 +3326,8 @@ export const reforma = {
     cta: "Consultar o NCM",
   },
   nexo: {
-    titulo: "Quer o custo líquido em todo mapa de cotação?",
-    texto: "O Nexo compara as propostas dos fornecedores no mapa de cotação. Fale com a gente para ver o crédito de IBS e CBS entrar nessa conta.",
+    titulo: "Quer comparar propostas sem montar planilha?",
+    texto: "O Nexo reúne as propostas dos fornecedores num mapa de cotação e leva a compra até a ordem de compra no ERP que você já usa.",
     cta: "Conhecer o Nexo",    demo: "Testar o Nexo Demo",
   },
   email: {
@@ -3486,10 +3465,12 @@ export const ferramentasHome = {
     { rota: "/reforma-tributaria-compras", etiqueta: "Reforma Tributária", titulo: "Calculadora de custo líquido", texto: "Compare cotações depois do crédito de IBS e CBS, de 2027 a 2033." },
     { rota: "/consulta-ncm-cclasstrib", etiqueta: "Reforma Tributária", titulo: "Consulta de NCM", texto: "cClassTrib, redução e Imposto Seletivo por item, com a base da Receita." },
     { rota: "/ferramentas/icms-ibs-cbs", etiqueta: "Reforma Tributária", titulo: "ICMS com IBS e CBS", texto: "Quanto o ICMS de uma compra muda se IBS e CBS entrarem na base." },
+    { rota: "/ferramentas/raio-x-do-gasto", etiqueta: "Gastos", titulo: "Raio-x do gasto", texto: "Cole o relatório de compras e veja a curva ABC por fornecedor e por item." },
+    { rota: "/ferramentas/pedido-de-cotacao", etiqueta: "Cotação", titulo: "Pedido de cotação", texto: "Descreva o que precisa e receba o pedido pronto para enviar aos fornecedores." },
     { rota: "/diagnose-compras", etiqueta: "IAgentics Academy", titulo: "Diagnose de Compras", texto: "A maturidade da sua área em 7 pilares e 38 processos, com o radar no final." },
   ],
   abrir: "Abrir",
-  /** Link para o índice (2026-12-03): são seis ferramentas e a home mostra quatro. */
+  /** Link para o índice (2026-12-03). A home mostra as seis desde 2026-12-30. */
   todas: "Ver todas as ferramentas",
 } as const;
 
@@ -3646,6 +3627,33 @@ export { nexoDemo } from "./nexo-demo/textos";
 export { comprarTemNexo } from "./comprar-tem-nexo/textos";
 export { ferramentas } from "./ferramentas/textos";
 export { interacao } from "./content-interacao";
+
+/**
+ * PRÉVIA da primeira tela nova (2026-12-30, plano da análise do Jesse; título,
+ * lado a lado e prêmio decididos pelo Rodrigo). Aprovada, entra no lugar de
+ * `hero` e o `meta` vai para `site.titulo` e `hero.descricao`.
+ *
+ * O PRÊMIO: o projeto premiado é da IAgentics com o Grupo Petrópolis, e NÃO é o
+ * Nexo: não ligue um ao outro no texto. O contrato do Desafio manda citar o
+ * apoio da Agência Inova e da ABDI sempre que o projeto for divulgado.
+ */
+export const heroDividida = {
+  meta: {
+    titulo: "Agentes de IA para Compras no Brasil | IAgentics",
+    descricao:
+      "O Nexo leva a compra do pedido à ordem de compra no ERP que sua empresa já usa: SAP, Oracle, TOTVS ou Sankhya. Teste a demo sem cadastro.",
+  },
+  titulo: "Agentes de IA para Compras, feitos para o Brasil",
+  texto:
+    "O Nexo tira as compras e a gestão de gastos da planilha e do e-mail: leva o pedido até a ordem de compra no ERP que você já usa, e a decisão final fica com o seu time.",
+  demo: "Testar a demo sem cadastro",
+  erps: "Integra com SAP, Oracle, TOTVS e Sankhya",
+  premio: {
+    logo: { src: "/premio-desafio-ia-v1.png", w: 640, h: 204, alt: "Desafio Brasileiro de IA, Indústrias" },
+    titulo: "Projeto da IAgentics com o Grupo Petrópolis premiado no Desafio Brasileiro de IA 2026",
+    apoio: "Com apoio da Agência Inova e da ABDI",
+  },
+} as const;
 
 /**
  * Hero da home no molde da exa.ai (prévia em 2026-12-15, versão de fundo branco

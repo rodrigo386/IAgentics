@@ -5,7 +5,6 @@ export const ui: Traducao<typeof pt.ui> = {
   inicio: "IAgentics, home",
   principal: "Main",
   pularConteudo: "Skip to content",
-  certificacoes: "Certifications",
   duracaoVideoSpendLab: "Video · 2 min 37 · in Portuguese",
   turmaAcademy: "Tell us which program interests you and we will build a cohort for your team.",
   abrirMenu: "Open menu",

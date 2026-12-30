@@ -46,7 +46,7 @@
   --surface: #fcfcfd;
   --fg: var(--brand-ink);
   --fg-muted: #5a6070; /* 5.96:1 on --bg */
-  --fg-subtle: #767c8c;
+  --fg-subtle: #666c7b;
   --line: rgb(19 23 35 / 0.14);
   --line-strong: rgb(19 23 35 / 0.28);
 
@@ -74,7 +74,7 @@
   --surface: #1a1f2e;
   --fg: var(--brand-paper);
   --fg-muted: #8b93a8; /* 5.87:1 on --bg */
-  --fg-subtle: #6b7385;
+  --fg-subtle: #828a9e;
   --line: rgb(248 248 248 / 0.14);
   --line-strong: rgb(248 248 248 / 0.3);
 
@@ -1038,7 +1038,7 @@
     --surface: #fcfcfd;
     --fg: var(--brand-ink);
     --fg-muted: #5a6070;
-    --fg-subtle: #767c8c;
+    --fg-subtle: #666c7b;
     --line: rgb(19 23 35 / 0.14);
     --line-strong: rgb(19 23 35 / 0.28);
     --accent-text: var(--brand-violet);
@@ -1873,7 +1873,7 @@ dialog.gaveta.gaveta-centro[open] {
   --surface: #ffffff;
   --fg: #131723;
   --fg-muted: #5a6070;
-  --fg-subtle: #767c8c;
+  --fg-subtle: #666c7b;
   --line: rgb(19 23 35 / 0.12);
   --line-strong: rgb(19 23 35 / 0.3);
   --accent: #1238f5;

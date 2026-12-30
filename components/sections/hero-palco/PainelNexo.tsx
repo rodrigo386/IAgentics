@@ -183,7 +183,8 @@ function GraficoMia({ g }: { g: Grafico }) {
   );
 }
 
-export function PainelNexo() {
+/** `estreito`: ao lado do texto, onde a conversa mais alta quebra em mais linhas. */
+export function PainelNexo({ estreito = false }: { estreito?: boolean } = {}) {
   const p = (useLingua() === "en" ? heroEn : heroPt).painel;
   const [aba, setAba] = useState(0);
   const [fase, setFase] = useState<Fase>("pronto");
@@ -354,7 +355,7 @@ export function PainelNexo() {
               </ul>
             </div>
 
-            <div aria-hidden className="flex min-h-[482px] flex-col gap-3 sm:min-h-[416px] lg:min-h-[394px]">
+            <div aria-hidden className={`flex min-h-[482px] flex-col gap-3 sm:min-h-[416px] ${estreito ? "lg:min-h-[460px] xl:min-h-[416px]" : "lg:min-h-[394px]"}`}>
               {/* Antes da pergunta ir, a saudação da MIA, como na tela inicial dela. */}
               {!enviada ? (
                 <div className="flex max-w-[96%] items-start gap-2.5">
