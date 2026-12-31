@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Skills de IA | IAgentics</title>
+<meta name="claude:search" content="Página da IAgentics com sete skills de IA gratuitas para a área de Compras, e doze livros de outras categorias, em uma estante 3D que se arrasta. A pessoa escolhe um livro, abre, copia um pedido de exemplo, escolhe a IA que usa (Claude, Codex, Copilot, Copilot Studio, ChatGPT, Gemini, Cursor) e baixa a skill. Traz também busca em cerca de dez mil skills de terceiros por categoria e o passo a passo de instalação em cada IA. Visual lilás e roxo, com fotos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Skills de IA escolhidas pela IAgentics. Sete próprias para Compras, para usar no Claude, Codex, Copilot, Copilot Studio e ChatGPT, e um catálogo por assunto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skills de IA escolhidas pela IAgentics">
+<meta property="og:description" content="Sete skills próprias para Compras e milhares de outras, por assunto. Para Claude, Codex, Copilot e outras IAs.">
+<meta property="og:image" content="https://iagentics.com.br/skills/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simbolo.png">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--purple:#7323eb;--purple-h:#5a17c2;--deep:#2a1068;--ink:#131723;--muted:#545b6e;--lilac:#e0d0f0;--soft:#f5effb;--line:#dfe2ea;--line2:#7d8396}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+a{color:var(--purple)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 24px;border-radius:999px;border:1px solid transparent;background:var(--purple);color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none;text-align:center}
+.btn:hover{background:var(--purple-h)}.btn.s{background:none;color:var(--ink);border-color:var(--line2)}.btn.s:hover{background:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--lilac)}.hero>.w:last-child{background:var(--deep);max-width:none;padding-block:28px 52px}.hero .panel{max-width:1152px;margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
+.top img{width:164px;height:auto;display:block}.top nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:16px}.top nav a:not(.btn){color:var(--ink);text-decoration:none;padding:10px 0}.top nav a:not(.btn):hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:28px 0}
+.lead h1{font-size:clamp(40px,5.4vw,66px);letter-spacing:-.045em;line-height:1}
+.lead p{font-size:18px;max-width:46ch}.cl{background:var(--deep);color:#fff;border-radius:20px;padding:22px 26px}.cl p{font-size:17px}.cl p+p{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}.cl a{color:#fff;font-weight:600;padding:8px 0}.cl :focus-visible{outline-color:#fff}
+.stage{--W:300px;--T:84px;height:572px;position:relative;overflow:hidden;perspective:1700px;perspective-origin:50% 34%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}
+.stage:active{cursor:grabbing}
+.row{position:absolute;left:50%;bottom:58px;width:0;height:0;transform-style:preserve-3d}
+.floor{position:absolute;left:-2200px;width:4400px;height:620px;bottom:0;background:#cbb4e4;transform-origin:50% 100%;transform:translateZ(110px) rotateX(90deg)}
+.lip{position:absolute;left:-2200px;width:4400px;height:220px;top:0;background:var(--deep);transform:translateZ(110px)}
+.bk{position:absolute;left:0;bottom:0;width:0;height:var(--h);transform-style:preserve-3d;will-change:transform}
+.bk>*,.capa>*{position:absolute;display:block}.lomb,.tras,.capa{top:0}
+.sh{left:calc(var(--W)/-2 - 14px);width:calc(var(--W) + 28px);height:calc(var(--T) + 40px);bottom:calc(var(--T)/-2 - 20px);background:var(--deep);opacity:.34;filter:blur(12px);transform:translateY(-1px) rotateX(90deg)}
+.face{background-color:var(--c);color:var(--t)}
+.lomb{left:calc(var(--T)/-2);width:var(--T);height:100%;transform:rotateY(-90deg) translateZ(calc(var(--W)/2));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0 24px;border-radius:3px;background-image:linear-gradient(90deg,#0000003d,#fff0 16%,#ffffff2e 34%,#fff0 58%,#0000004a)}
+.lomb b{writing-mode:vertical-rl;font-weight:600;font-size:24px;letter-spacing:-.025em;white-space:nowrap}.lomb svg{width:26px}
+.lomb::before,.lomb::after{content:"";position:absolute;left:0;right:0;height:3px;background:currentColor;opacity:.4}.lomb::before{top:12px}.lomb::after{bottom:12px}
+.tras{left:calc(var(--W)/-2);width:var(--W);height:100%;transform:rotateY(180deg) translateZ(calc(var(--T)/2));border-radius:8px 2px 2px 8px;background-image:linear-gradient(#0000002e,#0000002e)}
+.corte{left:calc(var(--T)/-2 + 4px);width:calc(var(--T) - 8px);top:6px;bottom:4px;transform:rotateY(90deg) translateZ(calc(var(--W)/2 - 7px));background:repeating-linear-gradient(90deg,#fff 0 2px,#d9d2e4 2px 3px)}
+.topo{left:calc(var(--W)/-2 + 3px);width:calc(var(--W) - 10px);height:calc(var(--T) - 8px);top:calc(var(--T)/-2 + 10px);transform:rotateX(90deg);background:repeating-linear-gradient(#fff 0 2px,#d9d2e4 2px 3px)}
+.pag{left:calc(var(--W)/-2);width:calc(var(--W) - 7px);top:6px;bottom:4px;background:#fff;color:var(--ink)}
+.txt{transform:translateZ(calc(var(--T)/2 - 5px));padding:22px 20px 18px 26px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.42;background-image:linear-gradient(90deg,#1317232b,#fff0 9%);cursor:auto}
+.txt h3{font-size:22px}.txt dl,.txt dd{margin:0}.txt dl{display:grid;gap:9px}.txt dt{font-weight:600}.txt .btn{margin-top:auto;min-height:44px;padding-block:8px}
+.bk:not(.aberto) .txt>*{visibility:hidden}.fechado .txt,.fechado .folha,.fechado .guarda{display:none}
+.folha{transform-style:preserve-3d;transform-origin:0 50%;background-image:linear-gradient(90deg,#1317231f,#fff0 12%)}
+.verso{position:absolute;inset:0;transform:rotateY(180deg) translateZ(.6px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--lilac) center/cover}.verso::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#13172347,#fff0 10%)}
+.vd{--c:#e0d0f0;color:#131723;display:grid;place-items:center}.vd svg{width:78%}
+.capa{left:calc(var(--W)/-2);width:var(--W);height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.capa>*{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.frente{border-radius:2px 8px 8px 2px}
+.frente small{position:absolute;left:32px;top:22px;font-size:15px;font-weight:600}
+.frente strong{position:absolute;left:32px;right:14px;top:46px;font-size:34px;line-height:1;letter-spacing:-.045em;font-weight:600}
+.frente .arte{position:absolute;left:30px;right:16px;top:126px;bottom:58px;width:calc(100% - 46px);height:calc(100% - 184px);object-fit:contain;object-position:50% 60%;pointer-events:none}
+.frente em{position:absolute;left:32px;bottom:22px;font-style:normal;font-size:15px;font-weight:600}
+.frente::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000004d 0,#ffffff38 3.2%,#0003 5%,#fff0 8%,#ffffff1f 52%,#fff0 78%,#0000001f);translate:var(--luz,0) 0}
+.guarda{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.guarda svg{width:100%;height:100%;opacity:.55}
+.panel{background:#fff;border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.panel h2{font-size:30px;margin:4px 0 8px}.panel small{font-size:15px;color:var(--muted)}
+.act{display:grid;grid-template-columns:48px 48px 1fr;gap:10px;width:340px}.act .btn{padding-inline:18px}.act .dl{grid-column:1/-1}.act .ar{padding:0}.para{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;white-space:nowrap}.para select{flex:1;font:inherit;font-weight:400;min-height:44px;border:1px solid var(--line2);border-radius:99px;background:#fff;color:var(--ink);padding:6px 16px}
+.ar svg{width:18px}
+@media(max-width:900px){.top nav a:not(.btn){display:none}.top .btn{white-space:nowrap;padding-inline:20px}.lead{grid-template-columns:minmax(0,1fr);padding-block:20px 0}
+.stage{--W:262px;--T:62px;height:500px;perspective:1300px}.row{bottom:44px}.lomb b{font-size:20px}.lomb svg{width:22px}
+.frente strong{font-size:30px;left:26px}.frente small,.frente em{left:26px}.frente .arte{left:24px;right:12px;width:calc(100% - 36px)}.txt{font-size:14.5px;gap:9px;padding:18px 16px 14px 22px}.txt h3{font-size:20px}.txt li:nth-child(4){display:none}
+.panel{grid-template-columns:minmax(0,1fr);padding:22px 20px}.act{width:100%}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="3.2" fill="#fff"/></pattern>
+<pattern id="he" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="3.2" fill="#131723"/></pattern></defs></svg>
+<header class="hero">
+  <div class="w top">
+    <a href="https://iagentics.com.br" aria-label="IAgentics, página inicial"><img src="img/logo-ink.png" alt="IAgentics" width="560" height="133"></a>
+    <nav aria-label="Principal"><a href="#buscar">Todas as skills</a><a href="#instalar">Como instalar</a><a href="https://iagentics.com.br/ferramentas">Ferramentas Gratuitas</a><a class="btn" href="https://iagentics.com.br/#contato">Vamos conversar</a></nav>
+  </div>
+  <div class="w lead">
+    <h1>Skills de IA escolhidas pela IAgentics</h1>
+    <div class="cl"><p><b>Para Claude, Codex, Copilot e outras IAs.</b> A skill é um pacote de instruções que faz a IA seguir sempre o mesmo método. As sete de Compras são grátis e têm versão para cada IA. As demais são para o Claude, e parte delas também serve às outras.</p><p><a href="#ias-atendidas">Ver as IAs atendidas</a><a href="#instalar">Como instalar</a></p></div>
+  </div>
+  <div class="stage" id="estante" tabindex="0" role="group" aria-label="Estante com 19 livros de skills. Use as setas para trocar de livro e Enter para abrir."><div class="row" id="fila"><div class="floor"></div><div class="lip"></div></div></div>
+  <div class="w"><div class="panel">
+    <div aria-live="polite"><small id="pn"></small><h2 id="pt"></h2><p id="pd"></p></div>
+    <div class="act">
+      <button class="btn s ar" id="ant" aria-label="Livro anterior"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 3 5 9l6 6"/></svg></button>
+      <button class="btn s ar" id="prox" aria-label="Próximo livro"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m7 3 6 6-6 6"/></svg></button>
+      <button class="btn s" id="abrir" aria-expanded="false">Abrir o livro</button>
+      <label class="para" id="para">Vou usar em <select id="pia"></select></label>
+      <a class="btn dl" id="pdl" download>Baixar para o Claude</a>
+    </div>
+  </div></div>
+</header>
+
+<style>
+.flow{padding-block:88px 80px}.flow>.w>p{max-width:60ch;margin-top:16px;color:var(--muted)}
+.elo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:44px}
+.elo li{position:relative;padding-right:18px}
+.elo li:not(:last-child)::before{content:"";position:absolute;left:84px;right:0;top:39px;height:10px;background:var(--purple)}
+.elo button{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.elo i{display:block;width:88px;height:88px;border-radius:50%;border:10px solid var(--purple);background-color:var(--lilac)}
+.elo button:hover b{text-decoration:underline}
+.elo b{display:block;font-weight:600;line-height:1.25;margin-top:18px}.elo span{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:6px}
+@media(max-width:1000px){.elo{grid-template-columns:minmax(0,1fr)}.elo li{padding:0 0 22px}.elo button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:18px;align-items:center}.elo i{width:72px;height:72px;border-width:8px;grid-row:1/3}.elo b{margin:0;align-self:end}.elo span{margin:2px 0 0;align-self:start}.elo li:not(:last-child)::before{left:32px;right:auto;top:68px;bottom:-4px;width:8px;height:auto}}
+</style>
+<section class="flow"><div class="w">
+  <h2>Do gasto ao contrato, na ordem do processo</h2>
+  <p>Cada skill funciona sozinha. Quando a Base de compras está instalada e preenchida, as outras consultam nela as regras da sua empresa.</p>
+  <ol class="elo" id="fluxo"></ol>
+</div></section>
+
+<style>
+.qi{background:var(--deep);color:#fff;padding-block:80px}.qi .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px 72px;align-items:start}
+.qi p{margin-top:18px;max-width:46ch;color:#e0d0f0}
+.qi li{display:grid;grid-template-columns:minmax(0,1fr) 190px 128px;gap:16px;align-items:center;min-height:58px;border-top:1px solid #5b42a0}
+.qi li:last-child{border-bottom:1px solid #5b42a0}.qi b{font-weight:600;font-size:18px}.qi li:first-child b{font-size:24px;letter-spacing:-.02em}
+.qi li>*:nth-child(2){font-size:15px;color:#e0d0f0}.qi li button{border:0;background:none;text-align:left;padding:10px 0;color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px}
+.qi li>*:last-child{justify-self:end;text-align:right}
+.qi :focus-visible{outline-color:#fff}
+@media(max-width:760px){.qi .w{grid-template-columns:minmax(0,1fr)}.qi li{grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:10px 0}.qi li>*:nth-child(2){grid-column:1;font-size:14px}.qi li>*:last-child{grid-column:2;grid-row:1/3}}
+</style>
+<section class="qi" id="ias-atendidas"><div class="w">
+  <div><h2>Quais IAs as skills atendem</h2>
+  <p>Escrevemos as sete de Compras para o Claude. Os outros fabricantes adotaram o mesmo formato, então preparamos um pacote para cada um, conforme a documentação deles. Ainda não testamos fora do Claude.</p>
+  <p>Nas skills de outros autores, a contagem segue o que cada um declara.</p></div>
+  <ul id="quais"></ul>
+</div></section>
+
+<style>
+.sel{display:inline-flex;align-items:center;gap:12px;font-weight:600;margin:0 0 24px}.sel select{font:inherit;font-weight:400;font-size:16px;min-height:44px;border:1px solid var(--line2);border-radius:99px;background:#fff;color:var(--ink);padding:6px 16px}
+.rows p.ia{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:8px}.ia span{color:var(--muted)}.ia b{font-weight:600}.ia b:first-of-type{color:var(--purple)}
+.lib{background:var(--soft);padding-block:80px}
+.lib p.sub{color:var(--muted);margin:14px 0 26px;max-width:60ch}
+.lib input{width:100%;height:60px;border-radius:20px;border:1px solid var(--line2);background:#fff;padding:0 22px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line2);background:none;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.chips small{font-size:13px;font-weight:400;opacity:.8;margin-left:3px}.mais{margin-top:8px}
+#conta{color:var(--muted);font-size:15px;margin-bottom:8px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 120px 214px;gap:8px 28px;align-items:center;padding:20px 0;border-top:1px solid #cfc3dd}
+.rows h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}.rows h3 span{font-weight:400;font-size:15px;color:var(--muted);letter-spacing:0;margin-left:6px}
+.rows p{margin-top:5px;max-width:64ch}.rows em{font-style:normal;color:var(--muted);font-size:15px}.rows .btn{width:100%;padding-inline:14px}.dois{display:grid;gap:8px}
+.txt ul{display:grid;gap:7px}.txt li b{font-weight:600}.txt li{font-size:14px;line-height:1.35}
+.nota{font-size:15px;color:var(--muted);margin-top:22px;max-width:74ch}
+@media(max-width:760px){.rows li{grid-template-columns:minmax(0,1fr)}.rows em{display:none}.rows .btn{width:auto;justify-self:start;margin-top:6px}}
+</style>
+<section class="lib" id="buscar"><div class="w">
+  <h2>Todas as skills</h2>
+  <p class="sub">As sete da IAgentics, <span id="nt"></span> de outros autores com descrição em português e mais <span id="nc"></span> com link para o GitHub do autor, nas categorias dos nossos livros.</p>
+  <input id="q" type="search" placeholder="Contrato, cotação, reajuste" aria-label="Buscar skills" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <label class="sel">Funciona em <select id="ias"></select></label>
+  <p id="conta" role="status"></p>
+  <ul class="rows" id="lista"></ul>
+  <button class="btn s mais" id="mais" hidden></button>
+  <p class="nota">As skills de terceiros abrem no GitHub, quase todas em inglês, e seguem a licença de cada projeto. A IAgentics não mantém nem revisou essas skills uma a uma. Peça à sua TI para revisar antes de instalar. As jurídicas não substituem um advogado e podem se basear em leis de outros países.</p>
+</div></section>
+
+<style>
+.how{padding-block:88px}.esc{margin:28px 0 0}.how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.kit{margin-top:10px}.how .g li{border-top:10px solid var(--purple);padding-top:20px}.how h3{font-size:24px;margin-bottom:10px}
+.how .c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;margin-top:48px;color:var(--muted);font-size:16px}.how .c b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.how .g,.how .c{grid-template-columns:minmax(0,1fr)}.how{padding-block:64px}}
+</style>
+<section class="how" id="instalar"><div class="w">
+  <h2 id="hi"></h2>
+  <div class="chips esc" id="esc" role="group" aria-label="Escolha a IA"></div>
+  <ol class="g" id="passos" aria-live="polite"></ol>
+  <div class="c">
+    <p id="pcond"></p>
+    <p><b>Seus dados.</b> Os arquivos que você anexar são processados pela IA que você usa, não pela IAgentics. Siga a política de dados da sua empresa e confira o resultado antes de decidir.</p>
+  </div>
+</div></section>
+
+<style>
+.cta{background:#6c26d9;color:#fff}.cta .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:stretch}
+.cta .x{padding-block:88px;align-self:center}.cta p{font-size:19px;margin:20px 0 30px;max-width:46ch}.cta .b{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{background:var(--lilac)}.cta .btn.s{background:none;color:#fff;border-color:#fff}.cta .btn.s:hover{background:var(--deep)}
+.cta .f{background:url(img/analista.jpg) 20% 100%/cover;min-height:480px}
+.cta :focus-visible,footer :focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#f5f6f9;padding-block:48px;font-size:15px}
+footer .w{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px 64px}footer img{width:170px;height:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}footer a{color:#f5f6f9;display:inline-block;padding:8px 0}footer p{color:#a9b0c2;margin-top:18px}
+#aviso{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:20px;padding:14px 22px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+@media(max-width:760px){.cta .w{grid-template-columns:minmax(0,1fr);gap:0;padding:0}.cta .x{padding:64px 24px 32px}.cta .f{min-height:420px;background-position:20% 80%}footer .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cta"><div class="w">
+  <div class="x"><h2>Quando a tarefa vira rotina, ela pede agentes</h2>
+  <p>A skill ajuda uma pessoa por vez. O NEXO é a nossa plataforma multiagente de gestão de gastos, para a área inteira trabalhar no mesmo processo.</p>
+  <div class="b"><a class="btn" href="https://iagentics.com.br/nexo/demo">Testar a demo do NEXO</a><a class="btn s" href="https://wa.me/5515998714091?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20skills%20da%20IAgentics.">Falar no WhatsApp</a></div></div>
+  <div class="f" role="img" aria-label="Mulher sorrindo, com um notebook na mão, diante de uma parede roxa"></div>
+</div></section>
+<footer><div class="w">
+  <img src="img/logo-mist.png" alt="IAgentics" width="560" height="133">
+  <div><nav aria-label="Rodapé"><a href="https://iagentics.com.br/ferramentas">Ferramentas Gratuitas</a><a href="https://iagentics.com.br/academy">IAgentics Academy</a><a href="https://iagentics.com.br/artigos">Artigos</a><a href="https://www.linkedin.com/company/iagentics/">LinkedIn</a><a href="https://www.instagram.com/iagentics/">Instagram</a><a href="https://iagentics.com.br/privacidade">Privacidade</a></nav>
+  <p>Claude é marca da Anthropic. As imagens desta página foram geradas por IA.</p></div>
+</div></footer>
+<div id="aviso" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// c: lombada, t: texto da lombada, p: posição da foto na capa, n: recorte no nó
+const LIVROS=[
+{id:"base-compras",curto:"Base de compras",titulo:"Base de compras",tag:"Regras",c:"#2a1068",t:"#fff",h:432,img:"base",p:"60% 100%",n:"62% 68%",z:"300%",passo:"Registre política, alçadas e cláusulas",
+ d:"Guarda política, alçadas, categorias e posições contratuais. As outras skills consultam aqui.",
+ pre:"Sua política de compras e a tabela de alçadas",rec:"As regras organizadas, com lacunas e contradições apontadas",
+ ex:"Preencha a base de compras com a política e a tabela de alçadas em anexo. Liste o que ficou faltando.",k:"politica alcada aprovacao aprovador categoria regra"},
+{id:"classificador-gastos",curto:"Gastos",titulo:"Classificador de gastos",tag:"Análise",c:"#7323eb",t:"#fff",h:412,img:"classificar",p:"62% 100%",n:"62% 66%",z:"260%",passo:"Veja onde a empresa gasta",
+ d:"Classifica notas, pedidos ou contas a pagar por categoria e calcula curva ABC, cauda longa e concentração.",
+ pre:"Planilha com fornecedor, descrição e valor",rec:"Excel classificado, com a origem de cada decisão e as pendências",
+ ex:"Classifique esta base de gastos por categoria e mostre a curva ABC e a cauda longa.",k:"spend cube analise categoria abc planilha notas erp"},
+{id:"radar-savings",curto:"Savings",titulo:"Radar de savings",tag:"Análise",c:"#ffffff",t:"#131723",h:442,img:"radar",p:"46% 100%",n:"40% 40%",z:"420%",passo:"Ache variação de preço e compra avulsa",
+ d:"Procura no histórico o mesmo item com preços diferentes, compra fora de contrato e item fragmentado.",
+ pre:"Histórico com item, fornecedor, data, quantidade e preço",rec:"Excel com potencial conservador e o que validar em cada linha",
+ ex:"Analise este histórico de compras e aponte as cinco maiores oportunidades de savings para validar.",k:"economia saving preco historico contrato reducao custo"},
+{id:"gerador-rfp",curto:"RFI, RFP e RFQ",titulo:"Gerador de RFI, RFP e RFQ",tag:"Cotação",c:"#6c5fe8",t:"#fff",h:420,img:"rfp",p:"30% 100%",n:"30% 62%",z:"220%",passo:"Peça propostas que dá para comparar",
+ d:"Transforma a necessidade da área em documento com escopo, requisitos, critérios, pesos e tabela de preços.",
+ pre:"O que a área precisa, volume, local e prazo",rec:"Documento para o fornecedor e matriz de avaliação separada",
+ ex:"Monte uma RFP de limpeza predial para dois prédios e pergunte o que faltar para fechar o escopo.",k:"cotacao termo de referencia especificacao escopo fornecedor requisitos"},
+{id:"equalizacao-propostas",curto:"Propostas",titulo:"Equalização de propostas",tag:"Cotação",c:"#131723",t:"#fff",h:436,img:"equalizar",p:"40% 100%",n:"38% 58%",z:"300%",passo:"Compare pelo custo líquido",
+ d:"Põe cotações na mesma base: impostos, frete, créditos, prazo de pagamento e escopo.",
+ pre:"Duas ou mais propostas e o escopo pedido",rec:"Mapa comparativo em Excel e perguntas para cada fornecedor",
+ ex:"Equalize as três propostas em anexo e diga qual tem o menor custo líquido, com as pendências.",k:"cotacao mapa comparativo custo liquido imposto frete reforma tributaria"},
+{id:"preparacao-negociacao",curto:"Negociação",titulo:"Preparação de negociação",tag:"Negociação",c:"#55afed",t:"#131723",h:408,img:"negociar",p:"30% 100%",n:"30% 42%",z:"280%",passo:"Entre na reunião com meta e limite",
+ d:"Define metas, limites, alternativa sem acordo, trocas e roteiro antes da conversa com o fornecedor.",
+ pre:"Proposta ou contrato e o histórico com o fornecedor",rec:"Ficha de cinco minutos, com roteiro e respostas a objeções",
+ ex:"O fornecedor pediu reajuste. Prepare minha negociação com base no contrato e na carta em anexo.",k:"reajuste batna renovacao fornecedor reuniao contraproposta"},
+{id:"revisao-contrato-compras",curto:"Contratos",titulo:"Revisão de contrato",tag:"Contrato",c:"#5a17c2",t:"#fff",h:428,img:"contrato",p:"66% 50%",n:"66% 46%",z:"430%",passo:"Chegue ao jurídico com os pontos certos",
+ d:"Lê a minuta pela ótica do comprador e aponta riscos, cláusulas ausentes e redação sugerida.",
+ pre:"Contrato com anexos e a proposta comercial",rec:"Pontos por gravidade e datas para a agenda. Não substitui o jurídico",
+ ex:"Revise esta minuta como comprador e liste os riscos por gravidade, com a cláusula de cada um.",k:"juridico clausula risco minuta aditivo lgpd multa rescisao"}];
+// IAs atendidas. f: pacote das sete skills (z: pasta em .zip, m: .zip da Microsoft, t: texto). s: passos. o: condições. u: ajuda oficial
+const PASTA="Descompacte o .zip e copie a pasta da skill para ";
+const IAX={
+C:{n:"Claude",f:"z",s:[["Baixe","O arquivo vem em .zip e deve continuar compactado."],["Envie","No computador, abra o Claude e vá em Plugins, Add, Upload plugin. Se o seu menu mostrar Customize, entre em Skills por ali."],["Peça","Anexe a planilha, a proposta ou o contrato e faça o pedido. Cada livro traz um exemplo pronto para copiar."]],o:"Funciona em todos os planos do Claude, com a execução de código ativada. Em contas de empresa, o administrador pode precisar liberar.",u:"https://support.claude.com/en/articles/12512180-use-skills-in-claude"},
+X:{n:"Codex",f:"z",s:[["Baixe","É o mesmo pacote do Claude."],["Copie",PASTA+"<code>~/.agents/skills</code>. Para usar em um só projeto, use <code>.agents/skills</code> dentro dele."],["Peça","Digite <code>$</code> e o nome da skill, ou só descreva a tarefa. Se ela não aparecer, reinicie o Codex."]],o:"Vale para o Codex no terminal e na extensão do editor.",u:"https://learn.chatgpt.com/docs/build-skills"},
+P:{n:"GitHub Copilot",f:"z",s:[["Baixe","É o mesmo pacote do Claude."],["Copie",PASTA+"<code>~/.copilot/skills</code>. Para o time inteiro, use <code>.github/skills</code> no repositório."],["Peça","Abra o modo agente do Copilot e descreva a tarefa. Ele carrega a skill quando o pedido combina com ela."]],o:"É o Copilot de quem programa, no editor e no terminal. Para Word, Excel e Teams, escolha Microsoft 365 Copilot.",u:"https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"},
+M:{n:"Microsoft 365 Copilot",f:"m",s:[["Baixe","Este .zip é próprio para a Microsoft. Não descompacte."],["Envie","No Copilot, clique com o botão direito em Agents, depois More agents, Add e Upload skill."],["Peça","Anexe o arquivo e faça o pedido na conversa. Em um agente seu, a skill entra em Configure, Skills, Add."]],o:"Pede a licença Premium do Microsoft 365 Copilot. O administrador pode restringir o envio de skills.",u:"https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot"},
+S:{n:"Copilot Studio",f:"m",s:[["Baixe","Este .zip é próprio para a Microsoft. Não descompacte."],["Envie","Abra o seu agente na nova experiência e vá em Build, Skills, Add skill, Upload a skill."],["Teste","Envie um dos pedidos de exemplo no painel de teste antes de publicar o agente."]],o:"O recurso está em prévia e consome Copilot Credits. Em agentes do modelo clássico, use a versão em texto.",u:"https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing"},
+T:{n:"ChatGPT",f:"t",s:[["Baixe","Para o ChatGPT, a skill vem em texto."],["Cole","Crie um GPT ou um projeto e cole o texto no campo de instruções."],["Peça","Anexe o arquivo e faça o pedido ali dentro."]],o:"A versão em texto leva o método, sem os scripts de cálculo. Confira os números. Quem usa o Codex deve baixar o pacote do Codex.",u:""},
+G:{n:"Gemini CLI",f:"z",s:[["Baixe","É o mesmo pacote do Claude."],["Instale","Descompacte e rode <code>gemini skills install</code> com o caminho da pasta. Ou copie a pasta para <code>~/.gemini/skills</code>."],["Peça","Abra o Gemini CLI na pasta dos seus arquivos e descreva a tarefa."]],o:"Vale para o Gemini no terminal. No aplicativo Gemini, use a versão em texto dentro de um Gem.",u:"https://geminicli.com/docs/cli/skills/"},
+U:{n:"Cursor",f:"z",s:[["Baixe","É o mesmo pacote do Claude."],["Copie",PASTA+"<code>~/.cursor/skills</code>. Para um só projeto, use <code>.cursor/skills</code> dentro dele."],["Peça","Descreva a tarefa no agente, ou digite <code>/</code> e escolha a skill."]],o:"Vale para o agente do Cursor.",u:"https://cursor.com/docs/skills"},
+O:{n:"Outra IA",f:"t",s:[["Baixe","O arquivo é um texto comum, com menos de 8 mil caracteres."],["Cole","Ponha o texto nas instruções do seu assistente ou no começo da conversa."],["Peça","Anexe o arquivo e faça o pedido."]],o:"Serve para qualquer assistente que aceite instruções. O texto leva o método, sem os scripts de cálculo. Confira os números.",u:""}};
+const IAS=Object.fromEntries(Object.entries(IAX).map(([c,x])=>[c,x.n]));
+let sel="C";const mil=n=>n.toLocaleString("pt-BR");
+// Totais por categoria, contando o catálogo (catalogo.json)
+const QT={"Excel": 103, "PowerPoint": 354, "Pesquisa": 1187, "Jurídico": 484, "Carreira": 188, "Atendimento": 152, "Conteúdo": 731, "Vídeo": 2257, "Produtividade": 3185, "Configuração": 1397, "FP&A": 27, "Finanças": 34, "tot": 9828};
+// Livros de categoria: abrem um filtro da biblioteca
+const CATS=[
+{cat:"FP&A",curto:"FP&A",titulo:"FP&A",c:"#2a1068",t:"#fff",h:436,img:"fpea",d:"Orçar, prever, explicar desvios e medir rentabilidade."},
+{cat:"Finanças",curto:"Finanças",titulo:"Finanças",c:"#f2705a",t:"#131723",h:414,img:"financas",d:"Fechar o mês, conciliar, projetar o caixa e apoiar a auditoria."},
+{cat:"Excel",curto:"Excel",titulo:"Excel",c:"#ffffff",t:"#131723",h:436,img:"excel",p:"40% 60%",d:"Montar, limpar, conferir e analisar planilhas."},
+{cat:"PowerPoint",curto:"PowerPoint",titulo:"PowerPoint",c:"#7323eb",t:"#fff",h:414,img:"powerpoint",p:"50% 100%",d:"Criar, atualizar e revisar apresentações."},
+{cat:"Pesquisa",curto:"Pesquisa",titulo:"Pesquisa",c:"#131723",t:"#fff",h:428,img:"pesquisa",p:"70% 100%",d:"Estudar mercados, concorrentes e fornecedores, com fontes."},
+{cat:"Jurídico",curto:"Jurídico",titulo:"Jurídico",c:"#55afed",t:"#131723",h:408,img:"juridico",p:"80% 100%",d:"Ler contratos, comparar versões e apontar riscos."},
+{cat:"Carreira",curto:"Carreira",titulo:"Currículo e carreira",c:"#2a1068",t:"#fff",h:438,img:"carreira",p:"20% 100%",d:"Preparar currículo, entrevista e conversa de salário."},
+{cat:"Atendimento",curto:"Atendimento",titulo:"Atendimento ao cliente",c:"#f2705a",t:"#131723",h:418,img:"atendimento",p:"50% 100%",d:"Responder, priorizar e documentar chamados."},
+{cat:"Conteúdo",curto:"Conteúdo",titulo:"Conteúdo e redes sociais",c:"#ffffff",t:"#131723",h:430,img:"conteudo",p:"70% 100%",d:"Escrever posts, newsletter e artigos com a sua voz."},
+{cat:"Vídeo",curto:"Vídeo",titulo:"Vídeo e animação",c:"#6c5fe8",t:"#fff",h:410,img:"video",p:"70% 100%",d:"Editar vídeos, aplicar efeitos e criar animações em código."},
+{cat:"Produtividade",curto:"Produtividade",titulo:"Produtividade",c:"#131723",t:"#fff",h:440,img:"produtividade",p:"40% 100%",d:"Organizar e-mails, reuniões, tarefas e decisões."},
+{cat:"Configuração",curto:"Configurar a IA",titulo:"Configurar a IA",c:"#5a17c2",t:"#fff",h:422,img:"configurar",p:"80% 100%",d:"Preparar o Claude, a memória, as regras e a segurança."}];
+// Skills de terceiros: nome, autor, descrição, categoria, fonte no GitHub (prefixo:resto), palavras de busca, pasta no depósito e IAs que o autor declara (letras de IAS)
+const BASES={
+"fin": "anthropics/financial-services/tree/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/",
+"kw": "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/",
+"gs": "genspark-ai/genoffice/tree/2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02/skills/recommended/",
+"oc": "iOfficeAI/OfficeCLI/tree/0a437dd50df5e4dd31fed61e217f1cb006cc1e38/skills/",
+"jl": "jeremylongshore/tons-of-skills-marketplace/tree/29537ea52efe29c89ff9f0b7ddb377bc28f7b0ed/plugins/business-tools/",
+"ow": "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/",
+"co": "claude-office-skills/skills/tree/9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11/",
+"bd": "bytedance/deer-flow/tree/399b0f1881f0317c8a08b7831021b670cdf57bc7/skills/public/",
+"al": "ailabs-393/ai-labs-claude-skills/tree/1a12bc7aadcc7b211f77a7455db454b77a71f827/dist/skills/",
+"ar": "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/",
+"jd": "jamditis/claude-skills-journalism/tree/a3571988d7be4e9d70e677006e313e72fe4e8328/journalism-core/skills/",
+"ch": "coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/",
+"pc": "Paramchoudhary/ResumeSkills/tree/74ae19e7c62b0516d1c298328e5544976c12da5d/skills/",
+"cm": "cosmicstack-labs/mercury-agent-skills/tree/30392fbf6be2c6621bbd9577916ceb06bb39076f/categories/",
+"zp": "zapier/mcp/tree/04f8d6760438b264622a09d4dc07cc6e7a57a917/plugins/zapier-customer-support/skills/",
+"mw": "mohitagw15856/pm-claude-skills/tree/7bda7026bacbf684d3cd11797dfda9b69bbc2fba/plugins/"
+};
+const OUTRAS=[
+["Variance Analysis", "Anthropic", "Decompõe o desvio do orçamento em causas, com explicação e gráfico de cascata.", "FP&A", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/variance-analysis", "orcamento desvio realizado bridge", "fpea/variance-analysis", "C", 1],
+["Variance Commentary", "Anthropic", "Escreve o comentário de cada linha que variou acima do limite no mês.", "FP&A", "anthropics/financial-services/tree/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/month-end-closer/skills/variance-commentary", "desvio comentario fechamento orcamento", "fpea/variance-commentary", "C", 1],
+["Creating Financial Models", "Anthropic", "Monta modelo com fluxo de caixa descontado, sensibilidade e cenários.", "FP&A", "anthropics/claude-cookbooks/tree/6456e20168a6041444f863c702f8b742497b27a1/skills/custom_skills/creating-financial-models", "modelo financeiro dcf cenario valuation", "fpea/creating-financial-models", "C", 1],
+["Financial Analyst", "alirezarezvani", "Analisa demonstrações, explica desvios e monta previsão contínua.", "FP&A", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/finance/skills/financial-analyst", "indicadores desvio forecast previsao", "fpea/financial-analyst", "C", 1],
+["SaaS Metrics Coach", "alirezarezvani", "Calcula ARR, churn, LTV, CAC e outros números de receita recorrente.", "FP&A", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/finance/skills/saas-metrics-coach", "saas churn ltv cac arr", "fpea/saas-metrics-coach", "C", 1],
+["Sales Forecast", "genspark-ai", "Projeta vendas pelo histórico, com sazonalidade e cenários, em Excel.", "FP&A", "genspark-ai/genoffice/tree/2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02/skills/recommended/sales-forecast", "previsao vendas forecast", "fpea/sales-forecast", "C", 1],
+["Budget Planning", "seb1n", "Cria e acompanha o orçamento por departamento.", "FP&A", "seb1n/awesome-ai-agent-skills/tree/75865a5d037a4cdaa7f409a4ec14ab9b0292920b/finance-and-accounting/budget-planning", "orcamento departamento centro de custo", "fpea/budget-planning", "C", 1],
+["Driver-Based Budget", "Natan-Mohart", "Monta o orçamento mensal a partir de volume, preço e custo, em vez de repetir o ano anterior.", "FP&A", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/driver-based-budget-builder", "orcamento direcionador premissa", "fpea/driver-based-budget-builder", "C", 1],
+["Rolling Forecast", "Natan-Mohart", "Junta o realizado com a previsão e avisa quando a projeção parece otimista demais.", "FP&A", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/rolling-forecast-builder", "forecast previsao continua realizado", "fpea/rolling-forecast-builder", "C", 1],
+["Variance Bridge", "Natan-Mohart", "Separa o desvio de receita em efeito preço e efeito volume, por produto.", "FP&A", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/variance-bridge-analyzer", "desvio preco volume receita bridge", "fpea/variance-bridge-analyzer", "C", 1],
+["Zero-Based Budget Planner", "Natan-Mohart", "Ordena os gastos por valor gerado e mostra quais cabem no orçamento.", "FP&A", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/zero-based-budget-planner", "orcamento base zero obz priorizacao", "fpea/zero-based-budget-planner", "C", 1],
+["Unit Economics Check", "Natan-Mohart", "Calcula LTV sobre CAC e o tempo de retorno, com perda gradual de clientes.", "FP&A", "Natan-Mohart/24-strategy-skills-for-claude/tree/f6825ba48543d52ce6a103af4109849e94d19a65/skills/unit-economics-health-check", "ltv cac payback margem", "fpea/unit-economics-health-check", "C", 1],
+["Budget vs Actual", "SkillMedev", "Compara orçado e realizado e separa o que é atraso do que é problema estrutural.", "FP&A", "SkillMedev/skills/tree/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/budget-vs-actual", "orcado realizado desvio", "fpea/budget-vs-actual", "C", 1],
+["Zero-Based Budget Builder", "andreworia", "Constrói o orçamento de um centro de custo justificando cada linha do zero.", "FP&A", "andreworia/claude-consulting-skills/tree/d22e7b01af4071a65fca2e6e8156c705e3723c23/skills/zero-based-budget-builder", "orcamento base zero obz centro de custo", "fpea/zero-based-budget-builder", "C", 1],
+["Budget and Forecast", "GAJETOso", "Prepara orçamento e projeção a partir do histórico e dos direcionadores.", "FP&A", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/budget-forecast", "orcamento previsao forecast", "fpea/budget-forecast", "C", 1],
+["Three-Statement Modeling", "GAJETOso", "Liga DRE, balanço e fluxo de caixa em um só modelo e confere se fecha.", "FP&A", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/three-statement-modeling", "dre balanco fluxo de caixa modelo", "fpea/three-statement-modeling", "C", 1],
+["Startup Financial Modeling", "wshobson", "Projeta de três a cinco anos de receita, custo e caixa de uma startup.", "FP&A", "wshobson/agents/tree/6bd882757248cbe78282d8625b61fec169bf3045/plugins/startup-business-analyst/skills/startup-financial-modeling", "startup projecao plano modelo", "fpea/startup-financial-modeling", "C", 1],
+["Unit Economics", "mohitagw15856", "Calcula margem de contribuição, CAC, LTV e tempo de retorno.", "FP&A", "mohitagw15856/pm-claude-skills/tree/7bda7026bacbf684d3cd11797dfda9b69bbc2fba/plugins/pm-calculators/skills/unit-economics", "margem contribuicao cac ltv", "fpea/unit-economics", "C", 1],
+["Capital Allocation", "mohitagw15856", "Distribui um orçamento limitado entre projetos, por retorno e prioridade.", "FP&A", "mohitagw15856/pm-claude-skills/tree/7bda7026bacbf684d3cd11797dfda9b69bbc2fba/plugins/pm-business/skills/capital-allocation", "investimento priorizacao capex projeto", "fpea/capital-allocation", "C", 1],
+["Budget Variance Analysis", "qa-aman", "Explica o desvio, aponta a causa e sugere a correção.", "FP&A", "qa-aman/claude-skills/tree/4f60135e1d156db38a92e61f5d59390d8bf1a592/skills/by-role/accountant/budget-variance-analysis", "desvio orcamento causa", "fpea/budget-variance-analysis", "C", 1],
+["Budget Variance Explainer", "kesslernity", "Redige a explicação de um desvio com base em e-mails e reuniões, sem mexer no número.", "FP&A", "kesslernity/awesome-copilot-cowork-bots/tree/67329c27be8193105de47496e108c2564f34c866/packs/finance-finops/budget-variance-explainer/skill", "desvio explicacao email", "fpea/budget-variance-explainer", "C", 1],
+["Balanced Scorecard", "asgard-ai-platform", "Traduz a estratégia em objetivos e indicadores nas quatro perspectivas do BSC.", "FP&A", "asgard-ai-platform/skills/tree/4e7f4f8e389847757a5a4236c2f1ed9813359179/biz-bsc", "bsc indicadores estrategia kpi metas", "fpea/balanced-scorecard", "C", 1],
+["Financial Modeling", "claude-office-skills", "Monta DRE, balanço e fluxo de caixa projetados e ligados entre si.", "FP&A", "claude-office-skills/skills/tree/9c4c7d5cd2813a8936bf2c9fdb174ea883b85a11/financial-modeling", "modelo dre balanco projecao", "fpea/financial-modeling", "C", 1],
+["Variance by Driver", "alebgl77", "Mostra orçado e realizado por direcionador, com ponte entre os dois.", "FP&A", "alebgl77/claude-inc/tree/d27b62fd9979122b611b287a821f1e73f54e4187/skills/variance-analysis", "desvio direcionador bridge", "fpea/variance-analysis-alebgl77", "C", 1],
+["Profitability by Customer", "lyndonkl", "Analisa a rentabilidade por cliente, produto ou transação.", "FP&A", "lyndonkl/claude/tree/28b4be39f437cb618fe57869c6da56cf9f711821/skills/financial-unit-economics", "rentabilidade cliente produto margem", "fpea/financial-unit-economics", "C", 1],
+["Reconciliation", "Anthropic", "Concilia o razão com extratos, subcontas e dados de terceiros.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation", "conciliacao razao extrato bancario", "financas/reconciliation", "C", 1],
+["Close Management", "Anthropic", "Organiza o fechamento do mês: ordem das tarefas, dependências e situação.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/close-management", "fechamento mes calendario contabil", "financas/close-management", "C", 1],
+["Journal Entry", "Anthropic", "Prepara lançamentos contábeis com débito, crédito e suporte.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/journal-entry", "lancamento contabil provisao", "financas/journal-entry", "C", 1],
+["Financial Statements", "Anthropic", "Gera DRE, balanço e fluxo de caixa com comparação entre períodos.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/financial-statements", "dre balanco demonstracoes", "financas/financial-statements", "C", 1],
+["Cash Flow Snapshot", "Anthropic", "Projeta o caixa de 30, 60 e 90 dias a partir do sistema ou de um CSV.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/small-business/skills/cash-flow-snapshot", "fluxo de caixa projecao pagar receber", "financas/cash-flow-snapshot", "C", 1],
+["Accrual Schedule", "Anthropic", "Monta o quadro de provisões do período, com cálculo e documento de suporte.", "Finanças", "anthropics/financial-services/tree/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/month-end-closer/skills/accrual-schedule", "provisao competencia fechamento", "financas/accrual-schedule", "C", 1],
+["Roll Forward", "Anthropic", "Mostra a movimentação de uma conta do balanço, do saldo inicial ao final.", "Finanças", "anthropics/financial-services/tree/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/agent-plugins/month-end-closer/skills/roll-forward", "movimentacao saldo balanco", "financas/roll-forward", "C", 1],
+["Audit Support", "Anthropic", "Apoia testes de controle SOX: amostra, documentação e deficiências.", "Finanças", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/audit-support", "auditoria sox controle interno", "financas/audit-support", "C", 1],
+["Month-End Close", "alirezarezvani", "Planeja o fechamento, concilia o banco e explica as variações.", "Finanças", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/finance/month-end-close/skills/month-end-close", "fechamento mes conciliacao", "financas/month-end-close", "C", 1],
+["CFO Advisor", "alirezarezvani", "Calcula quanto tempo o caixa dura, o custo de aquisição e o efeito de uma captação.", "Finanças", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/c-level-advisor/skills/cfo-advisor", "cfo caixa runway captacao", "financas/cfo-advisor", "C", 1],
+["13-Week Cash Flow", "OneWave-AI", "Projeta o caixa das próximas 13 semanas e marca as apertadas.", "Finanças", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cash-flow-forecaster", "fluxo de caixa semanas tesouraria", "financas/cash-flow-forecaster", "C", 1],
+["Bookkeeping Close", "OneWave-AI", "Classifica transações, concilia o extrato e fecha o mês de empresas menores.", "Finanças", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/bookkeeping-close", "fechamento classificacao extrato", "financas/bookkeeping-close", "C", 1],
+["Expense Audit", "OneWave-AI", "Cruza recibos com o extrato e aponta falta, duplicidade e gasto fora da política.", "Finanças", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cowork-expense-audit", "despesa recibo reembolso auditoria", "financas/cowork-expense-audit", "C", 1],
+["Financial Parser", "OneWave-AI", "Extrai dados de notas, recibos e extratos em PDF.", "Finanças", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/financial-parser", "nota fiscal pdf extracao recibo", "financas/financial-parser", "C", 1],
+["Invoice Chaser", "OneWave-AI", "Monta o relatório de atrasos e rascunha a cobrança conforme o tempo de cada fatura.", "Finanças", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cowork-invoice-chaser", "cobranca inadimplencia contas a receber", "financas/cowork-invoice-chaser", "C", 1],
+["Expense Report", "genspark-ai", "Transforma recibos em prestação de contas e avisa o que falta ou passou do limite.", "Finanças", "genspark-ai/genoffice/tree/2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02/skills/recommended/expense-report", "despesa viagem reembolso prestacao de contas", "financas/expense-report", "C", 1],
+["Financial Statement Analysis", "genspark-ai", "Calcula liquidez, endividamento e rentabilidade e escreve o parecer.", "Finanças", "genspark-ai/genoffice/tree/2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02/skills/recommended/financial-statement-analysis", "indicadores liquidez balanco analise credito", "financas/financial-statement-analysis", "C", 1],
+["Close Accelerator", "Natan-Mohart", "Acompanha o fechamento contra a data-alvo e mostra quais tarefas estão travadas.", "Finanças", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/month-end-close-accelerator", "fechamento prazo tarefas", "financas/month-end-close-accelerator", "C", 1],
+["Weekly Cash Forecast", "Natan-Mohart", "Projeta o saldo por semana e aponta quando ele fica abaixo do mínimo.", "Finanças", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/thirteen-week-cash-forecast", "fluxo de caixa semanal tesouraria saldo minimo", "financas/thirteen-week-cash-forecast", "C", 1],
+["Covenant Monitor", "Natan-Mohart", "Testa os covenants da dívida por trimestre e mostra a folga de cada um.", "Finanças", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/covenant-headroom-monitor", "covenant divida endividamento banco", "financas/covenant-headroom-monitor", "C", 1],
+["Runway and Burn", "Natan-Mohart", "Calcula a data em que o caixa acaba e a eficiência da queima.", "Finanças", "Natan-Mohart/24-finance-skills-for-claude/tree/e5776ca618510d8566fc706d3a69f452f9670699/skills/cash-runway-burn-analyzer", "runway caixa burn startup", "financas/cash-runway-burn-analyzer", "C", 1],
+["Automated Reconciliation", "GAJETOso", "Casa em volume os lançamentos do banco com os do razão.", "Finanças", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/automated-reconciliation", "conciliacao bancaria automatica", "financas/automated-reconciliation", "C", 1],
+["Audit Checklist", "GAJETOso", "Prepara a auditoria interna ou externa e revisa os controles.", "Finanças", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/audit-checklist", "auditoria controle interno checklist", "financas/audit-checklist", "C", 1],
+["Lease Accounting", "GAJETOso", "Calcula arrendamentos pelo IFRS 16.", "Finanças", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/lease-accounting", "arrendamento ifrs 16 aluguel cpc 06", "financas/lease-accounting", "C", 1],
+["Deferred Tax", "GAJETOso", "Calcula ou revisa o imposto diferido pelo IAS 12.", "Finanças", "GAJETOso/financeskills/tree/f2850e897198d049b9b7400dc6e31ecb81b64501/skills/deferred-tax", "imposto diferido ias 12 cpc 32", "financas/deferred-tax", "C", 1],
+["Month-End Checklist", "qa-aman", "Conduz e documenta o fechamento por lista de verificação.", "Finanças", "qa-aman/claude-skills/tree/4f60135e1d156db38a92e61f5d59390d8bf1a592/skills/by-role/accountant/month-end-close", "fechamento checklist documentacao", "financas/month-end-close-checklist", "C", 1],
+["Expense Policy", "SkillMedev", "Redige a política de despesas, com limites, alçadas e comprovantes.", "Finanças", "SkillMedev/skills/tree/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/expense-policy", "politica despesa alcada reembolso", "financas/expense-policy", "C", 1],
+["Financial Statement Builder", "SkillMedev", "Constrói as três demonstrações e confere se amarram entre si.", "Finanças", "SkillMedev/skills/tree/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/financial-statement-builder", "dre balanco fluxo de caixa", "financas/financial-statement-builder", "C", 1],
+["Invoice Reconciliation", "panaversity", "Confere fatura, pedido e recebimento e trata as divergências.", "Finanças", "panaversity/agentfactory-business-plugins/tree/4497a99e149ffe2447eeaeed1d7706cd91c2edfb/supply-chain/skills/invoice-reconciliation", "conciliacao fatura pedido recebimento three way match contas a pagar", "financas/invoice-reconciliation", "C", 1],
+["Altman Z-Score", "asgard-ai-platform", "Estima o risco de insolvência de uma empresa pelo Z de Altman. Serve para avaliar fornecedor.", "Finanças", "asgard-ai-platform/skills/tree/4e7f4f8e389847757a5a4236c2f1ed9813359179/algo-risk-altman-z", "risco credito falencia fornecedor saude financeira", "financas/altman-z-score", "C", 1],
+["Cash Flow Forecast", "GTMify", "Projeta 13 semanas de caixa em cenários e mostra quando falta dinheiro.", "Finanças", "GTMify/aigtm/tree/1cb992d7589f85b8ffa07f13f2c60f2028ba39b4/skills/cash-flow-forecast", "fluxo de caixa cenario", "financas/cash-flow-forecast", "C", 1],
+["Expense Categorization", "seb1n", "Classifica despesas por categoria e departamento.", "Finanças", "seb1n/awesome-ai-agent-skills/tree/75865a5d037a4cdaa7f409a4ec14ab9b0292920b/finance-and-accounting/expense-categorization", "despesa classificacao centro de custo", "financas/expense-categorization", "C", 1],
+["Runway Calculator", "mohitagw15856", "Calcula a queima mensal e o que cortar ou captar para chegar a uma meta.", "Finanças", "mohitagw15856/pm-claude-skills/tree/7bda7026bacbf684d3cd11797dfda9b69bbc2fba/plugins/pm-calculators/skills/runway-calculator", "runway caixa startup", "financas/runway-calculator", "C", 1],
+["Cash and Payroll Coverage", "alebgl77", "Projeta o caixa de 13 semanas e verifica se cobre a folha.", "Finanças", "alebgl77/claude-inc/tree/d27b62fd9979122b611b287a821f1e73f54e4187/skills/cash-flow-snapshot", "fluxo de caixa folha pagamento", "financas/cash-flow-snapshot-alebgl77", "C", 1],
+["Procurement Skill", "arunbalajiraju-proc", "Orienta o trabalho geral de compras, com checagem de riscos e o que deve ficar com uma pessoa.", "Compras", "arunbalajiraju-proc/procurement-ai-assistant/tree/67b7e02bfb613f9939f3d7347d75100954d3bc03/agent-skills/procurement-skill", "compras processo governanca", "compras/procurement-skill", "C", 1],
+["RFP Drafting", "arunbalajiraju-proc", "Redige e critica RFPs, RFQs e RFIs para ficarem claras, justas e fáceis de avaliar.", "Compras", "arunbalajiraju-proc/procurement-ai-assistant/tree/67b7e02bfb613f9939f3d7347d75100954d3bc03/agent-skills/rfp-drafting-skill", "rfp rfq rfi cotacao edital escopo", "compras/rfp-drafting-skill", "C", 1],
+["Spend Analysis", "arunbalajiraju-proc", "Limpa os dados de gastos e aponta concentração, sobreposição, anomalias e contratos a vencer.", "Compras", "arunbalajiraju-proc/procurement-ai-assistant/tree/67b7e02bfb613f9939f3d7347d75100954d3bc03/agent-skills/spend-analysis-skill", "gastos spend fornecedor savings", "compras/spend-analysis-skill", "C", 1],
+["Procurement Optimizer", "alirezarezvani", "Procura onde cortar gasto com software e fornecedores e por que a compra demora.", "Compras", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/business-operations/skills/procurement-optimizer", "gastos saas consolidacao savings ciclo", "compras/procurement-optimizer", "C", 1],
+["Vendor Management", "alirezarezvani", "Dá nota a fornecedores, confere o cumprimento de SLA e classifica o risco de cada um.", "Compras", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/business-operations/skills/vendor-management", "fornecedor sla avaliacao scorecard risco", "compras/vendor-management", "C", 1],
+["RFP Responder", "alirezarezvani", "Para quem vende: separa os requisitos de uma RFP, rascunha as respostas e estima a chance de ganhar.", "Compras", "alirezarezvani/claude-skills/tree/40b19f35dbeb989f87fae219f700cbc7af635a61/commercial/skills/rfp-responder", "rfp proposta resposta questionario", "compras/rfp-responder", "C", 1],
+["Vendor Comparison", "OneWave-AI", "Lê uma pasta de cotações e monta o comparativo com custo total e pontos de negociação.", "Compras", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cowork-vendor-comparison", "cotacao proposta mapa comparativo tco", "compras/cowork-vendor-comparison", "C", 1],
+["RFP Response", "OneWave-AI", "Para quem vende: cruza a RFP com propostas antigas e mostra o que falta atender.", "Compras", "OneWave-AI/claude-skills/tree/57e9c62bc97c0e941c79811f2a460bcb109bfa72/cowork-rfp-response", "rfp proposta resposta", "compras/cowork-rfp-response", "C", 1],
+["RFP Analyzer", "bobchao", "Decompõe uma RFP em módulos, restrições e perguntas a esclarecer.", "Compras", "bobchao/pm-skills-rfp-to-stories/tree/b53eda8c5b3097e4aa3667aef2a01fa34a309559/rfp-analyzer", "rfp requisitos escopo", "compras/rfp-analyzer", "C", 1],
+["AI Vendor Due Diligence", "pifpof", "Preenche um questionário de avaliação de fornecedor de IA e marca o que não deu para confirmar.", "Compras", "pifpof/iso42001/tree/ae0727730a214d807f33c0ab950db0c99991f8be/ai-vendor-due-diligence", "fornecedor ia homologacao risco", "compras/ai-vendor-due-diligence", "C", 1],
+["Third-Party Vendor Check", "WenzhuoXu", "Roteiro para homologar um fornecedor: situação legal, sanções, certificados e contratos exigidos.", "Compras", "WenzhuoXu/lawgent/tree/070f1a08d6d300ee532d7c019371978f2b9ad0e8/legal_helper/skills/vendor-check", "fornecedor homologacao cadastro compliance", "compras/vendor-check-terceiros", "C", 1],
+["Invoice Vendor Followup", "kesslernity", "Acha no e-mail as faturas sem resposta e rascunha a cobrança. Pede acesso à sua caixa de entrada.", "Compras", "kesslernity/awesome-copilot-cowork-bots/tree/67329c27be8193105de47496e108c2564f34c866/packs/finance-finops/invoice-vendor-followup/skill", "fatura nota pagamento email", "compras/invoice-vendor-followup", "C", 1],
+["Manufacturing RFQ", "michaelboeding", "Prepara o pedido de cotação de peças, protótipos e ferramentas, com desenhos e lista de materiais.", "Compras", "michaelboeding/skills/tree/d7428bb082c4f092b6e5a63ac4a9b61036cd11c4/skills/manufacturing-rfq", "rfq cotacao industria peca desenho", "compras/manufacturing-rfq", "C", 1],
+["Supplier Quote Request", "Anthropic", "Monta o pacote de cotação industrial, com desenho na revisão certa e resposta em formato comparável.", "Compras", "anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/supplier-quote-request", "rfq cotacao industria desenho", "compras/supplier-quote-request", "C", 1],
+["Purchase Request Generator", "takusaotome", "Gera a requisição de compra de TI, com justificativa, custo-benefício e comparativo.", "Compras", "takusaotome/claude-skills-library/tree/dd1fb14d0fc6937104657c9ff1770abc57e81683/skills/purchase-request-generator", "requisicao compra justificativa roi", "compras/purchase-request-generator", "C", 1],
+["Vendor Estimate Reviewer", "takusaotome", "Avalia se o orçamento de um projeto de software está razoável e o que ficou de fora.", "Compras", "takusaotome/claude-skills-library/tree/dd1fb14d0fc6937104657c9ff1770abc57e81683/skills/vendor-estimate-reviewer", "orcamento estimativa software proposta", "compras/vendor-estimate-reviewer", "C", 1],
+["Vendor Evaluation", "GTMify", "Compara cotações de uma compra simples com critérios e indica a melhor.", "Compras", "GTMify/aigtm/tree/1cb992d7589f85b8ffa07f13f2c60f2028ba39b4/skills/vendor-evaluation", "cotacao avaliacao fornecedor criterios", "compras/vendor-evaluation-gtmify", "C", 1],
+["SaaS Vendor Evaluation", "rampstackco", "Avalia e contrata software: critérios, RFP, contrato e plano de troca.", "Compras", "rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/vendor-evaluation", "software saas fornecedor avaliacao", "compras/vendor-evaluation-rampstackco", "C", 1],
+["Vendor Assessment", "panaversity", "Classifica fornecedores na matriz de Kraljic e dá nota por dimensão.", "Compras", "panaversity/agentfactory-business-plugins/tree/4497a99e149ffe2447eeaeed1d7706cd91c2edfb/supply-chain/skills/vendor-assessment", "kraljic matriz fornecedor classificacao", "compras/vendor-assessment", "C", 1],
+["Vendor Communication", "panaversity", "Escreve cartas a fornecedores: disputa de preço, ação corretiva, aviso e encerramento.", "Compras", "panaversity/agentfactory-business-plugins/tree/4497a99e149ffe2447eeaeed1d7706cd91c2edfb/supply-chain/skills/vendor-communication", "fornecedor carta notificacao disputa", "compras/vendor-communication", "C", 1],
+["Vendor Paper Check", "alebgl77", "Lista os contratos que existem com um fornecedor, os que faltam e os que vão vencer.", "Compras", "alebgl77/claude-inc/tree/d27b62fd9979122b611b287a821f1e73f54e4187/skills/vendor-check", "fornecedor contrato renovacao vencimento", "compras/vendor-check-contratos", "C", 1],
+["Procurement and Sourcing", "cbrock84", "Conduz a compra da especificação à negociação, com estratégia por categoria.", "Compras", "cbrock84/headcount/tree/9111bbded5f48551257eb3230888e11ca4ec0111/plugins/operations/skills/procurement-and-sourcing", "sourcing categoria rfp negociacao", "compras/procurement-and-sourcing", "C", 1],
+["Vendor Lifecycle", "cbrock84", "Acompanha o fornecedor da escolha à saída, com desempenho e plano de transição.", "Compras", "cbrock84/headcount/tree/9111bbded5f48551257eb3230888e11ca4ec0111/plugins/operations/skills/vendor-management", "fornecedor desempenho gestao saida", "compras/vendor-management-cbrock84", "C", 1],
+["Vendor Tiering", "better-isms", "Separa os fornecedores por nível de risco para decidir quais avaliar a fundo.", "Compras", "better-isms/grcskills/tree/ee3c95a09143dca0d67d55d16da1f08f74fcb9ec/skills/tristan-roth/vendor-tiering", "fornecedor risco tier criticidade", "compras/vendor-tiering", "C", 1],
+["Agency Vendor Brief", "minhnv0807", "Monta o briefing e as regras de contratação de uma agência ou freelancer.", "Compras", "minhnv0807/ai-business-skills/tree/4ef06ff9aa8bf5b6d065da9547e486991acab54d/skills/en/67-agency-vendor-brief-global", "agencia marketing briefing servico", "compras/agency-vendor-brief", "C", 1],
+["Energy Procurement", "affaan-m", "Apoia a compra de energia e gás: tarifa, demanda e contratos. A base é o mercado americano.", "Compras", "affaan-m/ECC/tree/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/energy-procurement", "energia gas tarifa ppa", "compras/energy-procurement", "C", 1],
+["HR Vendor Management", "tuanductran", "Escolhe e gerencia fornecedores de RH, como sistemas, agências e benefícios.", "Compras", "tuanductran/hr-skills/tree/68bfdbd8d6f9fd3494bf65a5e9c59242fe38edd0/skills/hr-vendor-management", "rh fornecedor beneficios", "compras/hr-vendor-management", "C", 1],
+["Vendor Security", "BagelHole", "Organiza a avaliação de segurança dos fornecedores de TI.", "Compras", "BagelHole/DevOps-Security-Agent-Skills/tree/0365f57a079b1332f95cf26e31dd2d5332a8399f/compliance/governance/vendor-management", "seguranca ti fornecedor risco", "compras/vendor-security-management", "C", 1],
+["Vendor Check", "Anthropic", "Reúne os acordos com um fornecedor nos sistemas conectados e mostra lacunas e prazos.", "Compras", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/legal/skills/vendor-check", "fornecedor contrato prazo", "compras/vendor-check", "C", 1],
+["Vendor Review", "Anthropic", "Avalia um fornecedor por custo e risco e recomenda contratar, renovar ou trocar.", "Compras", "anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/operations/skills/vendor-review", "fornecedor avaliacao custo risco tco", "compras/vendor-review", "C", 1],
+["Audit XLS", "Anthropic", "Procura fórmulas quebradas e erros antes de você enviar a planilha.", "Excel", "fin:agent-plugins/earnings-reviewer/skills/audit-xls", "", "excel/audit-xls", "C"],
+["OfficeCLI XLSX", "iOfficeAI", "Faz o trabalho geral de planilhas: criar, ler e editar, com fórmulas e gráficos.", "Excel", "oc:officecli-xlsx", "", "excel/officecli-xlsx", "CUP"],
+["Minimax XLSX", "MiniMax-AI", "Edita e repara uma planilha existente preservando a formatação.", "Excel", "MiniMax-AI/skills/tree/02853d885acb1abc157477ce00c4d98a8ed14a71/skills/minimax-xlsx", "", "excel/minimax-xlsx", "CU"],
+["OfficeCLI Data Dashboard", "iOfficeAI", "Converte uma tabela de números em painel no Excel.", "Excel", "oc:officecli-data-dashboard", "", "excel/officecli-data-dashboard", "CUP"],
+["Spreadsheet", "fcakyon", "Monta planilhas com fórmulas vivas e confere o resultado visualmente.", "Excel", "fcakyon/claude-codex-settings/tree/d151cfaeb91d6d40060e155a2fa653397d931c39/plugins/openai-office-skills/skills/spreadsheet", "", "excel/spreadsheet", "CXU"],
+["Excel Variance Analyzer", "jeremylongshore", "Compara orçado e realizado e explica a origem da diferença.", "Excel", "jl:excel-analyst-pro/skills/excel-variance-analyzer", "orcamento budget variacao", "excel/excel-variance-analyzer", "C"],
+["XLSX Manipulation", "claude-office-skills", "Cria e altera arquivos de Excel, incluindo gráficos e cores.", "Excel", "co:xlsx-manipulation", "", "excel/xlsx-manipulation", "C"],
+["Spreadsheet Analysis", "seb1n", "Analisa a planilha sem alterar o arquivo original.", "Excel", "seb1n/awesome-ai-agent-skills/tree/75865a5d037a4cdaa7f409a4ec14ab9b0292920b/documents-and-files/spreadsheet-analysis", "", "excel/spreadsheet-analysis", "CXGUP"],
+["Spreadsheet QA", "OneWave-AI", "Responde perguntas sobre a planilha e mostra como chegou a cada número.", "Excel", "ow:spreadsheet-qa", "", "excel/spreadsheet-qa", "CXGU"],
+["CSV Excel Merger", "OneWave-AI", "Junta várias planilhas em uma, mesmo com nomes de coluna diferentes.", "Excel", "ow:csv-excel-merger", "consolidar unir", "excel/csv-excel-merger", "CXGU"],
+["Excel Pivot Wizard", "jeremylongshore", "Orienta a montagem de uma tabela dinâmica.", "Excel", "jl:excel-analyst-pro/skills/excel-pivot-wizard", "", "excel/excel-pivot-wizard", "C"],
+["Spreadsheet Model Auditor", "OneWave-AI", "Revisa modelos de orçamento, previsão ou preço em busca de fórmulas erradas.", "Excel", "ow:spreadsheet-model-auditor", "", "excel/spreadsheet-model-auditor", "CXGU"],
+["Clean Data XLS", "Anthropic", "Corrige espaços, datas, duplicatas e números gravados como texto.", "Excel", "fin:vertical-plugins/financial-analysis/skills/clean-data-xls", "limpeza cadastro", "excel/clean-data-xls", "C"],
+["3 Statement Model", "Anthropic", "Preenche o modelo financeiro com resultado, balanço e fluxo de caixa.", "Excel", "fin:agent-plugins/model-builder/skills/3-statement-model", "dre financas", "excel/3-statement-model", "C"],
+["Data Cleaning", "Genspark", "Limpa tabelas desorganizadas e registra cada mudança feita.", "Excel", "gs:data-cleaning", "dados cadastro limpeza", "excel/data-cleaning", "C"],
+["Budget Planner", "Genspark", "Monta o orçamento do ano ou de um projeto.", "Excel", "gs:budget-planner", "orcamento financas", "excel/budget-planner", "C"],
+["Executive Deck", "Genspark", "Monta apresentações em que os títulos já contam a história.", "PowerPoint", "gs:executive-deck", "diretoria", "powerpoint/executive-deck", "C"],
+["Frontend Slides", "zarazhangrui", "Cria slides animados que abrem no navegador.", "PowerPoint", "zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1", "", "powerpoint/frontend-slides", "CXG"],
+["OfficeCLI Pitch Deck", "iOfficeAI", "Prepara a apresentação para investidores conforme a fase da empresa.", "PowerPoint", "oc:officecli-pitch-deck", "", "powerpoint/officecli-pitch-deck", "CUP"],
+["Baoyu Slide Deck", "JimLiu", "Transforma um texto em slides para ler sem apresentador.", "PowerPoint", "JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-slide-deck", "", "powerpoint/baoyu-slide-deck", "CX"],
+["OfficeCLI PPTX", "iOfficeAI", "Cria, lê e edita PowerPoint que continua editável à mão.", "PowerPoint", "oc:officecli-pptx", "", "powerpoint/officecli-pptx", "CUP"],
+["PPT Generation", "ByteDance", "Gera um PowerPoint em que cada slide é uma imagem desenhada.", "PowerPoint", "bd:ppt-generation", "", "powerpoint/ppt-generation", "C"],
+["Board Deck Narrative", "mohitagw15856", "Planeja a narrativa e os slides de uma reunião de conselho.", "PowerPoint", "mw:pm-business/skills/board-deck-narrative", "diretoria", "powerpoint/board-deck-narrative", "CXTGU"],
+["Pitch Deck Builder", "LeadMagic", "Organiza o pitch em torno de um argumento, com notas para quem fala.", "PowerPoint", "LeadMagic/gtm-skills/tree/2b7ec0f9e7044f46e4c77b536f486303fd863e28/skills/design/pitch-deck-builder", "", "powerpoint/pitch-deck-builder", "CXGUP"],
+["Pitch Deck", "ailabs-393", "Produz um pitch de dez slides em PowerPoint.", "PowerPoint", "al:pitch-deck", "", "powerpoint/pitch-deck", "C"],
+["MD Slides", "alirezarezvani", "Leva suas anotações para slides que abrem no navegador.", "PowerPoint", "ar:markdown-html/skills/md-slides", "", "powerpoint/md-slides", "CXGUP"],
+["Deck Refresh", "Anthropic", "Atualiza os números de uma apresentação antiga sem mexer no visual.", "PowerPoint", "fin:agent-plugins/pitch-agent/skills/deck-refresh", "resultado mensal", "powerpoint/deck-refresh", "C"],
+["PPT Template Creator", "Anthropic", "Converte o modelo de PowerPoint da empresa em skill reutilizável.", "PowerPoint", "fin:vertical-plugins/financial-analysis/skills/ppt-template-creator", "template marca", "powerpoint/ppt-template-creator", "C"],
+["IB Check Deck", "Anthropic", "Aponta números que não batem entre os slides.", "PowerPoint", "fin:agent-plugins/pitch-agent/skills/ib-check-deck", "revisao", "powerpoint/ib-check-deck", "C"],
+["Deep Research", "ByteDance", "Pesquisa um tema em várias fontes. Útil para estudar um mercado fornecedor.", "Pesquisa", "bd:deep-research", "mercado fornecedor", "pesquisa/deep-research", "C"],
+["Survey Design", "phuryn", "Escreve questionários sem induzir a resposta.", "Pesquisa", "phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-market-research/skills/survey-design", "pesquisa satisfacao", "pesquisa/survey-design", "CX"],
+["NotebookLM", "teng-lin", "Opera seus cadernos do NotebookLM a partir do Claude.", "Pesquisa", "teng-lin/notebooklm-py/tree/7ea1676d4baea254de4d1c7d985ce2dd1e99b631", "google", "pesquisa/notebooklm", "CX"],
+["Competitive Landscape", "wshobson", "Mapeia concorrentes e a sua posição entre eles.", "Pesquisa", "wshobson/agents/tree/6bd882757248cbe78282d8625b61fec169bf3045/plugins/startup-business-analyst/skills/competitive-landscape", "mercado", "pesquisa/competitive-landscape", "CXUP"],
+["Academic Paper Review", "ByteDance", "Avalia um artigo científico com o rigor de um parecerista.", "Pesquisa", "bd:academic-paper-review", "", "pesquisa/academic-paper-review", "C"],
+["Dossier", "alirezarezvani", "Levanta informações públicas sobre uma empresa antes da reunião.", "Pesquisa", "ar:research/dossier/skills/dossier", "fornecedor", "pesquisa/dossier", "CXGUP"],
+["Source Audit", "alirezarezvani", "Confere se cada link citado sustenta a frase ao lado.", "Pesquisa", "ar:marketing-skill/skills/source-audit", "", "pesquisa/source-audit", "CXGUP"],
+["Systematic Literature Review", "ByteDance", "Lê um conjunto de estudos e resume os pontos em comum.", "Pesquisa", "bd:systematic-literature-review", "", "pesquisa/systematic-literature-review", "C"],
+["Fact Check Workflow", "jamditis", "Checa as afirmações de um texto e guarda a evidência de cada uma.", "Pesquisa", "jd:fact-check-workflow", "", "pesquisa/fact-check-workflow", "CX"],
+["Competitor Profiling", "coreyhaines31", "Traça o perfil datado de cada concorrente: preço, promessas e avaliações.", "Pesquisa", "ch:competitor-profiling", "mercado", "pesquisa/competitor-profiling", "CX"],
+["Source Verification", "jamditis", "Investiga a origem de uma afirmação, foto ou documento.", "Pesquisa", "jd:source-verification", "", "pesquisa/source-verification", "CX"],
+["Customer Research", "coreyhaines31", "Reúne o que os clientes dizem em entrevistas, pesquisas e avaliações.", "Pesquisa", "ch:customer-research", "", "pesquisa/customer-research", "CX"],
+["User Research", "Anthropic", "Planeja a pesquisa com usuários.", "Pesquisa", "kw:design/skills/user-research", "", "pesquisa/user-research", "C"],
+["Contract Review", "Anthropic", "Explica os riscos de um contrato em linguagem simples.", "Jurídico", "kw:small-business/skills/contract-review", "contrato risco", "juridico/contract-review", "C"],
+["Contract Compare", "jeremylongshore", "Compara duas versões do contrato, cláusula por cláusula.", "Jurídico", "jl:general-legal-assistant/skills/contract-compare", "contrato minuta aditivo", "juridico/contract-compare", "C"],
+["NDA Generator", "jeremylongshore", "Redige um acordo de confidencialidade conforme o que será compartilhado.", "Jurídico", "jl:general-legal-assistant/skills/nda-generator", "sigilo", "juridico/nda-generator", "C"],
+["Negotiate", "jeremylongshore", "Transforma contrato e prioridades em plano de negociação, com nova redação.", "Jurídico", "jl:general-legal-assistant/skills/negotiate", "contrato negociacao", "juridico/negotiate", "C"],
+["Terms of Service", "shawnpang", "Redige termos de uso para aplicativo ou produto digital.", "Jurídico", "shawnpang/startup-founder-skills/tree/4ad31b43eef3ae3755cc57ec7e435dab4699ab44/skills/terms-of-service", "", "juridico/terms-of-service", "C"],
+["Contract Review", "claude-office-skills", "Localiza os trechos arriscados do contrato e explica cada um.", "Jurídico", "co:contract-review", "contrato risco", "juridico/contract-review-claude-office-skills", "C"],
+["Contract Redliner", "OneWave-AI", "Propõe nova redação para cada cláusula.", "Jurídico", "ow:contract-redliner", "contrato ajuste", "juridico/contract-redliner", "CXGU"],
+["Contract Renewal Radar", "OneWave-AI", "Encontra as datas de renovação em uma pasta de contratos.", "Jurídico", "ow:cowork-contract-renewal-radar", "contrato vencimento", "juridico/contract-renewal-radar", "CXGU"],
+["Contract Analyzer", "OneWave-AI", "Lê um contrato e marca os pontos de atenção.", "Jurídico", "ow:contract-analyzer", "contrato", "juridico/contract-analyzer", "CXGU"],
+["Commercial Lease Analyzer", "OneWave-AI", "Calcula o custo real de um aluguel comercial.", "Jurídico", "ow:commercial-lease-analyzer", "locacao imovel", "juridico/commercial-lease-analyzer", "CXGU"],
+["Triage NDA", "Anthropic", "Classifica um NDA em verde, amarelo ou vermelho.", "Jurídico", "kw:legal/skills/triage-nda", "sigilo confidencialidade", "juridico/triage-nda", "C"],
+["Legal Risk Assessment", "Anthropic", "Pontua o risco jurídico por gravidade e probabilidade.", "Jurídico", "kw:legal/skills/legal-risk-assessment", "", "juridico/legal-risk-assessment", "C"],
+["Review Contract", "Anthropic", "Confronta o contrato com as condições que a empresa costuma aceitar.", "Jurídico", "kw:legal/skills/review-contract", "contrato politica", "juridico/review-contract", "C"],
+["Legal Response", "Anthropic", "Prepara respostas a pedidos jurídicos frequentes.", "Jurídico", "kw:legal/skills/legal-response", "", "juridico/legal-response", "C"],
+["CV Tailor", "zebbern", "Compara o currículo com a vaga e reescreve os pontos fracos.", "Carreira", "zebbern/claude-code-guide/tree/5b2b2b1678f5d2e8640fedda84224b1f9d4c21af/skills/cv-tailor", "", "carreira/cv-tailor", "C"],
+["Job Description Analyzer", "Paramchoudhary", "Ajuda a decidir se vale se candidatar a uma vaga.", "Carreira", "pc:job-description-analyzer", "", "carreira/job-description-analyzer", "CU"],
+["Resume Tailor", "Paramchoudhary", "Adapta o currículo a uma vaga sem inventar experiência.", "Carreira", "pc:resume-tailor", "", "carreira/resume-tailor", "CU"],
+["Resume Cover Letter", "jezweb", "Escreve currículo e carta para uma vaga específica.", "Carreira", "jezweb/claude-skills/tree/1260fa7439b36b18dbf16648ccc7fb44783f6c23/plugins/writing/skills/resume-cover-letter", "", "carreira/resume-cover-letter", "C"],
+["Cover Letter Generator", "Paramchoudhary", "Gera a carta de apresentação a partir do currículo e do anúncio.", "Carreira", "pc:cover-letter-generator", "", "carreira/cover-letter-generator", "CU"],
+["Salary Negotiation", "cosmicstack-labs", "Prepara a conversa sobre salário, com falas prontas.", "Carreira", "cm:career/salary-negotiation", "", "carreira/salary-negotiation", "CXGU"],
+["Interview Prep Generator", "Paramchoudhary", "Extrai do currículo histórias e perguntas para treinar a entrevista.", "Carreira", "pc:interview-prep-generator", "", "carreira/interview-prep-generator", "CU"],
+["Career Transitions", "RefoundAI", "Ajuda a avaliar se é hora de mudar de emprego.", "Carreira", "RefoundAI/lenny-skills/tree/13598cc54e09399bc1bc1398b0fca284110efb2f/skills/career-transitions", "", "carreira/career-transitions", "C"],
+["Salary Negotiation Prep", "Paramchoudhary", "Define o que pedir e como reagir a uma recusa.", "Carreira", "pc:salary-negotiation-prep", "", "carreira/salary-negotiation-prep", "CU"],
+["Resume Manager", "ailabs-393", "Guarda o histórico profissional e monta um currículo por vaga.", "Carreira", "al:resume-manager", "", "carreira/resume-manager", "C"],
+["Career Changer Translator", "Paramchoudhary", "Descreve a experiência anterior nos termos do novo setor.", "Carreira", "pc:career-changer-translator", "", "carreira/career-changer-translator", "CU"],
+["Resume ATS Optimizer", "Paramchoudhary", "Indica palavras e formato a ajustar para os sistemas de triagem.", "Carreira", "pc:resume-ats-optimizer", "", "carreira/resume-ats-optimizer", "CU"],
+["Job Application", "mohitagw15856", "Ajusta currículo e carta ao mesmo anúncio.", "Carreira", "mw:pm-business/skills/job-application", "", "carreira/job-application", "CXTGU"],
+["Resume Bullet Writer", "Paramchoudhary", "Reescreve itens do currículo para mostrar resultados.", "Carreira", "pc:resume-bullet-writer", "", "carreira/resume-bullet-writer", "CU"],
+["Offer Comparison Analyzer", "Paramchoudhary", "Compara propostas de emprego além do salário.", "Carreira", "pc:offer-comparison-analyzer", "", "carreira/offer-comparison-analyzer", "CU"],
+["LinkedIn Profile Optimizer", "Paramchoudhary", "Ajusta o perfil para recrutadores encontrarem você.", "Carreira", "pc:linkedin-profile-optimizer", "", "carreira/linkedin-profile-optimizer", "CU"],
+["Academic CV Builder", "Paramchoudhary", "Organiza o currículo acadêmico, com publicações e docência.", "Carreira", "pc:academic-cv-builder", "", "carreira/academic-cv-builder", "CU"],
+["Creative Portfolio Resume", "Paramchoudhary", "Monta currículo para design, redação e marketing.", "Carreira", "pc:creative-portfolio-resume", "", "carreira/creative-portfolio-resume", "CU"],
+["Cold Email Writer", "Paramchoudhary", "Escreve um contato curto para a empresa em que você quer trabalhar.", "Carreira", "pc:cold-email-writer", "", "carreira/cold-email-writer", "CU"],
+["Executive Resume Writer", "Paramchoudhary", "Redige currículo para cargos de diretoria.", "Carreira", "pc:executive-resume-writer", "", "carreira/executive-resume-writer", "CU"],
+["Job Application Optimizer", "OneWave-AI", "Alinha o currículo à vaga e prepara para a entrevista.", "Carreira", "ow:job-application-optimizer", "", "carreira/job-application-optimizer", "CXGU"],
+["Draft Response", "Anthropic", "Redige respostas a mensagens difíceis de clientes.", "Atendimento", "kw:customer-support/skills/draft-response", "", "atendimento/draft-response", "C"],
+["FAQ Page", "nexu-io", "Cria uma página de perguntas frequentes com busca.", "Atendimento", "nexu-io/openmotion/tree/ce1962a7ffdfd0d911e898508786a9c339bd5499/library/design/skills/faq-page", "", "atendimento/faq-page", "CX"],
+["Ticket Authoring", "rampstackco", "Transforma um relato solto em chamado que alguém consegue resolver.", "Atendimento", "rampstackco/claude-skills/tree/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/ticket-authoring", "", "atendimento/ticket-authoring", "CX"],
+["Review Responder", "cosmicstack-labs", "Responde avaliações públicas, começando pelas negativas.", "Atendimento", "cm:shop-restaurant/review-responder", "", "atendimento/review-responder", "CXGU"],
+["Ticket Lookup Reply", "Zapier", "Localiza um chamado, resume e prepara a resposta.", "Atendimento", "zp:ticket-lookup-reply", "", "atendimento/ticket-lookup-reply", "CXUP"],
+["Daily Ticket Digest", "Zapier", "Envia nos dias úteis um resumo dos chamados abertos.", "Atendimento", "zp:daily-ticket-digest", "", "atendimento/daily-ticket-digest", "CXUP"],
+["Urgent Ticket Alerts", "Zapier", "Identifica chamados urgentes e avisa o responsável.", "Atendimento", "zp:urgent-ticket-alerts", "", "atendimento/urgent-ticket-alerts", "CXUP"],
+["Enterprise Onboarding", "GitHub", "Planeja a entrada de um grande cliente para que ele permaneça.", "Atendimento", "github/awesome-copilot/tree/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/gtm-enterprise-onboarding", "", "atendimento/enterprise-onboarding", "CP"],
+["Onboarding Checklist", "OneWave-AI", "Prepara a lista de início de trabalho com um novo cliente.", "Atendimento", "ow:onboarding-checklist", "", "atendimento/onboarding-checklist", "CXGU"],
+["Churn Autopsy", "OneWave-AI", "Investiga por que um cliente saiu e o que mudar.", "Atendimento", "ow:churn-autopsy", "", "atendimento/churn-autopsy", "CXGU"],
+["Ticket Deflector", "Anthropic", "Responde o cliente já com os dados do pedido.", "Atendimento", "kw:small-business/skills/ticket-deflector", "", "atendimento/ticket-deflector", "C"],
+["KB Article", "Anthropic", "Registra um problema resolvido como artigo de ajuda.", "Atendimento", "kw:customer-support/skills/kb-article", "", "atendimento/kb-article", "C"],
+["Ticket Triage", "Anthropic", "Define a urgência do chamado e quem deve tratar.", "Atendimento", "kw:customer-support/skills/ticket-triage", "", "atendimento/ticket-triage", "C"],
+["Customer Escalation", "Anthropic", "Documenta um problema grave para o time que vai resolver.", "Atendimento", "kw:customer-support/skills/customer-escalation", "", "atendimento/customer-escalation", "C"],
+["SOP Writer", "Genspark", "Transforma o jeito atual de trabalhar em um procedimento escrito.", "Produtividade", "gs:sop-writer", "processo padrao", "gestao/sop-writer", "C"],
+["Meeting Minutes", "Genspark", "Converte a transcrição em ata, com decisões e responsáveis.", "Produtividade", "gs:meeting-minutes", "reuniao", "gestao/meeting-minutes", "C"],
+["Skill Inspector", "NVIDIA", "Verifica se uma skill baixada é segura para instalar.", "Produtividade", "NVIDIA/SkillSpector/tree/c41a67a6e4a1832d0af964e4880f3f930863f602/skills/skill-inspector", "ti seguranca", "gestao/skill-inspector", "C"],
+["Analytics Dashboard", "charlie947", "Transforma a exportação do LinkedIn em painel interativo com análise.", "Conteúdo", "charlie947/social-media-skills#skills/analytics-dashboard", "social media skills", "", "CX"],
+["Content Matrix", "charlie947", "Gera de 24 a 40 ideias de post cruzando temas e formatos.", "Conteúdo", "charlie947/social-media-skills#skills/content-matrix", "social media skills", "", "CX"],
+["Gemini Carousel", "charlie947", "Planeja o carrossel, slide a slide. Usa o Gemini para as imagens.", "Conteúdo", "charlie947/social-media-skills#skills/gemini-carousel", "social media skills", "", "CX"],
+["Gemini Infographic", "charlie947", "Cria o pedido de um infográfico estilo quadro branco. Usa o Gemini para a imagem.", "Conteúdo", "charlie947/social-media-skills#skills/gemini-infographic", "social media skills", "", "CX"],
+["Graphic Designer", "charlie947", "Cria a arte do post em HTML ou prepara o pedido para o Gemini.", "Conteúdo", "charlie947/social-media-skills#skills/graphic-designer", "social media skills", "", "CX"],
+["Hook Generator", "charlie947", "Escreve seis aberturas de post para o mesmo tema.", "Conteúdo", "charlie947/social-media-skills#skills/hook-generator", "social media skills", "", "CX"],
+["Newsletter Voice", "charlie947", "Registra as regras de escrita da sua newsletter.", "Conteúdo", "charlie947/social-media-skills#skills/newsletter-voice", "social media skills", "", "CX"],
+["Niche Research", "charlie947", "Reúne as notícias da semana no seu setor, com data e link.", "Conteúdo", "charlie947/social-media-skills#skills/niche-research", "social media skills", "", "CX"],
+["Pinned Comment", "charlie947", "Escreve o comentário fixado do post e o pedido da imagem.", "Conteúdo", "charlie947/social-media-skills#skills/pinned-comment", "social media skills", "", "CX"],
+["Post Formatter", "charlie947", "Monta o post a partir de um tema, com estruturas como PAS e AIDA.", "Conteúdo", "charlie947/social-media-skills#skills/post-formatter", "social media skills", "", "CX"],
+["Post Scorer", "charlie947", "Dá nota ao post com base no seu histórico. Pode usar o Apify.", "Conteúdo", "charlie947/social-media-skills#skills/post-scorer", "social media skills", "", "CX"],
+["Post Writer", "charlie947", "Escreve posts de LinkedIn no seu tom de voz.", "Conteúdo", "charlie947/social-media-skills#skills/post-writer", "social media skills", "", "CX"],
+["Profile Optimizer", "charlie947", "Refaz o perfil do LinkedIn: título, resumo e experiência.", "Conteúdo", "charlie947/social-media-skills#skills/profile-optimizer", "social media skills", "", "CX"],
+["Quote Post", "charlie947", "Cria posts de frase. Usa o Gemini para a imagem.", "Conteúdo", "charlie947/social-media-skills#skills/quote-post", "social media skills", "", "CX"],
+["Reels Scripting", "charlie947", "Transforma um Reel de referência em roteiro seu. Usa Gemini e Apify na análise.", "Conteúdo", "charlie947/social-media-skills#skills/reels-scripting", "social media skills", "", "CX"],
+["Voice Builder", "charlie947", "Monta o perfil da sua voz com uma entrevista e textos seus.", "Conteúdo", "charlie947/social-media-skills#skills/voice-builder", "social media skills", "", "CX"],
+["YouTube Thumbnail", "charlie947", "Cria a miniatura do vídeo. Usa o Gemini para a imagem.", "Conteúdo", "charlie947/social-media-skills#skills/youtube-thumbnail", "social media skills", "", "CX"],
+["Voiceprint", "charlie947", "Transforma a sua fala em artigo, com as suas palavras.", "Conteúdo", "charlie947/voiceprint#skill", "voiceprint", "", "C"],
+["Animate", "charlie947", "Anima uma imagem ou vídeo de referência, com quadros desenhados em código.", "Vídeo", "charlie947/animate-skill#skills/animate", "animate skill", "", "C"],
+["Animation Styles", "charlie947", "Anima em 12 estilos artesanais, como lã, argila e bordado.", "Vídeo", "charlie947/animation-styles-skill#skills/animation-styles", "animation styles skill", "", "C"],
+["Vox Animation", "charlie947", "Cria um explicativo em papel recortado, sincronizado com a narração.", "Vídeo", "charlie947/vox-animation#", "vox animation", "", "C"],
+["Animated Chart", "charlie947", "Cria um gráfico animado em loop para post ou newsletter.", "Vídeo", "charlie947/motion-graphics-skills#skills/animated-chart", "motion graphics skills", "", "CX"],
+["Apple Launch Film", "charlie947", "Monta um filme de lançamento no estilo dos vídeos de Mac.", "Vídeo", "charlie947/motion-graphics-skills#skills/apple-launch-film", "motion graphics skills", "", "CX"],
+["Brand Intake", "charlie947", "Coleta a sua marca para as demais skills de animação usarem.", "Vídeo", "charlie947/motion-graphics-skills#skills/brand-intake", "motion graphics skills", "", "CX"],
+["Launch Video", "charlie947", "Cria o vídeo de lançamento de um produto, de 30 a 45 segundos.", "Vídeo", "charlie947/motion-graphics-skills#skills/launch-video", "motion graphics skills", "", "CX"],
+["Loop Cover", "charlie947", "Transforma a capa do artigo em um GIF contínuo.", "Vídeo", "charlie947/motion-graphics-skills#skills/loop-cover", "motion graphics skills", "", "CX"],
+["Milestone Reveal", "charlie947", "Anima um marco alcançado, em 12 segundos.", "Vídeo", "charlie947/motion-graphics-skills#skills/milestone-reveal", "motion graphics skills", "", "CX"],
+["Model Showdown", "charlie947", "Compara em vídeo a resposta de três modelos de IA ao mesmo pedido.", "Vídeo", "charlie947/motion-graphics-skills#skills/model-showdown", "motion graphics skills", "", "CX"],
+["Motion Brief Writer", "charlie947", "Converte uma ideia solta em briefing de animação.", "Vídeo", "charlie947/motion-graphics-skills#skills/motion-brief-writer", "motion graphics skills", "", "CX"],
+["Motion Effects", "charlie947", "Constrói 16 efeitos de movimento na sua marca.", "Vídeo", "charlie947/motion-graphics-skills#skills/motion-effects", "motion graphics skills", "", "CX"],
+["Motion Prompt Writer", "charlie947", "Escreve o pedido completo de uma cena animada.", "Vídeo", "charlie947/motion-graphics-skills#skills/motion-prompt-writer", "motion graphics skills", "", "CX"],
+["Newsletter Promo", "charlie947", "Cria um vídeo curto que divulga a edição da newsletter.", "Vídeo", "charlie947/motion-graphics-skills#skills/newsletter-promo", "motion graphics skills", "", "CX"],
+["Reel Export", "charlie947", "Adapta um vídeo horizontal ou quadrado para o formato de Reel.", "Vídeo", "charlie947/motion-graphics-skills#skills/reel-export", "motion graphics skills", "", "CX"],
+["Reference to Motion", "charlie947", "Traduz referências em um roteiro de animação para o seu tema.", "Vídeo", "charlie947/motion-graphics-skills#skills/reference-to-motion", "motion graphics skills", "", "CX"],
+["Title Sequence 3D", "charlie947", "Cria uma abertura em 3D, com câmera em movimento.", "Vídeo", "charlie947/motion-graphics-skills#skills/title-sequence-3d", "motion graphics skills", "", "CX"],
+["Vox Explainer", "charlie947", "Monta um documentário curto com papel rasgado e textura de jornal.", "Vídeo", "charlie947/motion-graphics-skills#skills/vox-explainer", "motion graphics skills", "", "CX"],
+["Animated Numbers", "charlie947", "Anima os números do vídeo no momento em que são falados.", "Vídeo", "charlie947/reel-editing-skills#skills/animated-numbers", "reel editing skills", "", "CX"],
+["Apple Style", "charlie947", "Aplica animações claras, com vidro fosco, no estilo da Apple.", "Vídeo", "charlie947/reel-editing-skills#skills/apple-style", "reel editing skills", "", "CX"],
+["Behind My Head", "charlie947", "Coloca um site, tela ou número atrás de quem fala.", "Vídeo", "charlie947/reel-editing-skills#skills/behind-my-head", "reel editing skills", "", "CX"],
+["Big Idea Video", "charlie947", "Usa um objeto 3D para representar cada ideia do vídeo.", "Vídeo", "charlie947/reel-editing-skills#skills/big-idea-video", "reel editing skills", "", "CX"],
+["Brand Setup", "charlie947", "Lê o seu site e registra a identidade visual para os vídeos.", "Vídeo", "charlie947/reel-editing-skills#skills/brand-setup", "reel editing skills", "", "CX"],
+["Call Clips", "charlie947", "Corta uma gravação longa em trechos curtos.", "Vídeo", "charlie947/reel-editing-skills#skills/call-clips", "reel editing skills", "", "CX"],
+["Call to Action", "charlie947", "Cria o encerramento certo para cada rede.", "Vídeo", "charlie947/reel-editing-skills#skills/call-to-action", "reel editing skills", "", "CX"],
+["Clone Room", "charlie947", "Efeito: cópias suas surgem em um corredor.", "Vídeo", "charlie947/reel-editing-skills#skills/clone-room", "reel editing skills", "", "CX"],
+["Cube Spin", "charlie947", "Efeito: a cena vira a face de um cubo que gira.", "Vídeo", "charlie947/reel-editing-skills#skills/cube-spin", "reel editing skills", "", "CX"],
+["Depth UI", "charlie947", "Efeito: você aparece entre janelas de aplicativo.", "Vídeo", "charlie947/reel-editing-skills#skills/depth-ui", "reel editing skills", "", "CX"],
+["Every Format", "charlie947", "Exporta o vídeo nos tamanhos de cada rede.", "Vídeo", "charlie947/reel-editing-skills#skills/every-format", "reel editing skills", "", "CX"],
+["Explainer Video", "charlie947", "Edita uma fala com visual limpo e um objeto por ideia.", "Vídeo", "charlie947/reel-editing-skills#skills/explainer-video", "reel editing skills", "", "CX"],
+["Frame Break", "charlie947", "Efeito: a cena vira foto e a cabeça sai da moldura.", "Vídeo", "charlie947/reel-editing-skills#skills/frame-break", "reel editing skills", "", "CX"],
+["Grid Dive", "charlie947", "Efeito: a cena recua até virar um mural de quadros.", "Vídeo", "charlie947/reel-editing-skills#skills/grid-dive", "reel editing skills", "", "CX"],
+["Head Pop Out", "charlie947", "Efeito: cabeça e ombros saem do painel.", "Vídeo", "charlie947/reel-editing-skills#skills/head-pop-out", "reel editing skills", "", "CX"],
+["Infinite Zoom", "charlie947", "Efeito: um quadro dentro do quadro, sem fim.", "Vídeo", "charlie947/reel-editing-skills#skills/infinite-zoom", "reel editing skills", "", "CX"],
+["Liquid Glass", "charlie947", "Efeito: uma gota de vidro sobe pela tela.", "Vídeo", "charlie947/reel-editing-skills#skills/liquid-glass", "reel editing skills", "", "CX"],
+["Magnifying Lens", "charlie947", "Efeito: uma lupa desliza e amplia o detalhe.", "Vídeo", "charlie947/reel-editing-skills#skills/magnifying-lens", "reel editing skills", "", "CX"],
+["News Reaction", "charlie947", "Edita vídeo de notícia ou reação sobre imagens reais.", "Vídeo", "charlie947/reel-editing-skills#skills/news-reaction", "reel editing skills", "", "CX"],
+["Opening Hook", "charlie947", "Cria o texto dos dois primeiros segundos do vídeo.", "Vídeo", "charlie947/reel-editing-skills#skills/opening-hook", "reel editing skills", "", "CX"],
+["Phone Fan", "charlie947", "Efeito: a cena aparece em um leque de celulares.", "Vídeo", "charlie947/reel-editing-skills#skills/phone-fan", "reel editing skills", "", "CX"],
+["Portal", "charlie947", "Efeito: um anel de luz se abre na cena.", "Vídeo", "charlie947/reel-editing-skills#skills/portal", "reel editing skills", "", "CX"],
+["Product Demo", "charlie947", "Edita a demonstração de um site ou aplicativo real.", "Vídeo", "charlie947/reel-editing-skills#skills/product-demo", "reel editing skills", "", "CX"],
+["Pull Back Reveal", "charlie947", "Efeito: a câmera se afasta e revela o cenário.", "Vídeo", "charlie947/reel-editing-skills#skills/pull-back-reveal", "reel editing skills", "", "CX"],
+["Ribbon Wrap", "charlie947", "Efeito: uma fita com o seu texto dá a volta em você.", "Vídeo", "charlie947/reel-editing-skills#skills/ribbon-wrap", "reel editing skills", "", "CX"],
+["Screen in Screen", "charlie947", "Efeito: a cena passa em uma tela dentro de outra.", "Vídeo", "charlie947/reel-editing-skills#skills/screen-in-screen", "reel editing skills", "", "CX"],
+["Shatter", "charlie947", "Efeito: a imagem se quebra como vidro.", "Vídeo", "charlie947/reel-editing-skills#skills/shatter", "reel editing skills", "", "CX"],
+["Spotlight", "charlie947", "Efeito: a cena escurece e uma luz destaca o rosto.", "Vídeo", "charlie947/reel-editing-skills#skills/spotlight", "reel editing skills", "", "CX"],
+["Stripe Style", "charlie947", "Aplica animações no estilo de fintech, claras e com um só destaque.", "Vídeo", "charlie947/reel-editing-skills#skills/stripe-style", "reel editing skills", "", "CX"],
+["Tier List", "charlie947", "Monta um vídeo de ranking, de S a F.", "Vídeo", "charlie947/reel-editing-skills#skills/tier-list", "reel editing skills", "", "CX"],
+["Tile Tunnel", "charlie947", "Efeito: a câmera recua por um túnel de quadros.", "Vídeo", "charlie947/reel-editing-skills#skills/tile-tunnel", "reel editing skills", "", "CX"],
+["Title Orbit", "charlie947", "Efeito: as palavras giram em volta da cabeça.", "Vídeo", "charlie947/reel-editing-skills#skills/title-orbit", "reel editing skills", "", "CX"],
+["Toolkit Video", "charlie947", "Cria uma montagem rápida que apresenta um conjunto de ferramentas.", "Vídeo", "charlie947/reel-editing-skills#skills/toolkit-video", "reel editing skills", "", "CX"],
+["Vertigo", "charlie947", "Efeito: o fundo se estica e você fica do mesmo tamanho.", "Vídeo", "charlie947/reel-editing-skills#skills/vertigo", "reel editing skills", "", "CX"],
+["Video Check", "charlie947", "Confere o arquivo final antes da publicação.", "Vídeo", "charlie947/reel-editing-skills#skills/video-check", "reel editing skills", "", "CX"],
+["Video Effects", "charlie947", "Motor comum dos efeitos de vídeo desta lista.", "Vídeo", "charlie947/reel-editing-skills#skills/video-effects", "reel editing skills", "", "CX"],
+["Video Intake", "charlie947", "Limpa a gravação bruta e marca o tempo de cada palavra.", "Vídeo", "charlie947/reel-editing-skills#skills/video-intake", "reel editing skills", "", "CX"],
+["Video Sound", "charlie947", "Ajusta voz, música e efeitos sonoros.", "Vídeo", "charlie947/reel-editing-skills#skills/video-sound", "reel editing skills", "", "CX"],
+["Word Highlight", "charlie947", "Destaca a palavra na tela no instante em que é dita.", "Vídeo", "charlie947/reel-editing-skills#skills/word-highlight", "reel editing skills", "", "CX"],
+["Zoom Cut", "charlie947", "Troca o corte seco por uma passagem em zoom.", "Vídeo", "charlie947/reel-editing-skills#skills/zoom-cut", "reel editing skills", "", "CX"],
+["Zoom Through", "charlie947", "Efeito: a câmera atravessa uma janela de conversa.", "Vídeo", "charlie947/reel-editing-skills#skills/zoom-through", "reel editing skills", "", "CX"],
+["Company Setup", "charlie947", "Registra o perfil da empresa que as outras skills do pacote consultam.", "Produtividade", "charlie947/life-automation-skills#skills/company-setup", "life automation skills", "", "C"],
+["CRM Hygiene", "charlie947", "Remove duplicatas e completa os contatos do CRM.", "Produtividade", "charlie947/life-automation-skills#skills/crm-hygiene", "life automation skills", "", "C"],
+["Doc Drafter", "charlie947", "Redige a primeira versão de propostas, NDAs e contratos.", "Produtividade", "charlie947/life-automation-skills#skills/doc-drafter", "life automation skills", "", "C"],
+["Expense Wrangler", "charlie947", "Localiza recibos no Gmail e registra as despesas.", "Produtividade", "charlie947/life-automation-skills#skills/expense-wrangler", "life automation skills", "", "C"],
+["Follow-up Chaser", "charlie947", "Encontra e-mails sem resposta e prepara a cobrança.", "Produtividade", "charlie947/life-automation-skills#skills/follow-up-chaser", "life automation skills", "", "C"],
+["Inbox Executive Assistant", "charlie947", "Prioriza a caixa de entrada e rascunha respostas.", "Produtividade", "charlie947/life-automation-skills#skills/inbox-executive-assistant", "life automation skills", "", "C"],
+["Invoice Chaser", "charlie947", "Identifica faturas vencidas e prepara as cobranças.", "Produtividade", "charlie947/life-automation-skills#skills/invoice-chaser", "life automation skills", "", "C"],
+["Meeting Notes", "charlie947", "Resume a reunião e distribui as tarefas, com prazo.", "Produtividade", "charlie947/life-automation-skills#skills/meeting-notes", "life automation skills", "", "C"],
+["Meeting Scheduler", "charlie947", "Encontra horários e marca reuniões na agenda.", "Produtividade", "charlie947/life-automation-skills#skills/meeting-scheduler", "life automation skills", "", "C"],
+["Research Brief", "charlie947", "Prepara um resumo com fontes sobre tema, pessoa ou empresa.", "Produtividade", "charlie947/life-automation-skills#skills/research-brief", "life automation skills", "", "C"],
+["Standup Writer", "charlie947", "Escreve o seu status do dia com base no que foi feito.", "Produtividade", "charlie947/life-automation-skills#skills/standup-writer", "life automation skills", "", "C"],
+["Task Capture", "charlie947", "Extrai tarefas reais de e-mails e conversas.", "Produtividade", "charlie947/life-automation-skills#skills/task-capture", "life automation skills", "", "C"],
+["Weekly Review", "charlie947", "Revisa a semana e planeja a próxima.", "Produtividade", "charlie947/life-automation-skills#skills/weekly-review", "life automation skills", "", "C"],
+["Close", "charlie947", "Encerra a sessão sem deixar pendências.", "Produtividade", "charlie947/close#skills/close", "close", "", "C"],
+["Ambition", "charlie947", "Encontra o objetivo maior por trás do pedido.", "Produtividade", "charlie947/ambition#skills/ambition", "ambition", "", "C"],
+["Answer First", "charlie947", "Faz o Claude começar pela resposta.", "Produtividade", "charlie947/answer-first#skills/answer-first", "answer first", "", "C"],
+["Show Me", "charlie947", "Mostra planos e comparações em uma página.", "Produtividade", "charlie947/show-me#skills/show-me", "show me", "", "C"],
+["Machiavelli", "charlie947", "Lê poder e influência em uma situação de negócio e escreve a mensagem.", "Produtividade", "charlie947/machiavelli#skills/machiavelli", "machiavelli", "", "C"],
+["AI Second Brain", "charlie947", "Monta uma base pesquisável com o seu histórico do ChatGPT e do Claude.", "Produtividade", "charlie947/ai-second-brain#", "ai second brain", "", "C"],
+["Improve System", "charlie947", "Acha erros que se repetem no seu histórico e corrige a causa.", "Configuração", "charlie947/skills-for-everyone#skills/improve-system", "skills for everyone", "", "CXU"],
+["Prompt Lab", "charlie947", "Transforma uma ideia em pedido pronto e testado.", "Configuração", "charlie947/skills-for-everyone#skills/prompt-lab", "skills for everyone", "", "CXU"],
+["Push Check", "charlie947", "Confere chaves e arquivos antes de enviar ao GitHub.", "Configuração", "charlie947/skills-for-everyone#skills/push-check", "skills for everyone", "", "CXU"],
+["Workflow Maker", "charlie947", "Converte um processo em passos que outra pessoa consegue seguir.", "Configuração", "charlie947/skills-for-everyone#skills/workflow-maker", "skills for everyone", "", "CXU"],
+["Save Progress", "charlie947", "Guarda o que a sessão ensinou para o erro não se repetir.", "Configuração", "charlie947/save-progress#", "save progress", "", "C"],
+["Agent Harness Starter", "charlie947", "Monta com você as instruções, a memória e as regras do Claude.", "Configuração", "charlie947/agent-harness-starter#skill", "agent harness starter", "", "C"],
+["Automation Audit", "charlie947", "Revisa as rotinas entregues à IA e aponta as que estão no lugar errado.", "Configuração", "charlie947/automation-audit#skills/automation-audit", "automation audit", "", "CTG"],
+["Choose and Compare Models", "charlie947", "Compara modelos de IA nas suas próprias tarefas.", "Configuração", "charlie947/choose-and-compare-models#skills/choose-and-compare-models", "choose and compare models", "", "C"],
+["Codex Task Router", "charlie947", "Distribui tarefas entre Codex e Claude. É uma ferramenta de terminal, não uma skill.", "Configuração", "charlie947/codex-task-router#", "codex task router", "", "CX"],
+["Exposure Audit", "charlie947", "Procura chaves de API e dados expostos no seu ambiente.", "Configuração", "charlie947/exposure-audit#skills/exposure-audit", "exposure audit", "", "C"],
+["Mod Maker", "charlie947", "Cria extensões para o Claude Code. É um plugin, não uma skill.", "Configuração", "charlie947/mod-maker#", "mod maker", "", "C"],
+["Start", "charlie947", "Configura o Claude Code para quem está começando.", "Configuração", "charlie947/start#skills/start", "start", "", "C"],
+["Remove AI Design Slop", "charlie947", "Tira das artes a cara de imagem feita por IA.", "Conteúdo", "charlie947/remove-ai-design-slop#skills/remove-ai-design-slop", "remove ai design slop", "", "C"],
+["Curso 2027: hoje", "charlie947", "Conduz o passo do dia do curso de 27 dias.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/ai-2027-today", "not suck at ai 2027", "", "C"],
+["Dia 1: Claude Code", "charlie947", "Prepara o Claude Code para o seu trabalho.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-01-claude-code", "not suck at ai 2027", "", "C"],
+["Dia 2: CLAUDE.md", "charlie947", "Ensina ao Claude quem você é e como prefere as respostas.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-02-claude-md", "not suck at ai 2027", "", "C"],
+["Dia 3: Pastas", "charlie947", "Organiza uma pasta por trabalho, com regras próprias.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-03-folders", "not suck at ai 2027", "", "C"],
+["Dia 4: Memória", "charlie947", "Guarda as correções em uma pasta lida a cada sessão.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-04-memory", "not suck at ai 2027", "", "C"],
+["Dia 5: Público", "charlie947", "Define a pessoa para quem você escreve.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-05-icp", "not suck at ai 2027", "", "C"],
+["Dia 6: Voz", "charlie947", "Mede o seu tom a partir dos melhores posts.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-06-voice", "not suck at ai 2027", "", "C"],
+["Dia 7: Histórias", "charlie947", "Reúne histórias reais para a IA não inventar.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-07-story-bank", "not suck at ai 2027", "", "C"],
+["Dia 8: Palavras proibidas", "charlie947", "Lista o que o Claude não deve escrever.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-08-ban-list", "not suck at ai 2027", "", "C"],
+["Dia 9: Resumo da manhã", "charlie947", "Resume e-mail e agenda no início do dia.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-09-morning-brief", "not suck at ai 2027", "", "C"],
+["Dia 10: Criar uma skill", "charlie947", "Transforma uma tarefa repetida em skill.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-10-make-a-skill", "not suck at ai 2027", "", "C"],
+["Dia 11: Páginas", "charlie947", "Entrega planos e relatórios como página para abrir.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-11-artifacts", "not suck at ai 2027", "", "C"],
+["Dia 12: Uso", "charlie947", "Mostra o consumo e reserva o modelo maior para o que precisa.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-12-usage", "not suck at ai 2027", "", "C"],
+["Dia 13: Conversa longa", "charlie947", "Define o que manter quando a conversa é resumida.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-13-compaction", "not suck at ai 2027", "", "C"],
+["Dia 14: Escopo", "charlie947", "Escreve uma página com o que você quer antes de construir.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-14-prd", "not suck at ai 2027", "", "C"],
+["Dia 15: Seus dados", "charlie947", "Faz as ideias partirem dos seus próprios números.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-15-rag", "not suck at ai 2027", "", "C"],
+["Dia 16: Nota", "charlie947", "Pontua cada rascunho em comparação com os seus melhores posts.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-16-rubric", "not suck at ai 2027", "", "C"],
+["Dia 17: Referências", "charlie947", "Cria uma pasta de modelos para o Claude seguir.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-17-references", "not suck at ai 2027", "", "C"],
+["Dia 18: Marca", "charlie947", "Aplica cores e fontes da marca às artes.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-18-design", "not suck at ai 2027", "", "C"],
+["Dia 19: Pesquisa", "charlie947", "Responde perguntas amplas com fonte em cada afirmação.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-19-research", "not suck at ai 2027", "", "C"],
+["Dia 20: Vídeo", "charlie947", "Transforma uma página em vídeo.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-20-video", "not suck at ai 2027", "", "C"],
+["Dia 21: Segunda opinião", "charlie947", "Consulta Gemini e Codex em decisões importantes.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-21-second-opinion", "not suck at ai 2027", "", "C"],
+["Dia 22: Time de agentes", "charlie947", "Divide o trabalho entre agentes, com checagem no fim.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-22-agent-team", "not suck at ai 2027", "", "C"],
+["Dia 23: Agendamento", "charlie947", "Agenda uma skill para rodar sozinha.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-23-automation", "not suck at ai 2027", "", "C"],
+["Dia 24: Regras automáticas", "charlie947", "Transforma uma regra esquecida em verificação obrigatória.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-24-hooks", "not suck at ai 2027", "", "C"],
+["Dia 25: Revisão geral", "charlie947", "Audita a sua configuração e indica o ajuste mais útil.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-25-harness", "not suck at ai 2027", "", "C"],
+["Dia 26: GitHub", "charlie947", "Publica a sua primeira skill.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-26-github", "not suck at ai 2027", "", "C"],
+["Dia 27: Recomeço", "charlie947", "Refaz as instruções do Claude e mantém só o que é útil.", "Configuração", "charlie947/not-suck-at-ai-2027#skills/day-27-clean-claude-md", "not suck at ai 2027", "", "C"]];
+
+// Ilustrações das capas, em vetor. #HX é a hachura clara ou escura.
+const ARTE={
+"fpea": "<path d=\"M20 206h200\" stroke-width=\"6\"/><path d=\"M30 150h30v52h-30Z\" fill=\"currentColor\" stroke-width=\"5\"/><path d=\"M72 128h30v74h-30Z\" fill=\"currentColor\" stroke-width=\"5\"/><path d=\"M114 104h30v98h-30Z\" fill=\"currentColor\" stroke-width=\"5\"/><path d=\"M156 84h30v118h-30Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M156 84h30v118h-30Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M198 60h22v142h-22Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M198 60h22v142h-22Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M30 118 84 96 128 72\" stroke-width=\"6\"/><path d=\"M128 72 168 48 208 24\" stroke-width=\"6\" stroke-dasharray=\"11 11\"/><path d=\"M190 20l22 2-8 21\" stroke-width=\"6\"/><circle cx=\"30\" cy=\"118\" r=\"7\" fill=\"var(--c)\" stroke-width=\"5\"/><circle cx=\"84\" cy=\"96\" r=\"7\" fill=\"var(--c)\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"72\" r=\"7\" fill=\"var(--c)\" stroke-width=\"5\"/>",
+"financas": "<path d=\"M24 78 104 26 184 78Z\" fill=\"var(--c)\" stroke-width=\"5\"/><circle cx=\"104\" cy=\"58\" r=\"10\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M24 78h160v12h-160Z\" fill=\"currentColor\" stroke-width=\"5\"/><path d=\"M36 92h20v84h-20Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M47 92h9v84h-9Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M74 92h20v84h-20Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M85 92h9v84h-9Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M112 92h20v84h-20Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M123 92h9v84h-9Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M150 92h20v84h-20Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M161 92h9v84h-9Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M26 178h156v12h-156Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M16 192h176v14h-176Z\" fill=\"currentColor\" stroke-width=\"5\"/><path d=\"M154 188v13c0 8 15 14 34 14s34-6 34-14v-13\" fill=\"var(--c)\" stroke-width=\"5\"/><ellipse cx=\"188\" cy=\"188\" rx=\"34\" ry=\"13\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M154 168v13c0 8 15 14 34 14s34-6 34-14v-13\" fill=\"var(--c)\" stroke-width=\"5\"/><ellipse cx=\"188\" cy=\"168\" rx=\"34\" ry=\"13\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M154 148v13c0 8 15 14 34 14s34-6 34-14v-13\" fill=\"var(--c)\" stroke-width=\"5\"/><ellipse cx=\"188\" cy=\"148\" rx=\"34\" ry=\"13\" fill=\"var(--c)\" stroke-width=\"5\"/><ellipse cx=\"188\" cy=\"148\" rx=\"18\" ry=\"6\" stroke-width=\"4\"/>",
+"base": "<path d=\"M60 34h120a12 12 0 0 1 12 12v164a12 12 0 0 1 -12 12h-120a12 12 0 0 1 -12 -12v-164a12 12 0 0 1 12 -12Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M160 46h20a0 0 0 0 1 0 0v164h-20Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M68 54h92a4 4 0 0 1 4 4v142a4 4 0 0 1 -4 4h-92a4 4 0 0 1 -4 -4v-142a4 4 0 0 1 4 -4Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M96 20h48a8 8 0 0 1 8 8v14a8 8 0 0 1 -8 8h-48a8 8 0 0 1 -8 -8v-14a8 8 0 0 1 8 -8Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M114 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M79 74h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M80 83l4 5l9-12\" stroke-width=\"4\"/><path d=\"M106 79h44M106 88h30\" stroke-width=\"4\"/><path d=\"M79 106h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M80 115l4 5l9-12\" stroke-width=\"4\"/><path d=\"M106 111h44M106 120h30\" stroke-width=\"4\"/><path d=\"M79 138h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M80 147l4 5l9-12\" stroke-width=\"4\"/><path d=\"M106 143h44M106 152h30\" stroke-width=\"4\"/><path d=\"M79 170h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M106 175h44M106 184h30\" stroke-width=\"4\"/>",
+"classificar": "<path d=\"M26 88a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M88 88L142 118A62 62 0 0 1 88 150Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M88 88V26A62 62 0 0 1 150 88Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M88 88L142 118M88 88V150M88 88L44 44\" stroke-width=\"5\"/><path d=\"M130 206v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M176 219a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M130 206a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M130 190v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M176 203a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M130 190a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M130 174v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M176 187a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M130 174a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M130 158v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M176 171a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M130 158a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M44 206v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M90 219a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M44 206a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M44 190v14a38 13 0 0 0 76 0v-14\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M90 203a38 13 0 0 0 30-13v14a38 13 0 0 1-30 13Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M44 190a38 13 0 1 0 76 0a38 13 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M148 158a20 6 0 1 0 40 0a20 6 0 1 0 -40 0Z\" stroke-width=\"3\"/>",
+"radar": "<path d=\"M70 176v32h26v-18h54v18h26v-34\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M40 132c0-40 36-62 80-62c14 0 26 2 37 6l26-16v32c10 8 16 17 19 27h14v36h-18c-8 18-34 33-78 33c-46 0-80-20-80-56Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M60 160c20 20 90 26 124 0c-14 18-38 28-64 28s-46-10-60-28Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M166.5 112a5.5 5.5 0 1 0 11.0 0a5.5 5.5 0 1 0 -11.0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M96 84c16-6 34-6 50-2\" stroke-width=\"7\"/><path d=\"M40 128c-14 2-20-8-12-16s16 2 8 10\" stroke-width=\"5\"/><path d=\"M96 38a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M120 25v26M127 31c-14-6-18 6-7 7s8 12-8 7\" stroke-width=\"4\"/><path d=\"M205 136a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" stroke-width=\"4\"/>",
+"rfp": "<path d=\"M34 112L120 48L206 112V212H34Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M66 22h108a4 4 0 0 1 4 4v132a4 4 0 0 1 -4 4h-108a4 4 0 0 1 -4 -4v-132a4 4 0 0 1 4 -4Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M160 24h16v136h-16Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M78 40h44a0 0 0 0 1 0 0v10a0 0 0 0 1 0 0h-44a0 0 0 0 1 0 0v-10a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M78 66h70M78 82h70M78 98h48\" stroke-width=\"4\"/><path d=\"M78 112h70a0 0 0 0 1 0 0v32a0 0 0 0 1 0 0h-70a0 0 0 0 1 0 0v-32a0 0 0 0 1 0 0Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M102 112v32M126 112v32M78 128h70\" stroke-width=\"3\"/><path d=\"M34 112L104 168H136L206 112V212H34Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M206 112V212H176L136 168Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M34 212L104 168M206 212L136 168\" stroke-width=\"5\"/>",
+"equalizar": "<path d=\"M70 214a50 18 0 0 1 100 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M112 60h16v138h-16Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M120 62h7v135h-7Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M40 66L118 44L200 50L201 60L120 58L43 76Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M106 42a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M115 42a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 72L10 138M44 72L78 138\" stroke-width=\"4\"/><path d=\"M2 138h84a42 30 0 0 1-84 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M48 140h36a40 28 0 0 1-36 26Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M196 56L162 122M196 56L230 122\" stroke-width=\"4\"/><path d=\"M154 122h84a42 30 0 0 1-84 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M200 124h36a40 28 0 0 1-36 26Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M28 116h14a0 0 0 0 1 0 0v22a0 0 0 0 1 0 0h-14a0 0 0 0 1 0 0v-22a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46 122h12a0 0 0 0 1 0 0v16a0 0 0 0 1 0 0h-12a0 0 0 0 1 0 0v-16a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M182 98h28a0 0 0 0 1 0 0v24a0 0 0 0 1 0 0h-28a0 0 0 0 1 0 0v-24a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+"negociar": "<path d=\"M34 212h84v-16l-12-8c-8-22-14-46-14-66h-32c0 20-6 44-14 66l-12 8Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M82 124h9c0 20 6 42 14 64l11 8v14H88Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M49 92a27 27 0 1 0 54 0a27 27 0 1 0 -54 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M84 68a27 27 0 0 1 0 49a40 40 0 0 0 0-49Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M56 118h40a4 4 0 0 1 4 4v1a4 4 0 0 1 -4 4h-40a4 4 0 0 1 -4 -4v-1a4 4 0 0 1 4 -4Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M126 212h92v-18l-12-8c-10-28-14-56-14-86h-40c0 30-4 58-14 86l-12 8Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M180 102h11c0 28 4 56 14 84l12 8v16h-30Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M144 98L136 54H208L200 98Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M186 56h20l-7 40h-15Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M148 94h48a4 4 0 0 1 4 4v1a4 4 0 0 1 -4 4h-48a4 4 0 0 1 -4 -4v-1a4 4 0 0 1 4 -4Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M172 54V20M160 32h24\" stroke-width=\"8\"/><path d=\"M44 200h64M138 198h68\" stroke-width=\"3\"/>",
+"contrato": "<path d=\"M40 24h108l32 32v158H40Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M148 24v32h32\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M60 46h60a0 0 0 0 1 0 0v10a0 0 0 0 1 0 0h-60a0 0 0 0 1 0 0v-10a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M60 74h98M60 92h98M60 110h98M60 128h70\" stroke-width=\"4\"/><path d=\"M164 62h14v150h-14Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M68 184l-8 34l18-10l18 10l-8-34\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M56 172a22 22 0 1 0 44 0a22 22 0 1 0 -44 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M66 172a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M116 196L196 96L220 115L140 215L110 224Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M208 106L219 115L140 214L130 206Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M116 196L140 215L110 224Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M182 114L206 133\" stroke-width=\"4\"/>",
+"excel": "<path d=\"M38 34h164a8 8 0 0 1 8 8v156a8 8 0 0 1 -8 8h-164a8 8 0 0 1 -8 -8v-156a8 8 0 0 1 8 -8Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M38 34h164a8 8 0 0 1 8 8v24H30V42a8 8 0 0 1 8-8Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M30 66h40a0 0 0 0 1 0 0v140a0 0 0 0 1 0 0h-40a0 0 0 0 1 0 0v-140a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M30 101h180M30 136h180M30 171h180M70 66v140M116 66v140M163 66v140\" stroke-width=\"4\"/><path d=\"M118 103h43a0 0 0 0 1 0 0v31a0 0 0 0 1 0 0h-43a0 0 0 0 1 0 0v-31a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M146 120h72a6 6 0 0 1 6 6v84a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-84a6 6 0 0 1 6 -6Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M154 168h14a0 0 0 0 1 0 0v34a0 0 0 0 1 0 0h-14a0 0 0 0 1 0 0v-34a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M175 146h14a0 0 0 0 1 0 0v56a0 0 0 0 1 0 0h-14a0 0 0 0 1 0 0v-56a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M175 146h14a0 0 0 0 1 0 0v56a0 0 0 0 1 0 0h-14a0 0 0 0 1 0 0v-56a0 0 0 0 1 0 0Z\" stroke-width=\"3\"/><path d=\"M196 134h14a0 0 0 0 1 0 0v68a0 0 0 0 1 0 0h-14a0 0 0 0 1 0 0v-68a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+"powerpoint": "<path d=\"M120 168L78 226M120 168L162 226M120 168V214\" stroke-width=\"7\"/><path d=\"M27 26h186a5 5 0 0 1 5 5v4a5 5 0 0 1 -5 5h-186a5 5 0 0 1 -5 -5v-4a5 5 0 0 1 5 -5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M34 40h172a0 0 0 0 1 0 0v128a0 0 0 0 1 0 0h-172a0 0 0 0 1 0 0v-128a0 0 0 0 1 0 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M186 42h18a0 0 0 0 1 0 0v124a0 0 0 0 1 0 0h-18a0 0 0 0 1 0 0v-124a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M50 102a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M84 102V68A34 34 0 0 1 114 118Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M134 112h12a0 0 0 0 1 0 0v34a0 0 0 0 1 0 0h-12a0 0 0 0 1 0 0v-34a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M152 94h12a0 0 0 0 1 0 0v52a0 0 0 0 1 0 0h-12a0 0 0 0 1 0 0v-52a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M152 94h12a0 0 0 0 1 0 0v52a0 0 0 0 1 0 0h-12a0 0 0 0 1 0 0v-52a0 0 0 0 1 0 0Z\" stroke-width=\"3\"/><path d=\"M170 76h12a0 0 0 0 1 0 0v70a0 0 0 0 1 0 0h-12a0 0 0 0 1 0 0v-70a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M134 62h44\" stroke-width=\"5\"/>",
+"pesquisa": "<path d=\"M28 104a76 76 0 1 0 152 0a76 76 0 1 0 -152 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M104 28a76 76 0 0 1 0 152a110 110 0 0 0 30-76a110 110 0 0 0-30-76Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M70 104a34 76 0 1 0 68 0a34 76 0 1 0 -68 0Z\" stroke-width=\"4\"/><path d=\"M28 104h152M40 64h128M40 144h128M104 28v152\" stroke-width=\"4\"/><path d=\"M112 150a40 40 0 1 0 80 0a40 40 0 1 0 -80 0Z\" fill=\"var(--c)\" stroke-width=\"8\"/><path d=\"M106 0\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M126 150a26 26 0 0 1 26-26\" stroke-width=\"5\"/><path d=\"M182 180L220 218\" stroke-width=\"15\"/>",
+"juridico": "<path d=\"M39 196h106a5 5 0 0 1 5 5v10a5 5 0 0 1 -5 5h-106a5 5 0 0 1 -5 -5v-10a5 5 0 0 1 5 -5Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M99 198h46a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-46a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M52 196v-14h80v14\" fill=\"var(--c)\" stroke-width=\"5\"/><g transform=\"rotate(38 120 100)\"><path d=\"M74 66h92a0 0 0 0 1 0 0v56a0 0 0 0 1 0 0h-92a0 0 0 0 1 0 0v-56a0 0 0 0 1 0 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M74 96h92a0 0 0 0 1 0 0v26a0 0 0 0 1 0 0h-92a0 0 0 0 1 0 0v-26a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M66 58h6a6 6 0 0 1 6 6v60a6 6 0 0 1 -6 6h-6a6 6 0 0 1 -6 -6v-60a6 6 0 0 1 6 -6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M168 58h6a6 6 0 0 1 6 6v60a6 6 0 0 1 -6 6h-6a6 6 0 0 1 -6 -6v-60a6 6 0 0 1 6 -6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M119 122h2a7 7 0 0 1 7 7v98a7 7 0 0 1 -7 7h-2a7 7 0 0 1 -7 -7v-98a7 7 0 0 1 7 -7Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M120 124h7a0 0 0 0 1 0 0v106a0 0 0 0 1 0 0h-7a0 0 0 0 1 0 0v-106a0 0 0 0 1 0 0Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M88 66v56M152 66v56\" stroke-width=\"4\"/></g>",
+"carreira": "<path d=\"M88 74V50a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v24\" stroke-width=\"9\"/><path d=\"M40 74h160a14 14 0 0 1 14 14v104a14 14 0 0 1 -14 14h-160a14 14 0 0 1 -14 -14v-104a14 14 0 0 1 14 -14Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M188 76h12a12 12 0 0 1 12 12v104a12 12 0 0 1-12 12h-12Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M26 88a14 14 0 0 1 14-14h160a14 14 0 0 1 14 14v26c-30 22-60 30-94 30s-64-8-94-30Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M109 128h22a5 5 0 0 1 5 5v20a5 5 0 0 1 -5 5h-22a5 5 0 0 1 -5 -5v-20a5 5 0 0 1 5 -5Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M115 141a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44 188h132\" stroke-width=\"3\"/>",
+"atendimento": "<path d=\"M46 136v-16a74 74 0 0 1 148 0v16\" stroke-width=\"12\"/><path d=\"M44 122h10a16 16 0 0 1 16 16v38a16 16 0 0 1 -16 16h-10a16 16 0 0 1 -16 -16v-38a16 16 0 0 1 16 -16Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M58 126h2a8 8 0 0 1 8 8v46a8 8 0 0 1 -8 8h-2a8 8 0 0 1 -8 -8v-46a8 8 0 0 1 8 -8Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M186 122h10a16 16 0 0 1 16 16v38a16 16 0 0 1 -16 16h-10a16 16 0 0 1 -16 -16v-38a16 16 0 0 1 16 -16Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M200 126h2a8 8 0 0 1 8 8v46a8 8 0 0 1 -8 8h-2a8 8 0 0 1 -8 -8v-46a8 8 0 0 1 8 -8Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M68 128h2a6 6 0 0 1 6 6v46a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-46a6 6 0 0 1 6 -6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M170 128h2a6 6 0 0 1 6 6v46a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-46a6 6 0 0 1 6 -6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M191 192c0 22-22 30-48 30\" stroke-width=\"7\"/><path d=\"M123 210h14a11 11 0 0 1 11 11v0a11 11 0 0 1 -11 11h-14a11 11 0 0 1 -11 -11v0a11 11 0 0 1 11 -11Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M92 88h56a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-24l-14 14v-14h-18a8 8 0 0 1-8-8V96a8 8 0 0 1 8-8Z\" fill=\"var(--c)\" stroke-width=\"4\"/><path d=\"M100 111a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M116 111a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M132 111a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+"conteudo": "<path d=\"M80 150l12 60h30l-12-56\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M98 152h12l12 56h-14Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M36 92h54v62H36a16 16 0 0 1-16-16v-30a16 16 0 0 1 16-16Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M80 88h8a4 4 0 0 1 4 4v62a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-62a4 4 0 0 1 4 -4Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M92 92L176 44V202L92 154Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M92 134L176 168V202L92 154Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M160 123a16 80 0 1 0 32 0a16 80 0 1 0 -32 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M169 123a7 34 0 1 0 14 0a7 34 0 1 0 -14 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M206 92l18-10M210 123h22M206 154l18 10\" stroke-width=\"7\"/>",
+"video": "<path d=\"M96 190L62 228M104 190L138 228\" stroke-width=\"8\"/><path d=\"M28 62a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M58.4 41.1a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M78.30000000000001 55.6a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M70.7 78.9a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M46.1 78.9a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M38.5 55.5a7.6 7.6 0 1 0 15.2 0a7.6 7.6 0 1 0 -15.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M62 62a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M104 66a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M129.6 48.4a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M146.29999999999998 60.6a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M139.9 80.2a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M119.19999999999999 80.2a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M112.89999999999999 60.5a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M132 66a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 102h118a10 10 0 0 1 10 10v70a10 10 0 0 1 -10 10h-118a10 10 0 0 1 -10 -10v-70a10 10 0 0 1 10 -10Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M142 104h16a8 8 0 0 1 8 8v70a8 8 0 0 1-8 8h-16Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M168 134L216 108V186L168 160Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M192 121L216 108V186L192 173Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M54 146a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M66 146a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M116 120h18a0 0 0 0 1 0 0v10a0 0 0 0 1 0 0h-18a0 0 0 0 1 0 0v-10a0 0 0 0 1 0 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+"produtividade": "<path d=\"M66 196L48 220M174 196L192 220\" stroke-width=\"10\"/><path d=\"M34 76a30 30 0 0 1 46-36Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M206 76a30 30 0 0 0-46-36Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M115 22h10a3 3 0 0 1 3 3v16a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-16a3 3 0 0 1 3 -3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M38 126a82 82 0 1 0 164 0a82 82 0 1 0 -164 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M120 44a82 82 0 0 1 0 164a100 100 0 0 0 44-82a100 100 0 0 0-44-82Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M58 126a62 62 0 1 0 124 0a62 62 0 1 0 -124 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M174.0 126.0L158.0 126.0\" stroke-width=\"6\"/><path d=\"M166.8 153.0L158.1 148.0\" stroke-width=\"4\"/><path d=\"M147.0 172.8L142.0 164.1\" stroke-width=\"4\"/><path d=\"M120.0 180.0L120.0 164.0\" stroke-width=\"6\"/><path d=\"M93.0 172.8L98.0 164.1\" stroke-width=\"4\"/><path d=\"M73.2 153.0L81.9 148.0\" stroke-width=\"4\"/><path d=\"M66.0 126.0L82.0 126.0\" stroke-width=\"6\"/><path d=\"M73.2 99.0L81.9 104.0\" stroke-width=\"4\"/><path d=\"M93.0 79.2L98.0 87.9\" stroke-width=\"4\"/><path d=\"M120.0 72.0L120.0 88.0\" stroke-width=\"6\"/><path d=\"M147.0 79.2L142.0 87.9\" stroke-width=\"4\"/><path d=\"M166.8 99.0L158.1 104.0\" stroke-width=\"4\"/><path d=\"M120 126V90M120 126L146 142\" stroke-width=\"8\"/><path d=\"M112 126a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+"configurar": "<path d=\"M147.0 85.5L163.5 87.4L163.5 104.6L147.0 106.5L142.7 119.8L154.9 131.1L144.8 145.0L130.3 136.8L119.0 145.1L122.2 161.3L105.9 166.6L99.0 151.6L85.0 151.6L78.1 166.6L61.8 161.3L65.0 145.1L53.7 136.8L39.2 145.0L29.1 131.1L41.3 119.8L37.0 106.5L20.5 104.6L20.5 87.4L37.0 85.5L41.3 72.2L29.1 60.9L39.2 47.0L53.7 55.2L65.0 46.9L61.8 30.7L78.1 25.4L85.0 40.4L99.0 40.4L105.9 25.4L122.2 30.7L119.0 46.9L130.3 55.2L144.8 47.0L154.9 60.9L142.7 72.2Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M92 34a62 62 0 0 1 0 124a80 80 0 0 0 30-62a80 80 0 0 0-30-62Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M62 96a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M79 96a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M211.0 167.6L224.5 168.7L224.5 183.3L211.0 184.4L206.7 194.8L215.4 205.1L205.1 215.4L194.8 206.7L184.4 211.0L183.3 224.5L168.7 224.5L167.6 211.0L157.2 206.7L146.9 215.4L136.6 205.1L145.3 194.8L141.0 184.4L127.5 183.3L127.5 168.7L141.0 167.6L145.3 157.2L136.6 146.9L146.9 136.6L157.2 145.3L167.6 141.0L168.7 127.5L183.3 127.5L184.4 141.0L194.8 145.3L205.1 136.6L215.4 146.9L206.7 157.2Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M176 138a38 38 0 0 1 0 76a50 50 0 0 0 16-38a50 50 0 0 0-16-38Z\" fill=\"url(#HX)\" stroke=\"none\"/><path d=\"M159 176a17 17 0 1 0 34 0a17 17 0 1 0 -34 0Z\" fill=\"var(--c)\" stroke-width=\"5\"/><path d=\"M169 176a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\" fill=\"currentColor\" stroke=\"none\"/>"
+};
+const NO='<svg viewBox="0 0 22 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M11 19v18"/><circle cx="11" cy="45" r="8"/></svg>';
+const zip=(l,c=sel)=>({z:`skills/${l.id}.zip`,m:`skills/microsoft/${l.id}.zip`,t:`skills/texto/${l.id}.txt`})[IAX[c].f],rot=()=>sel==="O"?"Baixar em texto":"Baixar para o "+IAS[sel];
+const EL='<svg viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="12"><path d="M70 96v90M70 254l72 72M210 118v70M196 246l-40 78M210 60V20M70 40V0M176 350h90M44 360v70"/><circle cx="70" cy="66" r="30"/><circle cx="70" cy="220" r="34"/><circle cx="210" cy="89" r="29"/><circle cx="210" cy="217" r="29"/><circle cx="148" cy="350" r="28"/><circle cx="290" cy="350" r="24"/></svg>';
+const ESTANTE=[...LIVROS,...CATS.map(c=>({...c,qt:mil(QT[c.cat]+(c.cat==="Excel"?3:c.cat==="Jurídico"?1:0)),top:OUTRAS.filter(o=>o[3]===c.cat).slice(0,4)}))];
+const N=ESTANTE.length,est=$("estante"),fila=$("fila"),calmo=matchMedia("(prefers-reduced-motion:reduce)");
+fila.insertAdjacentHTML("beforeend",ESTANTE.map((l,i)=>`<div class="bk" data-i="${i}" style="--c:${l.c};--t:${l.t};--h:${l.h}px">
+<span class="sh"></span><span class="tras face"></span><span class="topo"></span><span class="corte"></span><span class="lomb face"><b>${l.curto}</b>${NO}</span>
+<div class="pag txt"><h3>${l.titulo}</h3>${l.cat?`<p>${l.d}</p><ul>${l.top.map(o=>`<li><b>${o[0]}</b> ${o[2]}</li>`).join("")}</ul><button class="btn s" data-cat="${l.cat}">Ver as ${l.qt} skills</button>`:`<dl><div><dt>Você envia</dt><dd>${l.pre}</dd></div><div><dt>Você recebe</dt><dd>${l.rec}</dd></div><div><dt>Peça assim</dt><dd>“${l.ex}”</dd></div></dl><button class="btn s" data-copia="${i}">Copiar o pedido</button>`}</div>
+<span class="pag folha"></span><span class="pag folha">${l.p?`<span class="verso" style="background-image:url(img/${l.img}.jpg);background-position:${l.p}"></span>`:`<span class="verso vd"><svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">${ARTE[l.img].replaceAll("#HX","#he")}</svg></span>`}</span>
+<span class="capa"><span class="guarda face">${EL}</span><span class="frente face"><small>${i+1}</small><strong>${l.titulo}</strong><svg class="arte" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ARTE[l.img].replaceAll("#HX",l.t==="#fff"?"#hb":"#he")}</svg><em>${l.cat?l.qt+" skills":"Skill de Compras"}</em></span></span></div>`).join(""));
+const bks=[...fila.querySelectorAll(".bk")].map(e=>({e,capa:e.querySelector(".capa"),fo:[...e.querySelectorAll(".folha")],fr:e.querySelector(".frente"),arte:[...e.querySelectorAll(".frente>*")],som:e.querySelector(".sh"),ab:0,ho:0}));
+// pos: livro em foco (fracionário durante o movimento). Molas sem ricochete.
+let at=4,aberto=false,pos=calmo.matches?4:0,vel=0,cam=null,arr=null,hover=-1,mx=0,mxs=0,ult=0,rodando=false,visivel=true;
+const lim=(v,a,b)=>Math.min(b,Math.max(a,v)),suave=x=>x*x*(3-2*x),rad=Math.PI/180;
+function quadro(t){
+  rodando=false;const dt=Math.min(.034,(t-ult)/1000||.016);ult=t;
+  if(!arr){if(calmo.matches){pos=at;vel=0}else{const k=62;vel+=(k*(at-pos)-2*Math.sqrt(k)*vel)*dt;pos+=vel*dt}}
+  const passo=calmo.matches?1:1-Math.exp(-dt*7);mxs+=(mx-mxs)*passo;
+  const cs=getComputedStyle(est),W=parseFloat(cs.getPropertyValue("--W")),T=parseFloat(cs.getPropertyValue("--T")),L=est.clientWidth,pq=L<700;
+  let x=0;const m=bks.map((b,i)=>{
+    b.ab+=((aberto&&i===at?1:0)-b.ab)*(calmo.matches?1:1-Math.exp(-dt*4.6));b.ho+=((hover===i&&i!==at?1:0)-b.ho)*passo;
+    const f=suave(lim(1-Math.abs(i-pos),0,1)),o=b.ab;
+    let g=90-f*70+f*(1-o)*(mxs*9+(calmo.matches?0:Math.sin(t/1500)*2.2));g=g*(1-o)+o*5;
+    const c=Math.cos(g*rad),s=Math.sin(g*rad),w=W*c+T*s,ex=o*W*.98,mg=6+f*26+o*26;
+    const r={f,o,g,cx:x+mg/2+ex+w/2,z:-(W*s+T*c)/2+f*70+b.ho*46,y:-b.ho*8};x+=mg+ex+w;return r});
+  const foco=m.reduce((s,r,i)=>{const p=Math.max(0,1-Math.abs(i-pos));return s+p*(r.cx-(pq?0:r.o*W/2))},0);
+  const folga=L-60,alvo=x<=folga?x/2:pq?foco:lim(foco,folga/2,x-folga/2);
+  cam=cam===null||calmo.matches?alvo:cam+(alvo-cam)*(1-Math.exp(-dt*12));
+  bks.forEach((b,i)=>{const r=m[i];
+    b.e.style.transform=`translate3d(${(r.cx-cam).toFixed(2)}px,${r.y.toFixed(2)}px,${r.z.toFixed(2)}px) rotateY(${r.g.toFixed(2)}deg)`;
+    b.capa.style.transform=`translateZ(${T/2}px) rotateY(${(-168*suave(lim(r.o*1.12,0,1))).toFixed(2)}deg)`;
+    b.fo.forEach((p,k)=>{const q=suave(lim(r.o*1.5-.28-k*.2,0,1));p.style.transform=`translateZ(${T/2-3+k*-1}px) rotateY(${(-(162-k*3)*q).toFixed(2)}deg)`;p.style.visibility=!k&&q>.98?"hidden":""});
+    b.e.style.visibility=Math.abs(r.cx-cam)>L/2+W?"hidden":"";const mi=r.o>.002;if(mi!==b.mi){b.mi=mi;b.e.classList.toggle("fechado",!mi)}
+    b.arte.forEach(e=>e.style.opacity=lim((r.f-.12)*2.6,0,1));b.fr.style.setProperty("--luz",`${(-mxs*r.f*14).toFixed(1)}px`);b.som.style.opacity=.34-b.ho*.12});
+  const mexe=arr||Math.abs(at-pos)>.0005||Math.abs(vel)>.001||Math.abs(alvo-cam)>.1||bks.some((b,i)=>Math.abs((aberto&&i===at?1:0)-b.ab)>.001);
+  if(visivel&&(mexe||!calmo.matches))gira();
+}
+function gira(){if(!rodando){rodando=true;requestAnimationFrame(quadro)}}
+new IntersectionObserver(e=>{visivel=e[0].isIntersecting;if(visivel)gira()}).observe(est);
+function mostra(i,abre=false){
+  at=lim(i,0,N-1);aberto=abre;const l=ESTANTE[at];
+  bks.forEach((b,j)=>{const on=j===at&&aberto;b.e.classList.toggle("aberto",on);b.e.querySelector(".txt").inert=!on});
+  $("pn").textContent=`Livro ${at+1} de ${N}`;$("pt").textContent=l.titulo;$("pd").textContent=l.d;
+  const a=$("pdl");if(l.cat){a.href="#buscar";a.removeAttribute("download");a.dataset.cat=l.cat;a.textContent=`Ver as ${l.qt} skills`;a.removeAttribute("aria-label")}
+  else{a.href=zip(l);a.setAttribute("download","");delete a.dataset.cat;a.textContent=rot();a.setAttribute("aria-label",`${rot()}: ${l.titulo}`)}$("para").hidden=!!l.cat;
+  $("abrir").textContent=aberto?"Fechar o livro":"Abrir o livro";$("abrir").setAttribute("aria-expanded",aberto);gira();
+}
+const vai=d=>mostra((at+d+N)%N,aberto),qual=e=>{const b=e.target.closest?.(".bk");return b?+b.dataset.i:-1};
+$("ant").onclick=()=>vai(-1);$("prox").onclick=()=>vai(1);$("abrir").onclick=()=>mostra(at,!aberto);
+est.addEventListener("pointerdown",e=>{if(e.button||e.target.closest("button"))return;arr={x:e.clientX,p:pos,i:qual(e),mv:false,ux:e.clientX,ut:e.timeStamp,v:0,id:e.pointerId}});
+est.addEventListener("pointermove",e=>{
+  const r=est.getBoundingClientRect();if(e.pointerType==="mouse"){mx=(e.clientX-r.left)/r.width*2-1;hover=arr?-1:qual(e)}
+  if(!arr)return;const d=e.clientX-arr.x;
+  if(!arr.mv&&Math.abs(d)>6){arr.mv=true;est.setPointerCapture(arr.id);if(aberto)mostra(at,false)}
+  if(arr.mv){pos=lim(arr.p-d/150,-.35,N-.65);const h=Math.max(1,e.timeStamp-arr.ut);arr.v=.7*arr.v+.3*(-(e.clientX-arr.ux)/150/h*1000);arr.ux=e.clientX;arr.ut=e.timeStamp}
+  gira()});
+function solta(e){if(!arr)return;const a=arr;arr=null;
+  if(a.mv){vel=lim(a.v,-14,14);mostra(Math.round(lim(pos+vel*.16,0,N-1)))}
+  else if(e.type==="pointerup"&&a.i>=0)a.i===at?(aberto&&e.target.closest(".txt")?0:mostra(at,!aberto)):mostra(a.i);
+  gira()}
+est.addEventListener("pointerup",solta);est.addEventListener("pointercancel",solta);
+est.addEventListener("pointerleave",()=>{hover=-1;mx=0;gira()});
+est.addEventListener("click",e=>{const b=e.target.closest("[data-copia]");if(b)copia(ESTANTE[b.dataset.copia].ex)});
+est.addEventListener("keydown",e=>{if(e.target!==est)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();vai(d)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();mostra(at,!aberto)}});
+addEventListener("resize",gira);
+
+$("fluxo").innerHTML=LIVROS.map((l,i)=>`<li><button data-i="${i}"><i style="--n:${l.n};--z:${l.z};background-image:url(img/${l.img}.jpg);background-position:${l.n};background-size:${l.z}"></i><b>${l.titulo}</b><span>${l.passo}</span></button></li>`).join("");
+$("fluxo").onclick=e=>{const b=e.target.closest("button");if(b){mostra(+b.dataset.i,true);$("estante").scrollIntoView({block:"center"})}};
+
+const limpa=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// Depósito no GitHub da IAgentics. DEP: repositório com as skills. FORKS: cópias já criadas.
+const CONTA="jfgnetto01",DEP=false,FORKS=["social-media-skills","voiceprint","animate-skill","animation-styles-skill","motion-graphics-skills","reel-editing-skills","vox-animation","life-automation-skills","skills-for-everyone","machiavelli"];
+const url=u=>{const i=u.indexOf(":");return "https://github.com/"+(i<0?u:BASES[u.slice(0,i)]+u.slice(i+1))};
+const EXTRA={"classificador-gastos":"Excel","radar-savings":"Excel","equalizacao-propostas":"Excel","revisao-contrato-compras":"Jurídico"};
+// Skills que também aparecem em outro livro
+const TAMBEM={"excel/3-statement-model":"FP&A","excel/budget-planner":"FP&A"};
+const TUDO=[...LIVROS.map(l=>({n:l.titulo,a:"IAgentics",d:l.d,t:"Compras",t2:EXTRA[l.id],k:l.k+" "+l.tag,ia:"CXPMSTGU",l,nossa:1})),...OUTRAS.map(([n,a,d,t,u,k,p,ia,local])=>{const g="https://github.com/"+CONTA;let o={n,a,d,t,t2:TAMBEM[p],k,ia,baixa:""};
+  if(u.startsWith("charlie947/")){const [f,cam]=u.slice(11).split("#");o.u=`https://github.com/${FORKS.includes(f)?CONTA:"charlie947"}/${f}${cam?"/tree/HEAD/"+cam:""}`}
+  else if(DEP){o.u=`${g}/skills-para-claude/tree/main/${p}`;o.baixa=`${g}/skills-para-claude/raw/main/zips/${p.split("/")[1]}.zip`}
+  else o.u=url(u);
+  if(local)o.baixa=`skills/terceiros/${p.split("/")[1]}.zip`;
+  return o})];
+const FILTROS=["Todas","Compras",...CATS.map(c=>c.cat)],PASSO=20;let fia="",filtro="Todas",ate=PASSO;
+const doFiltro=(s,f)=>f==="Todas"||s.t===f||s.t2===f;
+$("chips").innerHTML=FILTROS.map(f=>`<button data-f="${f}" aria-pressed="${f===filtro}">${f} <small></small></button>`).join("");
+const conta=()=>[...$("chips").children].forEach(b=>b.lastElementChild.textContent=mil(TUDO.filter(s=>doFiltro(s,b.dataset.f)).length));conta();
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;filtro=b.dataset.f;ate=PASSO;[...$("chips").children].forEach(x=>x.setAttribute("aria-pressed",x===b));lista()};
+const vaiCat=c=>{$("q").value="";document.querySelector(`#chips [data-f="${c}"]`).click();lista();$("buscar").scrollIntoView()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){e.preventDefault();fia=$("ias").value="";vaiCat(b.dataset.cat)}});
+$("mais").onclick=()=>{const i=ate;ate+=PASSO;lista();$("lista").children[i]?.querySelector("a").focus({preventScroll:true})};
+$("nt").textContent=OUTRAS.length;$("nc").textContent=mil(QT.tot);
+$("ias").innerHTML='<option value="">Todas as IAs</option>'+Object.entries(IAS).filter(([c])=>c!=="O").map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+$("ias").onchange=()=>{fia=$("ias").value;ate=PASSO;if(fia)usa(fia);lista()};
+const PAC={z:"Pacote .zip",m:"Pacote .zip da Microsoft",t:"Versão em texto"};
+$("quais").innerHTML=Object.entries(IAX).map(([c,x])=>{const q=c==="C"?QT.tot+TUDO.length:TUDO.filter(s=>s.ia.includes(c)).length;return `<li><b>${x.n}</b><button data-usa="${c}" aria-label="Instalar no ${x.n}">${PAC[x.f]}</button>${c==="O"?"<span></span>":`<button data-ia="${c}" aria-label="Ver as skills para ${x.n}">${mil(q)} skills</button>`}</li>`}).join("");
+$("quais").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.usa){usa(b.dataset.usa);$("instalar").scrollIntoView();return}usa(b.dataset.ia);$("ias").value=fia=b.dataset.ia;vaiCat("Todas")};
+$("pia").innerHTML=Object.entries(IAS).map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+$("pia").onchange=()=>{usa($("pia").value);lista()};
+$("esc").innerHTML=Object.entries(IAS).map(([c,n])=>`<button data-c="${c}">${n}</button>`).join("");
+$("esc").onclick=e=>{const b=e.target.closest("button");if(b){usa(b.dataset.c);lista()}};
+// Troca a IA escolhida em toda a página: downloads das sete skills e passos de instalação
+function usa(c){sel=c;const x=IAX[c];$("pia").value=c;[...$("esc").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));
+  $("hi").textContent=c==="O"?"Como usar em outra IA":"Como instalar no "+x.n;
+  $("passos").innerHTML=x.s.map(([t,p],i)=>`<li><h3>${t}</h3><p>${p}</p>${!i&&x.f==="z"&&c!=="C"?'<p class="kit"><a href="skills/compras-7-skills.zip" download>Baixar as sete de uma vez</a></p>':""}</li>`).join("");
+  $("pcond").innerHTML=`<b>Antes de começar.</b> ${x.o}${x.u?` <a href="${x.u}">Ver a ajuda oficial</a>`:""}`;mostra(at,aberto)}
+// Nomes em inglês do catálogo: quem busca em português também encontra
+const SIN={contrato:"contract agreement",clausula:"clause",juridico:"legal",advogado:"legal law",lgpd:"gdpr privacy",privacidade:"privacy gdpr",sigilo:"nda",confidencialidade:"nda",fornecedor:"vendor supplier",compras:"procurement purchas",cotacao:"rfq quote rfp",proposta:"proposal rfp quote",licitacao:"rfp",negociacao:"negotiat",planilha:"xls excel spreadsheet sheet",tabela:"xls excel spreadsheet",grafico:"chart",painel:"dashboard",financeiro:"financ",orcamento:"budget",custo:"cost",preco:"price pricing",apresentacao:"ppt deck slide presentation",slides:"ppt deck slide",pesquisa:"research",concorrente:"competit",mercado:"market",cliente:"customer client",relatorio:"report brief",resumo:"summar",curriculo:"resume cv",entrevista:"interview",vaga:"job",salario:"salary",carreira:"career",atendimento:"support ticket",chamado:"ticket",reclamacao:"complaint escalat",reuniao:"meeting",agenda:"calendar schedul",tarefa:"task todo",email:"email inbox gmail",decisao:"decision",projeto:"project plan",planejamento:"plan",risco:"risk",legenda:"caption subtitle",roteiro:"script",efeito:"effect vfx",animacao:"animation motion",musica:"music",audio:"audio sound",imagem:"image",publicacao:"post",anuncio:"ad-",memoria:"memory",seguranca:"security",agente:"agent",traducao:"translat",ata:"meeting-notes minutes"};
+const alt=t=>[t,...Object.keys(SIN).filter(k=>k===t||t.length>3&&(k.startsWith(t)||t.startsWith(k))).flatMap(k=>SIN[k].split(" "))];
+const ficha=s=>s.h??=limpa([s.n,s.a,s.d,s.t,s.t2,s.k].join(" "));
+const LET={e:"Excel",p:"PowerPoint",r:"Pesquisa",l:"Jurídico",c:"Carreira",s:"Atendimento",m:"Conteúdo",v:"Vídeo",d:"Produtividade",g:"Configuração",k:"Compras"};
+const SIG=Object.fromEntries("AI API AR ATS B2B CEO CLI CRM CSS CSV CTO CV DCF FAQ GDPR GTM HR HTML IP KPI LBO LLM MCP MSA NDA PDF PM PPT PPTX PRD QA QBR RFP RFQ RFI ROI SEO SLA SOP SVG UGC UI UX VFX XLS XLSX LinkedIn TikTok YouTube GitHub OfficeCLI PowerPoint SaaS WhatsApp GSAP FFmpeg".split(" ").map(x=>[x.toLowerCase(),x]));
+// catalogo.json: {repositórios:{letra:[["dono/repo/tree/commit/",["pasta","pasta|Nome"]]]}}
+fetch("catalogo.json").then(r=>r.ok?r.json():Promise.reject()).then(g=>{
+  for(const [c,rs] of Object.entries(g))for(const [b,ps] of rs){const a=b.split("/")[0],t=LET[c];
+    for(const x of ps){const [p,nome]=x.split("|"),s=decodeURIComponent(p.split("/").pop()||b.split("/")[1]);
+      TUDO.push({n:nome||s.split(/[-_. ]/).map(w=>SIG[w.toLowerCase()]||w.charAt(0).toUpperCase()+w.slice(1)).join(" "),a,d:"",t,t2:/procurement|purchas|supplier|vendor|\brf[pq]\b|spend-analysis|1688-sourcing/.test(s)?"Compras":"",k:s,ia:"C",cat:1,u:"https://github.com/"+b+p})}}
+  conta();lista()}).catch(()=>{$("nc").parentElement.insertAdjacentHTML("beforeend"," A lista completa não carregou agora. Recarregue a página para ver essa parte.")});
+function lista(){
+  const ts=limpa($("q").value).split(/\s+/).filter(x=>x.length>1).map(alt);
+  const r=TUDO.filter(s=>doFiltro(s,filtro)&&(!fia||s.ia.includes(fia))&&ts.every(o=>o.some(t=>ficha(s).includes(t))));
+  $("conta").textContent=r.length?`${mil(r.length)} ${r.length===1?"skill":"skills"}`:"Nenhuma skill encontrada. Tente outra palavra ou outro filtro.";
+  $("lista").innerHTML=r.slice(0,ate).map(s=>`<li><div><h3>${s.n}<span>${s.a}</span></h3>${s.d?`<p>${s.d}</p>`:""}<p class="ia"><span>Funciona em</span>${[...s.ia].map(c=>`<b>${IAS[c]}</b>`).join("")}</p></div><em>${s.t}</em>${s.nossa?`<a class="btn" href="${zip(s.l)}" download aria-label="${rot()}: ${s.n}">${rot()}</a>`:`<div class="dois">${s.baixa?`<a class="btn" href="${s.baixa}"${s.baixa.startsWith("skills/")?" download":""} aria-label="Baixar ${s.n}, de ${s.a}">Baixar</a>`:""}<a class="btn s" href="${s.u}" aria-label="Ver ${s.n}, de ${s.a}, no GitHub">Ver no GitHub</a></div>`}</li>`).join("");
+  $("mais").hidden=r.length<=ate;$("mais").textContent=`Mostrar mais ${Math.min(PASSO,r.length-ate)}`;
+}
+$("q").addEventListener("input",()=>{ate=PASSO});
+$("q").addEventListener("input",lista);
+
+let tempo;function avisa(t){$("aviso").textContent=t;$("aviso").hidden=false;clearTimeout(tempo);tempo=setTimeout(()=>$("aviso").hidden=true,4500)}
+async function copia(t){try{await navigator.clipboard.writeText(t);avisa("Pedido copiado. Cole na sua IA e anexe os arquivos.")}catch{avisa("Não foi possível copiar. Selecione o texto na página.")}}
+
+// No site, o link baixa o .zip direto. Dentro do Claude (prévia), o pacote é montado aqui.
+if(window.claude?.use){
+  const pac=fetch("pacotes.json").then(r=>r.json()).catch(()=>null),dls=claude.use("downloads").catch(()=>null);
+  const T=Array.from({length:256},(_,n)=>{for(let k=8;k--;)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+  const crc=b=>{let c=~0;for(const x of b)c=T[(c^x)&255]^(c>>>8);return ~c>>>0};
+  const monta=arqs=>{const E=new TextEncoder(),out=[],cen=[];let pos=0;
+    for(const [n,txt] of Object.entries(arqs)){const nm=E.encode(n),d=E.encode(txt),h=new DataView(new ArrayBuffer(26));
+      h.setUint16(0,20,true);h.setUint16(2,0x800,true);h.setUint16(8,0x5d9d,true);h.setUint32(10,crc(d),true);h.setUint32(14,d.length,true);h.setUint32(18,d.length,true);h.setUint16(22,nm.length,true);
+      const H=new Uint8Array(h.buffer),f=new DataView(new ArrayBuffer(14));f.setUint32(10,pos,true);
+      out.push(new Uint8Array([80,75,3,4]),H,nm,d);cen.push(new Uint8Array([80,75,1,2,20,0]),H,new Uint8Array(f.buffer),nm);pos+=30+nm.length+d.length}
+    const q=Object.keys(arqs).length,tam=cen.reduce((s,x)=>s+x.length,0),e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,q,true);e.setUint16(10,q,true);e.setUint32(12,tam,true);e.setUint32(16,pos,true);
+    return new Blob([...out,...cen,new Uint8Array(e.buffer)])};
+  self.montaZip=monta;
+  document.addEventListener("click",async ev=>{const a=ev.target.closest('a[href^="skills/"]');if(!a)return;ev.preventDefault();
+    const cam=a.getAttribute("href").slice(7),id=cam.replace(/^.*\//,"").replace(/\.\w+$/,""),[p,d]=await Promise.all([pac,dls]);
+    if(!p||!d)return avisa("O download não está disponível nesta prévia. Ele funciona na página publicada no site.");
+    try{const pre=(i,o)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[i+"/"+k,v]));
+      const dados=cam.startsWith("texto/")?new Blob([p["texto/"+id]],{type:"text/plain"}):monta(cam.startsWith("terceiros/")?pre(id,p[cam.slice(0,-4)]):cam.startsWith("microsoft/")?p[id]:id==="compras-7-skills"?Object.assign({},...LIVROS.map(l=>pre(l.id,p[l.id]))):pre(id,p[id]));
+      await d.save({filename:cam.replace("/","-"),data:dados});avisa("Skill baixada.")}catch(x){if(x.code!=="declined")avisa("Não foi possível baixar agora. Tente de novo.")}});
+}
+usa("C");mostra(4);lista();
+}
+</script>
+</body>
+</html>

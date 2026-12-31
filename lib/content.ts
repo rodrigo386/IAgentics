@@ -315,6 +315,9 @@ export const nav = {
     },
     { label: "Academy", href: "/academy" },
     { label: "Cursos", href: "/cursos" },
+    /* Biblioteca de skills, aberta com código enviado ao e-mail (2026-12-31).
+       Só no português. */
+    { label: "Skills", href: "/skills" },
     /* Entrou junto com a primeira publicação (2026-08-20). Fica por último de
        propósito: os quatro anteriores são produto, artigo é o que sustenta a
        visita — vem depois do que a pessoa veio procurar. Este array alimenta o

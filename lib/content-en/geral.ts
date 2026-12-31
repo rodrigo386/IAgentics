@@ -210,6 +210,8 @@ export const nav: Traducao<typeof pt.nav> = {
     },
     { label: "Academy", href: "/en/academy" },
     { label: "Courses", href: "/cursos" },
+    /* A página de skills só existe em português. */
+    { label: "Skills", href: "/skills" },
     { label: "Articles", href: "/artigos" },
   ],
 };

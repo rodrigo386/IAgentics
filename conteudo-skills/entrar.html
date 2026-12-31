@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Skills de IA | IAgentics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Skills de IA escolhidas pela IAgentics. Sete próprias para Compras, para usar no Claude, Codex, Copilot, Copilot Studio e ChatGPT, e um catálogo por assunto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skills de IA escolhidas pela IAgentics">
+<meta property="og:description" content="Sete skills próprias para Compras e milhares de outras, por assunto. Para Claude, Codex, Copilot e outras IAs.">
+<meta property="og:image" content="https://iagentics.com.br/skills/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/skills/img/simbolo.png">
+<style>
+@font-face{font-family:Manrope;src:url(/skills/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:#e0d0f0;color:#131723;font:400 17px/1.5 Manrope,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto}
+h1,p{margin:0}a{color:#5a17c2}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #7323eb;outline-offset:3px}
+.w{width:100%;max-width:1200px;margin:0 auto;padding-inline:24px}
+.top{padding-block:24px}.top img{width:164px;height:auto;display:block}
+.g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,440px);gap:40px 72px;align-items:center;padding-block:16px 48px}
+h1{font-weight:600;font-size:clamp(38px,5vw,62px);letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.t p{font-size:19px;max-width:44ch;margin-top:20px}
+form{background:#fff;border-radius:20px;padding:30px 28px;display:grid;gap:16px}
+form h2{margin:0;font-weight:600;font-size:26px;letter-spacing:-.03em;line-height:1.15}
+label{font-weight:600}input[type=email],input[inputmode]{display:block;width:100%;height:56px;margin-top:8px;border:1px solid #7d8396;border-radius:16px;padding:0 18px;font:inherit;font-size:18px;color:inherit;background:#fff}
+input[inputmode]{font-size:28px;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.op{display:grid;grid-template-columns:24px 1fr;gap:12px;font-weight:400;font-size:16px;line-height:1.4;padding-block:4px;cursor:pointer}.op input{width:22px;height:22px;margin:0;accent-color:#7323eb}
+button{font:inherit;cursor:pointer}.b{min-height:52px;border:0;border-radius:99px;background:#7323eb;color:#fff;font-weight:600;font-size:17px}.b:hover{background:#5a17c2}.b:disabled{background:#6b5a8c;cursor:default}
+.l{border:0;background:none;padding:10px 0;color:#5a17c2;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:left}.l:disabled{color:#545b6e;text-decoration:none;cursor:default}
+.li{display:flex;flex-wrap:wrap;gap:0 24px}.n{font-size:15px;color:#545b6e}.e{color:#a3200d;font-weight:600;font-size:16px}
+.est{height:clamp(150px,26vh,260px);background:url(/skills/img/estante.jpg) 50% 0/cover}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:4px 32px}.t p{font-size:17px;margin-top:12px}form{padding:24px 20px}.est{height:150px}}
+</style>
+</head>
+<body>
+<header class="w top"><a href="https://iagentics.com.br" aria-label="IAgentics, página inicial"><img src="/skills/img/logo-ink.png" alt="IAgentics" width="560" height="133"></a></header>
+<main class="w g">
+  <div class="t"><h1>Skills de IA escolhidas pela IAgentics</h1>
+  <p>Sete skills próprias para Compras e um catálogo por assunto, para usar no Claude, Codex, Copilot e outras IAs. O acesso é grátis, com o seu e-mail.</p></div>
+  <div>
+    <form id="f1">
+      <h2>Receba o código de acesso</h2>
+      <label>Seu e-mail<input type="email" id="email" name="email" autocomplete="email" required maxlength="254" placeholder="nome@empresa.com.br"></label>
+      <label class="op"><input type="checkbox" id="contato"><span>Quero receber novidades da IAgentics por e-mail (opcional)</span></label>
+      <p class="e" role="alert" hidden></p>
+      <button class="b">Enviar código</button>
+      <p class="n">Usamos o seu e-mail para enviar o código e registrar o acesso. <a href="https://iagentics.com.br/privacidade">Política de Privacidade</a></p>
+    </form>
+    <form id="f2" hidden novalidate>
+      <h2>Digite o código</h2>
+      <p>Enviamos seis números para <b id="para" style="overflow-wrap:anywhere"></b>. O código vale por 10 minutos.</p>
+      <label>Código<input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+      <p class="e" role="alert" hidden></p>
+      <button class="b">Entrar</button>
+      <div class="li"><button type="button" class="l" id="outro"></button><button type="button" class="l" id="troca">Trocar o e-mail</button></div>
+      <p class="n">Não chegou? Olhe também a caixa de spam.</p>
+    </form>
+  </div>
+</main>
+<div class="est" aria-hidden="true"></div>
+<script>
+{
+const $=i=>document.getElementById(i),f1=$("f1"),f2=$("f2");let email="",rel;
+const erro=(f,t)=>{const p=f.querySelector(".e");p.textContent=t||"";p.hidden=!t};
+async function manda(rota,d){let r,j;try{r=await fetch("/skills/api/"+rota,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});j=await r.json()}catch{throw Error("Sem conexão. Tente de novo.")}if(!r.ok)throw Error(j.erro)}
+async function com(f,txt,fn){const b=f.querySelector(".b"),a=b.textContent;erro(f);b.disabled=true;b.textContent=txt;try{await fn()}catch(e){erro(f,e.message)}b.disabled=false;b.textContent=a}
+function espera(s=45){clearInterval(rel);const b=$("outro"),m=()=>{b.disabled=s>0;b.textContent=s>0?`Enviar outro em ${s}s`:"Enviar outro código";if(s--<=0)clearInterval(rel)};m();rel=setInterval(m,1000)}
+const pede=()=>manda("codigo",{email,contato:$("contato").checked});
+f1.onsubmit=e=>{e.preventDefault();email=$("email").value.trim();com(f1,"Enviando…",async()=>{await pede();$("para").textContent=email;f1.hidden=true;f2.hidden=false;$("codigo").value="";$("codigo").focus();espera()})};
+let indo=false;
+f2.onsubmit=e=>{e.preventDefault();if(indo)return;const codigo=$("codigo").value.replace(/\D/g,"");if(codigo.length!==6)return erro(f2,"O código tem seis números.");indo=true;com(f2,"Conferindo…",async()=>{try{await manda("entrar",{email,codigo});location.reload();await new Promise(()=>{})}finally{indo=false}})};
+$("codigo").oninput=()=>{if($("codigo").value.replace(/\D/g,"").length===6)f2.requestSubmit()};
+$("outro").onclick=()=>com(f2,"Enviando…",async()=>{await pede();$("codigo").value="";$("codigo").focus();espera()});
+$("troca").onclick=()=>{f2.hidden=true;f1.hidden=false;erro(f2);$("email").focus()};
+}
+</script>
+</body>
+</html>

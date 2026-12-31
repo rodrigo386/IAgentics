@@ -52,6 +52,11 @@ const nextConfig = {
      <html lang>). Com mais de um raiz, o app/not-found.tsx não alcança URL
      que não casa com rota nenhuma: quem responde é app/global-not-found.tsx. */
   experimental: { globalNotFound: true },
+  /* Página de skills com acesso por código no e-mail (2026-12-31). O conteúdo
+     mora em conteudo-skills/, FORA do public/ (o que está lá abre sem código),
+     e é servido por app/skills/[[...path]]/route.ts. Isto garante que os
+     arquivos entrem no artefato publicado. */
+  outputFileTracingIncludes: { "/skills/**": ["./conteudo-skills/**/*"] },
   images: {
     // Every image is a local asset in /public, so no remote patterns are needed.
     formats: ["image/avif", "image/webp"],
