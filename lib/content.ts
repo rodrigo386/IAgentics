@@ -135,6 +135,11 @@ export const privacidade = {
             "Enquanto você calcula, nada sai do seu navegador. Se você pedir o comparativo por e-mail, recebemos seu nome, e-mail de trabalho, empresa e cargo (se informar), o cenário que você calculou e a data da sua autorização, e, se marcar, o pedido de aviso sobre as alíquotas. Servem para enviar o comparativo e para a IAgentics falar com você sobre Compras e Reforma Tributária, e ficam gravados no nosso banco de dados. Se você pedir para ser avisado quando a regra mudar, gravamos só o seu e-mail, a data e de onde veio o pedido, para mandar esses avisos; para sair, responda o e-mail.",
         },
         {
+          termo: "Página de skills",
+          texto:
+            "Para abrir a biblioteca de skills, você informa o seu e-mail e recebe um código de seis números, que vale por 10 minutos. Gravamos o seu e-mail, a data do primeiro e do último acesso e, se você marcar, a autorização para receber novidades da IAgentics por e-mail. Servem para confirmar que o e-mail é seu e funciona, liberar a página e, só com a autorização, mandar novidades, e ficam gravados no nosso banco de dados. O código não é guardado: só uma versão embaralhada dele, apagada assim que é usado ou vence. Depois de entrar, um cookie necessário mantém a página aberta naquele navegador por 90 dias.",
+        },
+        {
           termo: "Lista de espera e compras avulsas anteriores",
           texto:
             "Quem entrou na lista de espera do lançamento (até outubro de 2026) ou comprou um curso avulso tem os dados informados naquela ocasião guardados para histórico, com o mesmo cuidado. Não há mais inscrição na lista nem venda avulsa.",
@@ -181,7 +186,7 @@ export const privacidade = {
           termo: "Asaas",
           texto: "Emissão e processamento das cobranças mensais da assinatura: recebe nome, e-mail, celular e CPF para gerar as cobranças, envia a fatura de cada mês para o seu e-mail e recebe os dados de pagamento que você informa nela.",
         },
-        { termo: "Resend", texto: "Envio dos e-mails do site: a mensagem do formulário de contato, as respostas da Diagnose de Compras, os e-mails do Desafio Prova Real, o número da sorte do sorteio no Case 2026, o acesso ao Nexo Demo e o comparativo da calculadora da Reforma Tributária." },
+        { termo: "Resend", texto: "Envio dos e-mails do site: a mensagem do formulário de contato, as respostas da Diagnose de Compras, os e-mails do Desafio Prova Real, o número da sorte do sorteio no Case 2026, o acesso ao Nexo Demo, o comparativo da calculadora da Reforma Tributária e o código de acesso à página de skills." },
         { termo: "Anthropic", texto: "Modelo Claude, usado pela MIA no buscador de fornecedores: recebe só o texto do item que você digitou, para identificar a atividade de quem o fornece, e o texto do pedido de cotação que você pede para escrever. Não recebe o seu nome nem o seu e-mail." },
         { termo: "Google Analytics", texto: "Medição de uso das páginas públicas e, de quem aceitou os cookies, das compras da Solution." },
         { termo: "Metricool", texto: "Medição das visitas às páginas públicas e da origem delas nas redes sociais." },

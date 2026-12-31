@@ -97,6 +97,11 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
             "While you calculate, nothing leaves your browser. If you ask for the comparison by email, we receive your name, work email, company, job title (if you provide it), the scenario you calculated and the date of your authorization, and, if you check it, your request for a notice about the tax rates. We use them to send the comparison and so that IAgentics can talk to you about Procurement and the Tax Reform, and they are stored in our database. If you ask to be told when the rules change, we store only your email, the date and where the request came from, to send those notices; to stop them, reply to the email.",
         },
         {
+          termo: "Skills page (in Portuguese)",
+          texto:
+            "To open the skills library, you enter your email and receive a six-digit code that is valid for 10 minutes. We store your email, the date of your first and latest access and, if you check it, your permission to receive IAgentics news by email. We use them to confirm that the email is yours and works, to open the page and, only with your permission, to send news, and they are stored in our database. The code itself is not kept: only a scrambled version of it, deleted as soon as it is used or expires. After you enter, a necessary cookie keeps the page open in that browser for 90 days.",
+        },
+        {
           termo: "Waiting list and past individual purchases",
           texto:
             "People who joined the launch waiting list (until October 2026) or bought an individual course have the data provided at that time kept for record purposes, with the same care. The waiting list and individual course sales are no longer available.",
@@ -144,7 +149,7 @@ export const privacidade: Traducao<typeof pt.privacidade> = {
           texto: "Issues and processes the monthly subscription charges: it receives your name, email, mobile number and CPF to generate the charges, sends each month's invoice to your email, and receives the payment details you enter there.",
         },
         { termo: "Anthropic", texto: "Claude model, used by MIA in the supplier finder: it receives only the text of the item you typed, to identify the activity of those who supply it, and the text of the quotation request you ask it to write. It does not receive your name or email." },
-        { termo: "Resend", texto: "Sends the website's emails: contact form messages, Procurement Diagnostic answers, the Prova Real Challenge emails, the Case 2026 lucky numbers, the Nexo Demo access link and the Tax Reform calculator comparison." },
+        { termo: "Resend", texto: "Sends the website's emails: contact form messages, Procurement Diagnostic answers, the Prova Real Challenge emails, the Case 2026 lucky numbers, the Nexo Demo access link, the Tax Reform calculator comparison and the skills page access code." },
         { termo: "Google Analytics", texto: "Measures usage of the public pages and, for those who accepted cookies, Solution purchases." },
         { termo: "Metricool", texto: "Measures visits to the public pages and their origin on social media." },
         { termo: "Railway and Cloudflare", texto: "Application hosting and website delivery, with all traffic over HTTPS." },

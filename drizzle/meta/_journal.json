@@ -190,6 +190,13 @@
       "when": 1796212800000,
       "tag": "0026_avisos_reforma",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796299200000,
+      "tag": "0027_skills_acesso",
+      "breakpoints": true
     }
   ]
 }

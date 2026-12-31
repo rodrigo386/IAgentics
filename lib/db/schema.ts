@@ -398,3 +398,29 @@ export const nexoDemoLeads = pgTable(
   },
   (t) => [index("nexo_demo_leads_email").on(sql`lower(${t.email})`)],
 );
+
+/**
+ * Acesso à página /skills por código enviado ao e-mail (migração 0027,
+ * 2026-12-31). `skills_kv` guarda o código (só o HMAC, nunca o número), as
+ * tentativas e os limites de pedidos, cada um com vencimento; linhas vencidas
+ * há mais de um dia são apagadas a cada pedido de código. `skills_cadastros`
+ * guarda quem confirmou o e-mail. Para apagar uma pessoa:
+ * DELETE FROM skills_cadastros WHERE email = '...'.
+ */
+export const skillsKv = pgTable(
+  "skills_kv",
+  {
+    chave: text("chave").primaryKey(),
+    valor: text("valor").notNull(),
+    expiraEm: timestamp("expira_em", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("skills_kv_expira_em").on(t.expiraEm)],
+);
+
+export const skillsCadastros = pgTable("skills_cadastros", {
+  email: text("email").primaryKey(),
+  aceitaContato: boolean("aceita_contato").notNull().default(false),
+  criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
+  ultimoAcessoEm: timestamp("ultimo_acesso_em", { withTimezone: true }).notNull().defaultNow(),
+  origem: text("origem").notNull(),
+});
