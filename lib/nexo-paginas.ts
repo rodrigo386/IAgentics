@@ -14,7 +14,7 @@
  */
 export const nexoPaginas = {
   meta: {
-    titulo: "Nexo Compras: IA do pedido à ordem de compra",
+    titulo: "Software de compras com IA: Nexo Compras",
     og: "Nexo Compras · IAgentics",
     descricao: "Agentes de IA no processo de compras: requisição, cotação, mapa comparativo, aprovação por alçada e ordem de compra, dentro do ambiente da sua empresa.",
   },
@@ -59,7 +59,7 @@ export const nexoPaginas = {
          telas reais em perspectiva e avisos do que o agente faz. Os avisos
          descrevem coisas que o produto faz; nada de número de economia. */
       titulo: ["Peça.", "Compare.", "Aprove."],
-      texto: "Quanto custa comprar do jeito que sua empresa compra hoje? Requisição por e-mail, cotação em planilha, aprovação parada na caixa de alguém. O Nexo põe agentes de IA para fazer esse trabalho, dentro do seu ambiente.",
+      texto: "Quanto custa comprar do jeito que sua empresa compra hoje? Requisição por e-mail, cotação em planilha, aprovação parada na caixa de alguém. O Nexo Compras é um software de compras com agentes de IA que fazem esse trabalho, dentro do seu ambiente.",
       telas: ["mia", "cotacoes", "spend"],
       avisos: ["MIA preencheu a requisição", "Aprovação enviada ao gestor", "3 propostas na comparação"],
     },
